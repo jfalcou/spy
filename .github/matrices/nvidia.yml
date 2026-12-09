@@ -8,3 +8,5 @@ runs-on: self-hosted
 rows:
   - { name: "nvcc"      , preset: "nvcc"       }
   - { name: "clang-cuda", preset: "clang-cuda" }
+  - { name: "nvhpc"     , preset: "nvhpc"     , args: "-DCMAKE_CXX_COMPILER=/opt/nvidia/hpc_sdk/Linux_x86_64/2026/compilers/bin/nvc++" }
+  - { name: "hip"       , preset: "hip"        }

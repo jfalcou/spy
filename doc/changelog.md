@@ -1,6 +1,24 @@
 Change Log {#changelog}
 ==========
 
+# Upcoming version
+
+## Changelog
+
+- **BREAKING CHANGES**
+  - Report the NVIDIA HPC SDK as `spy::nvhpc_` with `SPY_COMPILER_IS_NVHPC`.
+
+- Features:
+  - Detect the NVIDIA HPC SDK, which `spy::nvhpc_` and the `_nvhpc` literal name, and HIP, which
+    `spy::supports::hip` reports with its version and `SPY_ACCELERATOR_SUPPORTS_HIP` marks. Define
+    `SPY_ACCELERATOR_DEVICE_PASS` while CUDA or HIP compiles the device code.
+
+- Bugs:
+  - Compile `<spy/accelerator.hpp>` included alone, which missed the declarations of
+    `<spy/detail.hpp>`.
+  - Report CUDA 12.0 and 13.0 through `spy::supports::cuda`, which converted to `false` on a minor
+    version of 0.
+
 # Version 3.0.0 - Andrée Borrel
 
 ## Changelog

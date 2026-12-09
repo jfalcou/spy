@@ -86,8 +86,8 @@
 //!   @defgroup spy_accelerator Accelerators
 //!   @brief The accelerator programming models the code is compiled with
 //!
-//!   These report how the current translation unit is being compiled, not what the machine
-//!   holds: they are true when the compiler was asked for CUDA or for SYCL, whatever device is
+//!   They report how the current translation unit is compiled, and not which devices the machine
+//!   has. Each is true when the unit is compiled as CUDA, HIP, or SYCL, whatever device is
 //!   present.
 //!
 //!   @defgroup spy_sanitizers Sanitizers
