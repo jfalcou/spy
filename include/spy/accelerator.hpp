@@ -82,7 +82,8 @@ namespace spy::supports
   //! @ingroup spy_accelerator
   //! @brief SYCL usage indicator.
   //!
-  //! Retrieves the information about whether or not current file is compiled with SYCL supports.
+  //! Evaluates to `true` when the current file is compiled as SYCL by the Intel oneAPI DPC++/C++
+  //! compiler, and prints the SYCL version.
   //!
   //! @groupheader{Example}
   //! @godbolt{samples/sycl.cpp}
@@ -107,8 +108,8 @@ namespace spy::supports
   //! @ingroup spy_accelerator
   //! @brief CUDA usage indicator.
   //!
-  //! Evaluates to `true` when the current file is compiled as CUDA, by NVCC, by clang, or by nvc++
-  //! under `-cuda`, and prints the CUDA version.
+  //! Evaluates to `true` when the current file is compiled as CUDA, by NVCC, by clang, or by
+  //! `nvc++ -%cuda`, and prints the CUDA version.
   //!
   //! @groupheader{Example}
   //! @godbolt{samples/cuda.cpp}

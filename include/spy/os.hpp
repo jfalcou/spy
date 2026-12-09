@@ -94,8 +94,8 @@ namespace spy
   //! The `spy::operating_system` object can be compared to any other OS related value to verify
   //! if the code being compiled is compiled on a given Operating Systems.
   //!
-  //! Additionally, any of the OS related value are convertible to `bool`. They evaluates to `true`
-  //! if they matches the correct OS currently used.
+  //! Additionally, any OS related value is convertible to `bool`. It evaluates to `true` if it
+  //! matches the OS currently used.
   //!
   //! @groupheader{Supported Value}
   //!

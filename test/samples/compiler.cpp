@@ -3,6 +3,8 @@
 
 int main()
 {
+  std::cout << spy::compiler << '\n';
+
   // Comparisons
   if constexpr(spy::compiler == spy::gcc_) std::cout << "This code compiled with g++.\n";
   else if constexpr(spy::compiler == spy::clang_) std::cout << "This code compiled with clang.\n";
@@ -15,7 +17,8 @@ int main()
 
   // Version checks
   using namespace spy::literal;
-  if constexpr(spy::compiler == 16'0_clang) std::cout << "This code compiled with clang 16.\n";
+  if constexpr(spy::compiler == 16'0'0_clang)
+    std::cout << "This code compiled with clang 16.0.0.\n";
   if constexpr(spy::compiler >= 15'0_clang)
-    std::cout << "This code compiled with clang 15 or ulterior.\n";
+    std::cout << "This code compiled with clang 15 or later.\n";
 }

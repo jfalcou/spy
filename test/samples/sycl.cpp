@@ -3,6 +3,6 @@
 
 int main()
 {
-  if constexpr(spy::supports::sycl) std::cout << "Compiling with SYCL supports.\n";
-  else std::cout << "No accelerator supports\n";
+  if constexpr(spy::supports::sycl) std::cout << "Compiling with " << spy::supports::sycl << '\n';
+  else std::cout << "No accelerator support\n";
 }

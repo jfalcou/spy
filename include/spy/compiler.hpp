@@ -162,8 +162,8 @@ namespace spy
   //! Any compiler related value can be checked for equality or ordering for a given version. The
   //! targeted version is then specified using a compiler-dependent literal.
   //!
-  //! Additionally, any of the compiler related value are convertible to `bool`. They evaluates to
-  //! `true` if they matches the correct compiler currently used.
+  //! Additionally, any compiler related value is convertible to `bool`. It evaluates to `true` if
+  //! it matches the compiler currently used.
   //!
   //! @groupheader{Supported Value}
   //!
@@ -263,7 +263,7 @@ namespace spy::literal
   }
 
   //! @ingroup spy_compiler
-  //! @brief User-defined suffix for Intel DCP++/ICPX version definition
+  //! @brief User-defined suffix for Intel DPC++/ICPX version definition
   template<char... c> consteval auto operator""_dpcpp()
   {
     return _::literal_wrap<_::dpcpp_t, c...>();

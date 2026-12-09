@@ -49,8 +49,8 @@ namespace spy
   //! The `spy::data_model` object can be compared to any other data model related value to verify
   //! if the code being compiled for a specific data model
   //!
-  //! Additionally, any of the data model related value are convertible to `bool`. They evaluates to
-  //! `true` if they matches the correct data model currently used.
+  //! Additionally, any data model related value is convertible to `bool`. It evaluates to `true` if
+  //! it matches the data model currently used.
   //!
   //! @groupheader{Supported Value}
   //!

@@ -42,11 +42,18 @@
 //! if constexpr(spy::compiler >= 15'0_clang) { } // clang 15 or later
 //! @endcode
 //!
-//! Two different vendors compare as `std::partial_ordering::unordered` rather than as `false`, so
-//! `spy::gcc_ < spy::clang_` has no answer instead of a wrong one.
+//! A literal gives the major, the minor, and the patch number, separated by digit separators, and
+//! a number left out is 0: `16'0_clang` and `16_clang` both name clang 16.0.0. `==` compares the
+//! vendor and the three numbers: `spy::compiler == 16'0_clang` is true on clang 16.0.0 alone.
+//! The ordering operators compare the major number, then the minor, then the patch.
 //!
-//! Capabilities that are not an axis of their own live in `spy::supports`, each a plain
-//! `constexpr inline bool`.
+//! `spy::compiler` compared with a value without a version, such as `spy::clang_`, matches on the
+//! vendor alone.
+//!
+//! Values of two different vendors compare as `std::partial_ordering::unordered`, which makes `<`,
+//! `<=`, `>`, and `>=` all `false`.
+//!
+//! Capabilities that are not an axis of their own are in [`spy::supports`](@ref spy::supports).
 //!
 //! @{
 //!   @defgroup spy_platform Target Platforms
