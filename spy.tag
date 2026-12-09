@@ -158,6 +158,13 @@
     </member>
     <member kind="function">
       <type>consteval auto</type>
+      <name>operator&quot;&quot;_nvhpc</name>
+      <anchorfile>group__spy__compiler.html</anchorfile>
+      <anchor>gaffdc5e15a5e8f562791917417230a6b3</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function">
+      <type>consteval auto</type>
       <name>operator&quot;&quot;_uc</name>
       <anchorfile>group__spy__standards.html</anchorfile>
       <anchor>ga141ca35abeaa849f24024f4be7f7f4ad</anchor>
@@ -214,6 +221,13 @@
       <name>fma_</name>
       <anchorfile>group__spy__isa__supplemental.html</anchorfile>
       <anchor>ga0200f9494553c13698aeb5afbaa62c22</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>hip</name>
+      <anchorfile>group__spy__accelerator.html</anchorfile>
+      <anchor>ga3c11ea2993e55a58c1bc465fafca358c</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
@@ -375,6 +389,13 @@
       <name>spy::literal::operator&quot;&quot;_nvcc</name>
       <anchorfile>group__spy__compiler.html</anchorfile>
       <anchor>ga83e6ed1e1f7be0f1cd319af90c3df06e</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function">
+      <type>consteval auto</type>
+      <name>spy::literal::operator&quot;&quot;_nvhpc</name>
+      <anchorfile>group__spy__compiler.html</anchorfile>
+      <anchor>gaffdc5e15a5e8f562791917417230a6b3</anchor>
       <arglist>()</arglist>
     </member>
   </compound>
@@ -636,11 +657,25 @@
     <name>spy_accelerator</name>
     <title>Accelerators</title>
     <filename>group__spy__accelerator.html</filename>
+    <member kind="define">
+      <type>#define</type>
+      <name>SPY_ACCELERATOR_DEVICE_PASS</name>
+      <anchorfile>group__spy__accelerator.html</anchorfile>
+      <anchor>ga6421ef0d49424112b39260461ed4eef9</anchor>
+      <arglist></arglist>
+    </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>spy::supports::cuda</name>
       <anchorfile>group__spy__accelerator.html</anchorfile>
       <anchor>gaad706954aedb6aaf6ff1a9858a971e00</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>spy::supports::hip</name>
+      <anchorfile>group__spy__accelerator.html</anchorfile>
+      <anchor>ga3c11ea2993e55a58c1bc465fafca358c</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">

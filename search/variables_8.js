@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['libc_0',['libc',['../group__spy__standards.html#ga03dc3f2a9b02b025902f9df3b2db53ab',1,'spy']]]
+  ['ifma_5f_0',['ifma_',['../group__spy__isa__supplemental.html#ga8be411c1c71014efb4e349e2743002e1',1,'spy::supports::avx512']]]
 ];

@@ -14,8 +14,9 @@ var searchData=
   ['operator_22_22_5fmingw64_11',['operator&quot;&quot;_mingw64',['../group__spy__compiler.html#ga8ab4336da33496eb1db9b1020fd430f4',1,'spy::literal']]],
   ['operator_22_22_5fmsvc_12',['operator&quot;&quot;_msvc',['../group__spy__compiler.html#gacf8d41aec95248ff210d3ab0b7ae44f5',1,'spy::literal']]],
   ['operator_22_22_5fnvcc_13',['operator&quot;&quot;_nvcc',['../group__spy__compiler.html#ga83e6ed1e1f7be0f1cd319af90c3df06e',1,'spy::literal']]],
-  ['operator_22_22_5fuc_14',['operator&quot;&quot;_uc',['../group__spy__standards.html#ga141ca35abeaa849f24024f4be7f7f4ad',1,'spy::literal']]],
-  ['operator_22_22_5fvms_15',['operator&quot;&quot;_vms',['../group__spy__standards.html#ga0185af5f34808d630b5bb5ae3298ebd4',1,'spy::literal']]],
-  ['operator_22_22_5fzos_16',['operator&quot;&quot;_zos',['../group__spy__standards.html#gad3128246b59ebf104d95e6ad1656e6a6',1,'spy::literal']]],
-  ['our_20spy_3a_17',['Our SPY:',['../changelog.html#autotoc_md2',1,'Our SPY:'],['../changelog.html#autotoc_md5',1,'Our SPY:'],['../changelog.html#autotoc_md9',1,'Our SPY:'],['../changelog.html#autotoc_md12',1,'Our SPY:'],['../changelog.html#autotoc_md15',1,'Our SPY:'],['../changelog.html#autotoc_md18',1,'Our SPY:'],['../changelog.html#autotoc_md21',1,'Our SPY:'],['../changelog.html#autotoc_md24',1,'Our SPY:']]]
+  ['operator_22_22_5fnvhpc_14',['operator&quot;&quot;_nvhpc',['../group__spy__compiler.html#gaffdc5e15a5e8f562791917417230a6b3',1,'spy::literal']]],
+  ['operator_22_22_5fuc_15',['operator&quot;&quot;_uc',['../group__spy__standards.html#ga141ca35abeaa849f24024f4be7f7f4ad',1,'spy::literal']]],
+  ['operator_22_22_5fvms_16',['operator&quot;&quot;_vms',['../group__spy__standards.html#ga0185af5f34808d630b5bb5ae3298ebd4',1,'spy::literal']]],
+  ['operator_22_22_5fzos_17',['operator&quot;&quot;_zos',['../group__spy__standards.html#gad3128246b59ebf104d95e6ad1656e6a6',1,'spy::literal']]],
+  ['our_20spy_3a_18',['Our SPY:',['../changelog.html#autotoc_md4',1,'Our SPY:'],['../changelog.html#autotoc_md7',1,'Our SPY:'],['../changelog.html#autotoc_md11',1,'Our SPY:'],['../changelog.html#autotoc_md14',1,'Our SPY:'],['../changelog.html#autotoc_md17',1,'Our SPY:'],['../changelog.html#autotoc_md20',1,'Our SPY:'],['../changelog.html#autotoc_md23',1,'Our SPY:'],['../changelog.html#autotoc_md26',1,'Our SPY:']]]
 ];

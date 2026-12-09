@@ -1,8 +1,6 @@
 var searchData=
 [
-  ['sanitizers_5fstatus_0',['sanitizers_status',['../group__spy__sanitizers.html#ga28313e4f9673ea0f5d0ca44ffd1a967a',1,'spy::supports']]],
-  ['scalar_5fops_1',['scalar_ops',['../group__spy__isa.html#gacb467de2dd95487df026f548109427c2',1,'spy::supports::fp16']]],
-  ['simd_5finstruction_5fset_2',['simd_instruction_set',['../group__spy__isa.html#ga45f64b82d4939d55865b0e6a311b2dde',1,'spy']]],
-  ['stdlib_3',['stdlib',['../group__spy__standards.html#gafe99b815db524eacf659ba8348ca2e0d',1,'spy']]],
-  ['sycl_4',['sycl',['../group__spy__accelerator.html#ga03e4a3ae6533a43cdf9bcbf1317707cd',1,'spy::supports']]]
+  ['pf_5f_0',['pf_',['../group__spy__isa__supplemental.html#gae3bf2afc9dd574fa58ce5ffad209a72f',1,'spy::supports::avx512']]],
+  ['popcntdq_5f_1',['popcntdq_',['../group__spy__isa__supplemental.html#ga2711360fdeec2d6a0e3055596333053d',1,'spy::supports::avx512']]],
+  ['posix_5f_2',['posix_',['../group__spy__platform.html#ga63eef44bc05ea6f77f278ba5b394ada8',1,'spy::supports']]]
 ];
