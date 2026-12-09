@@ -16,6 +16,8 @@ Change Log {#changelog}
 - Bugs:
   - Compile `<spy/accelerator.hpp>` included alone, which missed the declarations of
     `<spy/detail.hpp>`.
+  - Report CUDA 12.0 and 13.0 through `spy::supports::cuda`, which converted to `false` on a minor
+    version of 0.
 
 # Version 3.0.0 - Andrée Borrel
 

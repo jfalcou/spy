@@ -31,7 +31,7 @@ namespace spy::supports
 
   template<int M, int N, int P> struct cuda_t
   {
-    explicit constexpr operator bool() const noexcept { return M > 0 && N > 0; }
+    explicit constexpr operator bool() const noexcept { return M >= 0; }
 
     template<int M1, int N1, int P1>
     constexpr bool operator==(cuda_t<M1, N1, P1> const&) const noexcept

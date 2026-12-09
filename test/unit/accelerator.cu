@@ -59,6 +59,7 @@ int main()
     std::cout << "OK" << std::endl;
   }
   {
+    SPY_ASSERT("cuda 13.0 is reported", spy::supports::cuda_t<13, 0, 0> {});
     SPY_ASSERT("hip 0.0 is reported", spy::supports::hip_t<0, 0, 0> {});
   }
   {
