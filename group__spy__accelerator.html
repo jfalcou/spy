@@ -219,17 +219,17 @@ Variables</h2></td></tr>
 <p><code>#include &lt;spy/accelerator.hpp&gt;</code></p>
 
 <p>CUDA usage indicator. </p>
-<p>Evaluates to <span class="tt">true</span> when the current file is compiled as CUDA, by NVCC, by clang, or by nvc++ under <span class="tt">-<a class="el" href="#gaad706954aedb6aaf6ff1a9858a971e00" title="CUDA usage indicator.">cuda</a></span>, and prints the CUDA version.</p>
+<p>Evaluates to <span class="tt">true</span> when the current file is compiled as CUDA, by NVCC, by clang, or by <span class="tt">nvc++ -cuda</span>, and prints the CUDA version.</p>
 <h2 class="groupheader">Example </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;spy/spy.hpp&gt;</span></div>
 <div class="line"> </div>
 <div class="line"><span class="keywordtype">int</span> main()</div>
 <div class="line">{</div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gaad706954aedb6aaf6ff1a9858a971e00">spy::supports::cuda</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;Compiling with CUDA supports\n&quot;</span>;</div>
-<div class="line">  <span class="keywordflow">else</span> std::cout &lt;&lt; <span class="stringliteral">&quot;No accelerator supports\n&quot;</span>;</div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gaad706954aedb6aaf6ff1a9858a971e00">spy::supports::cuda</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;Compiling with &quot;</span> &lt;&lt; <a class="code hl_variable" href="#gaad706954aedb6aaf6ff1a9858a971e00">spy::supports::cuda</a> &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+<div class="line">  <span class="keywordflow">else</span> std::cout &lt;&lt; <span class="stringliteral">&quot;No accelerator support\n&quot;</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__spy__accelerator_html_gaad706954aedb6aaf6ff1a9858a971e00"><div class="ttname"><a href="#gaad706954aedb6aaf6ff1a9858a971e00">spy::supports::cuda</a></div><div class="ttdeci">constexpr auto cuda</div><div class="ttdoc">CUDA usage indicator.</div><div class="ttdef"><b>Definition</b> accelerator.hpp:116</div></div>
+<div class="ttc" id="agroup__spy__accelerator_html_gaad706954aedb6aaf6ff1a9858a971e00"><div class="ttname"><a href="#gaad706954aedb6aaf6ff1a9858a971e00">spy::supports::cuda</a></div><div class="ttdeci">constexpr auto cuda</div><div class="ttdoc">CUDA usage indicator.</div><div class="ttdef"><b>Definition</b> accelerator.hpp:117</div></div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -265,9 +265,9 @@ Variables</h2></td></tr>
 <div class="line"><span class="keywordtype">int</span> main()</div>
 <div class="line">{</div>
 <div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#ga3c11ea2993e55a58c1bc465fafca358c">spy::supports::hip</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;Compiling with &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga3c11ea2993e55a58c1bc465fafca358c">spy::supports::hip</a> &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
-<div class="line">  <span class="keywordflow">else</span> std::cout &lt;&lt; <span class="stringliteral">&quot;No accelerator supports\n&quot;</span>;</div>
+<div class="line">  <span class="keywordflow">else</span> std::cout &lt;&lt; <span class="stringliteral">&quot;No accelerator support\n&quot;</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__spy__accelerator_html_ga3c11ea2993e55a58c1bc465fafca358c"><div class="ttname"><a href="#ga3c11ea2993e55a58c1bc465fafca358c">spy::supports::hip</a></div><div class="ttdeci">constexpr auto hip</div><div class="ttdoc">HIP usage indicator.</div><div class="ttdef"><b>Definition</b> accelerator.hpp:143</div></div>
+<div class="ttc" id="agroup__spy__accelerator_html_ga3c11ea2993e55a58c1bc465fafca358c"><div class="ttname"><a href="#ga3c11ea2993e55a58c1bc465fafca358c">spy::supports::hip</a></div><div class="ttdeci">constexpr auto hip</div><div class="ttdoc">HIP usage indicator.</div><div class="ttdef"><b>Definition</b> accelerator.hpp:144</div></div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -294,17 +294,17 @@ Variables</h2></td></tr>
 <p><code>#include &lt;spy/accelerator.hpp&gt;</code></p>
 
 <p>SYCL usage indicator. </p>
-<p>Retrieves the information about whether or not current file is compiled with SYCL supports.</p>
+<p>Evaluates to <span class="tt">true</span> when the current file is compiled as SYCL by the Intel oneAPI DPC++/C++ compiler, and prints the SYCL version.</p>
 <h2 class="groupheader">Example </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;spy/spy.hpp&gt;</span></div>
 <div class="line"> </div>
 <div class="line"><span class="keywordtype">int</span> main()</div>
 <div class="line">{</div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#ga03e4a3ae6533a43cdf9bcbf1317707cd">spy::supports::sycl</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;Compiling with SYCL supports.\n&quot;</span>;</div>
-<div class="line">  <span class="keywordflow">else</span> std::cout &lt;&lt; <span class="stringliteral">&quot;No accelerator supports\n&quot;</span>;</div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#ga03e4a3ae6533a43cdf9bcbf1317707cd">spy::supports::sycl</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;Compiling with &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga03e4a3ae6533a43cdf9bcbf1317707cd">spy::supports::sycl</a> &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+<div class="line">  <span class="keywordflow">else</span> std::cout &lt;&lt; <span class="stringliteral">&quot;No accelerator support\n&quot;</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__spy__accelerator_html_ga03e4a3ae6533a43cdf9bcbf1317707cd"><div class="ttname"><a href="#ga03e4a3ae6533a43cdf9bcbf1317707cd">spy::supports::sycl</a></div><div class="ttdeci">constexpr auto sycl</div><div class="ttdoc">SYCL usage indicator.</div><div class="ttdef"><b>Definition</b> accelerator.hpp:90</div></div>
+<div class="ttc" id="agroup__spy__accelerator_html_ga03e4a3ae6533a43cdf9bcbf1317707cd"><div class="ttname"><a href="#ga03e4a3ae6533a43cdf9bcbf1317707cd">spy::supports::sycl</a></div><div class="ttdeci">constexpr auto sycl</div><div class="ttdoc">SYCL usage indicator.</div><div class="ttdef"><b>Definition</b> accelerator.hpp:91</div></div>
 </div><!-- fragment --> 
 </div>
 </div>

@@ -163,7 +163,7 @@ template&lt;char... c&gt; </td></tr>
 <tr class="memitem:ga615bd5bd7fdf3aded150f3cc966acb60" id="r_ga615bd5bd7fdf3aded150f3cc966acb60"><td class="memTemplParams" colspan="2"><a id="ga615bd5bd7fdf3aded150f3cc966acb60" name="ga615bd5bd7fdf3aded150f3cc966acb60"></a>
 template&lt;char... c&gt; </td></tr>
 <tr class="memitem:ga615bd5bd7fdf3aded150f3cc966acb60 template"><td class="memItemLeft">consteval auto&#160;</td><td class="memItemRight"><b>spy::literal::operator&quot;&quot;_dpcpp</b> ()</td></tr>
-<tr class="memdesc:ga615bd5bd7fdf3aded150f3cc966acb60"><td class="mdescLeft">&#160;</td><td class="mdescRight">User-defined suffix for Intel DCP++/ICPX version definition. <br /></td></tr>
+<tr class="memdesc:ga615bd5bd7fdf3aded150f3cc966acb60"><td class="mdescLeft">&#160;</td><td class="mdescRight">User-defined suffix for Intel DPC++/ICPX version definition. <br /></td></tr>
 <tr class="memitem:ga4d769a4fb5398be8e56f75de9286dcac" id="r_ga4d769a4fb5398be8e56f75de9286dcac"><td class="memTemplParams" colspan="2"><a id="ga4d769a4fb5398be8e56f75de9286dcac" name="ga4d769a4fb5398be8e56f75de9286dcac"></a>
 template&lt;char... c&gt; </td></tr>
 <tr class="memitem:ga4d769a4fb5398be8e56f75de9286dcac template"><td class="memItemLeft">consteval auto&#160;</td><td class="memItemRight"><b>spy::literal::operator&quot;&quot;_em</b> ()</td></tr>
@@ -223,7 +223,7 @@ template&lt;char... c&gt; </td></tr>
 <p>Compiler reporting value. </p>
 <p>The <span class="tt"><a class="el" href="#ga2d96c18fea5b9a06ac37487ab570599d" title="Compiler reporting value.">spy::compiler</a></span> object can be compared to any other compiler related value to verify if the code being compiled with a specific compiler.</p>
 <p>Any compiler related value can be checked for equality or ordering for a given version. The targeted version is then specified using a compiler-dependent literal.</p>
-<p>Additionally, any of the compiler related value are convertible to <span class="tt">bool</span>. They evaluates to <span class="tt">true</span> if they matches the correct compiler currently used.</p>
+<p>Additionally, any compiler related value is convertible to <span class="tt">bool</span>. It evaluates to <span class="tt">true</span> if it matches the compiler currently used.</p>
 <h2 class="groupheader">Supported Value </h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -258,6 +258,8 @@ template&lt;char... c&gt; </td></tr>
 <div class="line"> </div>
 <div class="line"><span class="keywordtype">int</span> main()</div>
 <div class="line">{</div>
+<div class="line">  std::cout &lt;&lt; <a class="code hl_variable" href="#ga2d96c18fea5b9a06ac37487ab570599d">spy::compiler</a> &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+<div class="line"> </div>
 <div class="line">  <span class="comment">// Comparisons</span></div>
 <div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#ga2d96c18fea5b9a06ac37487ab570599d">spy::compiler</a> == spy::gcc_) std::cout &lt;&lt; <span class="stringliteral">&quot;This code compiled with g++.\n&quot;</span>;</div>
 <div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#ga2d96c18fea5b9a06ac37487ab570599d">spy::compiler</a> == spy::clang_) std::cout &lt;&lt; <span class="stringliteral">&quot;This code compiled with clang.\n&quot;</span>;</div>
@@ -270,9 +272,10 @@ template&lt;char... c&gt; </td></tr>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// Version checks</span></div>
 <div class="line">  <span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacespy_1_1literal.html">spy::literal</a>;</div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#ga2d96c18fea5b9a06ac37487ab570599d">spy::compiler</a> == 16&#39;0_clang) std::cout &lt;&lt; <span class="stringliteral">&quot;This code compiled with clang 16.\n&quot;</span>;</div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#ga2d96c18fea5b9a06ac37487ab570599d">spy::compiler</a> == 16&#39;0&#39;0_clang)</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code compiled with clang 16.0.0.\n&quot;</span>;</div>
 <div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#ga2d96c18fea5b9a06ac37487ab570599d">spy::compiler</a> &gt;= 15&#39;0_clang)</div>
-<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code compiled with clang 15 or ulterior.\n&quot;</span>;</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code compiled with clang 15 or later.\n&quot;</span>;</div>
 <div class="line">}</div>
 <div class="ttc" id="agroup__spy__compiler_html_ga2d96c18fea5b9a06ac37487ab570599d"><div class="ttname"><a href="#ga2d96c18fea5b9a06ac37487ab570599d">spy::compiler</a></div><div class="ttdeci">constexpr compiler_type compiler</div><div class="ttdoc">Compiler reporting value.</div><div class="ttdef"><b>Definition</b> compiler.hpp:191</div></div>
 <div class="ttc" id="anamespacespy_1_1literal_html"><div class="ttname"><a href="namespacespy_1_1literal.html">spy::literal</a></div><div class="ttdoc">SPY User-defined literal namespace.</div><div class="ttdef"><b>Definition</b> compiler.hpp:222</div></div>
