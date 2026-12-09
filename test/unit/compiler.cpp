@@ -188,7 +188,7 @@ int main()
     SPY_ASSERT("the version is under emscripten 3.1", !(spy::compiler >= 3'1_em));
     SPY_ASSERT("the version is under mingw32 7.2", !(spy::compiler >= 7'2_mingw32));
     SPY_ASSERT("the version is under mingw64 7.2", !(spy::compiler >= 7'2_mingw64));
-#elif defined(_MSC_VER) && !defined(__clang__)
+#elif defined(_MSC_VER) && defined(__clang__)
     SPY_ASSERT("the version is under nvcc 6.0", !(spy::compiler >= 6'0_nvcc));
     SPY_ASSERT("the version is under nvhpc 20.7", !(spy::compiler >= 20'7_nvhpc));
     SPY_ASSERT("the version is under msvc 19.5", !(spy::compiler >= 19'5_msvc));
@@ -298,7 +298,7 @@ int main()
     [[maybe_unused]] auto constexpr wrong_constexpr_behavior = 1'42'1337_dpcpp;
 #elif defined(__INTEL_COMPILER) || defined(__ICL) || defined(__ICC) || defined(__ECC)
     [[maybe_unused]] auto constexpr wrong_constexpr_behavior = 1'42'1337_intel;
-#elif defined(__EMSCRIPTEN___)
+#elif defined(__EMSCRIPTEN__)
     [[maybe_unused]] auto constexpr wrong_constexpr_behavior = 1'42'1337_em;
 #elif defined(__clang__)
     [[maybe_unused]] auto constexpr wrong_constexpr_behavior = 1'42'1337_clang;

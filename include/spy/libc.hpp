@@ -111,8 +111,8 @@ namespace spy
   //! Any libc related value can be checked for equality or ordering for a given version. The
   //! targeted version is then specified using a libc-dependent literal.
   //!
-  //! Additionally, any of the libc related value are convertible to `bool`. They evaluates to
-  //! `true` if they matches the correct libc currently used.
+  //! Additionally, any libc related value is convertible to `bool`. It evaluates to `true` if it
+  //! matches the libc currently used.
   //!
   //! @groupheader{Supported Value}
   //!

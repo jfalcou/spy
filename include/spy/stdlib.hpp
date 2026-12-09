@@ -85,8 +85,8 @@ namespace spy
   //! Any stdlib related value can be checked for equality or ordering for a given version. The
   //! targeted version is then specified using a stdlib-dependent literal.
   //!
-  //! Additionally, any of the stdlib related value are convertible to `bool`. They evaluates to
-  //! `true` if they matches the correct standard library currently used.
+  //! Additionally, any stdlib related value is convertible to `bool`. It evaluates to `true` if it
+  //! matches the standard library currently used.
   //!
   //! @groupheader{Supported Value}
   //!

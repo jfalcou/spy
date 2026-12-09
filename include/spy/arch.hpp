@@ -84,8 +84,8 @@ namespace spy
   //! The `spy::architecture` object can be compared to any other architecture related value to
   //! verify if the code being compiled is compiled for a given CPU architecture.
   //!
-  //! Additionally, any of the architecture related value are convertible to `bool`. They evaluates
-  //! to `true` if they matches the correct architecture currently targeted.
+  //! Additionally, any architecture related value is convertible to `bool`. It evaluates to `true`
+  //! if it matches the architecture currently targeted.
   //!
   //! @groupheader{Supported Value}
   //!
