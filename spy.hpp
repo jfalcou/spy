@@ -96,7 +96,7 @@ namespace spy::supports
   };
   template<int M, int N, int P> struct cuda_t
   {
-    explicit constexpr operator bool() const noexcept { return M > 0 && N > 0; }
+    explicit constexpr operator bool() const noexcept { return M >= 0; }
     template<int M1, int N1, int P1>
     constexpr bool operator==(cuda_t<M1, N1, P1> const&) const noexcept
     {
@@ -106,10 +106,27 @@ namespace spy::supports
     {
 #if defined(__NVCC__)
       os << "NVCC ";
+#elif defined(__NVCOMPILER)
+      os << "NVHPC ";
 #elif defined(__clang__)
       os << "Clang ";
 #endif
       os << "CUDA v" << M << '.' << N;
+      if(P > 0) os << '.' << P;
+      return os;
+    }
+  };
+  template<int M, int N, int P> struct hip_t
+  {
+    explicit constexpr operator bool() const noexcept { return M >= 0; }
+    template<int M1, int N1, int P1>
+    constexpr bool operator==(hip_t<M1, N1, P1> const&) const noexcept
+    {
+      return M == M1 && N == N1 && P == P1;
+    }
+    template<_::stream OS> friend auto& operator<<(OS& os, hip_t)
+    {
+      os << "HIP v" << M << '.' << N;
       if(P > 0) os << '.' << P;
       return os;
     }
@@ -137,7 +154,24 @@ namespace spy::supports
 #else
   constexpr inline auto cuda = cuda_t<-1, -1, -1> {};
 #endif
+#if defined(__HIP__)
+#define SPY_ACCELERATOR_SUPPORTS_HIP
+#if defined(HIP_VERSION_MAJOR)
+  constexpr inline auto hip = hip_t<HIP_VERSION_MAJOR, HIP_VERSION_MINOR, HIP_VERSION_PATCH> {};
+#else
+  constexpr inline auto hip = hip_t<0, 0, 0> {};
+#endif
+#elif defined(SPY_DOXYGEN_INVOKED)
+  constexpr inline auto hip = _::implementation_defined {};
+#else
+  constexpr inline auto hip = hip_t<-1, -1, -1> {};
+#endif
 }
+#if (defined(__CUDACC__) && defined(__CUDA_ARCH__)) || defined(__HIP_DEVICE_COMPILE__)
+#define SPY_ACCELERATOR_DEVICE_PASS
+#elif defined(SPY_DOXYGEN_INVOKED)
+#define SPY_ACCELERATOR_DEVICE_PASS
+#endif
 namespace spy::_
 {
   enum class archs
@@ -239,7 +273,8 @@ namespace spy::_
     nvcc_,
     clangcl_,
     mingw32_,
-    mingw64_
+    mingw64_,
+    nvhpc_
   };
   template<compilers Compiler, int M, int N, int P> struct compilers_info
   {
@@ -267,6 +302,7 @@ namespace spy::_
     {
       using enum compilers;
       if(Compiler == nvcc_) return os << "NVIDIA CUDA Compiler " << version;
+      if(Compiler == nvhpc_) return os << "NVIDIA HPC SDK " << version;
       if(Compiler == msvc_) return os << "Microsoft Visual Studio " << version;
       if(Compiler == intel_) return os << "Intel(R) C++ Compiler " << version;
       if(Compiler == dpcpp_) return os << "Intel(R) oneAPI DPC++/C++ Compiler " << version;
@@ -283,6 +319,7 @@ namespace spy::_
   template<int M, int N, int P> using intel_t   = compilers_info<compilers::intel_, M, N, P>;
   template<int M, int N, int P> using dpcpp_t   = compilers_info<compilers::dpcpp_, M, N, P>;
   template<int M, int N, int P> using nvcc_t    = compilers_info<compilers::nvcc_, M, N, P>;
+  template<int M, int N, int P> using nvhpc_t   = compilers_info<compilers::nvhpc_, M, N, P>;
   template<int M, int N, int P> using clang_t   = compilers_info<compilers::clang_, M, N, P>;
   template<int M, int N, int P> using gcc_t     = compilers_info<compilers::gcc_, M, N, P>;
   template<int M, int N, int P> using clangcl_t = compilers_info<compilers::clangcl_, M, N, P>;
@@ -296,6 +333,10 @@ namespace spy
 #if defined(__NVCC__)
 #define SPY_COMPILER_IS_NVCC
   using compiler_type = _::nvcc_t<__CUDACC_VER_MAJOR__, __CUDACC_VER_MINOR__, 0>;
+#elif defined(__NVCOMPILER)
+#define SPY_COMPILER_IS_NVHPC
+  using compiler_type =
+      _::nvhpc_t<__NVCOMPILER_MAJOR__, __NVCOMPILER_MINOR__, __NVCOMPILER_PATCHLEVEL__>;
 #elif defined(_MSC_VER) && !defined(__clang__)
 #define SPY_COMPILER_IS_MSVC
   using compiler_type = _::msvc_t<_MSC_VER / 100, _MSC_VER % 100, _MSC_FULL_VER % 100000>;
@@ -351,6 +392,7 @@ namespace spy::_
 namespace spy
 {
   constexpr inline auto nvcc_       = _::nvcc_t<-1, 0, 0> {};
+  constexpr inline auto nvhpc_      = _::nvhpc_t<-1, 0, 0> {};
   constexpr inline auto msvc_       = _::msvc_t<-1, 0, 0> {};
   constexpr inline auto intel_      = _::intel_t<-1, 0, 0> {};
   constexpr inline auto dpcpp_      = _::dpcpp_t<-1, 0, 0> {};
@@ -366,6 +408,10 @@ namespace spy::literal
   template<char... c> consteval auto operator""_nvcc()
   {
     return _::literal_wrap<_::nvcc_t, c...>();
+  }
+  template<char... c> consteval auto operator""_nvhpc()
+  {
+    return _::literal_wrap<_::nvhpc_t, c...>();
   }
   template<char... c> consteval auto operator""_msvc()
   {
