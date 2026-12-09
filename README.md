@@ -53,10 +53,11 @@ SPY detects and versions a wide range of environments:
 
 | Category | Supported Detection |
 | --- | --- |
-| **Compilers** | GCC, Clang, MSVC, Intel (Classic & OneAPI), NVCC, Emscripten |
+| **Compilers** | GCC, Clang, MSVC, Intel (Classic & OneAPI), NVCC, NVIDIA HPC SDK, Emscripten |
 | **Architectures** | x86, AMD64, ARM (incl. AArch64), PowerPC, RISC-V, WebAssembly |
 | **SIMD** | SSE1-4.2, AVX, AVX2, AVX512, Neon, ASIMD, SVE, SVE2, VMX, VSX, RVV, SIMD128 |
 | **OS** | Windows, Linux, macOS, Android, iOS, BSD, Emscripten, CUDA |
+| **Accelerators** | CUDA, HIP, SYCL |
 
 ## Integration
 

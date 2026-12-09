@@ -31,7 +31,8 @@ namespace spy::_
     nvcc_,
     clangcl_,
     mingw32_,
-    mingw64_
+    mingw64_,
+    nvhpc_
   };
 
   template<compilers Compiler, int M, int N, int P> struct compilers_info
@@ -65,6 +66,7 @@ namespace spy::_
     {
       using enum compilers;
       if(Compiler == nvcc_) return os << "NVIDIA CUDA Compiler " << version;
+      if(Compiler == nvhpc_) return os << "NVIDIA HPC SDK " << version;
       if(Compiler == msvc_) return os << "Microsoft Visual Studio " << version;
       if(Compiler == intel_) return os << "Intel(R) C++ Compiler " << version;
       if(Compiler == dpcpp_) return os << "Intel(R) oneAPI DPC++/C++ Compiler " << version;
@@ -83,6 +85,7 @@ namespace spy::_
   template<int M, int N, int P> using intel_t   = compilers_info<compilers::intel_, M, N, P>;
   template<int M, int N, int P> using dpcpp_t   = compilers_info<compilers::dpcpp_, M, N, P>;
   template<int M, int N, int P> using nvcc_t    = compilers_info<compilers::nvcc_, M, N, P>;
+  template<int M, int N, int P> using nvhpc_t   = compilers_info<compilers::nvhpc_, M, N, P>;
   template<int M, int N, int P> using clang_t   = compilers_info<compilers::clang_, M, N, P>;
   template<int M, int N, int P> using gcc_t     = compilers_info<compilers::gcc_, M, N, P>;
   template<int M, int N, int P> using clangcl_t = compilers_info<compilers::clangcl_, M, N, P>;
@@ -100,6 +103,10 @@ namespace spy
 #if defined(__NVCC__)
 #define SPY_COMPILER_IS_NVCC
   using compiler_type = _::nvcc_t<__CUDACC_VER_MAJOR__, __CUDACC_VER_MINOR__, 0>;
+#elif defined(__NVCOMPILER)
+#define SPY_COMPILER_IS_NVHPC
+  using compiler_type =
+      _::nvhpc_t<__NVCOMPILER_MAJOR__, __NVCOMPILER_MINOR__, __NVCOMPILER_PATCHLEVEL__>;
 #elif defined(_MSC_VER) && !defined(__clang__)
 #define SPY_COMPILER_IS_MSVC
   using compiler_type = _::msvc_t<_MSC_VER / 100, _MSC_VER % 100, _MSC_FULL_VER % 100000>;
@@ -172,9 +179,11 @@ namespace spy
   //! `spy::mingw64_`     | MINGW64
   //! `spy::msvc_`        | Microsoft Visual Studio
   //! `spy::nvcc_`        | NVIDIA NVCC
+  //! `spy::nvhpc_`       | NVIDIA HPC SDK nvc++
   //!
-  //! Clang-CL, MINGW32 and MINGW64 each report as themselves. Under MINGW,
-  //! `spy::compiler == spy::gcc_` is false; under Clang-CL, `spy::compiler == spy::msvc_` is false.
+  //! Clang-CL, MINGW32, MINGW64, and the NVIDIA HPC SDK each report as themselves. Under MINGW and
+  //! the NVIDIA HPC SDK, `spy::compiler == spy::gcc_` is false. Under Clang-CL,
+  //! `spy::compiler == spy::msvc_` is false.
   //!
   //! @groupheader{Example}
   //! @godbolt{samples/compiler.cpp}
@@ -197,6 +206,7 @@ namespace spy
   // Compilers detector stand-alone instances
   //================================================================================================
   constexpr inline auto nvcc_       = _::nvcc_t<-1, 0, 0> {};
+  constexpr inline auto nvhpc_      = _::nvhpc_t<-1, 0, 0> {};
   constexpr inline auto msvc_       = _::msvc_t<-1, 0, 0> {};
   constexpr inline auto intel_      = _::intel_t<-1, 0, 0> {};
   constexpr inline auto dpcpp_      = _::dpcpp_t<-1, 0, 0> {};
@@ -215,6 +225,13 @@ namespace spy::literal
   template<char... c> consteval auto operator""_nvcc()
   {
     return _::literal_wrap<_::nvcc_t, c...>();
+  }
+
+  //! @ingroup spy_compiler
+  //! @brief User-defined suffix for NVIDIA HPC SDK version definition
+  template<char... c> consteval auto operator""_nvhpc()
+  {
+    return _::literal_wrap<_::nvhpc_t, c...>();
   }
 
   //! @ingroup spy_compiler

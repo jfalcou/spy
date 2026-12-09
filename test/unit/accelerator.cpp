@@ -22,11 +22,27 @@ int main()
 #endif
   }
   {
-#if defined(__NVCC__) && defined(__CUDACC__)
+#if defined(__CUDACC__)
     SPY_ASSERT("cuda is reported", spy::supports::cuda);
     std::cout << "Compiled with " << spy::supports::cuda << "\n";
 #else
     SPY_ASSERT("cuda is not reported", !spy::supports::cuda);
 #endif
   }
+  {
+    SPY_ASSERT("hip 0.0 is reported", spy::supports::hip_t<0, 0, 0> {});
+  }
+  {
+#if defined(__HIP__)
+    SPY_ASSERT("hip is reported", spy::supports::hip);
+    std::cout << "Compiled with " << spy::supports::hip << "\n";
+#else
+    SPY_ASSERT("hip is not reported", !spy::supports::hip);
+#endif
+  }
 }
+
+#if ((defined(__CUDACC__) && defined(__CUDA_ARCH__)) || defined(__HIP_DEVICE_COMPILE__)) !=        \
+    defined(SPY_ACCELERATOR_DEVICE_PASS)
+#error "SPY_ACCELERATOR_DEVICE_PASS does not follow the device pass"
+#endif
