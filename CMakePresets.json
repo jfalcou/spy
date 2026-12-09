@@ -75,6 +75,8 @@
     { "name": "clang-compile-cost", "inherits": ["clang", "compile-cost"] },
 
     { "name": "nvcc"            , "inherits": ["nvidia-base"] },
+    { "name": "nvhpc"           , "inherits": ["unix-base"], "cacheVariables": { "CMAKE_CXX_COMPILER": "nvc++" }                  },
+    { "name": "hip"             , "inherits": ["unix-base"], "toolchainFile": "${sourceDir}/test/toolchain/amdclang.hip.cmake"     },
     {
       "name": "clang-cuda",
       "inherits": ["unix-base"],
@@ -103,6 +105,8 @@
     { "name": "clang-coverage"     , "inherits": "base-build", "configurePreset": "clang-coverage"     },
     { "name": "clang-compile-cost" , "inherits": "base-build", "configurePreset": "clang-compile-cost" },
     { "name": "nvcc"               , "inherits": "base-build", "configurePreset": "nvcc"               },
+    { "name": "nvhpc"              , "inherits": "base-build", "configurePreset": "nvhpc"              },
+    { "name": "hip"                , "inherits": "base-build", "configurePreset": "hip"                },
     { "name": "clang-cuda"         , "inherits": "base-build", "configurePreset": "clang-cuda"         },
     { "name": "gcc-aarch64"        , "inherits": "base-build", "configurePreset": "gcc-aarch64"        },
     { "name": "gcc-aarch64-sve"    , "inherits": "base-build", "configurePreset": "gcc-aarch64-sve"    },
@@ -127,6 +131,8 @@
     { "name": "clang-coverage"     , "inherits": "base-test", "configurePreset": "clang-coverage"     },
     { "name": "clang-compile-cost" , "inherits": "base-test", "configurePreset": "clang-compile-cost" },
     { "name": "nvcc"               , "inherits": "base-test", "configurePreset": "nvcc"               },
+    { "name": "nvhpc"              , "inherits": "base-test", "configurePreset": "nvhpc"              },
+    { "name": "hip"                , "inherits": "base-test", "configurePreset": "hip"                },
     { "name": "clang-cuda"         , "inherits": "base-test", "configurePreset": "clang-cuda"         },
     { "name": "gcc-aarch64"        , "inherits": "base-test", "configurePreset": "gcc-aarch64"        },
     { "name": "gcc-aarch64-sve"    , "inherits": "base-test", "configurePreset": "gcc-aarch64-sve"    },
