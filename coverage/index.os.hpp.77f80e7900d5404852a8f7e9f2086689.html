@@ -27,7 +27,7 @@
     </tr>
     <tr>
       <th scope="row">Date:</th>
-      <td>2026-12-09 22:27:33</td>
+      <td>2026-12-10 14:24:25</td>
     </tr>
   </table>
 </div>
@@ -520,686 +520,686 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cp">#elif defined(BSD) || defined(_SYSTYPE_BSD)</span></td>
+      <td class="src "><span class="cp">#elif defined(__FreeBSD__) || defined(__NetBSD__) || defined(__OpenBSD__) ||                       \</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l63" href="#l63">63</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cp">#define SPY_OS_IS_BSD</span></td>
+      <td class="src "><span class="cp">    defined(__DragonFly__) || defined(_SYSTYPE_BSD)</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l64" href="#l64">64</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">os_type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">os_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">systems</span><span class="o">::</span><span class="n">bsd_</span><span class="o">&gt;</span><span class="p">;</span></td>
+      <td class="src "><span class="cp">#define SPY_OS_IS_BSD</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l65" href="#l65">65</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cp">#elif defined(__CYGWIN__)</span></td>
+      <td class="src "><span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">os_type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">os_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">systems</span><span class="o">::</span><span class="n">bsd_</span><span class="o">&gt;</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l66" href="#l66">66</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cp">#define SPY_OS_IS_CYGWIN</span></td>
+      <td class="src "><span class="cp">#elif defined(__CYGWIN__)</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l67" href="#l67">67</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">os_type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">os_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">systems</span><span class="o">::</span><span class="n">cygwin_</span><span class="o">&gt;</span><span class="p">;</span></td>
+      <td class="src "><span class="cp">#define SPY_OS_IS_CYGWIN</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l68" href="#l68">68</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cp">#elif defined(__APPLE__) &amp;&amp; defined(__MACH__) &amp;&amp;                                                   \</span></td>
+      <td class="src "><span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">os_type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">os_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">systems</span><span class="o">::</span><span class="n">cygwin_</span><span class="o">&gt;</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l69" href="#l69">69</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cp">    defined(__ENVIRONMENT_IPHONE_OS_VERSION_MIN_REQUIRED__)</span></td>
+      <td class="src "><span class="cp">#elif defined(__APPLE__) &amp;&amp; defined(__MACH__) &amp;&amp;                                                   \</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l70" href="#l70">70</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cp">#define SPY_OS_IS_IOS</span></td>
+      <td class="src "><span class="cp">    defined(__ENVIRONMENT_IPHONE_OS_VERSION_MIN_REQUIRED__)</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l71" href="#l71">71</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">os_type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">os_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">systems</span><span class="o">::</span><span class="n">ios_</span><span class="o">&gt;</span><span class="p">;</span></td>
+      <td class="src "><span class="cp">#define SPY_OS_IS_IOS</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l72" href="#l72">72</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cp">#elif defined(linux) || defined(__linux)</span></td>
+      <td class="src "><span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">os_type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">os_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">systems</span><span class="o">::</span><span class="n">ios_</span><span class="o">&gt;</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l73" href="#l73">73</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cp">#define SPY_OS_IS_LINUX</span></td>
+      <td class="src "><span class="cp">#elif defined(linux) || defined(__linux)</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l74" href="#l74">74</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">os_type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">os_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">systems</span><span class="o">::</span><span class="n">linux_</span><span class="o">&gt;</span><span class="p">;</span></td>
+      <td class="src "><span class="cp">#define SPY_OS_IS_LINUX</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l75" href="#l75">75</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cp">#elif defined(macintosh) || defined(Macintosh) || (defined(__APPLE__) &amp;&amp; defined(__MACH__))</span></td>
+      <td class="src "><span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">os_type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">os_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">systems</span><span class="o">::</span><span class="n">linux_</span><span class="o">&gt;</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l76" href="#l76">76</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cp">#define SPY_OS_IS_MACOS</span></td>
+      <td class="src "><span class="cp">#elif defined(macintosh) || defined(Macintosh) || (defined(__APPLE__) &amp;&amp; defined(__MACH__))</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l77" href="#l77">77</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">os_type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">os_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">systems</span><span class="o">::</span><span class="n">macos_</span><span class="o">&gt;</span><span class="p">;</span></td>
+      <td class="src "><span class="cp">#define SPY_OS_IS_MACOS</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l78" href="#l78">78</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cp">#elif defined(unix) || defined(__unix) || defined(_XOPEN_SOURCE) || defined(_POSIX_SOURCE)</span></td>
+      <td class="src "><span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">os_type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">os_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">systems</span><span class="o">::</span><span class="n">macos_</span><span class="o">&gt;</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l79" href="#l79">79</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cp">#define SPY_OS_IS_UNIX</span></td>
+      <td class="src "><span class="cp">#elif defined(unix) || defined(__unix) || defined(_XOPEN_SOURCE) || defined(_POSIX_SOURCE)</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l80" href="#l80">80</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">os_type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">os_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">systems</span><span class="o">::</span><span class="n">unix_</span><span class="o">&gt;</span><span class="p">;</span></td>
+      <td class="src "><span class="cp">#define SPY_OS_IS_UNIX</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l81" href="#l81">81</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cp">#elif defined(_WIN32) || defined(_WIN64) || defined(__WIN32__) || defined(__TOS_WIN__) ||          \</span></td>
+      <td class="src "><span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">os_type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">os_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">systems</span><span class="o">::</span><span class="n">unix_</span><span class="o">&gt;</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l82" href="#l82">82</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cp">    defined(__WINDOWS__)</span></td>
+      <td class="src "><span class="cp">#elif defined(_WIN32) || defined(_WIN64) || defined(__WIN32__) || defined(__TOS_WIN__) ||          \</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l83" href="#l83">83</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cp">#define SPY_OS_IS_WINDOWS</span></td>
+      <td class="src "><span class="cp">    defined(__WINDOWS__)</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l84" href="#l84">84</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">os_type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">os_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">systems</span><span class="o">::</span><span class="n">windows_</span><span class="o">&gt;</span><span class="p">;</span></td>
+      <td class="src "><span class="cp">#define SPY_OS_IS_WINDOWS</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l85" href="#l85">85</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cp">#else</span></td>
+      <td class="src "><span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">os_type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">os_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">systems</span><span class="o">::</span><span class="n">windows_</span><span class="o">&gt;</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l86" href="#l86">86</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cp">#define SPY_OS_IS_UNKNOWN</span></td>
+      <td class="src "><span class="cp">#else</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l87" href="#l87">87</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">os_type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">os_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">systems</span><span class="o">::</span><span class="n">undefined_</span><span class="o">&gt;</span><span class="p">;</span></td>
+      <td class="src "><span class="cp">#define SPY_OS_IS_UNKNOWN</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l88" href="#l88">88</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cp">#endif</span></td>
+      <td class="src "><span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">os_type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">os_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">systems</span><span class="o">::</span><span class="n">undefined_</span><span class="o">&gt;</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l89" href="#l89">89</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "></td>
+      <td class="src "><span class="cp">#endif</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l90" href="#l90">90</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//================================================================================================</span></td>
+      <td class="src "></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l91" href="#l91">91</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//! @ingroup spy_platform</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//================================================================================================</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l92" href="#l92">92</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//! @brief OS reporting value</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//! @ingroup spy_platform</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l93" href="#l93">93</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//!</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//! @brief OS reporting value</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l94" href="#l94">94</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//! The `spy::operating_system` object can be compared to any other OS related value to verify</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//!</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l95" href="#l95">95</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//! if the code being compiled is compiled on a given Operating Systems.</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//! The `spy::operating_system` object can be compared to any other OS related value to verify</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l96" href="#l96">96</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//!</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//! if the code being compiled is compiled on a given Operating Systems.</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l97" href="#l97">97</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//! Additionally, any OS related value is convertible to `bool`. It evaluates to `true` if it</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//!</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l98" href="#l98">98</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//! matches the OS currently used.</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//! Additionally, any OS related value is convertible to `bool`. It evaluates to `true` if it</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l99" href="#l99">99</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//!</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//! matches the OS currently used.</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l100" href="#l100">100</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//! @groupheader{Supported Value}</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//!</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l101" href="#l101">101</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//!</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//! @groupheader{Supported Value}</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l102" href="#l102">102</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//! Name            | Operating System</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//!</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l103" href="#l103">103</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//! --------------- | -------------</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//! Name            | Operating System</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l104" href="#l104">104</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//! `spy::android_` | Android</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//! --------------- | -------------</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l105" href="#l105">105</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//! `spy::bsd`      | BSD</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//! `spy::android_` | Android</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l106" href="#l106">106</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//! `spy::cygwin_`  | CYGWIN</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//! `spy::bsd`      | BSD</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l107" href="#l107">107</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//! `spy::ios_`     | iOS</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//! `spy::cygwin_`  | CYGWIN</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l108" href="#l108">108</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//! `spy::linux_`   | Linux</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//! `spy::ios_`     | iOS</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l109" href="#l109">109</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//! `spy::macos_`   | MacOS</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//! `spy::linux_`   | Linux</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l110" href="#l110">110</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//! `spy::unix_`    | UNIX</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//! `spy::macos_`   | MacOS</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l111" href="#l111">111</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//! `spy::windows_` | Windows</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//! `spy::unix_`    | UNIX</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l112" href="#l112">112</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//!</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//! `spy::windows_` | Windows</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l113" href="#l113">113</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//! @groupheader{Example}</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//!</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l114" href="#l114">114</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//! @godbolt{samples/os.cpp}</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//! @groupheader{Example}</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l115" href="#l115">115</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//================================================================================================</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//! @godbolt{samples/os.cpp}</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l116" href="#l116">116</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="n">os_type</span><span class="w"> </span><span class="n">operating_system</span><span class="p">;</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//================================================================================================</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l117" href="#l117">117</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="p">}</span></td>
+      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="n">os_type</span><span class="w"> </span><span class="n">operating_system</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l118" href="#l118">118</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "></td>
+      <td class="src "><span class="p">}</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l119" href="#l119">119</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="k">namespace</span><span class="w"> </span><span class="nn">spy</span><span class="o">::</span><span class="nn">_</span></td>
+      <td class="src "></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l120" href="#l120">120</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="p">{</span></td>
+      <td class="src "><span class="k">namespace</span><span class="w"> </span><span class="nn">spy</span><span class="o">::</span><span class="nn">_</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l121" href="#l121">121</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">template</span><span class="o">&lt;</span><span class="n">systems</span><span class="w"> </span><span class="n">OS</span><span class="o">&gt;</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="n">os_info</span><span class="o">&lt;</span><span class="n">OS</span><span class="o">&gt;::</span><span class="k">operator</span><span class="w"> </span><span class="kt">bool</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">noexcept</span></td>
+      <td class="src "><span class="p">{</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l122" href="#l122">122</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="p">{</span></td>
+      <td class="src "><span class="w">  </span><span class="k">template</span><span class="o">&lt;</span><span class="n">systems</span><span class="w"> </span><span class="n">OS</span><span class="o">&gt;</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="n">os_info</span><span class="o">&lt;</span><span class="n">OS</span><span class="o">&gt;::</span><span class="k">operator</span><span class="w"> </span><span class="kt">bool</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">noexcept</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l123" href="#l123">123</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">spy</span><span class="o">::</span><span class="n">operating_system</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="o">*</span><span class="k">this</span><span class="p">;</span></td>
+      <td class="src "><span class="w">  </span><span class="p">{</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l124" href="#l124">124</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="p">}</span></td>
+      <td class="src "><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">spy</span><span class="o">::</span><span class="n">operating_system</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="o">*</span><span class="k">this</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l125" href="#l125">125</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="p">}</span></td>
+      <td class="src "><span class="w">  </span><span class="p">}</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l126" href="#l126">126</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "></td>
+      <td class="src "><span class="p">}</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l127" href="#l127">127</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="k">namespace</span><span class="w"> </span><span class="nn">spy</span></td>
+      <td class="src "></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l128" href="#l128">128</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="p">{</span></td>
+      <td class="src "><span class="k">namespace</span><span class="w"> </span><span class="nn">spy</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l129" href="#l129">129</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">android_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">os_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">systems</span><span class="o">::</span><span class="n">android_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
+      <td class="src "><span class="p">{</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l130" href="#l130">130</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">bsd_</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">os_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">systems</span><span class="o">::</span><span class="n">bsd_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
+      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">android_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">os_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">systems</span><span class="o">::</span><span class="n">android_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l131" href="#l131">131</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">cygwin_</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">os_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">systems</span><span class="o">::</span><span class="n">cygwin_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
+      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">bsd_</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">os_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">systems</span><span class="o">::</span><span class="n">bsd_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l132" href="#l132">132</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">ios_</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">os_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">systems</span><span class="o">::</span><span class="n">ios_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
+      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">cygwin_</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">os_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">systems</span><span class="o">::</span><span class="n">cygwin_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l133" href="#l133">133</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">linux_</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">os_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">systems</span><span class="o">::</span><span class="n">linux_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
+      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">ios_</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">os_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">systems</span><span class="o">::</span><span class="n">ios_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l134" href="#l134">134</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">macos_</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">os_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">systems</span><span class="o">::</span><span class="n">macos_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
+      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">linux_</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">os_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">systems</span><span class="o">::</span><span class="n">linux_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l135" href="#l135">135</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">unix_</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">os_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">systems</span><span class="o">::</span><span class="n">unix_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
+      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">macos_</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">os_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">systems</span><span class="o">::</span><span class="n">macos_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l136" href="#l136">136</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">windows_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">os_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">systems</span><span class="o">::</span><span class="n">windows_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
+      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">unix_</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">os_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">systems</span><span class="o">::</span><span class="n">unix_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l137" href="#l137">137</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="p">}</span></td>
+      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">windows_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">os_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">systems</span><span class="o">::</span><span class="n">windows_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l138" href="#l138">138</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "></td>
+      <td class="src "><span class="p">}</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l139" href="#l139">139</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="k">namespace</span><span class="w"> </span><span class="nn">spy</span><span class="o">::</span><span class="nn">supports</span></td>
+      <td class="src "></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l140" href="#l140">140</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="p">{</span></td>
+      <td class="src "><span class="k">namespace</span><span class="w"> </span><span class="nn">spy</span><span class="o">::</span><span class="nn">supports</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l141" href="#l141">141</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cp">#if defined(SPY_DOXYGEN_INVOKED)</span></td>
+      <td class="src "><span class="p">{</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l142" href="#l142">142</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//================================================================================================</span></td>
+      <td class="src "><span class="cp">#if defined(SPY_DOXYGEN_INVOKED)</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l143" href="#l143">143</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//! @ingroup spy_platform</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//================================================================================================</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l144" href="#l144">144</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//! @brief POSIX supports indicator.</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//! @ingroup spy_platform</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l145" href="#l145">145</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//!</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//! @brief POSIX supports indicator.</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l146" href="#l146">146</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//! Evaluates to `true` if current OS supports POSIX system calls and functions.</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//!</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l147" href="#l147">147</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//!</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//! Evaluates to `true` if current OS supports POSIX system calls and functions.</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l148" href="#l148">148</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//! @groupheader{Example}</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//!</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l149" href="#l149">149</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//! @godbolt{samples/posix.cpp}</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//! @groupheader{Example}</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l150" href="#l150">150</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//================================================================================================</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//! @godbolt{samples/posix.cpp}</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l151" href="#l151">151</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">posix_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">implementation_defined</span><span class="w"> </span><span class="p">{};</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//================================================================================================</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l152" href="#l152">152</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cp">#else</span></td>
+      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">posix_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">implementation_defined</span><span class="w"> </span><span class="p">{};</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l153" href="#l153">153</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cp">#if (MAC_OS_X_VERSION_MIN_REQUIRED &gt;= 1090) || (_POSIX_C_SOURCE &gt;= 200112L) ||                     \</span></td>
+      <td class="src "><span class="cp">#else</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l154" href="#l154">154</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cp">    (_XOPEN_SOURCE &gt;= 600)</span></td>
+      <td class="src "><span class="cp">#if (MAC_OS_X_VERSION_MIN_REQUIRED &gt;= 1090) || (_POSIX_C_SOURCE &gt;= 200112L) ||                     \</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l155" href="#l155">155</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cp">#define SPY_SUPPORTS_POSIX</span></td>
+      <td class="src "><span class="cp">    (_XOPEN_SOURCE &gt;= 600)</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l156" href="#l156">156</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">posix_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span></td>
+      <td class="src "><span class="cp">#define SPY_SUPPORTS_POSIX</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l157" href="#l157">157</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cp">#else</span></td>
+      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">posix_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l158" href="#l158">158</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">posix_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span></td>
+      <td class="src "><span class="cp">#else</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l159" href="#l159">159</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cp">#endif</span></td>
+      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">posix_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l160" href="#l160">160</a></td>
@@ -1213,10 +1213,17 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="p">}</span></td>
+      <td class="src "><span class="cp">#endif</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l162" href="#l162">162</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="p">}</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l163" href="#l163">163</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>

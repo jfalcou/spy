@@ -143,6 +143,7 @@ Changelog</h2>
 <ul>
 <li><b>BREAKING CHANGES</b><ul>
 <li>Report the NVIDIA HPC SDK as <span class="tt">spy::nvhpc_</span> with <span class="tt">SPY_COMPILER_IS_NVHPC</span>.</li>
+<li>Detect the BSD systems from the macros the compiler predefines, so that macOS reports <span class="tt">spy::macos_</span> and FreeBSD and OpenBSD report <span class="tt">spy::bsd_</span> whatever <span class="tt">&lt;sys/param.h&gt;</span> defines.</li>
 </ul>
 </li>
 <li>Features:<ul>
