@@ -24,6 +24,8 @@ Change Log {#changelog}
     `<spy/detail.hpp>`.
   - Report CUDA 12.0 and 13.0 through `spy::supports::cuda`, which converted to `false` on a minor
     version of 0.
+  - Compare a SIMD set as equivalent to its family marker, so that `spy::avx2_ <= spy::x86_simd_`
+    agrees with `==`.
 
 # Version 3.0.0 - Andrée Borrel
 

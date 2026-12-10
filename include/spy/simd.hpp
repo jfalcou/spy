@@ -122,7 +122,12 @@ namespace spy::_
     template<simd_isa I2, simd_version V2>
     friend constexpr std::partial_ordering operator<=>(simd_info, simd_info<I2, V2>) noexcept
     {
-      if constexpr(InsSetArch == I2) return Version <=> V2;
+      if constexpr(InsSetArch == I2)
+      {
+        if constexpr(Version == simd_version::undefined_ || V2 == simd_version::undefined_)
+          return std::partial_ordering::equivalent;
+        else return Version <=> V2;
+      }
       else if constexpr(InsSetArch == simd_isa::arm_sve_ && I2 == simd_isa::arm_)
         return std::partial_ordering::greater;
       else if constexpr(InsSetArch == simd_isa::arm_ && I2 == simd_isa::arm_sve_)
@@ -208,6 +213,10 @@ namespace spy
 //! @groupheader{SIMD Architectures}
 //!
 //! One can also simply asks if a given family of instructions set is available.
+//!
+//! A family marker compares as equivalent to every set of its family: `spy::avx2_ == spy::x86_simd_`,
+//! `spy::avx2_ <= spy::x86_simd_`, and `spy::avx2_ >= spy::x86_simd_` are true, and `<` and `>` are
+//! false.
 //!
 //! | Architecture  | Generic indicator   |
 //! | ------------- | --------------------|

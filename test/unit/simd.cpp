@@ -21,6 +21,17 @@ int main()
     SPY_ASSERT("sve_ is not avx2_", !(spy::sve_ >= spy::avx2_));
   }
 
+  std::cout << "== a family marker is equivalent to every set of its family\n";
+  {
+    SPY_ASSERT("avx2_ == x86_simd_", spy::avx2_ == spy::x86_simd_);
+    SPY_ASSERT("avx2_ <= x86_simd_", spy::avx2_ <= spy::x86_simd_);
+    SPY_ASSERT("avx2_ >= x86_simd_", spy::avx2_ >= spy::x86_simd_);
+    SPY_ASSERT("x86_simd_ <= avx2_", spy::x86_simd_ <= spy::avx2_);
+    SPY_ASSERT("avx2_ < x86_simd_ is false", !(spy::avx2_ < spy::x86_simd_));
+    SPY_ASSERT("avx2_ > x86_simd_ is false", !(spy::avx2_ > spy::x86_simd_));
+    SPY_ASSERT("neon_ is not a x86 set", !(spy::neon_ >= spy::x86_simd_));
+  }
+
   std::cout << "Supported SIMD instructions set: " << spy::simd_instruction_set << std::endl;
   std::cout << "Supported SIMD instructions set: " << typeid(spy::simd_instruction_set).name()
             << std::endl;
