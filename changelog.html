@@ -144,10 +144,12 @@ Changelog</h2>
 <li><b>BREAKING CHANGES</b><ul>
 <li>Report the NVIDIA HPC SDK as <span class="tt">spy::nvhpc_</span> with <span class="tt">SPY_COMPILER_IS_NVHPC</span>.</li>
 <li>Detect the BSD systems from the macros the compiler predefines, so that macOS reports <span class="tt">spy::macos_</span> and FreeBSD and OpenBSD report <span class="tt">spy::bsd_</span> whatever <span class="tt">&lt;sys/param.h&gt;</span> defines.</li>
+<li>Order every SVE set above the NEON and ASIMD sets, so that <span class="tt">spy::sve_ &gt;= spy::asimd_</span> is true.</li>
 </ul>
 </li>
 <li>Features:<ul>
 <li>Detect the NVIDIA HPC SDK, which <span class="tt">spy::nvhpc_</span> and the <span class="tt">_nvhpc</span> literal name, and HIP, which <span class="tt"><a class="el" href="group__spy__accelerator.html#ga3c11ea2993e55a58c1bc465fafca358c" title="HIP usage indicator.">spy::supports::hip</a></span> reports with its version and <span class="tt">SPY_ACCELERATOR_SUPPORTS_HIP</span> marks. Define <span class="tt"><a class="el" href="group__spy__accelerator.html#ga6421ef0d49424112b39260461ed4eef9" title="Defined during each device pass of a CUDA or a HIP compilation.">SPY_ACCELERATOR_DEVICE_PASS</a></span> while CUDA or HIP compiles the device code.</li>
+<li>Define <span class="tt">SPY_SIMD_SUPPORTS_ASIMD</span> on every AArch64 build with Advanced SIMD, SVE included.</li>
 </ul>
 </li>
 <li>Bugs:<ul>
