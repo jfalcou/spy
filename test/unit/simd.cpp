@@ -30,6 +30,7 @@ int main()
     SPY_ASSERT("avx2_ < x86_simd_ is false", !(spy::avx2_ < spy::x86_simd_));
     SPY_ASSERT("avx2_ > x86_simd_ is false", !(spy::avx2_ > spy::x86_simd_));
     SPY_ASSERT("neon_ is not a x86 set", !(spy::neon_ >= spy::x86_simd_));
+    SPY_ASSERT("sve_ > arm_simd_", spy::sve_ > spy::arm_simd_);
   }
 
   std::cout << "Supported SIMD instructions set: " << spy::simd_instruction_set << std::endl;
