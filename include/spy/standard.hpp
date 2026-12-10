@@ -72,6 +72,8 @@ namespace spy
   //!
   //! The targeted version is specified either as an integer or with the `_cpp` literal.
   //!
+  //! `SPY_CXX_VERSION` is defined to the same number.
+  //!
   //! @groupheader{Example}
   //! @godbolt{samples/standard.cpp}
   //================================================================================================

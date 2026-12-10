@@ -85,6 +85,8 @@ namespace spy::supports
   //! Evaluates to `true` when the current file is compiled as SYCL by the Intel oneAPI DPC++/C++
   //! compiler, and prints the SYCL version.
   //!
+  //! `SPY_ACCELERATOR_SUPPORTS_SYCL` is defined when the indicator is `true`.
+  //!
   //! @groupheader{Example}
   //! @godbolt{samples/sycl.cpp}
   //================================================================================================
@@ -110,6 +112,8 @@ namespace spy::supports
   //!
   //! Evaluates to `true` when the current file is compiled as CUDA, by NVCC, by clang, or by
   //! `nvc++ -%cuda`, and prints the CUDA version.
+  //!
+  //! `SPY_ACCELERATOR_SUPPORTS_CUDA` is defined when the indicator is `true`.
   //!
   //! @groupheader{Example}
   //! @godbolt{samples/cuda.cpp}
@@ -137,6 +141,8 @@ namespace spy::supports
   //!
   //! HIP on NVIDIA compiles as CUDA through NVCC, so `spy::supports::cuda` is `true` there and
   //! `spy::supports::hip` is `false`.
+  //!
+  //! `SPY_ACCELERATOR_SUPPORTS_HIP` is defined when the indicator is `true`.
   //!
   //! @groupheader{Example}
   //! @godbolt{samples/hip.cpp}

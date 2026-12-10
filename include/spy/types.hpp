@@ -63,6 +63,8 @@ namespace spy::supports::fp16
   //! platform. The three other indicators of this namespace are meaningful only when this one
   //! is `true`.
   //!
+  //! `SPY_SUPPORTS_FP16_TYPE` is defined when the indicator is `true`.
+  //!
   //! @groupheader{Example}
   //! @godbolt{samples/fp16.cpp}
   //================================================================================================
@@ -80,6 +82,8 @@ namespace spy::supports::fp16
   //!
   //! Evaluates to `true` when the current architecture supports scalar operations on IEEE-754
   //! half-precision floating-point numbers.
+  //!
+  //! `SPY_SUPPORTS_FP16_SCALAR_OPS` is defined when the indicator is `true`.
   //!
   //! @groupheader{Example}
   //! @godbolt{samples/fp16.cpp}
@@ -100,6 +104,8 @@ namespace spy::supports::fp16
   //! between IEEE-754 half-precision floating-point numbers and at least one other IEEE-754
   //! floating-point type. It is implied by spy::supports::fp16::vector_ops.
   //!
+  //! `SPY_SUPPORTS_FP16_VECTOR_CONVERSION` is defined when the indicator is `true`.
+  //!
   //! @groupheader{Example}
   //! @godbolt{samples/fp16.cpp}
   //================================================================================================
@@ -117,6 +123,8 @@ namespace spy::supports::fp16
   //!
   //! Evaluates to `true` when the current architecture supports vector operations on IEEE-754
   //! half-precision floating-point numbers.
+  //!
+  //! `SPY_SUPPORTS_FP16_VECTOR_OPS` is defined when the indicator is `true`.
   //!
   //! @groupheader{Example}
   //! @godbolt{samples/fp16.cpp}

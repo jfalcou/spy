@@ -116,13 +116,13 @@ namespace spy
   //!
   //! @groupheader{Supported Value}
   //!
-  //! Name              | Vendor
-  //! ----------------- | -------------
-  //! `spy::cloudabi_`  | CloudABI
-  //! `spy::uc_`        | uClibc
-  //! `spy::vms_`       | VMS
-  //! `spy::zos_`       | zOS
-  //! `spy::gnu_`       | GNU
+  //! Name              | Vendor   | Macro
+  //! ----------------- | -------- | ----------------------
+  //! `spy::cloudabi_`  | CloudABI | `SPY_LIBC_IS_CLOUDABI`
+  //! `spy::uc_`        | uClibc   | `SPY_LIBC_IS_UCLIBC`
+  //! `spy::vms_`       | VMS      | `SPY_LIBC_IS_VMS`
+  //! `spy::zos_`       | zOS      | `SPY_LIBC_IS_ZOS`
+  //! `spy::gnu_`       | GNU      | `SPY_LIBC_IS_GNU`
   //!
   //! @groupheader{Example}
   //! @godbolt{samples/libc.cpp}

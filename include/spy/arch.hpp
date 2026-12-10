@@ -89,14 +89,14 @@ namespace spy
   //!
   //! @groupheader{Supported Value}
   //!
-  //! Name            | Architecture
-  //! --------------- | -------------
-  //! `spy::amd64`    | Intel X86-64 and similar architectures.
-  //! `spy::arm`      | ARM.
-  //! `spy::ppc`      | PowerPC.
-  //! `spy::riscv`    | RISC-V.
-  //! `spy::wasm`     | WASM pseudo-architecture.
-  //! `spy::x86`      | Intel X86.
+  //! Name            | Architecture                            | Macro
+  //! --------------- | --------------------------------------- | ------------------
+  //! `spy::amd64_`   | Intel X86-64 and similar architectures. | `SPY_ARCH_IS_AMD64`
+  //! `spy::arm_`     | ARM.                                    | `SPY_ARCH_IS_ARM`
+  //! `spy::ppc_`     | PowerPC.                                | `SPY_ARCH_IS_PPC`
+  //! `spy::riscv_`   | RISC-V.                                 | `SPY_ARCH_IS_RISCV`
+  //! `spy::wasm_`    | WASM pseudo-architecture.               | `SPY_ARCH_IS_WASM`
+  //! `spy::x86_`     | Intel X86.                              | `SPY_ARCH_IS_X86`
   //!
   //! @groupheader{Example}
   //! @godbolt{samples/architecture.cpp}

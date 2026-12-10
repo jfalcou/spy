@@ -42,6 +42,8 @@ namespace spy::supports
   //!
   //! Evaluates to `true` when the current code is compiled with `-fsanitize=address`.
   //!
+  //! `SPY_ADDRESS_SANITIZERS_ENABLED` is defined when the indicator is `true`.
+  //!
   //! @groupheader{Example}
   //! @godbolt{samples/sanitizers.cpp}
   //==================================================================================================
@@ -58,6 +60,8 @@ namespace spy::supports
   //! @brief Thread sanitizer status indicator.
   //!
   //! Evaluates to `true` when the current code is compiled with `-fsanitize=thread`.
+  //!
+  //! `SPY_THREAD_SANITIZERS_ENABLED` is defined when the indicator is `true`.
   //!
   //! @groupheader{Example}
   //! @godbolt{samples/sanitizers.cpp}
