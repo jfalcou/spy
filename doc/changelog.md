@@ -9,11 +9,13 @@ Change Log {#changelog}
   - Report the NVIDIA HPC SDK as `spy::nvhpc_` with `SPY_COMPILER_IS_NVHPC`.
   - Detect the BSD systems from the macros the compiler predefines, so that macOS reports
     `spy::macos_` and FreeBSD and OpenBSD report `spy::bsd_` whatever `<sys/param.h>` defines.
+  - Order every SVE set above the NEON and ASIMD sets, so that `spy::sve_ >= spy::asimd_` is true.
 
 - Features:
   - Detect the NVIDIA HPC SDK, which `spy::nvhpc_` and the `_nvhpc` literal name, and HIP, which
     `spy::supports::hip` reports with its version and `SPY_ACCELERATOR_SUPPORTS_HIP` marks. Define
     `SPY_ACCELERATOR_DEVICE_PASS` while CUDA or HIP compiles the device code.
+  - Define `SPY_SIMD_SUPPORTS_ASIMD` on every AArch64 build with Advanced SIMD, SVE included.
 
 - Bugs:
   - Compile `<spy/accelerator.hpp>` included alone, which missed the declarations of
