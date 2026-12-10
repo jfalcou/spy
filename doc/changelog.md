@@ -10,6 +10,8 @@ Change Log {#changelog}
   - Detect the BSD systems from the macros the compiler predefines, so that macOS reports
     `spy::macos_` and FreeBSD and OpenBSD report `spy::bsd_` whatever `<sys/param.h>` defines.
   - Order every SVE set above the NEON and ASIMD sets, so that `spy::sve_ >= spy::asimd_` is true.
+  - Rename `spy::supports::avx512::vpintersect_` to `spy::supports::avx512::vp2intersect_`, the name
+    of the AVX512_VP2INTERSECT extension.
 
 - Features:
   - Detect the NVIDIA HPC SDK, which `spy::nvhpc_` and the `_nvhpc` literal name, and HIP, which
