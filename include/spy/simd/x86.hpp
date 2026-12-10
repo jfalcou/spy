@@ -477,7 +477,7 @@ namespace spy::supports
 
 #if defined(__AVX512VP2INTERSECT__)
 #define SPY_SIMD_IS_X86_AVX512_VP2INTERSECT
-    constexpr inline bool vpintersect_ = true;
+    constexpr inline bool vp2intersect_ = true;
 #elif defined(SPY_DOXYGEN_INVOKED)
     //==============================================================================================
     //! @ingroup spy_isa_supplemental
@@ -488,9 +488,9 @@ namespace spy::supports
     //! @groupheader{Example}
     //! @godbolt{samples/simd-additional.cpp}
     //==============================================================================================
-    constexpr inline bool vpintersect_ = _::implementation_defined {};
+    constexpr inline bool vp2intersect_ = _::implementation_defined {};
 #else
-    constexpr inline bool vpintersect_ = false;
+    constexpr inline bool vp2intersect_ = false;
 #endif
   }
 

@@ -77,8 +77,8 @@ int main()
               << std::endl;
     std::cout << "|-VNNI        support: " << std::boolalpha << (spy::supports::avx512::vnni_)
               << std::endl;
-    std::cout << "|-VPINTERSECT support: " << std::boolalpha
-              << (spy::supports::avx512::vpintersect_) << std::endl;
+    std::cout << "|-VP2INTERSECT support: " << std::boolalpha
+              << (spy::supports::avx512::vp2intersect_) << std::endl;
   }
   std::cout << std::endl;
 
