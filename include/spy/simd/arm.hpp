@@ -79,3 +79,7 @@
 #define SPY_SIMD_IS_ARM
 #define SPY_SIMD_VENDOR ::spy::_::simd_isa::arm_
 #endif
+
+#if defined(__aarch64__) && defined(__ARM_NEON)
+#define SPY_SIMD_SUPPORTS_ASIMD
+#endif

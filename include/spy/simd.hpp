@@ -122,8 +122,12 @@ namespace spy::_
     template<simd_isa I2, simd_version V2>
     friend constexpr std::partial_ordering operator<=>(simd_info, simd_info<I2, V2>) noexcept
     {
-      if constexpr(InsSetArch != I2) return std::partial_ordering::unordered;
-      else return Version <=> V2;
+      if constexpr(InsSetArch == I2) return Version <=> V2;
+      else if constexpr(InsSetArch == simd_isa::arm_sve_ && I2 == simd_isa::arm_)
+        return std::partial_ordering::greater;
+      else if constexpr(InsSetArch == simd_isa::arm_ && I2 == simd_isa::arm_sve_)
+        return std::partial_ordering::less;
+      else return std::partial_ordering::unordered;
     }
 
     template<_::stream OS> friend auto& operator<<(OS& os, simd_info const&)
@@ -191,7 +195,9 @@ namespace spy
 //! Complete set of comparison operators is provided for those sets. Order of instructions sets
 //! are built so that if an instructions set supersedes another, it is considered greater than. For
 //! example, `spy::avx_` is greater than `spy::sse41_` as the former is a super-set of the later.
-//! Comparing SIMD descriptors across architecture is undefined behavior.
+//! Sets of two architectures are unordered, except an SVE set, which compares above every NEON and
+//! ASIMD set. `SPY_SIMD_SUPPORTS_ASIMD` is defined on every AArch64 build with Advanced SIMD, SVE
+//! included.
 //!
 //! Moreover, the `spy::simd_instruction_set` object exposes a constexpr `width` static field that
 //! contains the size in bits of the current SIMD instructions set registers.

@@ -8,8 +8,19 @@
 #include <iostream>
 #include <spy/spy.hpp>
 
+#include "assert.hpp"
+
 int main()
 {
+  std::cout << "== an SVE set compares above every NEON and ASIMD set\n";
+  {
+    SPY_ASSERT("sve_ > asimd_", spy::sve_ > spy::asimd_);
+    SPY_ASSERT("sve2_ >= neon_", spy::sve2_ >= spy::neon_);
+    SPY_ASSERT("asimd_ < fixed_sve_", spy::asimd_ < spy::fixed_sve_);
+    SPY_ASSERT("asimd_ >= sve_ is false", !(spy::asimd_ >= spy::sve_));
+    SPY_ASSERT("sve_ is not avx2_", !(spy::sve_ >= spy::avx2_));
+  }
+
   std::cout << "Supported SIMD instructions set: " << spy::simd_instruction_set << std::endl;
   std::cout << "Supported SIMD instructions set: " << typeid(spy::simd_instruction_set).name()
             << std::endl;
@@ -158,3 +169,7 @@ int main()
   }
   std::cout << std::endl;
 }
+
+#if defined(__aarch64__) && defined(__ARM_NEON) && !defined(SPY_SIMD_SUPPORTS_ASIMD)
+#error "SPY_SIMD_SUPPORTS_ASIMD is missing on an AArch64 build with Advanced SIMD"
+#endif
