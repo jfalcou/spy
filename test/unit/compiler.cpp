@@ -282,6 +282,20 @@ int main()
 #endif
   }
 
+  std::cout << "== a value without a version matches every version of its vendor\n";
+  {
+    using namespace spy::literal;
+
+    SPY_ASSERT("clang_ == 16'0_clang", spy::clang_ == 16'0_clang);
+    SPY_ASSERT("16'0_clang == clang_", 16'0_clang == spy::clang_);
+    SPY_ASSERT("clang_ is not 16'0_gcc", !(spy::clang_ == 16'0_gcc));
+    SPY_ASSERT("clang_ <= 16'0_clang", spy::clang_ <= 16'0_clang);
+    SPY_ASSERT("clang_ >= 16'0_clang", spy::clang_ >= 16'0_clang);
+    SPY_ASSERT("16'0_clang <= clang_", 16'0_clang <= spy::clang_);
+    SPY_ASSERT("clang_ < 16'0_clang is false", !(spy::clang_ < 16'0_clang));
+    SPY_ASSERT("clang_ > 16'0_clang is false", !(spy::clang_ > 16'0_clang));
+  }
+
   std::cout << "== detected constexpr selection on exact compiler is correct\n";
   {
     using namespace spy::literal;

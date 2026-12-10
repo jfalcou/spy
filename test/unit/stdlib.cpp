@@ -28,6 +28,20 @@ int main()
   }
   std::cout << "Detected stdlib: " << spy::stdlib << std::endl;
 
+  std::cout << "== a value without a version matches every version of its vendor\n";
+  {
+    using namespace spy::literal;
+
+    SPY_ASSERT("libcpp_ == 17'0_libcpp", spy::libcpp_ == 17'0_libcpp);
+    SPY_ASSERT("17'0_libcpp == libcpp_", 17'0_libcpp == spy::libcpp_);
+    SPY_ASSERT("libcpp_ is not 17'0_gnucpp", !(spy::libcpp_ == 17'0_gnucpp));
+    SPY_ASSERT("libcpp_ <= 17'0_libcpp", spy::libcpp_ <= 17'0_libcpp);
+    SPY_ASSERT("libcpp_ >= 17'0_libcpp", spy::libcpp_ >= 17'0_libcpp);
+    SPY_ASSERT("17'0_libcpp <= libcpp_", 17'0_libcpp <= spy::libcpp_);
+    SPY_ASSERT("libcpp_ < 17'0_libcpp is false", !(spy::libcpp_ < 17'0_libcpp));
+    SPY_ASSERT("libcpp_ > 17'0_libcpp is false", !(spy::libcpp_ > 17'0_libcpp));
+  }
+
   std::cout << "== detected constexpr selection on exact stdlib is correct\n";
   {
     using namespace spy::literal;
