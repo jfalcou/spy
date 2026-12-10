@@ -7,5 +7,5 @@ var searchData=
   ['vl_5f_4',['vl_',['../group__spy__isa__supplemental.html#ga8ef38479e925ae87773717fdefbdf27c',1,'spy::supports::avx512']]],
   ['vnni_5f_5',['vnni_',['../group__spy__isa__supplemental.html#ga2cfbfe03b917cfa2a8121bc3e72ac32b',1,'spy::supports::avx512']]],
   ['vnniw_5f_6',['vnniw_',['../group__spy__isa__supplemental.html#ga762cc8d0ac7ad267e3c2b02ed7326b3c',1,'spy::supports::avx512']]],
-  ['vpintersect_5f_7',['vpintersect_',['../group__spy__isa__supplemental.html#gaacc2d30156fe94ace13f2274be2b5c08',1,'spy::supports::avx512']]]
+  ['vp2intersect_5f_7',['vp2intersect_',['../group__spy__isa__supplemental.html#ga0a88f489fab5a96c28fea4030645c6e2',1,'spy::supports::avx512']]]
 ];

@@ -640,9 +640,9 @@
     </member>
     <member kind="variable">
       <type>constexpr bool</type>
-      <name>spy::supports::avx512::vpintersect_</name>
+      <name>spy::supports::avx512::vp2intersect_</name>
       <anchorfile>group__spy__isa__supplemental.html</anchorfile>
-      <anchor>gaacc2d30156fe94ace13f2274be2b5c08</anchor>
+      <anchor>ga0a88f489fab5a96c28fea4030645c6e2</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">

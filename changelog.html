@@ -145,6 +145,7 @@ Changelog</h2>
 <li>Report the NVIDIA HPC SDK as <span class="tt">spy::nvhpc_</span> with <span class="tt">SPY_COMPILER_IS_NVHPC</span>.</li>
 <li>Detect the BSD systems from the macros the compiler predefines, so that macOS reports <span class="tt">spy::macos_</span> and FreeBSD and OpenBSD report <span class="tt">spy::bsd_</span> whatever <span class="tt">&lt;sys/param.h&gt;</span> defines.</li>
 <li>Order every SVE set above the NEON and ASIMD sets, so that <span class="tt">spy::sve_ &gt;= spy::asimd_</span> is true.</li>
+<li>Rename <span class="tt">spy::supports::avx512::vpintersect_</span> to <span class="tt"><a class="el" href="group__spy__isa__supplemental.html#ga0a88f489fab5a96c28fea4030645c6e2" title="AVX-512 vector pair intersection availability indicator.">spy::supports::avx512::vp2intersect_</a></span>, the name of the AVX512_VP2INTERSECT extension.</li>
 </ul>
 </li>
 <li>Features:<ul>
