@@ -839,6 +839,9 @@ namespace spy::supports
 #define SPY_SIMD_IS_ARM
 #define SPY_SIMD_VENDOR ::spy::_::simd_isa::arm_
 #endif
+#if defined(__aarch64__) && defined(__ARM_NEON)
+#define SPY_SIMD_SUPPORTS_ASIMD
+#endif
 #if !defined(SPY_SIMD_DETECTED) && defined(__VSX__)
 #define SPY_SIMD_IS_PPC_VSX
 #if defined(_ARCH_PWR10)
@@ -1259,8 +1262,12 @@ namespace spy::_
     template<simd_isa I2, simd_version V2>
     friend constexpr std::partial_ordering operator<=>(simd_info, simd_info<I2, V2>) noexcept
     {
-      if constexpr(InsSetArch != I2) return std::partial_ordering::unordered;
-      else return Version <=> V2;
+      if constexpr(InsSetArch == I2) return Version <=> V2;
+      else if constexpr(InsSetArch == simd_isa::arm_sve_ && I2 == simd_isa::arm_)
+        return std::partial_ordering::greater;
+      else if constexpr(InsSetArch == simd_isa::arm_ && I2 == simd_isa::arm_sve_)
+        return std::partial_ordering::less;
+      else return std::partial_ordering::unordered;
     }
     template<_::stream OS> friend auto& operator<<(OS& os, simd_info const&)
     {
