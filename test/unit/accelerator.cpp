@@ -7,6 +7,7 @@
 //==================================================================================================
 #include <iostream>
 #include <spy/spy.hpp>
+#include <sstream>
 
 #include "assert.hpp"
 
@@ -45,6 +46,14 @@ int main()
     SPY_ASSERT("no cuda is unordered", !(spy::supports::cuda_t<-1, -1, -1> {} >= 12'0_cuda));
     SPY_ASSERT("no hip is unordered", !(spy::supports::hip_t<-1, -1, -1> {} < 6'0_hip));
     SPY_ASSERT("no sycl is unordered", !(spy::supports::sycl_t<-1, -1, -1> {} < 2020_sycl));
+  }
+  {
+    std::ostringstream os;
+    os << spy::supports::cuda_t<-1, -1, -1> {} << ", " << spy::supports::hip_t<-1, -1, -1> {}
+       << ", " << spy::supports::sycl_t<-1, -1, -1> {};
+    std::cout << "An accelerator that is off prints: " << os.str() << "\n";
+    if(os.str() != "Undefined CUDA version, Undefined HIP version, Undefined SYCL version")
+      std::abort();
   }
   {
 #if defined(__HIP__)
