@@ -35,6 +35,8 @@ Change Log {#changelog}
     and as equivalent to every version of its vendor under `<=>`.
   - Print an accelerator that is off as `Undefined CUDA version`, `Undefined HIP version`, or
     `Undefined SYCL version`, which printed a version of -1.-1.
+  - Report no SIMD set on an AArch64 build without Advanced SIMD, `+nosimd`, which reported
+    `spy::asimd_`.
 
 # Version 3.0.0 - Andrée Borrel
 
