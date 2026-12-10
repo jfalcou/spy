@@ -94,8 +94,8 @@
 //!   @brief The accelerator programming models the code is compiled with
 //!
 //!   They report how the current translation unit is compiled, and not which devices the machine
-//!   has. Each is true when the unit is compiled as CUDA, HIP, or SYCL, whatever device is
-//!   present.
+//!   has. Each indicator is true for a unit compiled under its own model, whatever device is
+//!   present. A false indicator is unordered with every version of its model.
 //!
 //!   @defgroup spy_sanitizers Sanitizers
 //!   @brief The sanitizers the code is compiled with
