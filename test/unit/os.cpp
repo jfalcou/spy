@@ -23,7 +23,8 @@ int main()
     SPY_ASSERT("the system is not macos", !(spy::operating_system == spy::macos_));
     SPY_ASSERT("the system is not unix", !(spy::operating_system == spy::unix_));
     SPY_ASSERT("the system is not windows", !(spy::operating_system == spy::windows_));
-#elif defined(BSD) || defined(_SYSTYPE_BSD)
+#elif defined(__FreeBSD__) || defined(__NetBSD__) || defined(__OpenBSD__) ||                       \
+    defined(__DragonFly__) || defined(_SYSTYPE_BSD)
     SPY_ASSERT("the system is not android", !(spy::operating_system == spy::android_));
     SPY_ASSERT("the system is bsd", spy::operating_system == spy::bsd_);
     SPY_ASSERT("the system is not cygwin", !(spy::operating_system == spy::cygwin_));

@@ -7,6 +7,8 @@ Change Log {#changelog}
 
 - **BREAKING CHANGES**
   - Report the NVIDIA HPC SDK as `spy::nvhpc_` with `SPY_COMPILER_IS_NVHPC`.
+  - Detect the BSD systems from the macros the compiler predefines, so that macOS reports
+    `spy::macos_` and FreeBSD and OpenBSD report `spy::bsd_` whatever `<sys/param.h>` defines.
 
 - Features:
   - Detect the NVIDIA HPC SDK, which `spy::nvhpc_` and the `_nvhpc` literal name, and HIP, which

@@ -59,7 +59,8 @@ namespace spy
 #if defined(__ANDROID__)
 #define SPY_OS_IS_ANDROID
   using os_type = _::os_info<_::systems::android_>;
-#elif defined(BSD) || defined(_SYSTYPE_BSD)
+#elif defined(__FreeBSD__) || defined(__NetBSD__) || defined(__OpenBSD__) ||                       \
+    defined(__DragonFly__) || defined(_SYSTYPE_BSD)
 #define SPY_OS_IS_BSD
   using os_type = _::os_info<_::systems::bsd_>;
 #elif defined(__CYGWIN__)
