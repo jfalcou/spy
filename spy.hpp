@@ -84,8 +84,12 @@ namespace spy::supports
     explicit constexpr                  operator bool() const noexcept { return M > 0 && N > 0; }
     template<_::stream OS> friend auto& operator<<(OS& os, sycl_t)
     {
-      os << "SYCL v" << M << '.' << N;
-      if(P > 0) os << '.' << P;
+      if constexpr(M < 0) os << "Undefined SYCL version";
+      else
+      {
+        os << "SYCL v" << M << '.' << N;
+        if(P > 0) os << '.' << P;
+      }
       return os;
     }
     template<int M1, int N1, int P1>
@@ -116,15 +120,19 @@ namespace spy::supports
     }
     template<_::stream OS> friend auto& operator<<(OS& os, cuda_t)
     {
+      if constexpr(M < 0) os << "Undefined CUDA version";
+      else
+      {
 #if defined(__NVCC__)
-      os << "NVCC ";
+        os << "NVCC ";
 #elif defined(__NVCOMPILER)
-      os << "NVHPC ";
+        os << "NVHPC ";
 #elif defined(__clang__)
-      os << "Clang ";
+        os << "Clang ";
 #endif
-      os << "CUDA v" << M << '.' << N;
-      if(P > 0) os << '.' << P;
+        os << "CUDA v" << M << '.' << N;
+        if(P > 0) os << '.' << P;
+      }
       return os;
     }
   };
@@ -144,8 +152,12 @@ namespace spy::supports
     }
     template<_::stream OS> friend auto& operator<<(OS& os, hip_t)
     {
-      os << "HIP v" << M << '.' << N;
-      if(P > 0) os << '.' << P;
+      if constexpr(M < 0) os << "Undefined HIP version";
+      else
+      {
+        os << "HIP v" << M << '.' << N;
+        if(P > 0) os << '.' << P;
+      }
       return os;
     }
   };
@@ -314,22 +326,18 @@ namespace spy::_
     static constexpr compilers           vendor  = Compiler;
     static constexpr version_id<M, N, P> version = {};
     constexpr explicit                   operator bool() const noexcept;
-    template<compilers C2>
-    constexpr bool operator==(compilers_info<C2, -1, 0, 0> const&) const noexcept
+    template<compilers C2, int M2, int N2, int P2>
+    friend constexpr bool operator==(compilers_info, compilers_info<C2, M2, N2, P2>) noexcept
     {
-      return C2 == vendor;
+      return C2 == vendor && (M == -1 || M2 == -1 || version == version_id<M2, N2, P2> {});
     }
     template<compilers C2, int M2, int N2, int P2>
-    constexpr bool operator==(compilers_info<C2, M2, N2, P2> const& c2) const noexcept
+    friend constexpr std::partial_ordering operator<=>(compilers_info,
+                                                       compilers_info<C2, M2, N2, P2>) noexcept
     {
-      return C2 == vendor && version == c2.version;
-    }
-    template<compilers C2, int M2, int N2, int P2>
-    constexpr std::partial_ordering
-    operator<=>(compilers_info<C2, M2, N2, P2> const& c2) const noexcept
-    {
-      if constexpr(vendor == C2) return version <=> c2.version;
-      else return std::partial_ordering::unordered;
+      if constexpr(vendor != C2) return std::partial_ordering::unordered;
+      else if constexpr(M == -1 || M2 == -1) return std::partial_ordering::equivalent;
+      else return version <=> version_id<M2, N2, P2> {};
     }
     template<_::stream OS> friend auto& operator<<(OS& os, compilers_info const&)
     {
@@ -548,20 +556,18 @@ namespace spy::_
     static constexpr libC                vendor  = Lib;
     static constexpr version_id<M, N, P> version = {};
     constexpr explicit                   operator bool() const noexcept;
-    template<libC C2> constexpr bool     operator==(libc_info<C2, -1, 0, 0> const&) const noexcept
+    template<libC C2, int M2, int N2, int P2>
+    friend constexpr bool operator==(libc_info, libc_info<C2, M2, N2, P2>) noexcept
     {
-      return C2 == vendor;
+      return C2 == vendor && (M == -1 || M2 == -1 || version == version_id<M2, N2, P2> {});
     }
     template<libC C2, int M2, int N2, int P2>
-    constexpr bool operator==(libc_info<C2, M2, N2, P2> const& c2) const noexcept
+    friend constexpr std::partial_ordering operator<=>(libc_info,
+                                                       libc_info<C2, M2, N2, P2>) noexcept
     {
-      return C2 == vendor && version == c2.version;
-    }
-    template<libC C2, int M2, int N2, int P2>
-    constexpr auto operator<=>(libc_info<C2, M2, N2, P2> const& c2) const noexcept
-    {
-      if constexpr(vendor == C2) return version <=> c2.version;
-      else return vendor <=> C2;
+      if constexpr(vendor != C2) return vendor <=> C2;
+      else if constexpr(M == -1 || M2 == -1) return std::partial_ordering::equivalent;
+      else return version <=> version_id<M2, N2, P2> {};
     }
     template<_::stream OS> friend auto& operator<<(OS& os, libc_info const&)
     {
@@ -860,7 +866,7 @@ namespace spy::supports
 #define SPY_SIMD_IS_ARM_SVE
 #define SPY_SIMD_VENDOR ::spy::_::simd_isa::arm_sve_
 #endif
-#if !defined(SPY_SIMD_DETECTED) && defined(__aarch64__)
+#if !defined(SPY_SIMD_DETECTED) && defined(__aarch64__) && defined(__ARM_NEON)
 #define SPY_SIMD_IS_ARM_ASIMD
 #define SPY_SIMD_DETECTED ::spy::_::simd_version::asimd_
 #endif
@@ -918,7 +924,7 @@ namespace spy::supports
 #define SPY_SIMD_IS_PPC
 #define SPY_SIMD_VENDOR ::spy::_::simd_isa::ppc_
 #endif
-#if defined(__riscv_vector)
+#if defined(__riscv_v)
 #if !defined(__riscv_v_fixed_vlen)
 #define SPY_SIMD_IS_RISCV_FLEXIBLE_RVV
 #define SPY_SIMD_DETECTED ::spy::_::simd_version::rvv_
@@ -927,7 +933,7 @@ namespace spy::supports
 #define SPY_SIMD_DETECTED ::spy::_::simd_version::fixed_rvv_
 #endif
 #endif
-#if defined(__riscv_vector)
+#if defined(__riscv_v)
 #define SPY_SIMD_IS_RISCV_RVV
 #define SPY_SIMD_VENDOR ::spy::_::simd_isa::riscv_
 #endif
@@ -1465,21 +1471,18 @@ namespace spy::_
     static constexpr stdlib              vendor  = Lib;
     static constexpr version_id<M, N, P> version = {};
     constexpr explicit                   operator bool() const noexcept;
-    template<stdlib C2> constexpr bool   operator==(stdlib_info<C2, -1, 0, 0> const&) const noexcept
+    template<stdlib C2, int M2, int N2, int P2>
+    friend constexpr bool operator==(stdlib_info, stdlib_info<C2, M2, N2, P2>) noexcept
     {
-      return C2 == vendor;
+      return C2 == vendor && (M == -1 || M2 == -1 || version == version_id<M2, N2, P2> {});
     }
     template<stdlib C2, int M2, int N2, int P2>
-    constexpr bool operator==(stdlib_info<C2, M2, N2, P2> const& c2) const noexcept
+    friend constexpr std::partial_ordering operator<=>(stdlib_info,
+                                                       stdlib_info<C2, M2, N2, P2>) noexcept
     {
-      return C2 == vendor && version == c2.version;
-    }
-    template<stdlib C2, int M2, int N2, int P2>
-    constexpr std::partial_ordering
-    operator<=>(stdlib_info<C2, M2, N2, P2> const& c2) const noexcept
-    {
-      if constexpr(vendor == C2) return version <=> c2.version;
-      else return std::partial_ordering::unordered;
+      if constexpr(vendor != C2) return std::partial_ordering::unordered;
+      else if constexpr(M == -1 || M2 == -1) return std::partial_ordering::equivalent;
+      else return version <=> version_id<M2, N2, P2> {};
     }
     template<_::stream OS> friend auto& operator<<(OS& os, stdlib_info const&)
     {
