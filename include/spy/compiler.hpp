@@ -125,7 +125,7 @@ namespace spy
   using compiler_type = _::intel_t<(SPY0 / 100) % 100, SPY0 % 100, __INTEL_COMPILER_UPDATE>;
 #undef SPY0
 #elif defined(__EMSCRIPTEN__)
-#define SPY_COMPILER_IS_CLANG
+#define SPY_COMPILER_IS_EMSCRIPTEN
 // Emscripten 5 renamed these and marked the lower-case spelling deprecated, which -Werror turns
 // into a build failure. 4.x knows only the lower-case one, so both spellings stay supported.
 #if defined(__EMSCRIPTEN_MAJOR__)
@@ -167,7 +167,7 @@ namespace spy
   //! `spy::clang_`      | Clang                                 | `SPY_COMPILER_IS_CLANG`
   //! `spy::clangcl_`    | Clang-CL, Clang on the MSVC toolchain | `SPY_COMPILER_IS_CLANGCL`
   //! `spy::dpcpp_`      | Intel DPC++/ICPX                      | `SPY_COMPILER_IS_INTEL_DPCPP`
-  //! `spy::emscripten_` | Emscripten                            | `SPY_COMPILER_IS_CLANG`
+  //! `spy::emscripten_` | Emscripten                            | `SPY_COMPILER_IS_EMSCRIPTEN`
   //! `spy::gcc_`        | G++                                   | `SPY_COMPILER_IS_GCC`
   //! `spy::intel_`      | Intel ICC                             | `SPY_COMPILER_IS_INTEL`
   //! `spy::mingw32_`    | MINGW32                               | `SPY_COMPILER_IS_MINGW32`
