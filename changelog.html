@@ -156,6 +156,7 @@ Changelog</h2>
 <li>Bugs:<ul>
 <li>Compile <span class="tt">&lt;spy/accelerator.hpp&gt;</span> included alone, which missed the declarations of <span class="tt">&lt;spy/detail.hpp&gt;</span>.</li>
 <li>Report CUDA 12.0 and 13.0 through <span class="tt"><a class="el" href="group__spy__accelerator.html#gaad706954aedb6aaf6ff1a9858a971e00" title="CUDA usage indicator.">spy::supports::cuda</a></span>, which converted to <span class="tt">false</span> on a minor version of 0.</li>
+<li>Compare a SIMD set as equivalent to its family marker, so that <span class="tt">spy::avx2_ &lt;= spy::x86_simd_</span> agrees with <span class="tt">==</span>.</li>
 </ul>
 </li>
 </ul>
