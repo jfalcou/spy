@@ -201,11 +201,10 @@ namespace spy
 //! @brief SIMD extensions set  reporting value
 //!
 //! @groupheader{SIMD Instructions Sets}
-//! SIMD extensions set detection is made so that one can ask if the current SIMD extension is
-//! exactly, below or above a given reference instruction set. Detectable instructions sets depends
-//! on SIMD hardware vendor
+//! `spy::simd_instruction_set` compares to a reference instruction set by `==`, `<`, `<=`, `>`, and
+//! `>=`. The sets detected depend on the instruction set architecture of the target.
 //!
-//! | Architecture        | Instructions set   | Macro                            |
+//! | Extension           | Instructions set   | Macro                            |
 //! | ------------------- | ------------------ | -------------------------------- |
 //! | **X86 SSE**         | `spy::sse1_`       | `SPY_SIMD_IS_X86_SSE`            |
 //! | **X86 SSE**         | `spy::sse2_`       | `SPY_SIMD_IS_X86_SSE2`           |
@@ -238,13 +237,12 @@ namespace spy
 //! | **RISC-V**          | `spy::rvv_`        | `SPY_SIMD_IS_RISCV_FLEXIBLE_RVV` |
 //! | **RISC-V**          | `spy::fixed_rvv_`  | `SPY_SIMD_IS_RISCV_FIXED_RVV`    |
 //!
-//! The macro of a set is defined when that set is the one detected, and not for the sets below it.
+//! The macro of a set is defined when that set is detected, and not for the sets below it.
 //! `SPY_SIMD_IS_PPC_VMX` is defined with every VMX set, and `SPY_SIMD_IS_PPC_VSX` with every VSX
 //! set.
 //!
-//! Complete set of comparison operators is provided for those sets. Order of instructions sets
-//! are built so that if an instructions set supersedes another, it is considered greater than. For
-//! example, `spy::avx_` is greater than `spy::sse41_` as the former is a super-set of the latter.
+//! A set compares above every set it supersedes: `spy::avx_` is greater than `spy::sse41_`, a
+//! subset of its instructions.
 //! The SVE sets are ordered by their instructions, then by the presence of a fixed vector length:
 //! `spy::sve_ < spy::fixed_sve_ < spy::sve2_ < spy::fixed_sve2_`.
 //!
@@ -252,8 +250,9 @@ namespace spy
 //! the VMX sets of higher levels. `spy::vsx_` compares to the VMX sets as ISA 2.06 does, and below
 //! the other VSX sets.
 //!
-//! Sets of two architectures are unordered, except an SVE set, which compares above every NEON and
-//! ASIMD set.
+//! Sets of two families (x86, Power PC, ARM, SVE, WASM, or RISC-V) are unordered, except an SVE
+//! set, which compares above every NEON and ASIMD set. Similarly, in the ARM family, `spy::asimd_`
+//! compares above `spy::neon_`.
 //!
 //! A build defines `SPY_SIMD_SUPPORTS_<SET>` for its set and for every set below it, where
 //! `spy::simd_instruction_set >= spy::<set>_` is true: an AVX-512 build defines
@@ -304,7 +303,7 @@ namespace spy
 //!
 //! @groupheader{SIMD Architectures}
 //!
-//! One can also simply asks if a given family of instructions set is available.
+//! `spy::simd_instruction_set` also compares to the marker of a family of instruction sets.
 //!
 //! A family marker compares as equivalent to every set of its family: `spy::avx2_ == spy::x86_simd_`,
 //! `spy::avx2_ <= spy::x86_simd_`, and `spy::avx2_ >= spy::x86_simd_` are true, and `<` and `>` are
@@ -327,11 +326,11 @@ namespace spy
 //!
 //! @groupheader{Supplemental Instructions sets}
 //!
-//! Some SIMD instructions sets provide supplemental instructions on top of an existing one. The
+//! Some SIMD instructions sets provide supplemental instructions on top of an existing set. The
 //! `spy::supports` namespace carries one indicator per supplemental set, `spy::supports::fma_`,
 //! `spy::supports::fma4_`, `spy::supports::xop_` and `spy::supports::f16c_` for the AVX family, and
-//! the `spy::supports::avx512` namespace for the AVX-512 subsets. Each of them is documented on its
-//! own in this group.
+//! the `spy::supports::avx512` namespace for the AVX-512 subsets. Their entries are in the group
+//! @ref spy_isa_supplemental.
 //!
 //! @subgroupheader{Example - Supplemental Instructions Sets}
 //! @godbolt{samples/simd-additional.cpp}
