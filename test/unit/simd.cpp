@@ -43,6 +43,140 @@ int main()
     SPY_ASSERT("sve_ > arm_simd_", spy::sve_ > spy::arm_simd_);
   }
 
+  std::cout << "== SPY_SIMD_SUPPORTS_* follows the order of the sets\n";
+  {
+#if defined(SPY_SIMD_SUPPORTS_SSE)
+    SPY_ASSERT("SPY_SIMD_SUPPORTS_SSE", spy::simd_instruction_set >= spy::sse1_);
+#else
+    SPY_ASSERT("SPY_SIMD_SUPPORTS_SSE", !(spy::simd_instruction_set >= spy::sse1_));
+#endif
+#if defined(SPY_SIMD_SUPPORTS_SSE2)
+    SPY_ASSERT("SPY_SIMD_SUPPORTS_SSE2", spy::simd_instruction_set >= spy::sse2_);
+#else
+    SPY_ASSERT("SPY_SIMD_SUPPORTS_SSE2", !(spy::simd_instruction_set >= spy::sse2_));
+#endif
+#if defined(SPY_SIMD_SUPPORTS_SSE3)
+    SPY_ASSERT("SPY_SIMD_SUPPORTS_SSE3", spy::simd_instruction_set >= spy::sse3_);
+#else
+    SPY_ASSERT("SPY_SIMD_SUPPORTS_SSE3", !(spy::simd_instruction_set >= spy::sse3_));
+#endif
+#if defined(SPY_SIMD_SUPPORTS_SSSE3)
+    SPY_ASSERT("SPY_SIMD_SUPPORTS_SSSE3", spy::simd_instruction_set >= spy::ssse3_);
+#else
+    SPY_ASSERT("SPY_SIMD_SUPPORTS_SSSE3", !(spy::simd_instruction_set >= spy::ssse3_));
+#endif
+#if defined(SPY_SIMD_SUPPORTS_SSE4_1)
+    SPY_ASSERT("SPY_SIMD_SUPPORTS_SSE4_1", spy::simd_instruction_set >= spy::sse41_);
+#else
+    SPY_ASSERT("SPY_SIMD_SUPPORTS_SSE4_1", !(spy::simd_instruction_set >= spy::sse41_));
+#endif
+#if defined(SPY_SIMD_SUPPORTS_SSE4_2)
+    SPY_ASSERT("SPY_SIMD_SUPPORTS_SSE4_2", spy::simd_instruction_set >= spy::sse42_);
+#else
+    SPY_ASSERT("SPY_SIMD_SUPPORTS_SSE4_2", !(spy::simd_instruction_set >= spy::sse42_));
+#endif
+#if defined(SPY_SIMD_SUPPORTS_AVX)
+    SPY_ASSERT("SPY_SIMD_SUPPORTS_AVX", spy::simd_instruction_set >= spy::avx_);
+#else
+    SPY_ASSERT("SPY_SIMD_SUPPORTS_AVX", !(spy::simd_instruction_set >= spy::avx_));
+#endif
+#if defined(SPY_SIMD_SUPPORTS_AVX2)
+    SPY_ASSERT("SPY_SIMD_SUPPORTS_AVX2", spy::simd_instruction_set >= spy::avx2_);
+#else
+    SPY_ASSERT("SPY_SIMD_SUPPORTS_AVX2", !(spy::simd_instruction_set >= spy::avx2_));
+#endif
+#if defined(SPY_SIMD_SUPPORTS_AVX512)
+    SPY_ASSERT("SPY_SIMD_SUPPORTS_AVX512", spy::simd_instruction_set >= spy::avx512_);
+#else
+    SPY_ASSERT("SPY_SIMD_SUPPORTS_AVX512", !(spy::simd_instruction_set >= spy::avx512_));
+#endif
+#if defined(SPY_SIMD_SUPPORTS_VMX)
+    SPY_ASSERT("SPY_SIMD_SUPPORTS_VMX", spy::simd_instruction_set >= spy::vmx_);
+#else
+    SPY_ASSERT("SPY_SIMD_SUPPORTS_VMX", !(spy::simd_instruction_set >= spy::vmx_));
+#endif
+#if defined(SPY_SIMD_SUPPORTS_VMX_2_03)
+    SPY_ASSERT("SPY_SIMD_SUPPORTS_VMX_2_03", spy::simd_instruction_set >= spy::vmx_2_03_);
+#else
+    SPY_ASSERT("SPY_SIMD_SUPPORTS_VMX_2_03", !(spy::simd_instruction_set >= spy::vmx_2_03_));
+#endif
+#if defined(SPY_SIMD_SUPPORTS_VMX_2_05)
+    SPY_ASSERT("SPY_SIMD_SUPPORTS_VMX_2_05", spy::simd_instruction_set >= spy::vmx_2_05_);
+#else
+    SPY_ASSERT("SPY_SIMD_SUPPORTS_VMX_2_05", !(spy::simd_instruction_set >= spy::vmx_2_05_));
+#endif
+#if defined(SPY_SIMD_SUPPORTS_VMX_2_06)
+    SPY_ASSERT("SPY_SIMD_SUPPORTS_VMX_2_06", spy::simd_instruction_set >= spy::vmx_2_06_);
+#else
+    SPY_ASSERT("SPY_SIMD_SUPPORTS_VMX_2_06", !(spy::simd_instruction_set >= spy::vmx_2_06_));
+#endif
+#if defined(SPY_SIMD_SUPPORTS_VMX_2_07)
+    SPY_ASSERT("SPY_SIMD_SUPPORTS_VMX_2_07", spy::simd_instruction_set >= spy::vmx_2_07_);
+#else
+    SPY_ASSERT("SPY_SIMD_SUPPORTS_VMX_2_07", !(spy::simd_instruction_set >= spy::vmx_2_07_));
+#endif
+#if defined(SPY_SIMD_SUPPORTS_VMX_3_00)
+    SPY_ASSERT("SPY_SIMD_SUPPORTS_VMX_3_00", spy::simd_instruction_set >= spy::vmx_3_00_);
+#else
+    SPY_ASSERT("SPY_SIMD_SUPPORTS_VMX_3_00", !(spy::simd_instruction_set >= spy::vmx_3_00_));
+#endif
+#if defined(SPY_SIMD_SUPPORTS_VMX_3_01)
+    SPY_ASSERT("SPY_SIMD_SUPPORTS_VMX_3_01", spy::simd_instruction_set >= spy::vmx_3_01_);
+#else
+    SPY_ASSERT("SPY_SIMD_SUPPORTS_VMX_3_01", !(spy::simd_instruction_set >= spy::vmx_3_01_));
+#endif
+#if defined(SPY_SIMD_SUPPORTS_VSX)
+    SPY_ASSERT("SPY_SIMD_SUPPORTS_VSX", spy::simd_instruction_set >= spy::vsx_);
+#else
+    SPY_ASSERT("SPY_SIMD_SUPPORTS_VSX", !(spy::simd_instruction_set >= spy::vsx_));
+#endif
+#if defined(SPY_SIMD_SUPPORTS_VSX_2_06)
+    SPY_ASSERT("SPY_SIMD_SUPPORTS_VSX_2_06", spy::simd_instruction_set >= spy::vsx_2_06_);
+#else
+    SPY_ASSERT("SPY_SIMD_SUPPORTS_VSX_2_06", !(spy::simd_instruction_set >= spy::vsx_2_06_));
+#endif
+#if defined(SPY_SIMD_SUPPORTS_VSX_2_07)
+    SPY_ASSERT("SPY_SIMD_SUPPORTS_VSX_2_07", spy::simd_instruction_set >= spy::vsx_2_07_);
+#else
+    SPY_ASSERT("SPY_SIMD_SUPPORTS_VSX_2_07", !(spy::simd_instruction_set >= spy::vsx_2_07_));
+#endif
+#if defined(SPY_SIMD_SUPPORTS_VSX_3_00)
+    SPY_ASSERT("SPY_SIMD_SUPPORTS_VSX_3_00", spy::simd_instruction_set >= spy::vsx_3_00_);
+#else
+    SPY_ASSERT("SPY_SIMD_SUPPORTS_VSX_3_00", !(spy::simd_instruction_set >= spy::vsx_3_00_));
+#endif
+#if defined(SPY_SIMD_SUPPORTS_VSX_3_01)
+    SPY_ASSERT("SPY_SIMD_SUPPORTS_VSX_3_01", spy::simd_instruction_set >= spy::vsx_3_01_);
+#else
+    SPY_ASSERT("SPY_SIMD_SUPPORTS_VSX_3_01", !(spy::simd_instruction_set >= spy::vsx_3_01_));
+#endif
+#if defined(SPY_SIMD_SUPPORTS_NEON)
+    SPY_ASSERT("SPY_SIMD_SUPPORTS_NEON", spy::simd_instruction_set >= spy::neon_);
+#else
+    SPY_ASSERT("SPY_SIMD_SUPPORTS_NEON", !(spy::simd_instruction_set >= spy::neon_));
+#endif
+#if defined(SPY_SIMD_SUPPORTS_ASIMD)
+    SPY_ASSERT("SPY_SIMD_SUPPORTS_ASIMD", spy::simd_instruction_set >= spy::asimd_);
+#else
+    SPY_ASSERT("SPY_SIMD_SUPPORTS_ASIMD", !(spy::simd_instruction_set >= spy::asimd_));
+#endif
+#if defined(SPY_SIMD_SUPPORTS_SVE)
+    SPY_ASSERT("SPY_SIMD_SUPPORTS_SVE", spy::simd_instruction_set >= spy::sve_);
+#else
+    SPY_ASSERT("SPY_SIMD_SUPPORTS_SVE", !(spy::simd_instruction_set >= spy::sve_));
+#endif
+#if defined(SPY_SIMD_SUPPORTS_SVE2)
+    SPY_ASSERT("SPY_SIMD_SUPPORTS_SVE2", spy::simd_instruction_set >= spy::sve2_);
+#else
+    SPY_ASSERT("SPY_SIMD_SUPPORTS_SVE2", !(spy::simd_instruction_set >= spy::sve2_));
+#endif
+#if defined(SPY_SIMD_SUPPORTS_RVV)
+    SPY_ASSERT("SPY_SIMD_SUPPORTS_RVV", spy::simd_instruction_set >= spy::rvv_);
+#else
+    SPY_ASSERT("SPY_SIMD_SUPPORTS_RVV", !(spy::simd_instruction_set >= spy::rvv_));
+#endif
+  }
+
   std::cout << "Supported SIMD instructions set: " << spy::simd_instruction_set << std::endl;
   std::cout << "Supported SIMD instructions set: " << typeid(spy::simd_instruction_set).name()
             << std::endl;

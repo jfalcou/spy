@@ -21,5 +21,6 @@
 
 #if defined(__riscv_v)
 #define SPY_SIMD_IS_RISCV_RVV
+#define SPY_SIMD_SUPPORTS_RVV
 #define SPY_SIMD_VENDOR ::spy::_::simd_isa::riscv_
 #endif

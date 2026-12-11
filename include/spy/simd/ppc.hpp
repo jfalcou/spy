@@ -52,3 +52,54 @@
 #define SPY_SIMD_IS_PPC
 #define SPY_SIMD_VENDOR ::spy::_::simd_isa::ppc_
 #endif
+
+#if defined(SPY_SIMD_IS_PPC_VSX_3_01)
+#define SPY_SIMD_SUPPORTS_VSX_3_01
+#endif
+
+#if defined(SPY_SIMD_SUPPORTS_VSX_3_01) || defined(SPY_SIMD_IS_PPC_VSX_3_00)
+#define SPY_SIMD_SUPPORTS_VSX_3_00
+#endif
+
+#if defined(SPY_SIMD_SUPPORTS_VSX_3_00) || defined(SPY_SIMD_IS_PPC_VSX_2_07)
+#define SPY_SIMD_SUPPORTS_VSX_2_07
+#endif
+
+#if defined(SPY_SIMD_SUPPORTS_VSX_2_07) || defined(SPY_SIMD_IS_PPC_VSX_2_06)
+#define SPY_SIMD_SUPPORTS_VSX_2_06
+#endif
+
+#if defined(SPY_SIMD_SUPPORTS_VSX_2_06)
+#define SPY_SIMD_SUPPORTS_VSX
+#endif
+
+#if defined(SPY_SIMD_SUPPORTS_VSX_3_01) || defined(SPY_SIMD_IS_PPC_VMX_3_01)
+#define SPY_SIMD_SUPPORTS_VMX_3_01
+#endif
+
+#if defined(SPY_SIMD_SUPPORTS_VMX_3_01) || defined(SPY_SIMD_SUPPORTS_VSX_3_00) ||                  \
+    defined(SPY_SIMD_IS_PPC_VMX_3_00)
+#define SPY_SIMD_SUPPORTS_VMX_3_00
+#endif
+
+#if defined(SPY_SIMD_SUPPORTS_VMX_3_00) || defined(SPY_SIMD_SUPPORTS_VSX_2_07) ||                  \
+    defined(SPY_SIMD_IS_PPC_VMX_2_07)
+#define SPY_SIMD_SUPPORTS_VMX_2_07
+#endif
+
+#if defined(SPY_SIMD_SUPPORTS_VMX_2_07) || defined(SPY_SIMD_SUPPORTS_VSX_2_06) ||                  \
+    defined(SPY_SIMD_IS_PPC_VMX_2_06)
+#define SPY_SIMD_SUPPORTS_VMX_2_06
+#endif
+
+#if defined(SPY_SIMD_SUPPORTS_VMX_2_06) || defined(SPY_SIMD_IS_PPC_VMX_2_05)
+#define SPY_SIMD_SUPPORTS_VMX_2_05
+#endif
+
+#if defined(SPY_SIMD_SUPPORTS_VMX_2_05) || defined(SPY_SIMD_IS_PPC_VMX_2_03)
+#define SPY_SIMD_SUPPORTS_VMX_2_03
+#endif
+
+#if defined(SPY_SIMD_SUPPORTS_VMX_2_03) || defined(SPY_SIMD_IS_PPC)
+#define SPY_SIMD_SUPPORTS_VMX
+#endif

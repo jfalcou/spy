@@ -22,7 +22,9 @@ Change Log {#changelog}
   - Detect the NVIDIA HPC SDK, which `spy::nvhpc_` and the `_nvhpc` literal name, and HIP, which
     `spy::supports::hip` reports with its version and `SPY_ACCELERATOR_SUPPORTS_HIP` marks. Define
     `SPY_ACCELERATOR_DEVICE_PASS` while CUDA or HIP compiles the device code.
-  - Define `SPY_SIMD_SUPPORTS_ASIMD` on every AArch64 build with Advanced SIMD, SVE included.
+  - Define `SPY_SIMD_SUPPORTS_<SET>` with a SIMD set and every set above it, so that an AVX-512
+    build defines `SPY_SIMD_SUPPORTS_AVX2` and every AArch64 build with Advanced SIMD, SVE included,
+    defines `SPY_SIMD_SUPPORTS_ASIMD`.
   - Compare the CUDA, HIP, and SYCL versions with the `_cuda`, `_hip`, and `_sycl` literals,
     as in `spy::supports::cuda >= 12'0_cuda`.
 

@@ -239,7 +239,8 @@ namespace spy
 //! | **RISC-V**          | `spy::fixed_rvv_`  | `SPY_SIMD_IS_RISCV_FIXED_RVV`    |
 //!
 //! The macro of a set is defined when that set is the one detected, and not for the sets below it.
-//! `SPY_SIMD_IS_PPC_VMX` and `SPY_SIMD_IS_PPC_VSX` are defined with every set of their family.
+//! `SPY_SIMD_IS_PPC_VMX` is defined with every VMX set, and `SPY_SIMD_IS_PPC_VSX` with every VSX
+//! set.
 //!
 //! Complete set of comparison operators is provided for those sets. Order of instructions sets
 //! are built so that if an instructions set supersedes another, it is considered greater than. For
@@ -252,8 +253,48 @@ namespace spy
 //! the other VSX sets.
 //!
 //! Sets of two architectures are unordered, except an SVE set, which compares above every NEON and
-//! ASIMD set. `SPY_SIMD_SUPPORTS_ASIMD` is defined on every AArch64 build with Advanced SIMD, SVE
-//! included.
+//! ASIMD set.
+//!
+//! A build defines `SPY_SIMD_SUPPORTS_<SET>` for its set and for every set below it, where
+//! `spy::simd_instruction_set >= spy::<set>_` is true: an AVX-512 build defines
+//! `SPY_SIMD_SUPPORTS_AVX2`, and an SVE build defines `SPY_SIMD_SUPPORTS_ASIMD`. Every AArch64
+//! build with Advanced SIMD defines `SPY_SIMD_SUPPORTS_NEON`, since `spy::asimd_` compares above
+//! `spy::neon_`. The fixed SVE and RVV sets and the WASM set have no such macro.
+//!
+//! @code
+//! #if defined(SPY_SIMD_SUPPORTS_AVX2)
+//! #include <immintrin.h>
+//! #endif
+//! @endcode
+//!
+//! | Macro                        | Set              |
+//! | ---------------------------- | ---------------- |
+//! | `SPY_SIMD_SUPPORTS_SSE`      | `spy::sse1_`     |
+//! | `SPY_SIMD_SUPPORTS_SSE2`     | `spy::sse2_`     |
+//! | `SPY_SIMD_SUPPORTS_SSE3`     | `spy::sse3_`     |
+//! | `SPY_SIMD_SUPPORTS_SSSE3`    | `spy::ssse3_`    |
+//! | `SPY_SIMD_SUPPORTS_SSE4_1`   | `spy::sse41_`    |
+//! | `SPY_SIMD_SUPPORTS_SSE4_2`   | `spy::sse42_`    |
+//! | `SPY_SIMD_SUPPORTS_AVX`      | `spy::avx_`      |
+//! | `SPY_SIMD_SUPPORTS_AVX2`     | `spy::avx2_`     |
+//! | `SPY_SIMD_SUPPORTS_AVX512`   | `spy::avx512_`   |
+//! | `SPY_SIMD_SUPPORTS_VMX`      | `spy::vmx_`      |
+//! | `SPY_SIMD_SUPPORTS_VMX_2_03` | `spy::vmx_2_03_` |
+//! | `SPY_SIMD_SUPPORTS_VMX_2_05` | `spy::vmx_2_05_` |
+//! | `SPY_SIMD_SUPPORTS_VMX_2_06` | `spy::vmx_2_06_` |
+//! | `SPY_SIMD_SUPPORTS_VMX_2_07` | `spy::vmx_2_07_` |
+//! | `SPY_SIMD_SUPPORTS_VMX_3_00` | `spy::vmx_3_00_` |
+//! | `SPY_SIMD_SUPPORTS_VMX_3_01` | `spy::vmx_3_01_` |
+//! | `SPY_SIMD_SUPPORTS_VSX`      | `spy::vsx_`      |
+//! | `SPY_SIMD_SUPPORTS_VSX_2_06` | `spy::vsx_2_06_` |
+//! | `SPY_SIMD_SUPPORTS_VSX_2_07` | `spy::vsx_2_07_` |
+//! | `SPY_SIMD_SUPPORTS_VSX_3_00` | `spy::vsx_3_00_` |
+//! | `SPY_SIMD_SUPPORTS_VSX_3_01` | `spy::vsx_3_01_` |
+//! | `SPY_SIMD_SUPPORTS_NEON`     | `spy::neon_`     |
+//! | `SPY_SIMD_SUPPORTS_ASIMD`    | `spy::asimd_`    |
+//! | `SPY_SIMD_SUPPORTS_SVE`      | `spy::sve_`      |
+//! | `SPY_SIMD_SUPPORTS_SVE2`     | `spy::sve2_`     |
+//! | `SPY_SIMD_SUPPORTS_RVV`      | `spy::rvv_`      |
 //!
 //! Moreover, the `spy::simd_instruction_set` object exposes a constexpr `width` static field that
 //! contains the size in bits of the current SIMD instructions set registers.
