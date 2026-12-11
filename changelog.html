@@ -159,6 +159,10 @@ Changelog</h2>
 <li>Report CUDA 12.0 and 13.0 through <span class="tt"><a class="el" href="group__spy__accelerator.html#gaad706954aedb6aaf6ff1a9858a971e00" title="CUDA usage indicator.">spy::supports::cuda</a></span>, which converted to <span class="tt">false</span> on a minor version of 0.</li>
 <li>Compare a SIMD set as equivalent to its family marker, so that <span class="tt">spy::avx2_ &lt;= spy::x86_simd_</span> agrees with <span class="tt">==</span>.</li>
 <li>Report <span class="tt">spy::neon_</span> on a 32-bit ARMv8-A build with NEON, which reported no SIMD set.</li>
+<li>Report no SIMD set on a RISC-V build with a Zve subset alone, which reported <span class="tt">spy::rvv_</span> without the V extension.</li>
+<li>Compare a value without a version, such as <span class="tt">spy::clang_</span>, the same on either side of <span class="tt">==</span>, and as equivalent to every version of its vendor under <span class="tt">&lt;=&gt;</span>.</li>
+<li>Print an accelerator that is off as <span class="tt">Undefined CUDA version</span>, <span class="tt">Undefined HIP version</span>, or <span class="tt">Undefined SYCL version</span>, which printed a version of -1.-1.</li>
+<li>Report no SIMD set on an AArch64 build without Advanced SIMD, <span class="tt">+nosimd</span>, which reported <span class="tt">spy::asimd_</span>.</li>
 </ul>
 </li>
 </ul>
