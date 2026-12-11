@@ -28,7 +28,7 @@ jobs:
   ##################################################################################################
   precommit:
     name: Meta Checks
-    uses: jfalcou/copacabana/.github/workflows/precommit.yml@e96014671dfb262482346ddcaa3a1a810b3eebaf
+    uses: jfalcou/copacabana/.github/workflows/precommit.yml@abd0b36a3c809d11f992a5fa2636d9f77b677a11
 
   ##======================================================================================================================
   ## Ensure Standalone is viable
@@ -57,7 +57,7 @@ jobs:
   ##################################################################################################
   sanitizer-tests:
     name: Sanitizers
-    uses: jfalcou/copacabana/.github/workflows/sanitizers.yml@e96014671dfb262482346ddcaa3a1a810b3eebaf
+    uses: jfalcou/copacabana/.github/workflows/sanitizers.yml@abd0b36a3c809d11f992a5fa2636d9f77b677a11
     with:
       image: ghcr.io/jfalcou/compilers:v11
 
@@ -66,7 +66,7 @@ jobs:
   ##################################################################################################
   coverage-report:
     name: Coverage
-    uses: jfalcou/copacabana/.github/workflows/coverage.yml@e96014671dfb262482346ddcaa3a1a810b3eebaf
+    uses: jfalcou/copacabana/.github/workflows/coverage.yml@abd0b36a3c809d11f992a5fa2636d9f77b677a11
     with:
       project: spy
       image: ghcr.io/jfalcou/compilers:v11
@@ -77,27 +77,27 @@ jobs:
   linux-tests:
     name: Linux
     needs: [precommit, standalone-generation, sanitizer-tests]
-    uses: jfalcou/copacabana/.github/workflows/matrix.yml@e96014671dfb262482346ddcaa3a1a810b3eebaf
+    uses: jfalcou/copacabana/.github/workflows/matrix.yml@abd0b36a3c809d11f992a5fa2636d9f77b677a11
     with:
       file: .github/matrices/linux.yml
 
   macos-tests:
     name: MacOS
     needs: [precommit, standalone-generation, sanitizer-tests]
-    uses: jfalcou/copacabana/.github/workflows/matrix.yml@e96014671dfb262482346ddcaa3a1a810b3eebaf
+    uses: jfalcou/copacabana/.github/workflows/matrix.yml@abd0b36a3c809d11f992a5fa2636d9f77b677a11
     with:
       file: .github/matrices/macos.yml
 
   windows-tests:
     name: Windows
     needs: [precommit, standalone-generation, sanitizer-tests]
-    uses: jfalcou/copacabana/.github/workflows/matrix.yml@e96014671dfb262482346ddcaa3a1a810b3eebaf
+    uses: jfalcou/copacabana/.github/workflows/matrix.yml@abd0b36a3c809d11f992a5fa2636d9f77b677a11
     with:
       file: .github/matrices/windows.yml
 
   nvidia-tests:
     name: Nvidia
     needs: [precommit, standalone-generation, sanitizer-tests]
-    uses: jfalcou/copacabana/.github/workflows/matrix.yml@e96014671dfb262482346ddcaa3a1a810b3eebaf
+    uses: jfalcou/copacabana/.github/workflows/matrix.yml@abd0b36a3c809d11f992a5fa2636d9f77b677a11
     with:
       file: .github/matrices/nvidia.yml
