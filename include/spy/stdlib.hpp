@@ -90,10 +90,10 @@ namespace spy
   //!
   //! @groupheader{Supported Value}
   //!
-  //! Name              | Vendor
-  //! ----------------- | -------------
-  //! `spy::libcpp_`    | Clang libcpp
-  //! `spy::gnucpp_`    | GNU C++ standard library
+  //! Name              | Vendor                   | Macro
+  //! ----------------- | ------------------------ | -----------------------
+  //! `spy::libcpp_`    | Clang libcpp             | `SPY_STDLIB_IS_LIBCPP`
+  //! `spy::gnucpp_`    | GNU C++ standard library | `SPY_STDLIB_IS_GLIBCXX`
   //!
   //! @groupheader{Example}
   //! @godbolt{samples/stdlib.cpp}

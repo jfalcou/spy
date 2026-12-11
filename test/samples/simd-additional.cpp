@@ -9,5 +9,5 @@ int main()
   else if constexpr(spy::supports::xop_)
     std::cout << "This code has been compiled with XOP support.\n";
   else if constexpr(spy::supports::avx512::cd_)
-    std::cout << "This code has been compiled with AV512-CD support.\n";
+    std::cout << "This code has been compiled with AVX512-CD support.\n";
 }

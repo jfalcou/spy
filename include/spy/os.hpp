@@ -100,16 +100,16 @@ namespace spy
   //!
   //! @groupheader{Supported Value}
   //!
-  //! Name            | Operating System
-  //! --------------- | -------------
-  //! `spy::android_` | Android
-  //! `spy::bsd`      | BSD
-  //! `spy::cygwin_`  | CYGWIN
-  //! `spy::ios_`     | iOS
-  //! `spy::linux_`   | Linux
-  //! `spy::macos_`   | MacOS
-  //! `spy::unix_`    | UNIX
-  //! `spy::windows_` | Windows
+  //! Name            | Operating System | Macro
+  //! --------------- | ---------------- | ------------------
+  //! `spy::android_` | Android          | `SPY_OS_IS_ANDROID`
+  //! `spy::bsd_`     | BSD              | `SPY_OS_IS_BSD`
+  //! `spy::cygwin_`  | CYGWIN           | `SPY_OS_IS_CYGWIN`
+  //! `spy::ios_`     | iOS              | `SPY_OS_IS_IOS`
+  //! `spy::linux_`   | Linux            | `SPY_OS_IS_LINUX`
+  //! `spy::macos_`   | MacOS            | `SPY_OS_IS_MACOS`
+  //! `spy::unix_`    | UNIX             | `SPY_OS_IS_UNIX`
+  //! `spy::windows_` | Windows          | `SPY_OS_IS_WINDOWS`
   //!
   //! @groupheader{Example}
   //! @godbolt{samples/os.cpp}
@@ -145,6 +145,8 @@ namespace spy::supports
   //! @brief POSIX supports indicator.
   //!
   //! Evaluates to `true` if current OS supports POSIX system calls and functions.
+  //!
+  //! `SPY_SUPPORTS_POSIX` is defined when the indicator is `true`.
   //!
   //! @groupheader{Example}
   //! @godbolt{samples/posix.cpp}

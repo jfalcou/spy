@@ -167,23 +167,19 @@ namespace spy
   //!
   //! @groupheader{Supported Value}
   //!
-  //! Name                | Compiler
-  //! ------------------- | -------------
-  //! `spy::clang_`       | Clang
-  //! `spy::clangcl_`     | Clang-CL, Clang driving the Microsoft toolchain
-  //! `spy::dpcpp_`       | Intel DPC++/ICPX
-  //! `spy::emscripten_`  | Emscripten
-  //! `spy::gcc_`         | G++
-  //! `spy::intel_`       | Intel ICC
-  //! `spy::mingw32_`     | MINGW32
-  //! `spy::mingw64_`     | MINGW64
-  //! `spy::msvc_`        | Microsoft Visual Studio
-  //! `spy::nvcc_`        | NVIDIA NVCC
-  //! `spy::nvhpc_`       | NVIDIA HPC SDK nvc++
-  //!
-  //! Clang-CL, MINGW32, MINGW64, and the NVIDIA HPC SDK each report as themselves. Under MINGW and
-  //! the NVIDIA HPC SDK, `spy::compiler == spy::gcc_` is false. Under Clang-CL,
-  //! `spy::compiler == spy::msvc_` is false.
+  //! Name               | Compiler                              | Macro
+  //! ------------------ | ------------------------------------- | -----------------------------
+  //! `spy::clang_`      | Clang                                 | `SPY_COMPILER_IS_CLANG`
+  //! `spy::clangcl_`    | Clang-CL, Clang on the MSVC toolchain | `SPY_COMPILER_IS_CLANGCL`
+  //! `spy::dpcpp_`      | Intel DPC++/ICPX                      | `SPY_COMPILER_IS_INTEL_DPCPP`
+  //! `spy::emscripten_` | Emscripten                            | `SPY_COMPILER_IS_CLANG`
+  //! `spy::gcc_`        | G++                                   | `SPY_COMPILER_IS_GCC`
+  //! `spy::intel_`      | Intel ICC                             | `SPY_COMPILER_IS_INTEL`
+  //! `spy::mingw32_`    | MINGW32                               | `SPY_COMPILER_IS_MINGW32`
+  //! `spy::mingw64_`    | MINGW64                               | `SPY_COMPILER_IS_MINGW64`
+  //! `spy::msvc_`       | Microsoft Visual Studio               | `SPY_COMPILER_IS_MSVC`
+  //! `spy::nvcc_`       | NVIDIA NVCC                           | `SPY_COMPILER_IS_NVCC`
+  //! `spy::nvhpc_`      | NVIDIA HPC SDK nvc++                  | `SPY_COMPILER_IS_NVHPC`
   //!
   //! @groupheader{Example}
   //! @godbolt{samples/compiler.cpp}

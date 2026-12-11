@@ -54,14 +54,14 @@ namespace spy
   //!
   //! @groupheader{Supported Value}
   //!
-  //! Name          | Data Model
-  //! --------------| -------------
-  //! `spy::ilp32`  | ILP32
-  //! `spy::lp32`   | LP32
-  //! `spy::silp64` | SILP64
-  //! `spy::ilp64`  | ILP64
-  //! `spy::llp64`  | LLP64
-  //! `spy::lp64`   | LP64
+  //! Name           | Data Model
+  //! -------------- | -------------
+  //! `spy::ilp32_`  | ILP32
+  //! `spy::lp32_`   | LP32
+  //! `spy::silp64_` | SILP64
+  //! `spy::ilp64_`  | ILP64
+  //! `spy::llp64_`  | LLP64
+  //! `spy::lp64_`   | LP64
   //!
   //! @groupheader{Example}
   //! @godbolt{samples/data_model.cpp}

@@ -24,22 +24,34 @@
 //! A value is read in three ways, shown here on the compiler:
 //!
 //! @code{.cpp}
-//! // compared to a named value
-//! if constexpr(spy::compiler == spy::gcc_) { }
+//! #include <iostream>
+//! #include <spy/spy.hpp>
 //!
-//! // or the named value itself, which converts to bool
-//! if constexpr(spy::gcc_) { }
+//! int main()
+//! {
+//!   // compared to a named value
+//!   if constexpr(spy::compiler == spy::gcc_) std::cout << "g++\n";
 //!
-//! // and any of them prints
-//! std::cout << spy::compiler;
+//!   // or the named value itself, which converts to bool
+//!   if constexpr(spy::gcc_) std::cout << "g++\n";
+//!
+//!   // and any of them prints
+//!   std::cout << spy::compiler << '\n';
+//! }
 //! @endcode
 //!
 //! Versions are named by a user-defined literal per vendor, gathered in `spy::literal`, and the
 //! ordering operators compare against them:
 //!
 //! @code{.cpp}
-//! using namespace spy::literal;
-//! if constexpr(spy::compiler >= 15'0_clang) { } // clang 15 or later
+//! #include <iostream>
+//! #include <spy/spy.hpp>
+//!
+//! int main()
+//! {
+//!   using namespace spy::literal;
+//!   if constexpr(spy::compiler >= 15'0_clang) std::cout << "clang 15 or later\n";
+//! }
 //! @endcode
 //!
 //! A literal gives the major, the minor, and the patch number, separated by digit separators, and
@@ -52,6 +64,22 @@
 //!
 //! Values of two different vendors compare as `std::partial_ordering::unordered`, which makes `<`,
 //! `<=`, `>`, and `>=` all `false`.
+//!
+//! Outside a template, the compiler checks the discarded branch of `if constexpr` and looks up its
+//! names. Code that one toolchain alone accepts goes under `#if`, with the macro that the table of
+//! each value names:
+//!
+//! @code{.cpp}
+//! #include <spy/spy.hpp>
+//!
+//! int f(int n)
+//! {
+//! #if defined(SPY_COMPILER_IS_CLANG)
+//!   __builtin_assume(n > 0); // a clang builtin, which g++ rejects
+//! #endif
+//!   return n;
+//! }
+//! @endcode
 //!
 //! Capabilities that are not an axis of their own are in [`spy::supports`](@ref spy::supports).
 //!
@@ -81,7 +109,7 @@
 //!
 //!   `spy::simd_instruction_set` names the extension the flags enabled and the width of its
 //!   registers, and the `spy::supports::fp16` indicators say what that unit does with
-//!   half-precision, which the same architecture macros decide.
+//!   half-precision under the same flags.
 //!   @{
 //!     @defgroup spy_isa_supplemental Supplemental Instruction Sets
 //!     @brief The instructions some extensions add on top of an existing set
