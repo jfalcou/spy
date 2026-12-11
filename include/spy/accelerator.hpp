@@ -244,6 +244,9 @@ namespace spy::literal
 {
   //! @ingroup spy_accelerator
   //! @brief User-defined suffix for CUDA version definition
+  //!
+  //! `12'4_cuda` is `spy::cuda_` at version 12.4.0, compared to `spy::accelerator` and
+  //! `spy::supports::cuda`.
   template<char... c> consteval auto operator""_cuda()
   {
     return _::literal_wrap<supports::cuda_t, c...>();
@@ -251,6 +254,9 @@ namespace spy::literal
 
   //! @ingroup spy_accelerator
   //! @brief User-defined suffix for HIP version definition
+  //!
+  //! `6'2_hip` is `spy::hip_` at version 6.2.0, compared to `spy::accelerator` and
+  //! `spy::supports::hip`.
   template<char... c> consteval auto operator""_hip()
   {
     return _::literal_wrap<supports::hip_t, c...>();
@@ -258,6 +264,9 @@ namespace spy::literal
 
   //! @ingroup spy_accelerator
   //! @brief User-defined suffix for SYCL version definition
+  //!
+  //! `2020'12_sycl` is `spy::sycl_` at version 2020.12.0, compared to `spy::accelerator` and
+  //! `spy::supports::sycl`.
   template<char... c> consteval auto operator""_sycl()
   {
     return _::literal_wrap<supports::sycl_t, c...>();

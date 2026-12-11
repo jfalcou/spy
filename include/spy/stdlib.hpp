@@ -117,11 +117,20 @@ namespace spy
 
 namespace spy::literal
 {
+  //! @ingroup spy_standards
+  //! @brief User-defined suffix for the libc++ version definition
+  //!
+  //! `17'0_libcpp` is `spy::libcpp_` at version 17.0.0, compared to `spy::stdlib`.
   template<char... c> consteval auto operator""_libcpp()
   {
     return _::literal_wrap<_::libcpp_t, c...>();
   }
 
+  //! @ingroup spy_standards
+  //! @brief User-defined suffix for the libstdc++ version definition
+  //!
+  //! `2024'9'4_gnucpp` is `spy::gnucpp_` at version 2024.9.4, the release date that `__GLIBCXX__`
+  //! gives, compared to `spy::stdlib`.
   template<char... c> consteval auto operator""_gnucpp()
   {
     return _::literal_wrap<_::gnucpp_t, c...>();

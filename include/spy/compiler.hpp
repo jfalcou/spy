@@ -213,6 +213,8 @@ namespace spy::literal
 {
   //! @ingroup spy_compiler
   //! @brief User-defined suffix for NVCC version definition
+  //!
+  //! `12'4_nvcc` is `spy::nvcc_` at version 12.4.0, compared to `spy::compiler`.
   template<char... c> consteval auto operator""_nvcc()
   {
     return _::literal_wrap<_::nvcc_t, c...>();
@@ -220,6 +222,8 @@ namespace spy::literal
 
   //! @ingroup spy_compiler
   //! @brief User-defined suffix for NVIDIA HPC SDK version definition
+  //!
+  //! `24'5_nvhpc` is `spy::nvhpc_` at version 24.5.0, compared to `spy::compiler`.
   template<char... c> consteval auto operator""_nvhpc()
   {
     return _::literal_wrap<_::nvhpc_t, c...>();
@@ -227,6 +231,8 @@ namespace spy::literal
 
   //! @ingroup spy_compiler
   //! @brief User-defined suffix for MSVC version definition
+  //!
+  //! `19'38_msvc` is `spy::msvc_` at version 19.38.0, compared to `spy::compiler`.
   template<char... c> consteval auto operator""_msvc()
   {
     return _::literal_wrap<_::msvc_t, c...>();
@@ -234,6 +240,8 @@ namespace spy::literal
 
   //! @ingroup spy_compiler
   //! @brief User-defined suffix for MINGW32 version definition
+  //!
+  //! `13'2_mingw32` is `spy::mingw32_` at version 13.2.0, compared to `spy::compiler`.
   template<char... c> consteval auto operator""_mingw32()
   {
     return _::literal_wrap<_::mingw32_t, c...>();
@@ -241,6 +249,8 @@ namespace spy::literal
 
   //! @ingroup spy_compiler
   //! @brief User-defined suffix for MINGW64 version definition
+  //!
+  //! `13'2_mingw64` is `spy::mingw64_` at version 13.2.0, compared to `spy::compiler`.
   template<char... c> consteval auto operator""_mingw64()
   {
     return _::literal_wrap<_::mingw64_t, c...>();
@@ -248,6 +258,9 @@ namespace spy::literal
 
   //! @ingroup spy_compiler
   //! @brief User-defined suffix for Intel ICC version definition
+  //!
+  //! `19'10_intel` is `spy::intel_` at version 19.10.0, the version of ICC 19.1, whose
+  //! `__INTEL_COMPILER` is 1910, compared to `spy::compiler`.
   template<char... c> consteval auto operator""_intel()
   {
     return _::literal_wrap<_::intel_t, c...>();
@@ -255,6 +268,8 @@ namespace spy::literal
 
   //! @ingroup spy_compiler
   //! @brief User-defined suffix for Intel DPC++/ICPX version definition
+  //!
+  //! `2024'2_dpcpp` is `spy::dpcpp_` at version 2024.2.0, compared to `spy::compiler`.
   template<char... c> consteval auto operator""_dpcpp()
   {
     return _::literal_wrap<_::dpcpp_t, c...>();
@@ -262,6 +277,8 @@ namespace spy::literal
 
   //! @ingroup spy_compiler
   //! @brief User-defined suffix for Clang version definition
+  //!
+  //! `16'0_clang` is `spy::clang_` at version 16.0.0, compared to `spy::compiler`.
   template<char... c> consteval auto operator""_clang()
   {
     return _::literal_wrap<_::clang_t, c...>();
@@ -269,10 +286,14 @@ namespace spy::literal
 
   //! @ingroup spy_compiler
   //! @brief User-defined suffix for G++ version definition
+  //!
+  //! `13'2_gcc` is `spy::gcc_` at version 13.2.0, compared to `spy::compiler`.
   template<char... c> consteval auto operator""_gcc() { return _::literal_wrap<_::gcc_t, c...>(); }
 
   //! @ingroup spy_compiler
   //! @brief User-defined suffix for Emscripten version definition
+  //!
+  //! `3'1'50_em` is `spy::emscripten_` at version 3.1.50, compared to `spy::compiler`.
   template<char... c> consteval auto operator""_em()
   {
     return _::literal_wrap<_::emscripten_t, c...>();
@@ -280,6 +301,8 @@ namespace spy::literal
 
   //! @ingroup spy_compiler
   //! @brief User-defined suffix for ClangCL version definition
+  //!
+  //! `17'0_clangcl` is `spy::clangcl_` at version 17.0.0, compared to `spy::compiler`.
   template<char... c> consteval auto operator""_clangcl()
   {
     return _::literal_wrap<_::clangcl_t, c...>();
