@@ -26,6 +26,7 @@ Change Log {#changelog}
     version of 0.
   - Compare a SIMD set as equivalent to its family marker, so that `spy::avx2_ <= spy::x86_simd_`
     agrees with `==`.
+  - Report `spy::neon_` on a 32-bit ARMv8-A build with NEON, which reported no SIMD set.
 
 # Version 3.0.0 - Andrée Borrel
 
