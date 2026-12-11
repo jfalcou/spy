@@ -77,90 +77,71 @@ namespace spy::_
   using unspecified_version_t                                = version_id<-1, 0, 0>;
   constexpr inline unspecified_version_t unspecified_version = {};
 }
+namespace spy::_
+{
+  enum class accelerators
+  {
+    undefined_ = -1,
+    cuda_,
+    hip_,
+    sycl_
+  };
+  template<accelerators Model, int M, int N, int P> struct accelerator_info
+  {
+    static constexpr accelerators        vendor  = Model;
+    static constexpr version_id<M, N, P> version = {};
+    constexpr explicit                   operator bool() const noexcept;
+    template<accelerators A2, int M2, int N2, int P2>
+    friend constexpr bool operator==(accelerator_info, accelerator_info<A2, M2, N2, P2>) noexcept
+    {
+      if constexpr(N < 0 || N2 < 0) return false;
+      else return A2 == vendor && (M == -1 || M2 == -1 || version == version_id<M2, N2, P2> {});
+    }
+    template<accelerators A2, int M2, int N2, int P2>
+    friend constexpr std::partial_ordering operator<=>(accelerator_info,
+                                                       accelerator_info<A2, M2, N2, P2>) noexcept
+    {
+      if constexpr(vendor != A2 || N < 0 || N2 < 0) return std::partial_ordering::unordered;
+      else if constexpr(M == -1 || M2 == -1) return std::partial_ordering::equivalent;
+      else return version <=> version_id<M2, N2, P2> {};
+    }
+    template<_::stream OS> friend auto& operator<<(OS& os, accelerator_info const&)
+    {
+      using enum accelerators;
+      if constexpr(vendor == undefined_) return os << "Undefined Accelerator";
+      else if constexpr(M < 0)
+      {
+        if constexpr(vendor == cuda_) return os << "Undefined CUDA version";
+        else if constexpr(vendor == hip_) return os << "Undefined HIP version";
+        else return os << "Undefined SYCL version";
+      }
+      else
+      {
+        if constexpr(vendor == cuda_)
+        {
+#if defined(__NVCC__)
+          os << "NVCC ";
+#elif defined(__NVCOMPILER)
+          os << "NVHPC ";
+#elif defined(__clang__)
+          os << "Clang ";
+#endif
+          os << "CUDA v";
+        }
+        else if constexpr(vendor == hip_) os << "HIP v";
+        else os << "SYCL v";
+        os << M << '.' << N;
+        if(P > 0) os << '.' << P;
+        return os;
+      }
+    }
+  };
+}
 namespace spy::supports
 {
-  template<int M, int N, int P> struct sycl_t
-  {
-    explicit constexpr                  operator bool() const noexcept { return M > 0 && N > 0; }
-    template<_::stream OS> friend auto& operator<<(OS& os, sycl_t)
-    {
-      if constexpr(M < 0) os << "Undefined SYCL version";
-      else
-      {
-        os << "SYCL v" << M << '.' << N;
-        if(P > 0) os << '.' << P;
-      }
-      return os;
-    }
-    template<int M1, int N1, int P1>
-    constexpr bool operator==(sycl_t<M1, N1, P1> const&) const noexcept
-    {
-      return M == M1 && N == N1 && P == P1;
-    }
-    template<int M1, int N1, int P1>
-    friend constexpr std::partial_ordering operator<=>(sycl_t, sycl_t<M1, N1, P1>) noexcept
-    {
-      if constexpr(M < 0 || M1 < 0) return std::partial_ordering::unordered;
-      else return _::version_id<M, N, P> {} <=> _::version_id<M1, N1, P1> {};
-    }
-  };
-  template<int M, int N, int P> struct cuda_t
-  {
-    explicit constexpr operator bool() const noexcept { return M >= 0; }
-    template<int M1, int N1, int P1>
-    constexpr bool operator==(cuda_t<M1, N1, P1> const&) const noexcept
-    {
-      return M == M1 && N == N1 && P == P1;
-    }
-    template<int M1, int N1, int P1>
-    friend constexpr std::partial_ordering operator<=>(cuda_t, cuda_t<M1, N1, P1>) noexcept
-    {
-      if constexpr(M < 0 || M1 < 0) return std::partial_ordering::unordered;
-      else return _::version_id<M, N, P> {} <=> _::version_id<M1, N1, P1> {};
-    }
-    template<_::stream OS> friend auto& operator<<(OS& os, cuda_t)
-    {
-      if constexpr(M < 0) os << "Undefined CUDA version";
-      else
-      {
-#if defined(__NVCC__)
-        os << "NVCC ";
-#elif defined(__NVCOMPILER)
-        os << "NVHPC ";
-#elif defined(__clang__)
-        os << "Clang ";
-#endif
-        os << "CUDA v" << M << '.' << N;
-        if(P > 0) os << '.' << P;
-      }
-      return os;
-    }
-  };
-  template<int M, int N, int P> struct hip_t
-  {
-    explicit constexpr operator bool() const noexcept { return M >= 0; }
-    template<int M1, int N1, int P1>
-    constexpr bool operator==(hip_t<M1, N1, P1> const&) const noexcept
-    {
-      return M == M1 && N == N1 && P == P1;
-    }
-    template<int M1, int N1, int P1>
-    friend constexpr std::partial_ordering operator<=>(hip_t, hip_t<M1, N1, P1>) noexcept
-    {
-      if constexpr(M < 0 || M1 < 0) return std::partial_ordering::unordered;
-      else return _::version_id<M, N, P> {} <=> _::version_id<M1, N1, P1> {};
-    }
-    template<_::stream OS> friend auto& operator<<(OS& os, hip_t)
-    {
-      if constexpr(M < 0) os << "Undefined HIP version";
-      else
-      {
-        os << "HIP v" << M << '.' << N;
-        if(P > 0) os << '.' << P;
-      }
-      return os;
-    }
-  };
+  template<int M, int N, int P> using cuda_t = _::accelerator_info<_::accelerators::cuda_, M, N, P>;
+  template<int M, int N, int P> using hip_t  = _::accelerator_info<_::accelerators::hip_, M, N, P>;
+  template<int M, int N, int P> using sycl_t = _::accelerator_info<_::accelerators::sycl_, M, N, P>;
 #if defined(SYCL_LANGUAGE_VERSION) && defined(__INTEL_LLVM_COMPILER)
 #define SPY_ACCELERATOR_SUPPORTS_SYCL
   constexpr inline auto sycl =
@@ -196,6 +177,35 @@ namespace spy::supports
 #else
   constexpr inline auto hip = hip_t<-1, -1, -1> {};
 #endif
+}
+namespace spy
+{
+#if defined(SPY_ACCELERATOR_SUPPORTS_CUDA)
+#define SPY_ACCELERATOR_IS_CUDA
+  constexpr inline auto accelerator = supports::cuda;
+#elif defined(SPY_ACCELERATOR_SUPPORTS_HIP)
+#define SPY_ACCELERATOR_IS_HIP
+  constexpr inline auto accelerator = supports::hip;
+#elif defined(SPY_ACCELERATOR_SUPPORTS_SYCL)
+#define SPY_ACCELERATOR_IS_SYCL
+  constexpr inline auto accelerator = supports::sycl;
+#elif defined(SPY_DOXYGEN_INVOKED)
+  constexpr inline auto accelerator = _::implementation_defined {};
+#else
+  constexpr inline auto accelerator =
+      _::accelerator_info<_::accelerators::undefined_, -1, -1, -1> {};
+#endif
+  constexpr inline auto cuda_ = supports::cuda_t<-1, 0, 0> {};
+  constexpr inline auto hip_  = supports::hip_t<-1, 0, 0> {};
+  constexpr inline auto sycl_ = supports::sycl_t<-1, 0, 0> {};
+}
+namespace spy::_
+{
+  template<accelerators Model, int M, int N, int P>
+  constexpr accelerator_info<Model, M, N, P>::operator bool() const noexcept
+  {
+    return spy::accelerator == *this;
+  }
 }
 #if (defined(__CUDACC__) && defined(__CUDA_ARCH__)) || defined(__HIP_DEVICE_COMPILE__)
 #define SPY_ACCELERATOR_DEVICE_PASS
@@ -401,7 +411,7 @@ namespace spy
   using compiler_type = _::intel_t<(SPY0 / 100) % 100, SPY0 % 100, __INTEL_COMPILER_UPDATE>;
 #undef SPY0
 #elif defined(__EMSCRIPTEN__)
-#define SPY_COMPILER_IS_CLANG
+#define SPY_COMPILER_IS_EMSCRIPTEN
 #if defined(__EMSCRIPTEN_MAJOR__)
   using compiler_type =
       _::emscripten_t<__EMSCRIPTEN_MAJOR__, __EMSCRIPTEN_MINOR__, __EMSCRIPTEN_TINY__>;
@@ -565,7 +575,7 @@ namespace spy::_
     friend constexpr std::partial_ordering operator<=>(libc_info,
                                                        libc_info<C2, M2, N2, P2>) noexcept
     {
-      if constexpr(vendor != C2) return vendor <=> C2;
+      if constexpr(vendor != C2) return std::partial_ordering::unordered;
       else if constexpr(M == -1 || M2 == -1) return std::partial_ordering::equivalent;
       else return version <=> version_id<M2, N2, P2> {};
     }
@@ -878,8 +888,18 @@ namespace spy::supports
 #define SPY_SIMD_IS_ARM
 #define SPY_SIMD_VENDOR ::spy::_::simd_isa::arm_
 #endif
+#if defined(SPY_SIMD_IS_ARM_SVE2)
+#define SPY_SIMD_SUPPORTS_SVE2
+#endif
+#if defined(SPY_SIMD_SUPPORTS_SVE2) || defined(SPY_SIMD_IS_ARM_SVE)
+#define SPY_SIMD_SUPPORTS_SVE
+#endif
 #if defined(__aarch64__) && defined(__ARM_NEON)
 #define SPY_SIMD_SUPPORTS_ASIMD
+#endif
+#if defined(SPY_SIMD_SUPPORTS_ASIMD) || defined(SPY_SIMD_SUPPORTS_SVE) ||                          \
+    defined(SPY_SIMD_IS_ARM_NEON)
+#define SPY_SIMD_SUPPORTS_NEON
 #endif
 #if !defined(SPY_SIMD_DETECTED) && defined(__VSX__)
 #define SPY_SIMD_IS_PPC_VSX
@@ -924,6 +944,45 @@ namespace spy::supports
 #define SPY_SIMD_IS_PPC
 #define SPY_SIMD_VENDOR ::spy::_::simd_isa::ppc_
 #endif
+#if defined(SPY_SIMD_IS_PPC_VSX_3_01)
+#define SPY_SIMD_SUPPORTS_VSX_3_01
+#endif
+#if defined(SPY_SIMD_SUPPORTS_VSX_3_01) || defined(SPY_SIMD_IS_PPC_VSX_3_00)
+#define SPY_SIMD_SUPPORTS_VSX_3_00
+#endif
+#if defined(SPY_SIMD_SUPPORTS_VSX_3_00) || defined(SPY_SIMD_IS_PPC_VSX_2_07)
+#define SPY_SIMD_SUPPORTS_VSX_2_07
+#endif
+#if defined(SPY_SIMD_SUPPORTS_VSX_2_07) || defined(SPY_SIMD_IS_PPC_VSX_2_06)
+#define SPY_SIMD_SUPPORTS_VSX_2_06
+#endif
+#if defined(SPY_SIMD_SUPPORTS_VSX_2_06)
+#define SPY_SIMD_SUPPORTS_VSX
+#endif
+#if defined(SPY_SIMD_SUPPORTS_VSX_3_01) || defined(SPY_SIMD_IS_PPC_VMX_3_01)
+#define SPY_SIMD_SUPPORTS_VMX_3_01
+#endif
+#if defined(SPY_SIMD_SUPPORTS_VMX_3_01) || defined(SPY_SIMD_SUPPORTS_VSX_3_00) ||                  \
+    defined(SPY_SIMD_IS_PPC_VMX_3_00)
+#define SPY_SIMD_SUPPORTS_VMX_3_00
+#endif
+#if defined(SPY_SIMD_SUPPORTS_VMX_3_00) || defined(SPY_SIMD_SUPPORTS_VSX_2_07) ||                  \
+    defined(SPY_SIMD_IS_PPC_VMX_2_07)
+#define SPY_SIMD_SUPPORTS_VMX_2_07
+#endif
+#if defined(SPY_SIMD_SUPPORTS_VMX_2_07) || defined(SPY_SIMD_SUPPORTS_VSX_2_06) ||                  \
+    defined(SPY_SIMD_IS_PPC_VMX_2_06)
+#define SPY_SIMD_SUPPORTS_VMX_2_06
+#endif
+#if defined(SPY_SIMD_SUPPORTS_VMX_2_06) || defined(SPY_SIMD_IS_PPC_VMX_2_05)
+#define SPY_SIMD_SUPPORTS_VMX_2_05
+#endif
+#if defined(SPY_SIMD_SUPPORTS_VMX_2_05) || defined(SPY_SIMD_IS_PPC_VMX_2_03)
+#define SPY_SIMD_SUPPORTS_VMX_2_03
+#endif
+#if defined(SPY_SIMD_SUPPORTS_VMX_2_03) || defined(SPY_SIMD_IS_PPC)
+#define SPY_SIMD_SUPPORTS_VMX
+#endif
 #if defined(__riscv_v)
 #if !defined(__riscv_v_fixed_vlen)
 #define SPY_SIMD_IS_RISCV_FLEXIBLE_RVV
@@ -935,6 +994,7 @@ namespace spy::supports
 #endif
 #if defined(__riscv_v)
 #define SPY_SIMD_IS_RISCV_RVV
+#define SPY_SIMD_SUPPORTS_RVV
 #define SPY_SIMD_VENDOR ::spy::_::simd_isa::riscv_
 #endif
 #if !defined(SPY_SIMD_DETECTED) && defined(__wasm_simd128__)
@@ -1032,6 +1092,33 @@ namespace spy::supports
 #if defined(SPY_SIMD_DETECTED) && !defined(SPY_SIMD_VENDOR)
 #define SPY_SIMD_IS_X86
 #define SPY_SIMD_VENDOR ::spy::_::simd_isa::x86_
+#endif
+#if defined(SPY_SIMD_IS_X86_AVX512)
+#define SPY_SIMD_SUPPORTS_AVX512
+#endif
+#if defined(SPY_SIMD_SUPPORTS_AVX512) || defined(SPY_SIMD_IS_X86_AVX2)
+#define SPY_SIMD_SUPPORTS_AVX2
+#endif
+#if defined(SPY_SIMD_SUPPORTS_AVX2) || defined(SPY_SIMD_IS_X86_AVX)
+#define SPY_SIMD_SUPPORTS_AVX
+#endif
+#if defined(SPY_SIMD_SUPPORTS_AVX) || defined(SPY_SIMD_IS_X86_SSE4_2)
+#define SPY_SIMD_SUPPORTS_SSE4_2
+#endif
+#if defined(SPY_SIMD_SUPPORTS_SSE4_2) || defined(SPY_SIMD_IS_X86_SSE4_1)
+#define SPY_SIMD_SUPPORTS_SSE4_1
+#endif
+#if defined(SPY_SIMD_SUPPORTS_SSE4_1) || defined(SPY_SIMD_IS_X86_SSSE3)
+#define SPY_SIMD_SUPPORTS_SSSE3
+#endif
+#if defined(SPY_SIMD_SUPPORTS_SSSE3) || defined(SPY_SIMD_IS_X86_SSE3)
+#define SPY_SIMD_SUPPORTS_SSE3
+#endif
+#if defined(SPY_SIMD_SUPPORTS_SSE3) || defined(SPY_SIMD_IS_X86_SSE2)
+#define SPY_SIMD_SUPPORTS_SSE2
+#endif
+#if defined(SPY_SIMD_SUPPORTS_SSE2) || defined(SPY_SIMD_IS_X86_SSE)
+#define SPY_SIMD_SUPPORTS_SSE
 #endif
 namespace spy::supports
 {
@@ -1277,6 +1364,15 @@ namespace spy::_
     }
     else return -1;
   }
+  template<simd_version Version> constexpr bool is_vsx()
+  {
+    return Version >= simd_version::vsx_ && Version <= simd_version::vsx_3_01_;
+  }
+  template<simd_version Version> constexpr int power_isa_level()
+  {
+    if constexpr(Version == simd_version::vsx_) return 206;
+    else return static_cast<int>(Version) % 1000;
+  }
   template<_::stream OS> void print_supplemental_sets(OS& os)
   {
     if constexpr(spy::supports::fma_) os << " (with FMA3 support)";
@@ -1305,6 +1401,14 @@ namespace spy::_
       {
         if constexpr(Version == simd_version::undefined_ || V2 == simd_version::undefined_)
           return std::partial_ordering::equivalent;
+        else if constexpr(is_vsx<Version>() && !is_vsx<V2>())
+          return power_isa_level<V2>() <= power_isa_level<Version>()
+                     ? std::partial_ordering::greater
+                     : std::partial_ordering::unordered;
+        else if constexpr(!is_vsx<Version>() && is_vsx<V2>())
+          return power_isa_level<Version>() <= power_isa_level<V2>()
+                     ? std::partial_ordering::less
+                     : std::partial_ordering::unordered;
         else return Version <=> V2;
       }
       else if constexpr(InsSetArch == simd_isa::arm_sve_ && I2 == simd_isa::arm_)
