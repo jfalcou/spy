@@ -195,6 +195,8 @@ namespace spy
 //! Complete set of comparison operators is provided for those sets. Order of instructions sets
 //! are built so that if an instructions set supersedes another, it is considered greater than. For
 //! example, `spy::avx_` is greater than `spy::sse41_` as the former is a super-set of the later.
+//! The SVE sets are ordered by their instructions, then by the presence of a fixed vector length:
+//! `spy::sve_ < spy::fixed_sve_ < spy::sve2_ < spy::fixed_sve2_`.
 //! Sets of two architectures are unordered, except an SVE set, which compares above every NEON and
 //! ASIMD set. `SPY_SIMD_SUPPORTS_ASIMD` is defined on every AArch64 build with Advanced SIMD, SVE
 //! included.
