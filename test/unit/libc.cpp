@@ -68,6 +68,12 @@ int main()
     SPY_ASSERT("gnu_ > 2'35_gnu is false", !(spy::gnu_ > 2'35_gnu));
   }
 
+  std::cout << "== two vendors are unordered\n";
+  {
+    SPY_ASSERT("cloudabi_ < gnu_ is false", !(spy::cloudabi_ < spy::gnu_));
+    SPY_ASSERT("cloudabi_ >= gnu_ is false", !(spy::cloudabi_ >= spy::gnu_));
+  }
+
   std::cout << "== detected constexpr selection on exact libc is correct\n";
   {
     using namespace spy::literal;

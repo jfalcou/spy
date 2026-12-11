@@ -12,6 +12,8 @@ Change Log {#changelog}
   - Order every SVE set above the NEON and ASIMD sets, so that `spy::sve_ >= spy::asimd_` is true.
   - Rename `spy::supports::avx512::vpintersect_` to `spy::supports::avx512::vp2intersect_`, the name
     of the AVX512_VP2INTERSECT extension.
+  - Compare two C libraries as unordered, as two compilers are, so that `spy::cloudabi_ < spy::gnu_`
+    is false.
 
 - Features:
   - Detect the NVIDIA HPC SDK, which `spy::nvhpc_` and the `_nvhpc` literal name, and HIP, which
