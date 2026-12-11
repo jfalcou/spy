@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   integration:
-    uses: jfalcou/copacabana/.github/workflows/integration.yml@e96014671dfb262482346ddcaa3a1a810b3eebaf
+    uses: jfalcou/copacabana/.github/workflows/integration.yml@abd0b36a3c809d11f992a5fa2636d9f77b677a11
     with:
       project: spy
       cxx-compiler: clang++
