@@ -84,6 +84,8 @@ namespace spy::literal
 {
   //! @ingroup spy_standards
   //! @brief User-defined suffix for C++ standard definition
+  //!
+  //! `20_cpp` is C++20, compared to `spy::cpp_standard`. The literal takes two digits.
   template<char... c>
     requires(sizeof...(c) == 2)
   consteval auto operator""_cpp()

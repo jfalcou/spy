@@ -152,6 +152,8 @@ namespace spy::literal
 {
   //! @ingroup spy_standards
   //! @brief User-defined suffix for the CloudABI libc version definition
+  //!
+  //! `0'1_cloud` is `spy::cloudabi_` at version 0.1.0, compared to `spy::libc`.
   template<char... c> consteval auto operator""_cloud()
   {
     return _::literal_wrap<_::cloudabi_t, c...>();
@@ -159,17 +161,25 @@ namespace spy::literal
 
   //! @ingroup spy_standards
   //! @brief User-defined suffix for the uClibc version definition
+  //!
+  //! `1'0'45_uc` is `spy::uc_` at version 1.0.45, compared to `spy::libc`.
   template<char... c> consteval auto operator""_uc() { return _::literal_wrap<_::uc_t, c...>(); }
 
   //! @ingroup spy_standards
   //! @brief User-defined suffix for the VMS libc version definition
+  //!
+  //! `8'4_vms` is `spy::vms_` at version 8.4.0, compared to `spy::libc`.
   template<char... c> consteval auto operator""_vms() { return _::literal_wrap<_::vms_t, c...>(); }
 
   //! @ingroup spy_standards
   //! @brief User-defined suffix for the zOS libc version definition
+  //!
+  //! `2'5_zos` is `spy::zos_` at version 2.5.0, compared to `spy::libc`.
   template<char... c> consteval auto operator""_zos() { return _::literal_wrap<_::zos_t, c...>(); }
 
   //! @ingroup spy_standards
   //! @brief User-defined suffix for the GNU libc version definition
+  //!
+  //! `2'35_gnu` is `spy::gnu_` at version 2.35.0, compared to `spy::libc`.
   template<char... c> consteval auto operator""_gnu() { return _::literal_wrap<_::gnu_t, c...>(); }
 }
