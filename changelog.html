@@ -146,12 +146,16 @@ Changelog</h2>
 <li>Detect the BSD systems from the macros the compiler predefines, so that macOS reports <span class="tt">spy::macos_</span> and FreeBSD and OpenBSD report <span class="tt">spy::bsd_</span> whatever <span class="tt">&lt;sys/param.h&gt;</span> defines.</li>
 <li>Order every SVE set above the NEON and ASIMD sets, so that <span class="tt">spy::sve_ &gt;= spy::asimd_</span> is true.</li>
 <li>Rename <span class="tt">spy::supports::avx512::vpintersect_</span> to <span class="tt"><a class="el" href="group__spy__isa__supplemental.html#ga0a88f489fab5a96c28fea4030645c6e2" title="AVX-512 vector pair intersection availability indicator.">spy::supports::avx512::vp2intersect_</a></span>, the name of the AVX512_VP2INTERSECT extension.</li>
+<li>Compare two C libraries as unordered, as two compilers are, so that <span class="tt">spy::cloudabi_ &lt; spy::gnu_</span> is false.</li>
+<li>Define <span class="tt">SPY_COMPILER_IS_EMSCRIPTEN</span> under Emscripten, in place of <span class="tt">SPY_COMPILER_IS_CLANG</span>.</li>
+<li>Order a VSX set above the VMX sets up to its Power ISA level and leave it unordered with the higher ones, so that <span class="tt">spy::vsx_2_06_ &gt;= spy::vmx_3_01_</span> is false.</li>
 </ul>
 </li>
 <li>Features:<ul>
 <li>Detect the NVIDIA HPC SDK, which <span class="tt">spy::nvhpc_</span> and the <span class="tt">_nvhpc</span> literal name, and HIP, which <span class="tt"><a class="el" href="group__spy__accelerator.html#ga3c11ea2993e55a58c1bc465fafca358c" title="HIP usage indicator.">spy::supports::hip</a></span> reports with its version and <span class="tt">SPY_ACCELERATOR_SUPPORTS_HIP</span> marks. Define <span class="tt"><a class="el" href="group__spy__accelerator.html#ga6421ef0d49424112b39260461ed4eef9" title="Defined during each device pass of a CUDA or a HIP compilation.">SPY_ACCELERATOR_DEVICE_PASS</a></span> while CUDA or HIP compiles the device code.</li>
-<li>Define <span class="tt">SPY_SIMD_SUPPORTS_ASIMD</span> on every AArch64 build with Advanced SIMD, SVE included.</li>
+<li>Define <span class="tt">SPY_SIMD_SUPPORTS_&lt;SET&gt;</span> with a SIMD set and every set above it, so that an AVX-512 build defines <span class="tt">SPY_SIMD_SUPPORTS_AVX2</span> and every AArch64 build with Advanced SIMD, SVE included, defines <span class="tt">SPY_SIMD_SUPPORTS_ASIMD</span>.</li>
 <li>Compare the CUDA, HIP, and SYCL versions with the <span class="tt">_cuda</span>, <span class="tt">_hip</span>, and <span class="tt">_sycl</span> literals, as in <span class="tt"><a class="el" href="group__spy__accelerator.html#gaad706954aedb6aaf6ff1a9858a971e00" title="CUDA usage indicator.">spy::supports::cuda</a> &gt;= 12'0_cuda</span>.</li>
+<li>Report the accelerator model in use as <span class="tt"><a class="el" href="group__spy__accelerator.html#ga74f9256a3c764807e60aa05c26bb57c9" title="Accelerator programming model reporting value.">spy::accelerator</a></span>, compared to <span class="tt">spy::cuda_</span>, <span class="tt">spy::hip_</span>, and <span class="tt">spy::sycl_</span>, with <span class="tt">SPY_ACCELERATOR_IS_CUDA</span>, <span class="tt">SPY_ACCELERATOR_IS_HIP</span>, and <span class="tt">SPY_ACCELERATOR_IS_SYCL</span>.</li>
 </ul>
 </li>
 <li>Bugs:<ul>

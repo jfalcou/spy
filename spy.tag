@@ -6,6 +6,13 @@
     <namespace>spy::literal</namespace>
     <namespace>spy::supports</namespace>
     <member kind="variable">
+      <type>constexpr auto</type>
+      <name>accelerator</name>
+      <anchorfile>group__spy__accelerator.html</anchorfile>
+      <anchor>ga74f9256a3c764807e60aa05c26bb57c9</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
       <type>constexpr arch_type</type>
       <name>architecture</name>
       <anchorfile>group__spy__platform.html</anchorfile>
@@ -683,6 +690,13 @@
       <name>SPY_ACCELERATOR_DEVICE_PASS</name>
       <anchorfile>group__spy__accelerator.html</anchorfile>
       <anchor>ga6421ef0d49424112b39260461ed4eef9</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>spy::accelerator</name>
+      <anchorfile>group__spy__accelerator.html</anchorfile>
+      <anchor>ga74f9256a3c764807e60aa05c26bb57c9</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">

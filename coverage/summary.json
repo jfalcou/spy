@@ -8,12 +8,12 @@
             "branch_percent": null,
             "branch_total": 0,
             "filename": "include/spy/accelerator.hpp",
-            "function_covered": 3,
+            "function_covered": 4,
             "function_percent": 100.0,
-            "function_total": 3,
-            "line_covered": 9,
+            "function_total": 4,
+            "line_covered": 5,
             "line_percent": 100.0,
-            "line_total": 9
+            "line_total": 5
         },
         {
             "branch_covered": 0,
@@ -124,12 +124,12 @@
             "line_total": 2
         }
     ],
-    "function_covered": 66,
+    "function_covered": 67,
     "function_percent": 100.0,
-    "function_total": 66,
+    "function_total": 67,
     "gcovr/summary_format_version": "0.6",
-    "line_covered": 44,
+    "line_covered": 40,
     "line_percent": 100.0,
-    "line_total": 44,
+    "line_total": 40,
     "root": "../../.."
 }
