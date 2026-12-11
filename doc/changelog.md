@@ -14,6 +14,7 @@ Change Log {#changelog}
     of the AVX512_VP2INTERSECT extension.
   - Compare two C libraries as unordered, as two compilers are, so that `spy::cloudabi_ < spy::gnu_`
     is false.
+  - Define `SPY_COMPILER_IS_EMSCRIPTEN` under Emscripten, in place of `SPY_COMPILER_IS_CLANG`.
 
 - Features:
   - Detect the NVIDIA HPC SDK, which `spy::nvhpc_` and the `_nvhpc` literal name, and HIP, which

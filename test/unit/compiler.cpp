@@ -332,3 +332,8 @@ int main()
     }
   }
 }
+
+#if defined(__EMSCRIPTEN__) &&                                                                     \
+    (!defined(SPY_COMPILER_IS_EMSCRIPTEN) || defined(SPY_COMPILER_IS_CLANG))
+#error "Emscripten defines SPY_COMPILER_IS_EMSCRIPTEN alone"
+#endif
