@@ -93,6 +93,12 @@ namespace spy::supports
     {
       return M == M1 && N == N1 && P == P1;
     }
+    template<int M1, int N1, int P1>
+    friend constexpr std::partial_ordering operator<=>(sycl_t, sycl_t<M1, N1, P1>) noexcept
+    {
+      if constexpr(M < 0 || M1 < 0) return std::partial_ordering::unordered;
+      else return _::version_id<M, N, P> {} <=> _::version_id<M1, N1, P1> {};
+    }
   };
   template<int M, int N, int P> struct cuda_t
   {
@@ -101,6 +107,12 @@ namespace spy::supports
     constexpr bool operator==(cuda_t<M1, N1, P1> const&) const noexcept
     {
       return M == M1 && N == N1 && P == P1;
+    }
+    template<int M1, int N1, int P1>
+    friend constexpr std::partial_ordering operator<=>(cuda_t, cuda_t<M1, N1, P1>) noexcept
+    {
+      if constexpr(M < 0 || M1 < 0) return std::partial_ordering::unordered;
+      else return _::version_id<M, N, P> {} <=> _::version_id<M1, N1, P1> {};
     }
     template<_::stream OS> friend auto& operator<<(OS& os, cuda_t)
     {
@@ -123,6 +135,12 @@ namespace spy::supports
     constexpr bool operator==(hip_t<M1, N1, P1> const&) const noexcept
     {
       return M == M1 && N == N1 && P == P1;
+    }
+    template<int M1, int N1, int P1>
+    friend constexpr std::partial_ordering operator<=>(hip_t, hip_t<M1, N1, P1>) noexcept
+    {
+      if constexpr(M < 0 || M1 < 0) return std::partial_ordering::unordered;
+      else return _::version_id<M, N, P> {} <=> _::version_id<M1, N1, P1> {};
     }
     template<_::stream OS> friend auto& operator<<(OS& os, hip_t)
     {
@@ -172,6 +190,21 @@ namespace spy::supports
 #elif defined(SPY_DOXYGEN_INVOKED)
 #define SPY_ACCELERATOR_DEVICE_PASS
 #endif
+namespace spy::literal
+{
+  template<char... c> consteval auto operator""_cuda()
+  {
+    return _::literal_wrap<supports::cuda_t, c...>();
+  }
+  template<char... c> consteval auto operator""_hip()
+  {
+    return _::literal_wrap<supports::hip_t, c...>();
+  }
+  template<char... c> consteval auto operator""_sycl()
+  {
+    return _::literal_wrap<supports::sycl_t, c...>();
+  }
+}
 namespace spy::_
 {
   enum class archs
