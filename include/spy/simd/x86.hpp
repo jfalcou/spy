@@ -122,6 +122,42 @@
 #define SPY_SIMD_VENDOR ::spy::_::simd_isa::x86_
 #endif
 
+#if defined(SPY_SIMD_IS_X86_AVX512)
+#define SPY_SIMD_SUPPORTS_AVX512
+#endif
+
+#if defined(SPY_SIMD_SUPPORTS_AVX512) || defined(SPY_SIMD_IS_X86_AVX2)
+#define SPY_SIMD_SUPPORTS_AVX2
+#endif
+
+#if defined(SPY_SIMD_SUPPORTS_AVX2) || defined(SPY_SIMD_IS_X86_AVX)
+#define SPY_SIMD_SUPPORTS_AVX
+#endif
+
+#if defined(SPY_SIMD_SUPPORTS_AVX) || defined(SPY_SIMD_IS_X86_SSE4_2)
+#define SPY_SIMD_SUPPORTS_SSE4_2
+#endif
+
+#if defined(SPY_SIMD_SUPPORTS_SSE4_2) || defined(SPY_SIMD_IS_X86_SSE4_1)
+#define SPY_SIMD_SUPPORTS_SSE4_1
+#endif
+
+#if defined(SPY_SIMD_SUPPORTS_SSE4_1) || defined(SPY_SIMD_IS_X86_SSSE3)
+#define SPY_SIMD_SUPPORTS_SSSE3
+#endif
+
+#if defined(SPY_SIMD_SUPPORTS_SSSE3) || defined(SPY_SIMD_IS_X86_SSE3)
+#define SPY_SIMD_SUPPORTS_SSE3
+#endif
+
+#if defined(SPY_SIMD_SUPPORTS_SSE3) || defined(SPY_SIMD_IS_X86_SSE2)
+#define SPY_SIMD_SUPPORTS_SSE2
+#endif
+
+#if defined(SPY_SIMD_SUPPORTS_SSE2) || defined(SPY_SIMD_IS_X86_SSE)
+#define SPY_SIMD_SUPPORTS_SSE
+#endif
+
 namespace spy::supports
 {
   //================================================================================================
