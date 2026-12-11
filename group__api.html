@@ -144,23 +144,45 @@ $(function(){initNavTree('group__api.html','',''); });
 <div class="textblock"><p>Everything spy reports about the target, the toolchain and the flags it was given. </p>
 <p>Every axis spy detects is a <span class="tt">constexpr</span> object living in namespace <span class="tt"><a class="el" href="namespacespy.html" title="Main SPY namespace.">spy</a></span>, so a question the preprocessor used to answer becomes a value any <span class="tt">constexpr</span> context can read. The six groups below sort those values by the question they answer.</p>
 <p>A value is read in three ways, shown here on the compiler:</p>
-<div class="fragment"><div class="line"><span class="comment">// compared to a named value</span></div>
-<div class="line"><span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__compiler.html#ga2d96c18fea5b9a06ac37487ab570599d">spy::compiler</a> == spy::gcc_) { }</div>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;spy/spy.hpp&gt;</span></div>
 <div class="line"> </div>
-<div class="line"><span class="comment">// or the named value itself, which converts to bool</span></div>
-<div class="line"><span class="keywordflow">if</span> <span class="keyword">constexpr</span>(spy::gcc_) { }</div>
+<div class="line"><span class="keywordtype">int</span> main()</div>
+<div class="line">{</div>
+<div class="line">  <span class="comment">// compared to a named value</span></div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__compiler.html#ga2d96c18fea5b9a06ac37487ab570599d">spy::compiler</a> == spy::gcc_) std::cout &lt;&lt; <span class="stringliteral">&quot;g++\n&quot;</span>;</div>
 <div class="line"> </div>
-<div class="line"><span class="comment">// and any of them prints</span></div>
-<div class="line">std::cout &lt;&lt; <a class="code hl_variable" href="group__spy__compiler.html#ga2d96c18fea5b9a06ac37487ab570599d">spy::compiler</a>;</div>
-<div class="ttc" id="agroup__spy__compiler_html_ga2d96c18fea5b9a06ac37487ab570599d"><div class="ttname"><a href="group__spy__compiler.html#ga2d96c18fea5b9a06ac37487ab570599d">spy::compiler</a></div><div class="ttdeci">constexpr compiler_type compiler</div><div class="ttdoc">Compiler reporting value.</div><div class="ttdef"><b>Definition</b> compiler.hpp:191</div></div>
+<div class="line">  <span class="comment">// or the named value itself, which converts to bool</span></div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(spy::gcc_) std::cout &lt;&lt; <span class="stringliteral">&quot;g++\n&quot;</span>;</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">// and any of them prints</span></div>
+<div class="line">  std::cout &lt;&lt; <a class="code hl_variable" href="group__spy__compiler.html#ga2d96c18fea5b9a06ac37487ab570599d">spy::compiler</a> &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+<div class="line">}</div>
+<div class="ttc" id="agroup__spy__compiler_html_ga2d96c18fea5b9a06ac37487ab570599d"><div class="ttname"><a href="group__spy__compiler.html#ga2d96c18fea5b9a06ac37487ab570599d">spy::compiler</a></div><div class="ttdeci">constexpr compiler_type compiler</div><div class="ttdoc">Compiler reporting value.</div><div class="ttdef"><b>Definition</b> compiler.hpp:187</div></div>
 </div><!-- fragment --><p>Versions are named by a user-defined literal per vendor, gathered in <span class="tt"><a class="el" href="namespacespy_1_1literal.html" title="SPY User-defined literal namespace.">spy::literal</a></span>, and the ordering operators compare against them:</p>
-<div class="fragment"><div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacespy_1_1literal.html">spy::literal</a>;</div>
-<div class="line"><span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__compiler.html#ga2d96c18fea5b9a06ac37487ab570599d">spy::compiler</a> &gt;= 15&#39;0_clang) { } <span class="comment">// clang 15 or later</span></div>
-<div class="ttc" id="anamespacespy_1_1literal_html"><div class="ttname"><a href="namespacespy_1_1literal.html">spy::literal</a></div><div class="ttdoc">SPY User-defined literal namespace.</div><div class="ttdef"><b>Definition</b> accelerator.hpp:190</div></div>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;spy/spy.hpp&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main()</div>
+<div class="line">{</div>
+<div class="line">  <span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacespy_1_1literal.html">spy::literal</a>;</div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__compiler.html#ga2d96c18fea5b9a06ac37487ab570599d">spy::compiler</a> &gt;= 15&#39;0_clang) std::cout &lt;&lt; <span class="stringliteral">&quot;clang 15 or later\n&quot;</span>;</div>
+<div class="line">}</div>
+<div class="ttc" id="anamespacespy_1_1literal_html"><div class="ttname"><a href="namespacespy_1_1literal.html">spy::literal</a></div><div class="ttdoc">SPY User-defined literal namespace.</div><div class="ttdef"><b>Definition</b> accelerator.hpp:196</div></div>
 </div><!-- fragment --><p>A literal gives the major, the minor, and the patch number, separated by digit separators, and a number left out is 0: <span class="tt">16'0_clang</span> and <span class="tt">16_clang</span> both name clang 16.0.0. <span class="tt">==</span> compares the vendor and the three numbers: <span class="tt"><a class="el" href="group__spy__compiler.html#ga2d96c18fea5b9a06ac37487ab570599d" title="Compiler reporting value.">spy::compiler</a> == 16'0_clang</span> is true on clang 16.0.0 alone. The ordering operators compare the major number, then the minor, then the patch.</p>
 <p><span class="tt"><a class="el" href="group__spy__compiler.html#ga2d96c18fea5b9a06ac37487ab570599d" title="Compiler reporting value.">spy::compiler</a></span> compared with a value without a version, such as <span class="tt">spy::clang_</span>, matches on the vendor alone.</p>
 <p>Values of two different vendors compare as <span class="tt">std::partial_ordering::unordered</span>, which makes <span class="tt">&lt;</span>, <span class="tt">&lt;=</span>, <span class="tt">&gt;</span>, and <span class="tt">&gt;=</span> all <span class="tt">false</span>.</p>
-<p>Capabilities that are not an axis of their own are in <a class="el" href="namespacespy_1_1supports.html" title="spy::supports"><span class="tt">spy::supports</span></a>. </p>
+<p>Outside a template, the compiler checks the discarded branch of <span class="tt">if constexpr</span> and looks up its names. Code that one toolchain alone accepts goes under <span class="tt">#if</span>, with the macro that the table of each value names:</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;spy/spy.hpp&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> f(<span class="keywordtype">int</span> n)</div>
+<div class="line">{</div>
+<div class="line"><span class="preprocessor">#if defined(SPY_COMPILER_IS_CLANG)</span></div>
+<div class="line">  __builtin_assume(n &gt; 0); <span class="comment">// a clang builtin, which g++ rejects</span></div>
+<div class="line"><span class="preprocessor">#endif</span></div>
+<div class="line">  <span class="keywordflow">return</span> n;</div>
+<div class="line">}</div>
+</div><!-- fragment --><p>Capabilities that are not an axis of their own are in <a class="el" href="namespacespy_1_1supports.html" title="spy::supports"><span class="tt">spy::supports</span></a>. </p>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-groups" class="groupheader"><a id="groups" name="groups"></a>
 Topics</h2></td></tr>

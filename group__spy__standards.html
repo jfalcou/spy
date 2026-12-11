@@ -207,6 +207,7 @@ template&lt;char... c&gt; </td></tr>
 <p>C++ standard version reporting value. </p>
 <p>The <span class="tt"><a class="el" href="#ga2c2e1cf01b09e160c5aff3a529f47c15" title="C++ standard version reporting value.">spy::cpp_standard</a></span> object can be compared to any other C++ standard related value to verify if the code being compiled with a specific version of the C++ standard. It reports <span class="tt">20</span>, <span class="tt">23</span> or <span class="tt">26</span>, and <span class="tt">0</span> when the standard version is unknown.</p>
 <p>The targeted version is specified either as an integer or with the <span class="tt">_cpp</span> literal.</p>
+<p><span class="tt">SPY_CXX_VERSION</span> is defined to the same number.</p>
 <h2 class="groupheader">Example </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;spy/spy.hpp&gt;</span></div>
 <div class="line"> </div>
@@ -225,8 +226,8 @@ template&lt;char... c&gt; </td></tr>
 <div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#ga2c2e1cf01b09e160c5aff3a529f47c15">spy::cpp_standard</a> &gt;= 17)</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code compiled with C++ 17 or ulterior.\n&quot;</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__spy__standards_html_ga2c2e1cf01b09e160c5aff3a529f47c15"><div class="ttname"><a href="#ga2c2e1cf01b09e160c5aff3a529f47c15">spy::cpp_standard</a></div><div class="ttdeci">constexpr spy_implementation_defined cpp_standard</div><div class="ttdoc">C++ standard version reporting value.</div><div class="ttdef"><b>Definition</b> standard.hpp:78</div></div>
-<div class="ttc" id="anamespacespy_1_1literal_html"><div class="ttname"><a href="namespacespy_1_1literal.html">spy::literal</a></div><div class="ttdoc">SPY User-defined literal namespace.</div><div class="ttdef"><b>Definition</b> accelerator.hpp:190</div></div>
+<div class="ttc" id="agroup__spy__standards_html_ga2c2e1cf01b09e160c5aff3a529f47c15"><div class="ttname"><a href="#ga2c2e1cf01b09e160c5aff3a529f47c15">spy::cpp_standard</a></div><div class="ttdeci">constexpr spy_implementation_defined cpp_standard</div><div class="ttdoc">C++ standard version reporting value.</div><div class="ttdef"><b>Definition</b> standard.hpp:80</div></div>
+<div class="ttc" id="anamespacespy_1_1literal_html"><div class="ttname"><a href="namespacespy_1_1literal.html">spy::literal</a></div><div class="ttdoc">SPY User-defined literal namespace.</div><div class="ttdef"><b>Definition</b> accelerator.hpp:196</div></div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -259,17 +260,17 @@ template&lt;char... c&gt; </td></tr>
 <h2 class="groupheader">Supported Value </h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
-<th class="markdownTableHeadNone">Name  </th><th class="markdownTableHeadNone">Vendor  </th></tr>
+<th class="markdownTableHeadNone">Name  </th><th class="markdownTableHeadNone">Vendor  </th><th class="markdownTableHeadNone">Macro  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">spy::cloudabi_</span>  </td><td class="markdownTableBodyNone">CloudABI  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">spy::cloudabi_</span>  </td><td class="markdownTableBodyNone">CloudABI  </td><td class="markdownTableBodyNone"><span class="tt">SPY_LIBC_IS_CLOUDABI</span>  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">spy::uc_</span>  </td><td class="markdownTableBodyNone">uClibc  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">spy::uc_</span>  </td><td class="markdownTableBodyNone">uClibc  </td><td class="markdownTableBodyNone"><span class="tt">SPY_LIBC_IS_UCLIBC</span>  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">spy::vms_</span>  </td><td class="markdownTableBodyNone">VMS  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">spy::vms_</span>  </td><td class="markdownTableBodyNone">VMS  </td><td class="markdownTableBodyNone"><span class="tt">SPY_LIBC_IS_VMS</span>  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">spy::zos_</span>  </td><td class="markdownTableBodyNone">zOS  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">spy::zos_</span>  </td><td class="markdownTableBodyNone">zOS  </td><td class="markdownTableBodyNone"><span class="tt">SPY_LIBC_IS_ZOS</span>  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">spy::gnu_</span>  </td><td class="markdownTableBodyNone">GNU  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">spy::gnu_</span>  </td><td class="markdownTableBodyNone">GNU  </td><td class="markdownTableBodyNone"><span class="tt">SPY_LIBC_IS_GNU</span>  </td></tr>
 </table>
 <h2 class="groupheader">Example </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
@@ -322,11 +323,11 @@ template&lt;char... c&gt; </td></tr>
 <h2 class="groupheader">Supported Value </h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
-<th class="markdownTableHeadNone">Name  </th><th class="markdownTableHeadNone">Vendor  </th></tr>
+<th class="markdownTableHeadNone">Name  </th><th class="markdownTableHeadNone">Vendor  </th><th class="markdownTableHeadNone">Macro  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">spy::libcpp_</span>  </td><td class="markdownTableBodyNone">Clang libcpp  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">spy::libcpp_</span>  </td><td class="markdownTableBodyNone">Clang libcpp  </td><td class="markdownTableBodyNone"><span class="tt">SPY_STDLIB_IS_LIBCPP</span>  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">spy::gnucpp_</span>  </td><td class="markdownTableBodyNone">GNU C++ standard library  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">spy::gnucpp_</span>  </td><td class="markdownTableBodyNone">GNU C++ standard library  </td><td class="markdownTableBodyNone"><span class="tt">SPY_STDLIB_IS_GLIBCXX</span>  </td></tr>
 </table>
 <h2 class="groupheader">Example </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>

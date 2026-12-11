@@ -212,6 +212,7 @@ Variables</h2></td></tr>
 
 <p>AVX-512 4FMAPS availability indicator. </p>
 <p>Evaluates to <span class="tt">true</span> when the AVX-512 four-iteration packed single-precision fused multiply-add subset is enabled.</p>
+<p><span class="tt">SPY_SIMD_IS_X86_AVX512_4FMAPS</span> is defined when the indicator is <span class="tt">true</span>.</p>
 <h2 class="groupheader">Example </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;spy/spy.hpp&gt;</span></div>
@@ -224,12 +225,12 @@ Variables</h2></td></tr>
 <div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gab4eea9623f65aa8bdf398321323a6256">spy::supports::xop_</a>)</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with XOP support.\n&quot;</span>;</div>
 <div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gabf31c12f588b3734de504c27ddbc9d93">spy::supports::avx512::cd_</a>)</div>
-<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AV512-CD support.\n&quot;</span>;</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AVX512-CD support.\n&quot;</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__spy__isa__supplemental_html_ga0200f9494553c13698aeb5afbaa62c22"><div class="ttname"><a href="#ga0200f9494553c13698aeb5afbaa62c22">spy::supports::fma_</a></div><div class="ttdeci">constexpr bool fma_</div><div class="ttdoc">Fused multiply-add availability indicator.</div><div class="ttdef"><b>Definition</b> x86.hpp:143</div></div>
-<div class="ttc" id="agroup__spy__isa__supplemental_html_gab4eea9623f65aa8bdf398321323a6256"><div class="ttname"><a href="#gab4eea9623f65aa8bdf398321323a6256">spy::supports::xop_</a></div><div class="ttdeci">constexpr bool xop_</div><div class="ttdoc">XOP availability indicator.</div><div class="ttdef"><b>Definition</b> x86.hpp:179</div></div>
-<div class="ttc" id="agroup__spy__isa__supplemental_html_gab9f3868171c0d7fb154d4b1977a74291"><div class="ttname"><a href="#gab9f3868171c0d7fb154d4b1977a74291">spy::supports::fma4_</a></div><div class="ttdeci">constexpr bool fma4_</div><div class="ttdoc">FMA4 availability indicator.</div><div class="ttdef"><b>Definition</b> x86.hpp:161</div></div>
-<div class="ttc" id="agroup__spy__isa__supplemental_html_gabf31c12f588b3734de504c27ddbc9d93"><div class="ttname"><a href="#gabf31c12f588b3734de504c27ddbc9d93">spy::supports::avx512::cd_</a></div><div class="ttdeci">constexpr bool cd_</div><div class="ttdoc">AVX-512 Conflict Detection availability indicator.</div><div class="ttdef"><b>Definition</b> x86.hpp:236</div></div>
+<div class="ttc" id="agroup__spy__isa__supplemental_html_ga0200f9494553c13698aeb5afbaa62c22"><div class="ttname"><a href="#ga0200f9494553c13698aeb5afbaa62c22">spy::supports::fma_</a></div><div class="ttdeci">constexpr bool fma_</div><div class="ttdoc">Fused multiply-add availability indicator.</div><div class="ttdef"><b>Definition</b> x86.hpp:145</div></div>
+<div class="ttc" id="agroup__spy__isa__supplemental_html_gab4eea9623f65aa8bdf398321323a6256"><div class="ttname"><a href="#gab4eea9623f65aa8bdf398321323a6256">spy::supports::xop_</a></div><div class="ttdeci">constexpr bool xop_</div><div class="ttdoc">XOP availability indicator.</div><div class="ttdef"><b>Definition</b> x86.hpp:185</div></div>
+<div class="ttc" id="agroup__spy__isa__supplemental_html_gab9f3868171c0d7fb154d4b1977a74291"><div class="ttname"><a href="#gab9f3868171c0d7fb154d4b1977a74291">spy::supports::fma4_</a></div><div class="ttdeci">constexpr bool fma4_</div><div class="ttdoc">FMA4 availability indicator.</div><div class="ttdef"><b>Definition</b> x86.hpp:165</div></div>
+<div class="ttc" id="agroup__spy__isa__supplemental_html_gabf31c12f588b3734de504c27ddbc9d93"><div class="ttname"><a href="#gabf31c12f588b3734de504c27ddbc9d93">spy::supports::avx512::cd_</a></div><div class="ttdeci">constexpr bool cd_</div><div class="ttdoc">AVX-512 Conflict Detection availability indicator.</div><div class="ttdef"><b>Definition</b> x86.hpp:248</div></div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -257,6 +258,7 @@ Variables</h2></td></tr>
 
 <p>AVX-512 bfloat16 availability indicator. </p>
 <p>Evaluates to <span class="tt">true</span> when the AVX-512 bfloat16 subset is enabled.</p>
+<p><span class="tt">SPY_SIMD_IS_X86_AVX512_BF16</span> is defined when the indicator is <span class="tt">true</span>.</p>
 <h2 class="groupheader">Example </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;spy/spy.hpp&gt;</span></div>
@@ -269,7 +271,7 @@ Variables</h2></td></tr>
 <div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gab4eea9623f65aa8bdf398321323a6256">spy::supports::xop_</a>)</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with XOP support.\n&quot;</span>;</div>
 <div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gabf31c12f588b3734de504c27ddbc9d93">spy::supports::avx512::cd_</a>)</div>
-<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AV512-CD support.\n&quot;</span>;</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AVX512-CD support.\n&quot;</span>;</div>
 <div class="line">}</div>
 </div><!-- fragment --> 
 </div>
@@ -298,6 +300,7 @@ Variables</h2></td></tr>
 
 <p>AVX-512 Bit Algorithms availability indicator. </p>
 <p>Evaluates to <span class="tt">true</span> when the AVX-512 Bit Algorithms subset is enabled.</p>
+<p><span class="tt">SPY_SIMD_IS_X86_AVX512_BITALG</span> is defined when the indicator is <span class="tt">true</span>.</p>
 <h2 class="groupheader">Example </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;spy/spy.hpp&gt;</span></div>
@@ -310,7 +313,7 @@ Variables</h2></td></tr>
 <div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gab4eea9623f65aa8bdf398321323a6256">spy::supports::xop_</a>)</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with XOP support.\n&quot;</span>;</div>
 <div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gabf31c12f588b3734de504c27ddbc9d93">spy::supports::avx512::cd_</a>)</div>
-<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AV512-CD support.\n&quot;</span>;</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AVX512-CD support.\n&quot;</span>;</div>
 <div class="line">}</div>
 </div><!-- fragment --> 
 </div>
@@ -339,6 +342,7 @@ Variables</h2></td></tr>
 
 <p>AVX-512 Byte and Word availability indicator. </p>
 <p>Evaluates to <span class="tt">true</span> when the AVX-512 Byte and Word subset is enabled.</p>
+<p><span class="tt">SPY_SIMD_IS_X86_AVX512_BW</span> is defined when the indicator is <span class="tt">true</span>.</p>
 <h2 class="groupheader">Example </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;spy/spy.hpp&gt;</span></div>
@@ -351,7 +355,7 @@ Variables</h2></td></tr>
 <div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gab4eea9623f65aa8bdf398321323a6256">spy::supports::xop_</a>)</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with XOP support.\n&quot;</span>;</div>
 <div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gabf31c12f588b3734de504c27ddbc9d93">spy::supports::avx512::cd_</a>)</div>
-<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AV512-CD support.\n&quot;</span>;</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AVX512-CD support.\n&quot;</span>;</div>
 <div class="line">}</div>
 </div><!-- fragment --> 
 </div>
@@ -380,6 +384,7 @@ Variables</h2></td></tr>
 
 <p>AVX-512 Conflict Detection availability indicator. </p>
 <p>Evaluates to <span class="tt">true</span> when the AVX-512 Conflict Detection subset is enabled.</p>
+<p><span class="tt">SPY_SIMD_IS_X86_AVX512_CD</span> is defined when the indicator is <span class="tt">true</span>.</p>
 <h2 class="groupheader">Example </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;spy/spy.hpp&gt;</span></div>
@@ -392,7 +397,7 @@ Variables</h2></td></tr>
 <div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gab4eea9623f65aa8bdf398321323a6256">spy::supports::xop_</a>)</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with XOP support.\n&quot;</span>;</div>
 <div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gabf31c12f588b3734de504c27ddbc9d93">spy::supports::avx512::cd_</a>)</div>
-<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AV512-CD support.\n&quot;</span>;</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AVX512-CD support.\n&quot;</span>;</div>
 <div class="line">}</div>
 </div><!-- fragment --> 
 </div>
@@ -421,6 +426,7 @@ Variables</h2></td></tr>
 
 <p>AVX-512 Doubleword and Quadword availability indicator. </p>
 <p>Evaluates to <span class="tt">true</span> when the AVX-512 Doubleword and Quadword subset is enabled.</p>
+<p><span class="tt">SPY_SIMD_IS_X86_AVX512_DQ</span> is defined when the indicator is <span class="tt">true</span>.</p>
 <h2 class="groupheader">Example </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;spy/spy.hpp&gt;</span></div>
@@ -433,7 +439,7 @@ Variables</h2></td></tr>
 <div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gab4eea9623f65aa8bdf398321323a6256">spy::supports::xop_</a>)</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with XOP support.\n&quot;</span>;</div>
 <div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gabf31c12f588b3734de504c27ddbc9d93">spy::supports::avx512::cd_</a>)</div>
-<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AV512-CD support.\n&quot;</span>;</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AVX512-CD support.\n&quot;</span>;</div>
 <div class="line">}</div>
 </div><!-- fragment --> 
 </div>
@@ -462,6 +468,7 @@ Variables</h2></td></tr>
 
 <p>AVX-512 Exponential and Reciprocal availability indicator. </p>
 <p>Evaluates to <span class="tt">true</span> when the AVX-512 Exponential and Reciprocal subset is enabled.</p>
+<p><span class="tt">SPY_SIMD_IS_X86_AVX512_ER</span> is defined when the indicator is <span class="tt">true</span>.</p>
 <h2 class="groupheader">Example </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;spy/spy.hpp&gt;</span></div>
@@ -474,7 +481,7 @@ Variables</h2></td></tr>
 <div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gab4eea9623f65aa8bdf398321323a6256">spy::supports::xop_</a>)</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with XOP support.\n&quot;</span>;</div>
 <div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gabf31c12f588b3734de504c27ddbc9d93">spy::supports::avx512::cd_</a>)</div>
-<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AV512-CD support.\n&quot;</span>;</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AVX512-CD support.\n&quot;</span>;</div>
 <div class="line">}</div>
 </div><!-- fragment --> 
 </div>
@@ -503,6 +510,7 @@ Variables</h2></td></tr>
 
 <p>Half-precision conversion availability indicator. </p>
 <p>Evaluates to <span class="tt">true</span> when the F16C instructions converting between half and single precision are enabled.</p>
+<p><span class="tt">SPY_SIMD_SUPPORTS_F16C</span> is defined when the indicator is <span class="tt">true</span>.</p>
 <h2 class="groupheader">Example </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;spy/spy.hpp&gt;</span></div>
@@ -515,7 +523,7 @@ Variables</h2></td></tr>
 <div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gab4eea9623f65aa8bdf398321323a6256">spy::supports::xop_</a>)</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with XOP support.\n&quot;</span>;</div>
 <div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gabf31c12f588b3734de504c27ddbc9d93">spy::supports::avx512::cd_</a>)</div>
-<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AV512-CD support.\n&quot;</span>;</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AVX512-CD support.\n&quot;</span>;</div>
 <div class="line">}</div>
 </div><!-- fragment --> 
 </div>
@@ -544,6 +552,7 @@ Variables</h2></td></tr>
 
 <p>FMA4 availability indicator. </p>
 <p>Evaluates to <span class="tt">true</span> when the FMA4 instructions of AMD's AVX implementation are enabled.</p>
+<p><span class="tt">SPY_SIMD_SUPPORTS_FMA4</span> is defined when the indicator is <span class="tt">true</span>.</p>
 <h2 class="groupheader">Example </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;spy/spy.hpp&gt;</span></div>
@@ -556,7 +565,7 @@ Variables</h2></td></tr>
 <div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gab4eea9623f65aa8bdf398321323a6256">spy::supports::xop_</a>)</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with XOP support.\n&quot;</span>;</div>
 <div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gabf31c12f588b3734de504c27ddbc9d93">spy::supports::avx512::cd_</a>)</div>
-<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AV512-CD support.\n&quot;</span>;</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AVX512-CD support.\n&quot;</span>;</div>
 <div class="line">}</div>
 </div><!-- fragment --> 
 </div>
@@ -585,6 +594,7 @@ Variables</h2></td></tr>
 
 <p>Fused multiply-add availability indicator. </p>
 <p>Evaluates to <span class="tt">true</span> when the FMA3 instructions of the AVX family are enabled.</p>
+<p><span class="tt">SPY_SIMD_SUPPORTS_FMA</span> is defined when the indicator is <span class="tt">true</span>.</p>
 <h2 class="groupheader">Example </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;spy/spy.hpp&gt;</span></div>
@@ -597,7 +607,7 @@ Variables</h2></td></tr>
 <div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gab4eea9623f65aa8bdf398321323a6256">spy::supports::xop_</a>)</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with XOP support.\n&quot;</span>;</div>
 <div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gabf31c12f588b3734de504c27ddbc9d93">spy::supports::avx512::cd_</a>)</div>
-<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AV512-CD support.\n&quot;</span>;</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AVX512-CD support.\n&quot;</span>;</div>
 <div class="line">}</div>
 </div><!-- fragment --> 
 </div>
@@ -626,6 +636,7 @@ Variables</h2></td></tr>
 
 <p>AVX-512 Integer Fused Multiply-Add availability indicator. </p>
 <p>Evaluates to <span class="tt">true</span> when the AVX-512 Integer Fused Multiply-Add subset is enabled.</p>
+<p><span class="tt">SPY_SIMD_IS_X86_AVX512_IFMA</span> is defined when the indicator is <span class="tt">true</span>.</p>
 <h2 class="groupheader">Example </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;spy/spy.hpp&gt;</span></div>
@@ -638,7 +649,7 @@ Variables</h2></td></tr>
 <div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gab4eea9623f65aa8bdf398321323a6256">spy::supports::xop_</a>)</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with XOP support.\n&quot;</span>;</div>
 <div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gabf31c12f588b3734de504c27ddbc9d93">spy::supports::avx512::cd_</a>)</div>
-<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AV512-CD support.\n&quot;</span>;</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AVX512-CD support.\n&quot;</span>;</div>
 <div class="line">}</div>
 </div><!-- fragment --> 
 </div>
@@ -667,6 +678,7 @@ Variables</h2></td></tr>
 
 <p>AVX-512 Prefetch availability indicator. </p>
 <p>Evaluates to <span class="tt">true</span> when the AVX-512 Prefetch subset is enabled.</p>
+<p><span class="tt">SPY_SIMD_IS_X86_AVX512_PF</span> is defined when the indicator is <span class="tt">true</span>.</p>
 <h2 class="groupheader">Example </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;spy/spy.hpp&gt;</span></div>
@@ -679,7 +691,7 @@ Variables</h2></td></tr>
 <div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gab4eea9623f65aa8bdf398321323a6256">spy::supports::xop_</a>)</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with XOP support.\n&quot;</span>;</div>
 <div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gabf31c12f588b3734de504c27ddbc9d93">spy::supports::avx512::cd_</a>)</div>
-<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AV512-CD support.\n&quot;</span>;</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AVX512-CD support.\n&quot;</span>;</div>
 <div class="line">}</div>
 </div><!-- fragment --> 
 </div>
@@ -708,6 +720,7 @@ Variables</h2></td></tr>
 
 <p>AVX-512 population count availability indicator. </p>
 <p>Evaluates to <span class="tt">true</span> when the AVX-512 population count subset for doubleword and quadword elements is enabled.</p>
+<p><span class="tt">SPY_SIMD_IS_X86_AVX512_POPCNTDQ</span> is defined when the indicator is <span class="tt">true</span>.</p>
 <h2 class="groupheader">Example </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;spy/spy.hpp&gt;</span></div>
@@ -720,7 +733,7 @@ Variables</h2></td></tr>
 <div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gab4eea9623f65aa8bdf398321323a6256">spy::supports::xop_</a>)</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with XOP support.\n&quot;</span>;</div>
 <div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gabf31c12f588b3734de504c27ddbc9d93">spy::supports::avx512::cd_</a>)</div>
-<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AV512-CD support.\n&quot;</span>;</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AVX512-CD support.\n&quot;</span>;</div>
 <div class="line">}</div>
 </div><!-- fragment --> 
 </div>
@@ -749,6 +762,7 @@ Variables</h2></td></tr>
 
 <p>AVX-512 Vector Byte Manipulation 2 availability indicator. </p>
 <p>Evaluates to <span class="tt">true</span> when the second AVX-512 Vector Byte Manipulation subset is enabled.</p>
+<p><span class="tt">SPY_SIMD_IS_X86_AVX512_VBMI2</span> is defined when the indicator is <span class="tt">true</span>.</p>
 <h2 class="groupheader">Example </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;spy/spy.hpp&gt;</span></div>
@@ -761,7 +775,7 @@ Variables</h2></td></tr>
 <div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gab4eea9623f65aa8bdf398321323a6256">spy::supports::xop_</a>)</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with XOP support.\n&quot;</span>;</div>
 <div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gabf31c12f588b3734de504c27ddbc9d93">spy::supports::avx512::cd_</a>)</div>
-<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AV512-CD support.\n&quot;</span>;</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AVX512-CD support.\n&quot;</span>;</div>
 <div class="line">}</div>
 </div><!-- fragment --> 
 </div>
@@ -790,6 +804,7 @@ Variables</h2></td></tr>
 
 <p>AVX-512 Vector Byte Manipulation availability indicator. </p>
 <p>Evaluates to <span class="tt">true</span> when the AVX-512 Vector Byte Manipulation subset is enabled.</p>
+<p><span class="tt">SPY_SIMD_IS_X86_AVX512_VBMI</span> is defined when the indicator is <span class="tt">true</span>.</p>
 <h2 class="groupheader">Example </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;spy/spy.hpp&gt;</span></div>
@@ -802,7 +817,7 @@ Variables</h2></td></tr>
 <div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gab4eea9623f65aa8bdf398321323a6256">spy::supports::xop_</a>)</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with XOP support.\n&quot;</span>;</div>
 <div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gabf31c12f588b3734de504c27ddbc9d93">spy::supports::avx512::cd_</a>)</div>
-<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AV512-CD support.\n&quot;</span>;</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AVX512-CD support.\n&quot;</span>;</div>
 <div class="line">}</div>
 </div><!-- fragment --> 
 </div>
@@ -831,6 +846,7 @@ Variables</h2></td></tr>
 
 <p>AVX-512 Vector Length availability indicator. </p>
 <p>Evaluates to <span class="tt">true</span> when the AVX-512 Vector Length subset, which applies the AVX-512 instructions to 128 and 256 bit registers, is enabled.</p>
+<p><span class="tt">SPY_SIMD_IS_X86_AVX512_VL</span> is defined when the indicator is <span class="tt">true</span>.</p>
 <h2 class="groupheader">Example </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;spy/spy.hpp&gt;</span></div>
@@ -843,7 +859,7 @@ Variables</h2></td></tr>
 <div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gab4eea9623f65aa8bdf398321323a6256">spy::supports::xop_</a>)</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with XOP support.\n&quot;</span>;</div>
 <div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gabf31c12f588b3734de504c27ddbc9d93">spy::supports::avx512::cd_</a>)</div>
-<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AV512-CD support.\n&quot;</span>;</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AVX512-CD support.\n&quot;</span>;</div>
 <div class="line">}</div>
 </div><!-- fragment --> 
 </div>
@@ -872,6 +888,7 @@ Variables</h2></td></tr>
 
 <p>AVX-512 Vector Neural Network availability indicator. </p>
 <p>Evaluates to <span class="tt">true</span> when the AVX-512 Vector Neural Network subset is enabled.</p>
+<p><span class="tt">SPY_SIMD_IS_X86_AVX512_VNNI</span> is defined when the indicator is <span class="tt">true</span>.</p>
 <h2 class="groupheader">Example </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;spy/spy.hpp&gt;</span></div>
@@ -884,7 +901,7 @@ Variables</h2></td></tr>
 <div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gab4eea9623f65aa8bdf398321323a6256">spy::supports::xop_</a>)</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with XOP support.\n&quot;</span>;</div>
 <div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gabf31c12f588b3734de504c27ddbc9d93">spy::supports::avx512::cd_</a>)</div>
-<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AV512-CD support.\n&quot;</span>;</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AVX512-CD support.\n&quot;</span>;</div>
 <div class="line">}</div>
 </div><!-- fragment --> 
 </div>
@@ -913,6 +930,7 @@ Variables</h2></td></tr>
 
 <p>AVX-512 4VNNIW availability indicator. </p>
 <p>Evaluates to <span class="tt">true</span> when the AVX-512 four-iteration word neural network subset is enabled.</p>
+<p><span class="tt">SPY_SIMD_IS_X86_AVX512_VNNIW</span> is defined when the indicator is <span class="tt">true</span>.</p>
 <h2 class="groupheader">Example </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;spy/spy.hpp&gt;</span></div>
@@ -925,7 +943,7 @@ Variables</h2></td></tr>
 <div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gab4eea9623f65aa8bdf398321323a6256">spy::supports::xop_</a>)</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with XOP support.\n&quot;</span>;</div>
 <div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gabf31c12f588b3734de504c27ddbc9d93">spy::supports::avx512::cd_</a>)</div>
-<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AV512-CD support.\n&quot;</span>;</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AVX512-CD support.\n&quot;</span>;</div>
 <div class="line">}</div>
 </div><!-- fragment --> 
 </div>
@@ -954,6 +972,7 @@ Variables</h2></td></tr>
 
 <p>AVX-512 vector pair intersection availability indicator. </p>
 <p>Evaluates to <span class="tt">true</span> when the AVX-512 vector pair intersection subset is enabled.</p>
+<p><span class="tt">SPY_SIMD_IS_X86_AVX512_VP2INTERSECT</span> is defined when the indicator is <span class="tt">true</span>.</p>
 <h2 class="groupheader">Example </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;spy/spy.hpp&gt;</span></div>
@@ -966,7 +985,7 @@ Variables</h2></td></tr>
 <div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gab4eea9623f65aa8bdf398321323a6256">spy::supports::xop_</a>)</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with XOP support.\n&quot;</span>;</div>
 <div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gabf31c12f588b3734de504c27ddbc9d93">spy::supports::avx512::cd_</a>)</div>
-<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AV512-CD support.\n&quot;</span>;</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AVX512-CD support.\n&quot;</span>;</div>
 <div class="line">}</div>
 </div><!-- fragment --> 
 </div>
@@ -995,6 +1014,7 @@ Variables</h2></td></tr>
 
 <p>XOP availability indicator. </p>
 <p>Evaluates to <span class="tt">true</span> when the XOP instructions of AMD's AVX implementation are enabled.</p>
+<p><span class="tt">SPY_SIMD_SUPPORTS_XOP</span> is defined when the indicator is <span class="tt">true</span>.</p>
 <h2 class="groupheader">Example </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;spy/spy.hpp&gt;</span></div>
@@ -1007,7 +1027,7 @@ Variables</h2></td></tr>
 <div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gab4eea9623f65aa8bdf398321323a6256">spy::supports::xop_</a>)</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with XOP support.\n&quot;</span>;</div>
 <div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gabf31c12f588b3734de504c27ddbc9d93">spy::supports::avx512::cd_</a>)</div>
-<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AV512-CD support.\n&quot;</span>;</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AVX512-CD support.\n&quot;</span>;</div>
 <div class="line">}</div>
 </div><!-- fragment --> 
 </div>

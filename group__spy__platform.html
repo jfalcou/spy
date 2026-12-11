@@ -184,19 +184,19 @@ Variables</h2></td></tr>
 <h2 class="groupheader">Supported Value </h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
-<th class="markdownTableHeadNone">Name  </th><th class="markdownTableHeadNone">Architecture  </th></tr>
+<th class="markdownTableHeadNone">Name  </th><th class="markdownTableHeadNone">Architecture  </th><th class="markdownTableHeadNone">Macro  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">spy::amd64</span>  </td><td class="markdownTableBodyNone">Intel X86-64 and similar architectures.  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">spy::amd64_</span>  </td><td class="markdownTableBodyNone">Intel X86-64 and similar architectures.  </td><td class="markdownTableBodyNone"><span class="tt">SPY_ARCH_IS_AMD64</span>  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">spy::arm</span>  </td><td class="markdownTableBodyNone">ARM.  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">spy::arm_</span>  </td><td class="markdownTableBodyNone">ARM.  </td><td class="markdownTableBodyNone"><span class="tt">SPY_ARCH_IS_ARM</span>  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">spy::ppc</span>  </td><td class="markdownTableBodyNone">PowerPC.  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">spy::ppc_</span>  </td><td class="markdownTableBodyNone">PowerPC.  </td><td class="markdownTableBodyNone"><span class="tt">SPY_ARCH_IS_PPC</span>  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">spy::riscv</span>  </td><td class="markdownTableBodyNone">RISC-V.  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">spy::riscv_</span>  </td><td class="markdownTableBodyNone">RISC-V.  </td><td class="markdownTableBodyNone"><span class="tt">SPY_ARCH_IS_RISCV</span>  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">spy::wasm</span>  </td><td class="markdownTableBodyNone">WASM pseudo-architecture.  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">spy::wasm_</span>  </td><td class="markdownTableBodyNone">WASM pseudo-architecture.  </td><td class="markdownTableBodyNone"><span class="tt">SPY_ARCH_IS_WASM</span>  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">spy::x86</span>  </td><td class="markdownTableBodyNone">Intel X86.  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">spy::x86_</span>  </td><td class="markdownTableBodyNone">Intel X86.  </td><td class="markdownTableBodyNone"><span class="tt">SPY_ARCH_IS_X86</span>  </td></tr>
 </table>
 <h2 class="groupheader">Example </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
@@ -255,17 +255,17 @@ Variables</h2></td></tr>
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Name  </th><th class="markdownTableHeadNone">Data Model  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">spy::ilp32</span>  </td><td class="markdownTableBodyNone">ILP32  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">spy::ilp32_</span>  </td><td class="markdownTableBodyNone">ILP32  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">spy::lp32</span>  </td><td class="markdownTableBodyNone">LP32  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">spy::lp32_</span>  </td><td class="markdownTableBodyNone">LP32  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">spy::silp64</span>  </td><td class="markdownTableBodyNone">SILP64  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">spy::silp64_</span>  </td><td class="markdownTableBodyNone">SILP64  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">spy::ilp64</span>  </td><td class="markdownTableBodyNone">ILP64  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">spy::ilp64_</span>  </td><td class="markdownTableBodyNone">ILP64  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">spy::llp64</span>  </td><td class="markdownTableBodyNone">LLP64  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">spy::llp64_</span>  </td><td class="markdownTableBodyNone">LLP64  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">spy::lp64</span>  </td><td class="markdownTableBodyNone">LP64  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">spy::lp64_</span>  </td><td class="markdownTableBodyNone">LP64  </td></tr>
 </table>
 <h2 class="groupheader">Example </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
@@ -318,23 +318,23 @@ Variables</h2></td></tr>
 <h2 class="groupheader">Supported Value </h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
-<th class="markdownTableHeadNone">Name  </th><th class="markdownTableHeadNone">Operating System  </th></tr>
+<th class="markdownTableHeadNone">Name  </th><th class="markdownTableHeadNone">Operating System  </th><th class="markdownTableHeadNone">Macro  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">spy::android_</span>  </td><td class="markdownTableBodyNone">Android  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">spy::android_</span>  </td><td class="markdownTableBodyNone">Android  </td><td class="markdownTableBodyNone"><span class="tt">SPY_OS_IS_ANDROID</span>  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">spy::bsd</span>  </td><td class="markdownTableBodyNone">BSD  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">spy::bsd_</span>  </td><td class="markdownTableBodyNone">BSD  </td><td class="markdownTableBodyNone"><span class="tt">SPY_OS_IS_BSD</span>  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">spy::cygwin_</span>  </td><td class="markdownTableBodyNone">CYGWIN  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">spy::cygwin_</span>  </td><td class="markdownTableBodyNone">CYGWIN  </td><td class="markdownTableBodyNone"><span class="tt">SPY_OS_IS_CYGWIN</span>  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">spy::ios_</span>  </td><td class="markdownTableBodyNone">iOS  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">spy::ios_</span>  </td><td class="markdownTableBodyNone">iOS  </td><td class="markdownTableBodyNone"><span class="tt">SPY_OS_IS_IOS</span>  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">spy::linux_</span>  </td><td class="markdownTableBodyNone">Linux  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">spy::linux_</span>  </td><td class="markdownTableBodyNone">Linux  </td><td class="markdownTableBodyNone"><span class="tt">SPY_OS_IS_LINUX</span>  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">spy::macos_</span>  </td><td class="markdownTableBodyNone">MacOS  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">spy::macos_</span>  </td><td class="markdownTableBodyNone">MacOS  </td><td class="markdownTableBodyNone"><span class="tt">SPY_OS_IS_MACOS</span>  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">spy::unix_</span>  </td><td class="markdownTableBodyNone">UNIX  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">spy::unix_</span>  </td><td class="markdownTableBodyNone">UNIX  </td><td class="markdownTableBodyNone"><span class="tt">SPY_OS_IS_UNIX</span>  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">spy::windows_</span>  </td><td class="markdownTableBodyNone">Windows  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">spy::windows_</span>  </td><td class="markdownTableBodyNone">Windows  </td><td class="markdownTableBodyNone"><span class="tt">SPY_OS_IS_WINDOWS</span>  </td></tr>
 </table>
 <h2 class="groupheader">Example </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
@@ -381,6 +381,7 @@ Variables</h2></td></tr>
 
 <p>POSIX supports indicator. </p>
 <p>Evaluates to <span class="tt">true</span> if current OS supports POSIX system calls and functions.</p>
+<p><span class="tt">SPY_SUPPORTS_POSIX</span> is defined when the indicator is <span class="tt">true</span>.</p>
 <h2 class="groupheader">Example </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;spy/spy.hpp&gt;</span></div>
@@ -392,7 +393,7 @@ Variables</h2></td></tr>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This is a POSIX platform.\n&quot;</span>;</div>
 <div class="line">  }</div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__spy__platform_html_ga63eef44bc05ea6f77f278ba5b394ada8"><div class="ttname"><a href="#ga63eef44bc05ea6f77f278ba5b394ada8">spy::supports::posix_</a></div><div class="ttdeci">constexpr auto posix_</div><div class="ttdoc">POSIX supports indicator.</div><div class="ttdef"><b>Definition</b> os.hpp:152</div></div>
+<div class="ttc" id="agroup__spy__platform_html_ga63eef44bc05ea6f77f278ba5b394ada8"><div class="ttname"><a href="#ga63eef44bc05ea6f77f278ba5b394ada8">spy::supports::posix_</a></div><div class="ttdeci">constexpr auto posix_</div><div class="ttdoc">POSIX supports indicator.</div><div class="ttdef"><b>Definition</b> os.hpp:154</div></div>
 </div><!-- fragment --> 
 </div>
 </div>

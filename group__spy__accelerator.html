@@ -236,6 +236,7 @@ template&lt;char... c&gt; </td></tr>
 
 <p>CUDA usage indicator. </p>
 <p>Evaluates to <span class="tt">true</span> when the current file is compiled as CUDA, by NVCC, by clang, or by <span class="tt">nvc++ -cuda</span>, and prints the CUDA Toolkit version. The version compares with a <a class="el" href="group__api.html" title="Main API"><span class="tt">_cuda</span> literal</a>.</p>
+<p><span class="tt">SPY_ACCELERATOR_SUPPORTS_CUDA</span> is defined when the indicator is <span class="tt">true</span>.</p>
 <h2 class="groupheader">Example </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;spy/spy.hpp&gt;</span></div>
@@ -249,8 +250,8 @@ template&lt;char... c&gt; </td></tr>
 <div class="line"> </div>
 <div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gaad706954aedb6aaf6ff1a9858a971e00">spy::supports::cuda</a> &gt;= 12&#39;0_cuda) std::cout &lt;&lt; <span class="stringliteral">&quot;CUDA 12.0 or later\n&quot;</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__spy__accelerator_html_gaad706954aedb6aaf6ff1a9858a971e00"><div class="ttname"><a href="#gaad706954aedb6aaf6ff1a9858a971e00">spy::supports::cuda</a></div><div class="ttdeci">constexpr auto cuda</div><div class="ttdoc">CUDA usage indicator.</div><div class="ttdef"><b>Definition</b> accelerator.hpp:140</div></div>
-<div class="ttc" id="anamespacespy_1_1literal_html"><div class="ttname"><a href="namespacespy_1_1literal.html">spy::literal</a></div><div class="ttdoc">SPY User-defined literal namespace.</div><div class="ttdef"><b>Definition</b> accelerator.hpp:190</div></div>
+<div class="ttc" id="agroup__spy__accelerator_html_gaad706954aedb6aaf6ff1a9858a971e00"><div class="ttname"><a href="#gaad706954aedb6aaf6ff1a9858a971e00">spy::supports::cuda</a></div><div class="ttdeci">constexpr auto cuda</div><div class="ttdoc">CUDA usage indicator.</div><div class="ttdef"><b>Definition</b> accelerator.hpp:144</div></div>
+<div class="ttc" id="anamespacespy_1_1literal_html"><div class="ttname"><a href="namespacespy_1_1literal.html">spy::literal</a></div><div class="ttdoc">SPY User-defined literal namespace.</div><div class="ttdef"><b>Definition</b> accelerator.hpp:196</div></div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -279,6 +280,7 @@ template&lt;char... c&gt; </td></tr>
 <p>HIP usage indicator. </p>
 <p>Evaluates to <span class="tt">true</span> when the current file is compiled as HIP by clang, and prints the HIP version that <span class="tt">&lt;hip/hip_version.h&gt;</span> defines. Its version is 0.0 under <span class="tt">-nogpuinc</span> or <span class="tt">-nohipwrapperinc</span>, unless the file includes <span class="tt">&lt;hip/hip_version.h&gt;</span> before SPY. The version compares with a <a class="el" href="group__api.html" title="Main API"><span class="tt">_hip</span> literal</a>.</p>
 <p>HIP on NVIDIA compiles as CUDA through NVCC, so <span class="tt"><a class="el" href="#gaad706954aedb6aaf6ff1a9858a971e00" title="CUDA usage indicator.">spy::supports::cuda</a></span> is <span class="tt">true</span> there and <span class="tt"><a class="el" href="#ga3c11ea2993e55a58c1bc465fafca358c" title="HIP usage indicator.">spy::supports::hip</a></span> is <span class="tt">false</span>.</p>
+<p><span class="tt">SPY_ACCELERATOR_SUPPORTS_HIP</span> is defined when the indicator is <span class="tt">true</span>.</p>
 <h2 class="groupheader">Example </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;spy/spy.hpp&gt;</span></div>
@@ -292,7 +294,7 @@ template&lt;char... c&gt; </td></tr>
 <div class="line"> </div>
 <div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#ga3c11ea2993e55a58c1bc465fafca358c">spy::supports::hip</a> &gt;= 6&#39;0_hip) std::cout &lt;&lt; <span class="stringliteral">&quot;HIP 6.0 or later\n&quot;</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__spy__accelerator_html_ga3c11ea2993e55a58c1bc465fafca358c"><div class="ttname"><a href="#ga3c11ea2993e55a58c1bc465fafca358c">spy::supports::hip</a></div><div class="ttdeci">constexpr auto hip</div><div class="ttdoc">HIP usage indicator.</div><div class="ttdef"><b>Definition</b> accelerator.hpp:168</div></div>
+<div class="ttc" id="agroup__spy__accelerator_html_ga3c11ea2993e55a58c1bc465fafca358c"><div class="ttname"><a href="#ga3c11ea2993e55a58c1bc465fafca358c">spy::supports::hip</a></div><div class="ttdeci">constexpr auto hip</div><div class="ttdoc">HIP usage indicator.</div><div class="ttdef"><b>Definition</b> accelerator.hpp:174</div></div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -320,6 +322,7 @@ template&lt;char... c&gt; </td></tr>
 
 <p>SYCL usage indicator. </p>
 <p>Evaluates to <span class="tt">true</span> when the current file is compiled as SYCL by the Intel oneAPI DPC++/C++ compiler, and prints the SYCL version. The version compares with a <a class="el" href="group__api.html" title="Main API"><span class="tt">_sycl</span> literal</a>.</p>
+<p><span class="tt">SPY_ACCELERATOR_SUPPORTS_SYCL</span> is defined when the indicator is <span class="tt">true</span>.</p>
 <h2 class="groupheader">Example </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;spy/spy.hpp&gt;</span></div>
@@ -333,7 +336,7 @@ template&lt;char... c&gt; </td></tr>
 <div class="line"> </div>
 <div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#ga03e4a3ae6533a43cdf9bcbf1317707cd">spy::supports::sycl</a> &gt;= 2020_sycl) std::cout &lt;&lt; <span class="stringliteral">&quot;SYCL 2020 or later\n&quot;</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__spy__accelerator_html_ga03e4a3ae6533a43cdf9bcbf1317707cd"><div class="ttname"><a href="#ga03e4a3ae6533a43cdf9bcbf1317707cd">spy::supports::sycl</a></div><div class="ttdeci">constexpr auto sycl</div><div class="ttdoc">SYCL usage indicator.</div><div class="ttdef"><b>Definition</b> accelerator.hpp:113</div></div>
+<div class="ttc" id="agroup__spy__accelerator_html_ga03e4a3ae6533a43cdf9bcbf1317707cd"><div class="ttname"><a href="#ga03e4a3ae6533a43cdf9bcbf1317707cd">spy::supports::sycl</a></div><div class="ttdeci">constexpr auto sycl</div><div class="ttdoc">SYCL usage indicator.</div><div class="ttdef"><b>Definition</b> accelerator.hpp:115</div></div>
 </div><!-- fragment --> 
 </div>
 </div>
