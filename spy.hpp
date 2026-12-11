@@ -831,7 +831,7 @@ namespace spy::supports
 #define SPY_SIMD_IS_ARM_ASIMD
 #define SPY_SIMD_DETECTED ::spy::_::simd_version::asimd_
 #endif
-#if !defined(SPY_SIMD_DETECTED) && ((defined(__ARM_NEON__) || defined(_M_ARM)) && (__ARM_ARCH == 7))
+#if !defined(SPY_SIMD_DETECTED) && (defined(__ARM_NEON) || defined(__ARM_NEON__) || defined(_M_ARM))
 #define SPY_SIMD_IS_ARM_NEON
 #define SPY_SIMD_DETECTED ::spy::_::simd_version::neon_
 #endif
