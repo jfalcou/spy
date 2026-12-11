@@ -18,6 +18,8 @@ Change Log {#changelog}
     `spy::supports::hip` reports with its version and `SPY_ACCELERATOR_SUPPORTS_HIP` marks. Define
     `SPY_ACCELERATOR_DEVICE_PASS` while CUDA or HIP compiles the device code.
   - Define `SPY_SIMD_SUPPORTS_ASIMD` on every AArch64 build with Advanced SIMD, SVE included.
+  - Compare the CUDA, HIP, and SYCL versions with the `_cuda`, `_hip`, and `_sycl` literals,
+    as in `spy::supports::cuda >= 12'0_cuda`.
 
 - Bugs:
   - Compile `<spy/accelerator.hpp>` included alone, which missed the declarations of

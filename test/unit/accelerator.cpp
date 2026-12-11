@@ -34,6 +34,19 @@ int main()
     SPY_ASSERT("hip 0.0 is reported", spy::supports::hip_t<0, 0, 0> {});
   }
   {
+    using namespace spy::literal;
+
+    SPY_ASSERT("cuda 12.4 >= 12.0", spy::supports::cuda_t<12, 4, 0> {} >= 12'0_cuda);
+    SPY_ASSERT("cuda 12.4 < 13.0", spy::supports::cuda_t<12, 4, 0> {} < 13'0_cuda);
+    SPY_ASSERT("cuda 12.4 == 12.4", spy::supports::cuda_t<12, 4, 0> {} == 12'4_cuda);
+    SPY_ASSERT("hip 6.2 >= 6.0", spy::supports::hip_t<6, 2, 0> {} >= 6'0_hip);
+    SPY_ASSERT("sycl 2020.12 >= 2020.1", spy::supports::sycl_t<2020, 12, 0> {} >= 2020'1_sycl);
+    SPY_ASSERT("no cuda is unordered", !(spy::supports::cuda_t<-1, -1, -1> {} < 12'0_cuda));
+    SPY_ASSERT("no cuda is unordered", !(spy::supports::cuda_t<-1, -1, -1> {} >= 12'0_cuda));
+    SPY_ASSERT("no hip is unordered", !(spy::supports::hip_t<-1, -1, -1> {} < 6'0_hip));
+    SPY_ASSERT("no sycl is unordered", !(spy::supports::sycl_t<-1, -1, -1> {} < 2020_sycl));
+  }
+  {
 #if defined(__HIP__)
     SPY_ASSERT("hip is reported", spy::supports::hip);
     std::cout << "Compiled with " << spy::supports::hip << "\n";

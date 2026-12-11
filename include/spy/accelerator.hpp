@@ -27,6 +27,13 @@ namespace spy::supports
     {
       return M == M1 && N == N1 && P == P1;
     }
+
+    template<int M1, int N1, int P1>
+    friend constexpr std::partial_ordering operator<=>(sycl_t, sycl_t<M1, N1, P1>) noexcept
+    {
+      if constexpr(M < 0 || M1 < 0) return std::partial_ordering::unordered;
+      else return _::version_id<M, N, P> {} <=> _::version_id<M1, N1, P1> {};
+    }
   };
 
   template<int M, int N, int P> struct cuda_t
@@ -37,6 +44,13 @@ namespace spy::supports
     constexpr bool operator==(cuda_t<M1, N1, P1> const&) const noexcept
     {
       return M == M1 && N == N1 && P == P1;
+    }
+
+    template<int M1, int N1, int P1>
+    friend constexpr std::partial_ordering operator<=>(cuda_t, cuda_t<M1, N1, P1>) noexcept
+    {
+      if constexpr(M < 0 || M1 < 0) return std::partial_ordering::unordered;
+      else return _::version_id<M, N, P> {} <=> _::version_id<M1, N1, P1> {};
     }
 
     template<_::stream OS> friend auto& operator<<(OS& os, cuda_t)
@@ -65,6 +79,13 @@ namespace spy::supports
       return M == M1 && N == N1 && P == P1;
     }
 
+    template<int M1, int N1, int P1>
+    friend constexpr std::partial_ordering operator<=>(hip_t, hip_t<M1, N1, P1>) noexcept
+    {
+      if constexpr(M < 0 || M1 < 0) return std::partial_ordering::unordered;
+      else return _::version_id<M, N, P> {} <=> _::version_id<M1, N1, P1> {};
+    }
+
     template<_::stream OS> friend auto& operator<<(OS& os, hip_t)
     {
       os << "HIP v" << M << '.' << N;
@@ -83,7 +104,8 @@ namespace spy::supports
   //! @brief SYCL usage indicator.
   //!
   //! Evaluates to `true` when the current file is compiled as SYCL by the Intel oneAPI DPC++/C++
-  //! compiler, and prints the SYCL version.
+  //! compiler, and prints the SYCL version. The version compares with a
+  //! [`_sycl` literal](@ref api).
   //!
   //! @groupheader{Example}
   //! @godbolt{samples/sycl.cpp}
@@ -109,7 +131,8 @@ namespace spy::supports
   //! @brief CUDA usage indicator.
   //!
   //! Evaluates to `true` when the current file is compiled as CUDA, by NVCC, by clang, or by
-  //! `nvc++ -%cuda`, and prints the CUDA version.
+  //! `nvc++ -%cuda`, and prints the CUDA Toolkit version. The version compares with a
+  //! [`_cuda` literal](@ref api).
   //!
   //! @groupheader{Example}
   //! @godbolt{samples/cuda.cpp}
@@ -133,7 +156,8 @@ namespace spy::supports
   //!
   //! Evaluates to `true` when the current file is compiled as HIP by clang, and prints the HIP
   //! version that `<hip/hip_version.h>` defines. Its version is 0.0 under `-nogpuinc` or
-  //! `-nohipwrapperinc`, unless the file includes `<hip/hip_version.h>` before SPY.
+  //! `-nohipwrapperinc`, unless the file includes `<hip/hip_version.h>` before SPY. The version
+  //! compares with a [`_hip` literal](@ref api).
   //!
   //! HIP on NVIDIA compiles as CUDA through NVCC, so `spy::supports::cuda` is `true` there and
   //! `spy::supports::hip` is `false`.
@@ -152,10 +176,36 @@ namespace spy::supports
 #elif defined(SPY_DOXYGEN_INVOKED)
 //==================================================================================================
 //! @ingroup spy_accelerator
-//! @brief Defined during each device pass of a CUDA or a HIP compilation.
+//! @brief Defined during each [device
+//! pass](https://docs.nvidia.com/cuda/cuda-compiler-driver-nvcc/index.html#the-cuda-compilation-trajectory)
+//! of a CUDA or a HIP compilation.
 //!
 //! @groupheader{Example}
 //! @godbolt{samples/device-pass.cpp}
 //==================================================================================================
 #define SPY_ACCELERATOR_DEVICE_PASS
 #endif
+
+namespace spy::literal
+{
+  //! @ingroup spy_accelerator
+  //! @brief User-defined suffix for CUDA version definition
+  template<char... c> consteval auto operator""_cuda()
+  {
+    return _::literal_wrap<supports::cuda_t, c...>();
+  }
+
+  //! @ingroup spy_accelerator
+  //! @brief User-defined suffix for HIP version definition
+  template<char... c> consteval auto operator""_hip()
+  {
+    return _::literal_wrap<supports::hip_t, c...>();
+  }
+
+  //! @ingroup spy_accelerator
+  //! @brief User-defined suffix for SYCL version definition
+  template<char... c> consteval auto operator""_sycl()
+  {
+    return _::literal_wrap<supports::sycl_t, c...>();
+  }
+}
