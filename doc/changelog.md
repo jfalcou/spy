@@ -33,6 +33,8 @@ Change Log {#changelog}
     without the V extension.
   - Compare a value without a version, such as `spy::clang_`, the same on either side of `==`,
     and as equivalent to every version of its vendor under `<=>`.
+  - Print an accelerator that is off as `Undefined CUDA version`, `Undefined HIP version`, or
+    `Undefined SYCL version`, which printed a version of -1.-1.
 
 # Version 3.0.0 - Andrée Borrel
 

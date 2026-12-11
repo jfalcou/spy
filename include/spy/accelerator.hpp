@@ -17,8 +17,12 @@ namespace spy::supports
 
     template<_::stream OS> friend auto& operator<<(OS& os, sycl_t)
     {
-      os << "SYCL v" << M << '.' << N;
-      if(P > 0) os << '.' << P;
+      if constexpr(M < 0) os << "Undefined SYCL version";
+      else
+      {
+        os << "SYCL v" << M << '.' << N;
+        if(P > 0) os << '.' << P;
+      }
       return os;
     }
 
@@ -55,16 +59,19 @@ namespace spy::supports
 
     template<_::stream OS> friend auto& operator<<(OS& os, cuda_t)
     {
+      if constexpr(M < 0) os << "Undefined CUDA version";
+      else
+      {
 #if defined(__NVCC__)
-      os << "NVCC ";
+        os << "NVCC ";
 #elif defined(__NVCOMPILER)
-      os << "NVHPC ";
+        os << "NVHPC ";
 #elif defined(__clang__)
-      os << "Clang ";
+        os << "Clang ";
 #endif
-
-      os << "CUDA v" << M << '.' << N;
-      if(P > 0) os << '.' << P;
+        os << "CUDA v" << M << '.' << N;
+        if(P > 0) os << '.' << P;
+      }
       return os;
     }
   };
@@ -88,8 +95,12 @@ namespace spy::supports
 
     template<_::stream OS> friend auto& operator<<(OS& os, hip_t)
     {
-      os << "HIP v" << M << '.' << N;
-      if(P > 0) os << '.' << P;
+      if constexpr(M < 0) os << "Undefined HIP version";
+      else
+      {
+        os << "HIP v" << M << '.' << N;
+        if(P > 0) os << '.' << P;
+      }
       return os;
     }
   };
