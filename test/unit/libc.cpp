@@ -54,6 +54,20 @@ int main()
   }
   std::cout << "Detected libc: " << spy::libc << std::endl;
 
+  std::cout << "== a value without a version matches every version of its vendor\n";
+  {
+    using namespace spy::literal;
+
+    SPY_ASSERT("gnu_ == 2'35_gnu", spy::gnu_ == 2'35_gnu);
+    SPY_ASSERT("2'35_gnu == gnu_", 2'35_gnu == spy::gnu_);
+    SPY_ASSERT("gnu_ is not 2'35_uc", !(spy::gnu_ == 2'35_uc));
+    SPY_ASSERT("gnu_ <= 2'35_gnu", spy::gnu_ <= 2'35_gnu);
+    SPY_ASSERT("gnu_ >= 2'35_gnu", spy::gnu_ >= 2'35_gnu);
+    SPY_ASSERT("2'35_gnu <= gnu_", 2'35_gnu <= spy::gnu_);
+    SPY_ASSERT("gnu_ < 2'35_gnu is false", !(spy::gnu_ < 2'35_gnu));
+    SPY_ASSERT("gnu_ > 2'35_gnu is false", !(spy::gnu_ > 2'35_gnu));
+  }
+
   std::cout << "== detected constexpr selection on exact libc is correct\n";
   {
     using namespace spy::literal;

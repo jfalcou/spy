@@ -31,6 +31,8 @@ Change Log {#changelog}
   - Report `spy::neon_` on a 32-bit ARMv8-A build with NEON, which reported no SIMD set.
   - Report no SIMD set on a RISC-V build with a Zve subset alone, which reported `spy::rvv_`
     without the V extension.
+  - Compare a value without a version, such as `spy::clang_`, the same on either side of `==`,
+    and as equivalent to every version of its vendor under `<=>`.
 
 # Version 3.0.0 - Andrée Borrel
 

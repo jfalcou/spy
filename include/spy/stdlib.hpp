@@ -28,23 +28,19 @@ namespace spy::_
 
     constexpr explicit                   operator bool() const noexcept;
 
-    template<stdlib C2> constexpr bool   operator==(stdlib_info<C2, -1, 0, 0> const&) const noexcept
+    template<stdlib C2, int M2, int N2, int P2>
+    friend constexpr bool operator==(stdlib_info, stdlib_info<C2, M2, N2, P2>) noexcept
     {
-      return C2 == vendor;
+      return C2 == vendor && (M == -1 || M2 == -1 || version == version_id<M2, N2, P2> {});
     }
 
     template<stdlib C2, int M2, int N2, int P2>
-    constexpr bool operator==(stdlib_info<C2, M2, N2, P2> const& c2) const noexcept
+    friend constexpr std::partial_ordering operator<=>(stdlib_info,
+                                                       stdlib_info<C2, M2, N2, P2>) noexcept
     {
-      return C2 == vendor && version == c2.version;
-    }
-
-    template<stdlib C2, int M2, int N2, int P2>
-    constexpr std::partial_ordering
-    operator<=>(stdlib_info<C2, M2, N2, P2> const& c2) const noexcept
-    {
-      if constexpr(vendor == C2) return version <=> c2.version;
-      else return std::partial_ordering::unordered;
+      if constexpr(vendor != C2) return std::partial_ordering::unordered;
+      else if constexpr(M == -1 || M2 == -1) return std::partial_ordering::equivalent;
+      else return version <=> version_id<M2, N2, P2> {};
     }
 
     template<_::stream OS> friend auto& operator<<(OS& os, stdlib_info const&)
