@@ -42,7 +42,7 @@ namespace spy::_
     friend constexpr std::partial_ordering operator<=>(libc_info,
                                                        libc_info<C2, M2, N2, P2>) noexcept
     {
-      if constexpr(vendor != C2) return vendor <=> C2;
+      if constexpr(vendor != C2) return std::partial_ordering::unordered;
       else if constexpr(M == -1 || M2 == -1) return std::partial_ordering::equivalent;
       else return version <=> version_id<M2, N2, P2> {};
     }
