@@ -1262,7 +1262,12 @@ namespace spy::_
     template<simd_isa I2, simd_version V2>
     friend constexpr std::partial_ordering operator<=>(simd_info, simd_info<I2, V2>) noexcept
     {
-      if constexpr(InsSetArch == I2) return Version <=> V2;
+      if constexpr(InsSetArch == I2)
+      {
+        if constexpr(Version == simd_version::undefined_ || V2 == simd_version::undefined_)
+          return std::partial_ordering::equivalent;
+        else return Version <=> V2;
+      }
       else if constexpr(InsSetArch == simd_isa::arm_sve_ && I2 == simd_isa::arm_)
         return std::partial_ordering::greater;
       else if constexpr(InsSetArch == simd_isa::arm_ && I2 == simd_isa::arm_sve_)
