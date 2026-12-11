@@ -27,7 +27,7 @@
     </tr>
     <tr>
       <th scope="row">Date:</th>
-      <td>2026-12-11 23:11:31</td>
+      <td>2026-12-11 23:21:31</td>
     </tr>
   </table>
 </div>
@@ -1549,700 +1549,700 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! SIMD extensions set detection is made so that one can ask if the current SIMD extension is</span></td>
+      <td class="src "><span class="c1">//! `spy::simd_instruction_set` compares to a reference instruction set by `==`, `&lt;`, `&lt;=`, `&gt;`, and</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l205" href="#l205">205</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! exactly, below or above a given reference instruction set. Detectable instructions sets depends</span></td>
+      <td class="src "><span class="c1">//! `&gt;=`. The sets detected depend on the instruction set architecture of the target.</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l206" href="#l206">206</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! on SIMD hardware vendor</span></td>
+      <td class="src "><span class="c1">//!</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l207" href="#l207">207</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//!</span></td>
+      <td class="src "><span class="c1">//! | Extension           | Instructions set   | Macro                            |</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l208" href="#l208">208</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! | Architecture        | Instructions set   | Macro                            |</span></td>
+      <td class="src "><span class="c1">//! | ------------------- | ------------------ | -------------------------------- |</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l209" href="#l209">209</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! | ------------------- | ------------------ | -------------------------------- |</span></td>
+      <td class="src "><span class="c1">//! | **X86 SSE**         | `spy::sse1_`       | `SPY_SIMD_IS_X86_SSE`            |</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l210" href="#l210">210</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! | **X86 SSE**         | `spy::sse1_`       | `SPY_SIMD_IS_X86_SSE`            |</span></td>
+      <td class="src "><span class="c1">//! | **X86 SSE**         | `spy::sse2_`       | `SPY_SIMD_IS_X86_SSE2`           |</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l211" href="#l211">211</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! | **X86 SSE**         | `spy::sse2_`       | `SPY_SIMD_IS_X86_SSE2`           |</span></td>
+      <td class="src "><span class="c1">//! | **X86 SSE**         | `spy::sse3_`       | `SPY_SIMD_IS_X86_SSE3`           |</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l212" href="#l212">212</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! | **X86 SSE**         | `spy::sse3_`       | `SPY_SIMD_IS_X86_SSE3`           |</span></td>
+      <td class="src "><span class="c1">//! | **X86 SSE**         | `spy::ssse3_`      | `SPY_SIMD_IS_X86_SSSE3`          |</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l213" href="#l213">213</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! | **X86 SSE**         | `spy::ssse3_`      | `SPY_SIMD_IS_X86_SSSE3`          |</span></td>
+      <td class="src "><span class="c1">//! | **X86 SSE**         | `spy::sse41_`      | `SPY_SIMD_IS_X86_SSE4_1`         |</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l214" href="#l214">214</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! | **X86 SSE**         | `spy::sse41_`      | `SPY_SIMD_IS_X86_SSE4_1`         |</span></td>
+      <td class="src "><span class="c1">//! | **X86 SSE**         | `spy::sse42_`      | `SPY_SIMD_IS_X86_SSE4_2`         |</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l215" href="#l215">215</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! | **X86 SSE**         | `spy::sse42_`      | `SPY_SIMD_IS_X86_SSE4_2`         |</span></td>
+      <td class="src "><span class="c1">//! | **X86 AVX**         | `spy::avx_`        | `SPY_SIMD_IS_X86_AVX`            |</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l216" href="#l216">216</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! | **X86 AVX**         | `spy::avx_`        | `SPY_SIMD_IS_X86_AVX`            |</span></td>
+      <td class="src "><span class="c1">//! | **X86 AVX**         | `spy::avx2_`       | `SPY_SIMD_IS_X86_AVX2`           |</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l217" href="#l217">217</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! | **X86 AVX**         | `spy::avx2_`       | `SPY_SIMD_IS_X86_AVX2`           |</span></td>
+      <td class="src "><span class="c1">//! | **X86 AVX**         | `spy::avx512_`     | `SPY_SIMD_IS_X86_AVX512`         |</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l218" href="#l218">218</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! | **X86 AVX**         | `spy::avx512_`     | `SPY_SIMD_IS_X86_AVX512`         |</span></td>
+      <td class="src "><span class="c1">//! | **Power PC VMX**    | `spy::vmx_`        | `SPY_SIMD_IS_PPC_VMX`            |</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l219" href="#l219">219</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! | **Power PC VMX**    | `spy::vmx_`        | `SPY_SIMD_IS_PPC_VMX`            |</span></td>
+      <td class="src "><span class="c1">//! | **Power PC VMX**    | `spy::vmx_2_03_`   | `SPY_SIMD_IS_PPC_VMX_2_03`       |</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l220" href="#l220">220</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! | **Power PC VMX**    | `spy::vmx_2_03_`   | `SPY_SIMD_IS_PPC_VMX_2_03`       |</span></td>
+      <td class="src "><span class="c1">//! | **Power PC VMX**    | `spy::vmx_2_05_`   | `SPY_SIMD_IS_PPC_VMX_2_05`       |</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l221" href="#l221">221</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! | **Power PC VMX**    | `spy::vmx_2_05_`   | `SPY_SIMD_IS_PPC_VMX_2_05`       |</span></td>
+      <td class="src "><span class="c1">//! | **Power PC VMX**    | `spy::vmx_2_06_`   | `SPY_SIMD_IS_PPC_VMX_2_06`       |</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l222" href="#l222">222</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! | **Power PC VMX**    | `spy::vmx_2_06_`   | `SPY_SIMD_IS_PPC_VMX_2_06`       |</span></td>
+      <td class="src "><span class="c1">//! | **Power PC VMX**    | `spy::vmx_2_07_`   | `SPY_SIMD_IS_PPC_VMX_2_07`       |</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l223" href="#l223">223</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! | **Power PC VMX**    | `spy::vmx_2_07_`   | `SPY_SIMD_IS_PPC_VMX_2_07`       |</span></td>
+      <td class="src "><span class="c1">//! | **Power PC VMX**    | `spy::vmx_3_00_`   | `SPY_SIMD_IS_PPC_VMX_3_00`       |</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l224" href="#l224">224</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! | **Power PC VMX**    | `spy::vmx_3_00_`   | `SPY_SIMD_IS_PPC_VMX_3_00`       |</span></td>
+      <td class="src "><span class="c1">//! | **Power PC VMX**    | `spy::vmx_3_01_`   | `SPY_SIMD_IS_PPC_VMX_3_01`       |</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l225" href="#l225">225</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! | **Power PC VMX**    | `spy::vmx_3_01_`   | `SPY_SIMD_IS_PPC_VMX_3_01`       |</span></td>
+      <td class="src "><span class="c1">//! | **Power PC VSX**    | `spy::vsx_`        | `SPY_SIMD_IS_PPC_VSX`            |</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l226" href="#l226">226</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! | **Power PC VSX**    | `spy::vsx_`        | `SPY_SIMD_IS_PPC_VSX`            |</span></td>
+      <td class="src "><span class="c1">//! | **Power PC VSX**    | `spy::vsx_2_06_`   | `SPY_SIMD_IS_PPC_VSX_2_06`       |</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l227" href="#l227">227</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! | **Power PC VSX**    | `spy::vsx_2_06_`   | `SPY_SIMD_IS_PPC_VSX_2_06`       |</span></td>
+      <td class="src "><span class="c1">//! | **Power PC VSX**    | `spy::vsx_2_07_`   | `SPY_SIMD_IS_PPC_VSX_2_07`       |</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l228" href="#l228">228</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! | **Power PC VSX**    | `spy::vsx_2_07_`   | `SPY_SIMD_IS_PPC_VSX_2_07`       |</span></td>
+      <td class="src "><span class="c1">//! | **Power PC VSX**    | `spy::vsx_3_00_`   | `SPY_SIMD_IS_PPC_VSX_3_00`       |</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l229" href="#l229">229</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! | **Power PC VSX**    | `spy::vsx_3_00_`   | `SPY_SIMD_IS_PPC_VSX_3_00`       |</span></td>
+      <td class="src "><span class="c1">//! | **Power PC VSX**    | `spy::vsx_3_01_`   | `SPY_SIMD_IS_PPC_VSX_3_01`       |</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l230" href="#l230">230</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! | **Power PC VSX**    | `spy::vsx_3_01_`   | `SPY_SIMD_IS_PPC_VSX_3_01`       |</span></td>
+      <td class="src "><span class="c1">//! | **ARM 32-bit NEON** | `spy::neon_`       | `SPY_SIMD_IS_ARM_NEON`           |</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l231" href="#l231">231</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! | **ARM 32-bit NEON** | `spy::neon_`       | `SPY_SIMD_IS_ARM_NEON`           |</span></td>
+      <td class="src "><span class="c1">//! | **AArch64 ASIMD**   | `spy::asimd_`      | `SPY_SIMD_IS_ARM_ASIMD`          |</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l232" href="#l232">232</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! | **AArch64 ASIMD**   | `spy::asimd_`      | `SPY_SIMD_IS_ARM_ASIMD`          |</span></td>
+      <td class="src "><span class="c1">//! | **ARM SVE**         | `spy::sve_`        | `SPY_SIMD_IS_ARM_FLEXIBLE_SVE`   |</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l233" href="#l233">233</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! | **ARM SVE**         | `spy::sve_`        | `SPY_SIMD_IS_ARM_FLEXIBLE_SVE`   |</span></td>
+      <td class="src "><span class="c1">//! | **ARM SVE**         | `spy::fixed_sve_`  | `SPY_SIMD_IS_ARM_FIXED_SVE`      |</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l234" href="#l234">234</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! | **ARM SVE**         | `spy::fixed_sve_`  | `SPY_SIMD_IS_ARM_FIXED_SVE`      |</span></td>
+      <td class="src "><span class="c1">//! | **ARM SVE**         | `spy::sve2_`       | `SPY_SIMD_IS_ARM_FLEXIBLE_SVE2`  |</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l235" href="#l235">235</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! | **ARM SVE**         | `spy::sve2_`       | `SPY_SIMD_IS_ARM_FLEXIBLE_SVE2`  |</span></td>
+      <td class="src "><span class="c1">//! | **ARM SVE**         | `spy::fixed_sve2_` | `SPY_SIMD_IS_ARM_FIXED_SVE2`     |</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l236" href="#l236">236</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! | **ARM SVE**         | `spy::fixed_sve2_` | `SPY_SIMD_IS_ARM_FIXED_SVE2`     |</span></td>
+      <td class="src "><span class="c1">//! | **WASM**            | `spy::simd128_`    | `SPY_SIMD_IS_WASM`               |</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l237" href="#l237">237</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! | **WASM**            | `spy::simd128_`    | `SPY_SIMD_IS_WASM`               |</span></td>
+      <td class="src "><span class="c1">//! | **RISC-V**          | `spy::rvv_`        | `SPY_SIMD_IS_RISCV_FLEXIBLE_RVV` |</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l238" href="#l238">238</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! | **RISC-V**          | `spy::rvv_`        | `SPY_SIMD_IS_RISCV_FLEXIBLE_RVV` |</span></td>
+      <td class="src "><span class="c1">//! | **RISC-V**          | `spy::fixed_rvv_`  | `SPY_SIMD_IS_RISCV_FIXED_RVV`    |</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l239" href="#l239">239</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! | **RISC-V**          | `spy::fixed_rvv_`  | `SPY_SIMD_IS_RISCV_FIXED_RVV`    |</span></td>
+      <td class="src "><span class="c1">//!</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l240" href="#l240">240</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//!</span></td>
+      <td class="src "><span class="c1">//! The macro of a set is defined when that set is detected, and not for the sets below it.</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l241" href="#l241">241</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! The macro of a set is defined when that set is the one detected, and not for the sets below it.</span></td>
+      <td class="src "><span class="c1">//! `SPY_SIMD_IS_PPC_VMX` is defined with every VMX set, and `SPY_SIMD_IS_PPC_VSX` with every VSX</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l242" href="#l242">242</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! `SPY_SIMD_IS_PPC_VMX` is defined with every VMX set, and `SPY_SIMD_IS_PPC_VSX` with every VSX</span></td>
+      <td class="src "><span class="c1">//! set.</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l243" href="#l243">243</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! set.</span></td>
+      <td class="src "><span class="c1">//!</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l244" href="#l244">244</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//!</span></td>
+      <td class="src "><span class="c1">//! A set compares above every set it supersedes: `spy::avx_` is greater than `spy::sse41_`, a</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l245" href="#l245">245</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! Complete set of comparison operators is provided for those sets. Order of instructions sets</span></td>
+      <td class="src "><span class="c1">//! subset of its instructions.</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l246" href="#l246">246</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! are built so that if an instructions set supersedes another, it is considered greater than. For</span></td>
+      <td class="src "><span class="c1">//! The SVE sets are ordered by their instructions, then by the presence of a fixed vector length:</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l247" href="#l247">247</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! example, `spy::avx_` is greater than `spy::sse41_` as the former is a super-set of the latter.</span></td>
+      <td class="src "><span class="c1">//! `spy::sve_ &lt; spy::fixed_sve_ &lt; spy::sve2_ &lt; spy::fixed_sve2_`.</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l248" href="#l248">248</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! The SVE sets are ordered by their instructions, then by the presence of a fixed vector length:</span></td>
+      <td class="src "><span class="c1">//!</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l249" href="#l249">249</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! `spy::sve_ &lt; spy::fixed_sve_ &lt; spy::sve2_ &lt; spy::fixed_sve2_`.</span></td>
+      <td class="src "><span class="c1">//! A VSX set compares above the VMX sets up to its Power ISA level, and is unordered relative to</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l250" href="#l250">250</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//!</span></td>
+      <td class="src "><span class="c1">//! the VMX sets of higher levels. `spy::vsx_` compares to the VMX sets as ISA 2.06 does, and below</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l251" href="#l251">251</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! A VSX set compares above the VMX sets up to its Power ISA level, and is unordered relative to</span></td>
+      <td class="src "><span class="c1">//! the other VSX sets.</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l252" href="#l252">252</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! the VMX sets of higher levels. `spy::vsx_` compares to the VMX sets as ISA 2.06 does, and below</span></td>
+      <td class="src "><span class="c1">//!</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l253" href="#l253">253</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! the other VSX sets.</span></td>
+      <td class="src "><span class="c1">//! Sets of two families (x86, Power PC, ARM, SVE, WASM, or RISC-V) are unordered, except an SVE</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l254" href="#l254">254</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//!</span></td>
+      <td class="src "><span class="c1">//! set, which compares above every NEON and ASIMD set. Similarly, in the ARM family, `spy::asimd_`</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l255" href="#l255">255</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! Sets of two architectures are unordered, except an SVE set, which compares above every NEON and</span></td>
+      <td class="src "><span class="c1">//! compares above `spy::neon_`.</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l256" href="#l256">256</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! ASIMD set.</span></td>
+      <td class="src "><span class="c1">//!</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l257" href="#l257">257</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//!</span></td>
+      <td class="src "><span class="c1">//! A build defines `SPY_SIMD_SUPPORTS_&lt;SET&gt;` for its set and for every set below it, where</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l258" href="#l258">258</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! A build defines `SPY_SIMD_SUPPORTS_&lt;SET&gt;` for its set and for every set below it, where</span></td>
+      <td class="src "><span class="c1">//! `spy::simd_instruction_set &gt;= spy::&lt;set&gt;_` is true: an AVX-512 build defines</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l259" href="#l259">259</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! `spy::simd_instruction_set &gt;= spy::&lt;set&gt;_` is true: an AVX-512 build defines</span></td>
+      <td class="src "><span class="c1">//! `SPY_SIMD_SUPPORTS_AVX2`, and an SVE build defines `SPY_SIMD_SUPPORTS_ASIMD`. Every AArch64</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l260" href="#l260">260</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! `SPY_SIMD_SUPPORTS_AVX2`, and an SVE build defines `SPY_SIMD_SUPPORTS_ASIMD`. Every AArch64</span></td>
+      <td class="src "><span class="c1">//! build with Advanced SIMD defines `SPY_SIMD_SUPPORTS_NEON`, since `spy::asimd_` compares above</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l261" href="#l261">261</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! build with Advanced SIMD defines `SPY_SIMD_SUPPORTS_NEON`, since `spy::asimd_` compares above</span></td>
+      <td class="src "><span class="c1">//! `spy::neon_`. The fixed SVE and RVV sets and the WASM set have no such macro.</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l262" href="#l262">262</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! `spy::neon_`. The fixed SVE and RVV sets and the WASM set have no such macro.</span></td>
+      <td class="src "><span class="c1">//!</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l263" href="#l263">263</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//!</span></td>
+      <td class="src "><span class="c1">//! @code</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l264" href="#l264">264</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! @code</span></td>
+      <td class="src "><span class="c1">//! #if defined(SPY_SIMD_SUPPORTS_AVX2)</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l265" href="#l265">265</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! #if defined(SPY_SIMD_SUPPORTS_AVX2)</span></td>
+      <td class="src "><span class="c1">//! #include &lt;immintrin.h&gt;</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l266" href="#l266">266</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! #include &lt;immintrin.h&gt;</span></td>
+      <td class="src "><span class="c1">//! #endif</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l267" href="#l267">267</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! #endif</span></td>
+      <td class="src "><span class="c1">//! @endcode</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l268" href="#l268">268</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! @endcode</span></td>
+      <td class="src "><span class="c1">//!</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l269" href="#l269">269</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//!</span></td>
+      <td class="src "><span class="c1">//! | Macro                        | Set              |</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l270" href="#l270">270</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! | Macro                        | Set              |</span></td>
+      <td class="src "><span class="c1">//! | ---------------------------- | ---------------- |</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l271" href="#l271">271</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! | ---------------------------- | ---------------- |</span></td>
+      <td class="src "><span class="c1">//! | `SPY_SIMD_SUPPORTS_SSE`      | `spy::sse1_`     |</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l272" href="#l272">272</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! | `SPY_SIMD_SUPPORTS_SSE`      | `spy::sse1_`     |</span></td>
+      <td class="src "><span class="c1">//! | `SPY_SIMD_SUPPORTS_SSE2`     | `spy::sse2_`     |</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l273" href="#l273">273</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! | `SPY_SIMD_SUPPORTS_SSE2`     | `spy::sse2_`     |</span></td>
+      <td class="src "><span class="c1">//! | `SPY_SIMD_SUPPORTS_SSE3`     | `spy::sse3_`     |</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l274" href="#l274">274</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! | `SPY_SIMD_SUPPORTS_SSE3`     | `spy::sse3_`     |</span></td>
+      <td class="src "><span class="c1">//! | `SPY_SIMD_SUPPORTS_SSSE3`    | `spy::ssse3_`    |</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l275" href="#l275">275</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! | `SPY_SIMD_SUPPORTS_SSSE3`    | `spy::ssse3_`    |</span></td>
+      <td class="src "><span class="c1">//! | `SPY_SIMD_SUPPORTS_SSE4_1`   | `spy::sse41_`    |</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l276" href="#l276">276</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! | `SPY_SIMD_SUPPORTS_SSE4_1`   | `spy::sse41_`    |</span></td>
+      <td class="src "><span class="c1">//! | `SPY_SIMD_SUPPORTS_SSE4_2`   | `spy::sse42_`    |</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l277" href="#l277">277</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! | `SPY_SIMD_SUPPORTS_SSE4_2`   | `spy::sse42_`    |</span></td>
+      <td class="src "><span class="c1">//! | `SPY_SIMD_SUPPORTS_AVX`      | `spy::avx_`      |</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l278" href="#l278">278</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! | `SPY_SIMD_SUPPORTS_AVX`      | `spy::avx_`      |</span></td>
+      <td class="src "><span class="c1">//! | `SPY_SIMD_SUPPORTS_AVX2`     | `spy::avx2_`     |</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l279" href="#l279">279</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! | `SPY_SIMD_SUPPORTS_AVX2`     | `spy::avx2_`     |</span></td>
+      <td class="src "><span class="c1">//! | `SPY_SIMD_SUPPORTS_AVX512`   | `spy::avx512_`   |</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l280" href="#l280">280</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! | `SPY_SIMD_SUPPORTS_AVX512`   | `spy::avx512_`   |</span></td>
+      <td class="src "><span class="c1">//! | `SPY_SIMD_SUPPORTS_VMX`      | `spy::vmx_`      |</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l281" href="#l281">281</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! | `SPY_SIMD_SUPPORTS_VMX`      | `spy::vmx_`      |</span></td>
+      <td class="src "><span class="c1">//! | `SPY_SIMD_SUPPORTS_VMX_2_03` | `spy::vmx_2_03_` |</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l282" href="#l282">282</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! | `SPY_SIMD_SUPPORTS_VMX_2_03` | `spy::vmx_2_03_` |</span></td>
+      <td class="src "><span class="c1">//! | `SPY_SIMD_SUPPORTS_VMX_2_05` | `spy::vmx_2_05_` |</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l283" href="#l283">283</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! | `SPY_SIMD_SUPPORTS_VMX_2_05` | `spy::vmx_2_05_` |</span></td>
+      <td class="src "><span class="c1">//! | `SPY_SIMD_SUPPORTS_VMX_2_06` | `spy::vmx_2_06_` |</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l284" href="#l284">284</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! | `SPY_SIMD_SUPPORTS_VMX_2_06` | `spy::vmx_2_06_` |</span></td>
+      <td class="src "><span class="c1">//! | `SPY_SIMD_SUPPORTS_VMX_2_07` | `spy::vmx_2_07_` |</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l285" href="#l285">285</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! | `SPY_SIMD_SUPPORTS_VMX_2_07` | `spy::vmx_2_07_` |</span></td>
+      <td class="src "><span class="c1">//! | `SPY_SIMD_SUPPORTS_VMX_3_00` | `spy::vmx_3_00_` |</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l286" href="#l286">286</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! | `SPY_SIMD_SUPPORTS_VMX_3_00` | `spy::vmx_3_00_` |</span></td>
+      <td class="src "><span class="c1">//! | `SPY_SIMD_SUPPORTS_VMX_3_01` | `spy::vmx_3_01_` |</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l287" href="#l287">287</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! | `SPY_SIMD_SUPPORTS_VMX_3_01` | `spy::vmx_3_01_` |</span></td>
+      <td class="src "><span class="c1">//! | `SPY_SIMD_SUPPORTS_VSX`      | `spy::vsx_`      |</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l288" href="#l288">288</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! | `SPY_SIMD_SUPPORTS_VSX`      | `spy::vsx_`      |</span></td>
+      <td class="src "><span class="c1">//! | `SPY_SIMD_SUPPORTS_VSX_2_06` | `spy::vsx_2_06_` |</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l289" href="#l289">289</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! | `SPY_SIMD_SUPPORTS_VSX_2_06` | `spy::vsx_2_06_` |</span></td>
+      <td class="src "><span class="c1">//! | `SPY_SIMD_SUPPORTS_VSX_2_07` | `spy::vsx_2_07_` |</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l290" href="#l290">290</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! | `SPY_SIMD_SUPPORTS_VSX_2_07` | `spy::vsx_2_07_` |</span></td>
+      <td class="src "><span class="c1">//! | `SPY_SIMD_SUPPORTS_VSX_3_00` | `spy::vsx_3_00_` |</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l291" href="#l291">291</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! | `SPY_SIMD_SUPPORTS_VSX_3_00` | `spy::vsx_3_00_` |</span></td>
+      <td class="src "><span class="c1">//! | `SPY_SIMD_SUPPORTS_VSX_3_01` | `spy::vsx_3_01_` |</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l292" href="#l292">292</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! | `SPY_SIMD_SUPPORTS_VSX_3_01` | `spy::vsx_3_01_` |</span></td>
+      <td class="src "><span class="c1">//! | `SPY_SIMD_SUPPORTS_NEON`     | `spy::neon_`     |</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l293" href="#l293">293</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! | `SPY_SIMD_SUPPORTS_NEON`     | `spy::neon_`     |</span></td>
+      <td class="src "><span class="c1">//! | `SPY_SIMD_SUPPORTS_ASIMD`    | `spy::asimd_`    |</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l294" href="#l294">294</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! | `SPY_SIMD_SUPPORTS_ASIMD`    | `spy::asimd_`    |</span></td>
+      <td class="src "><span class="c1">//! | `SPY_SIMD_SUPPORTS_SVE`      | `spy::sve_`      |</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l295" href="#l295">295</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! | `SPY_SIMD_SUPPORTS_SVE`      | `spy::sve_`      |</span></td>
+      <td class="src "><span class="c1">//! | `SPY_SIMD_SUPPORTS_SVE2`     | `spy::sve2_`     |</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l296" href="#l296">296</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! | `SPY_SIMD_SUPPORTS_SVE2`     | `spy::sve2_`     |</span></td>
+      <td class="src "><span class="c1">//! | `SPY_SIMD_SUPPORTS_RVV`      | `spy::rvv_`      |</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l297" href="#l297">297</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! | `SPY_SIMD_SUPPORTS_RVV`      | `spy::rvv_`      |</span></td>
+      <td class="src "><span class="c1">//!</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l298" href="#l298">298</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//!</span></td>
+      <td class="src "><span class="c1">//! Moreover, the `spy::simd_instruction_set` object exposes a constexpr `width` static field that</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l299" href="#l299">299</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! Moreover, the `spy::simd_instruction_set` object exposes a constexpr `width` static field that</span></td>
+      <td class="src "><span class="c1">//! contains the size in bits of the current SIMD instructions set registers.</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l300" href="#l300">300</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! contains the size in bits of the current SIMD instructions set registers.</span></td>
+      <td class="src "><span class="c1">//!</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l301" href="#l301">301</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//!</span></td>
+      <td class="src "><span class="c1">//! `width` is -1 on a build without a SIMD set, and on an SVE, SVE2, or RVV build without a fixed</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l302" href="#l302">302</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! @subgroupheader{Example - SIMD Instructions Sets}</span></td>
+      <td class="src "><span class="c1">//! vector length. `spy::simd_instruction_set.has_fixed_cardinal()` is `true` when `width` is</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l303" href="#l303">303</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! @godbolt{samples/simd.cpp}</span></td>
+      <td class="src "><span class="c1">//! not -1.</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l304" href="#l304">304</a></td>
@@ -2256,154 +2256,154 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! @groupheader{SIMD Architectures}</span></td>
+      <td class="src "><span class="c1">//! @subgroupheader{Example - SIMD Instructions Sets}</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l306" href="#l306">306</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//!</span></td>
+      <td class="src "><span class="c1">//! @godbolt{samples/simd.cpp}</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l307" href="#l307">307</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! One can also simply asks if a given family of instructions set is available.</span></td>
+      <td class="src "><span class="c1">//!</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l308" href="#l308">308</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//!</span></td>
+      <td class="src "><span class="c1">//! @groupheader{SIMD Architectures}</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l309" href="#l309">309</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! A family marker compares as equivalent to every set of its family: `spy::avx2_ == spy::x86_simd_`,</span></td>
+      <td class="src "><span class="c1">//!</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l310" href="#l310">310</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! `spy::avx2_ &lt;= spy::x86_simd_`, and `spy::avx2_ &gt;= spy::x86_simd_` are true, and `&lt;` and `&gt;` are</span></td>
+      <td class="src "><span class="c1">//! `spy::simd_instruction_set` also compares to the marker of a family of instruction sets.</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l311" href="#l311">311</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! false.</span></td>
+      <td class="src "><span class="c1">//!</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l312" href="#l312">312</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//!</span></td>
+      <td class="src "><span class="c1">//! A family marker compares as equivalent to every set of its family: `spy::avx2_ == spy::x86_simd_`,</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l313" href="#l313">313</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! | Architecture | Generic indicator  | Macro                   |</span></td>
+      <td class="src "><span class="c1">//! `spy::avx2_ &lt;= spy::x86_simd_`, and `spy::avx2_ &gt;= spy::x86_simd_` are true, and `&lt;` and `&gt;` are</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l314" href="#l314">314</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! | ------------ | ------------------ | ----------------------- |</span></td>
+      <td class="src "><span class="c1">//! false.</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l315" href="#l315">315</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! | **X86**      | `spy::x86_simd_`   | `SPY_SIMD_IS_X86`       |</span></td>
+      <td class="src "><span class="c1">//!</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l316" href="#l316">316</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! | **Power PC** | `spy::ppc_simd_`   | `SPY_SIMD_IS_PPC`       |</span></td>
+      <td class="src "><span class="c1">//! | Architecture | Generic indicator  | Macro                   |</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l317" href="#l317">317</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! | **ARM**      | `spy::arm_simd_`   | `SPY_SIMD_IS_ARM`       |</span></td>
+      <td class="src "><span class="c1">//! | ------------ | ------------------ | ----------------------- |</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l318" href="#l318">318</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! | **WASM**     | `spy::wasm_simd_`  | `SPY_SIMD_IS_WASM`      |</span></td>
+      <td class="src "><span class="c1">//! | **X86**      | `spy::x86_simd_`   | `SPY_SIMD_IS_X86`       |</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l319" href="#l319">319</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! | **RISC-V**   | `spy::riscv_simd_` | `SPY_SIMD_IS_RISCV_RVV` |</span></td>
+      <td class="src "><span class="c1">//! | **Power PC** | `spy::ppc_simd_`   | `SPY_SIMD_IS_PPC`       |</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l320" href="#l320">320</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//!</span></td>
+      <td class="src "><span class="c1">//! | **ARM**      | `spy::arm_simd_`   | `SPY_SIMD_IS_ARM`       |</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l321" href="#l321">321</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! The macro of a family is defined with every set of the family. The SVE sets form a family apart,</span></td>
+      <td class="src "><span class="c1">//! | **WASM**     | `spy::wasm_simd_`  | `SPY_SIMD_IS_WASM`      |</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l322" href="#l322">322</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! which no generic indicator names and which defines `SPY_SIMD_IS_ARM_SVE` or</span></td>
+      <td class="src "><span class="c1">//! | **RISC-V**   | `spy::riscv_simd_` | `SPY_SIMD_IS_RISCV_RVV` |</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l323" href="#l323">323</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! `SPY_SIMD_IS_ARM_SVE2` in place of `SPY_SIMD_IS_ARM`.</span></td>
+      <td class="src "><span class="c1">//!</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l324" href="#l324">324</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//!</span></td>
+      <td class="src "><span class="c1">//! The macro of a family is defined with every set of the family. The SVE sets form a family apart,</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l325" href="#l325">325</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! @subgroupheader{Example - SIMD Architectures}</span></td>
+      <td class="src "><span class="c1">//! which no generic indicator names and which defines `SPY_SIMD_IS_ARM_SVE` or</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l326" href="#l326">326</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! @godbolt{samples/simd-arch.cpp}</span></td>
+      <td class="src "><span class="c1">//! `SPY_SIMD_IS_ARM_SVE2` in place of `SPY_SIMD_IS_ARM`.</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l327" href="#l327">327</a></td>
@@ -2417,70 +2417,70 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! @groupheader{Supplemental Instructions sets}</span></td>
+      <td class="src "><span class="c1">//! @subgroupheader{Example - SIMD Architectures}</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l329" href="#l329">329</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//!</span></td>
+      <td class="src "><span class="c1">//! @godbolt{samples/simd-arch.cpp}</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l330" href="#l330">330</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! Some SIMD instructions sets provide supplemental instructions on top of an existing one. The</span></td>
+      <td class="src "><span class="c1">//!</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l331" href="#l331">331</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! `spy::supports` namespace carries one indicator per supplemental set, `spy::supports::fma_`,</span></td>
+      <td class="src "><span class="c1">//! @groupheader{Supplemental Instructions sets}</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l332" href="#l332">332</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! `spy::supports::fma4_`, `spy::supports::xop_` and `spy::supports::f16c_` for the AVX family, and</span></td>
+      <td class="src "><span class="c1">//!</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l333" href="#l333">333</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! the `spy::supports::avx512` namespace for the AVX-512 subsets. Each of them is documented on its</span></td>
+      <td class="src "><span class="c1">//! Some SIMD instructions sets provide supplemental instructions on top of an existing set. The</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l334" href="#l334">334</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! own in this group.</span></td>
+      <td class="src "><span class="c1">//! `spy::supports` namespace carries one indicator per supplemental set, `spy::supports::fma_`,</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l335" href="#l335">335</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//!</span></td>
+      <td class="src "><span class="c1">//! `spy::supports::fma4_`, `spy::supports::xop_` and `spy::supports::f16c_` for the AVX family, and</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l336" href="#l336">336</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! @subgroupheader{Example - Supplemental Instructions Sets}</span></td>
+      <td class="src "><span class="c1">//! the `spy::supports::avx512` namespace for the AVX-512 subsets. Their entries are in the group</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l337" href="#l337">337</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//! @godbolt{samples/simd-additional.cpp}</span></td>
+      <td class="src "><span class="c1">//! @ref spy_isa_supplemental.</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l338" href="#l338">338</a></td>
@@ -2494,105 +2494,105 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//================================================================================================</span></td>
+      <td class="src "><span class="c1">//! @subgroupheader{Example - Supplemental Instructions Sets}</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l340" href="#l340">340</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">// clang-format off</span></td>
+      <td class="src "><span class="c1">//! @godbolt{samples/simd-additional.cpp}</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l341" href="#l341">341</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cp">#if defined(SPY_SIMD_DETECTED)</span></td>
+      <td class="src "><span class="c1">//!</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l342" href="#l342">342</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">simd_instruction_set</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">simd_info</span><span class="o">&lt;</span><span class="n">SPY_SIMD_VENDOR</span><span class="p">,</span><span class="w"> </span><span class="n">SPY_SIMD_DETECTED</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
+      <td class="src "><span class="c1">//================================================================================================</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l343" href="#l343">343</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="cp">#else</span></td>
+      <td class="src "><span class="c1">// clang-format off</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l344" href="#l344">344</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">simd_instruction_set</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">simd_info</span><span class="o">&lt;&gt;</span><span class="w"> </span><span class="p">{};</span></td>
+      <td class="src "><span class="cp">#if defined(SPY_SIMD_DETECTED)</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l345" href="#l345">345</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cp">#endif</span></td>
+      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">simd_instruction_set</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">simd_info</span><span class="o">&lt;</span><span class="n">SPY_SIMD_VENDOR</span><span class="p">,</span><span class="w"> </span><span class="n">SPY_SIMD_DETECTED</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l346" href="#l346">346</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "></td>
+      <td class="src "><span class="w">  </span><span class="cp">#else</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l347" href="#l347">347</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//================================================================================================</span></td>
+      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">simd_instruction_set</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">simd_info</span><span class="o">&lt;&gt;</span><span class="w"> </span><span class="p">{};</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l348" href="#l348">348</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">// Available SIMD instructions set</span></td>
+      <td class="src "><span class="cp">#endif</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l349" href="#l349">349</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//================================================================================================</span></td>
+      <td class="src "></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l350" href="#l350">350</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">undefined_simd_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">simd_info</span><span class="o">&lt;&gt;</span><span class="w"> </span><span class="p">{};</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//================================================================================================</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l351" href="#l351">351</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "></td>
+      <td class="src "><span class="w">  </span><span class="c1">// Available SIMD instructions set</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l352" href="#l352">352</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">template</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="w"> </span><span class="n">V</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">undefined_</span><span class="o">&gt;</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//================================================================================================</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l353" href="#l353">353</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">wasm_simd_info</span><span class="w">             </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_isa</span><span class="o">::</span><span class="n">wasm_</span><span class="p">,</span><span class="w"> </span><span class="n">V</span><span class="o">&gt;</span><span class="p">;</span></td>
+      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">undefined_simd_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">simd_info</span><span class="o">&lt;&gt;</span><span class="w"> </span><span class="p">{};</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l354" href="#l354">354</a></td>
@@ -2606,14 +2606,14 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">wasm_simd_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">wasm_simd_info</span><span class="o">&lt;&gt;</span><span class="w"> </span><span class="p">{};</span></td>
+      <td class="src "><span class="w">  </span><span class="k">template</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="w"> </span><span class="n">V</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">undefined_</span><span class="o">&gt;</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l356" href="#l356">356</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">simd128_</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">wasm_simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">simd128_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
+      <td class="src "><span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">wasm_simd_info</span><span class="w">             </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_isa</span><span class="o">::</span><span class="n">wasm_</span><span class="p">,</span><span class="w"> </span><span class="n">V</span><span class="o">&gt;</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l357" href="#l357">357</a></td>
@@ -2627,14 +2627,14 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">template</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="w"> </span><span class="n">V</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">undefined_</span><span class="o">&gt;</span></td>
+      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">wasm_simd_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">wasm_simd_info</span><span class="o">&lt;&gt;</span><span class="w"> </span><span class="p">{};</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l359" href="#l359">359</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">x86_simd_info</span><span class="w">             </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_isa</span><span class="o">::</span><span class="n">x86_</span><span class="p">,</span><span class="w"> </span><span class="n">V</span><span class="o">&gt;</span><span class="p">;</span></td>
+      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">simd128_</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">wasm_simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">simd128_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l360" href="#l360">360</a></td>
@@ -2648,91 +2648,91 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">x86_simd_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x86_simd_info</span><span class="o">&lt;&gt;</span><span class="w"> </span><span class="p">{};</span></td>
+      <td class="src "><span class="w">  </span><span class="k">template</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="w"> </span><span class="n">V</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">undefined_</span><span class="o">&gt;</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l362" href="#l362">362</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">sse1_</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="n">x86_simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">sse1_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
+      <td class="src "><span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">x86_simd_info</span><span class="w">             </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_isa</span><span class="o">::</span><span class="n">x86_</span><span class="p">,</span><span class="w"> </span><span class="n">V</span><span class="o">&gt;</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l363" href="#l363">363</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">sse2_</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="n">x86_simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">sse2_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
+      <td class="src "></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l364" href="#l364">364</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">sse3_</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="n">x86_simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">sse3_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
+      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">x86_simd_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x86_simd_info</span><span class="o">&lt;&gt;</span><span class="w"> </span><span class="p">{};</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l365" href="#l365">365</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">ssse3_</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="n">x86_simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">ssse3_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
+      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">sse1_</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="n">x86_simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">sse1_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l366" href="#l366">366</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">sse41_</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="n">x86_simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">sse41_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
+      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">sse2_</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="n">x86_simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">sse2_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l367" href="#l367">367</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">sse42_</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="n">x86_simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">sse42_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
+      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">sse3_</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="n">x86_simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">sse3_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l368" href="#l368">368</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">avx_</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="n">x86_simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">avx_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
+      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">ssse3_</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="n">x86_simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">ssse3_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l369" href="#l369">369</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">avx2_</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="n">x86_simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">avx2_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
+      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">sse41_</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="n">x86_simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">sse41_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l370" href="#l370">370</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">avx512_</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">x86_simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">avx512_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
+      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">sse42_</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="n">x86_simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">sse42_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l371" href="#l371">371</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "></td>
+      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">avx_</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="n">x86_simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">avx_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l372" href="#l372">372</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">template</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="w"> </span><span class="n">V</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">undefined_</span><span class="o">&gt;</span></td>
+      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">avx2_</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="n">x86_simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">avx2_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l373" href="#l373">373</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">ppc_simd_info</span><span class="w">             </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_isa</span><span class="o">::</span><span class="n">ppc_</span><span class="p">,</span><span class="w"> </span><span class="n">V</span><span class="o">&gt;</span><span class="p">;</span></td>
+      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">avx512_</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">x86_simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">avx512_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l374" href="#l374">374</a></td>
@@ -2746,119 +2746,119 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">ppc_simd_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ppc_simd_info</span><span class="o">&lt;&gt;</span><span class="w"> </span><span class="p">{};</span></td>
+      <td class="src "><span class="w">  </span><span class="k">template</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="w"> </span><span class="n">V</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">undefined_</span><span class="o">&gt;</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l376" href="#l376">376</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">vmx_</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="n">ppc_simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">vmx_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
+      <td class="src "><span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">ppc_simd_info</span><span class="w">             </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_isa</span><span class="o">::</span><span class="n">ppc_</span><span class="p">,</span><span class="w"> </span><span class="n">V</span><span class="o">&gt;</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l377" href="#l377">377</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">vmx_2_03_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ppc_simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">vmx_2_03_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
+      <td class="src "></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l378" href="#l378">378</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">vmx_2_05_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ppc_simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">vmx_2_05_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
+      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">ppc_simd_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ppc_simd_info</span><span class="o">&lt;&gt;</span><span class="w"> </span><span class="p">{};</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l379" href="#l379">379</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">vmx_2_06_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ppc_simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">vmx_2_06_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
+      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">vmx_</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="n">ppc_simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">vmx_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l380" href="#l380">380</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">vmx_2_07_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ppc_simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">vmx_2_07_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
+      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">vmx_2_03_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ppc_simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">vmx_2_03_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l381" href="#l381">381</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">vmx_3_00_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ppc_simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">vmx_3_00_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
+      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">vmx_2_05_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ppc_simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">vmx_2_05_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l382" href="#l382">382</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">vmx_3_01_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ppc_simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">vmx_3_01_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
+      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">vmx_2_06_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ppc_simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">vmx_2_06_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l383" href="#l383">383</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "></td>
+      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">vmx_2_07_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ppc_simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">vmx_2_07_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l384" href="#l384">384</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">vsx_</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="n">ppc_simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">vsx_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
+      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">vmx_3_00_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ppc_simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">vmx_3_00_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l385" href="#l385">385</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">vsx_2_06_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ppc_simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">vsx_2_06_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
+      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">vmx_3_01_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ppc_simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">vmx_3_01_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l386" href="#l386">386</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">vsx_2_07_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ppc_simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">vsx_2_07_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
+      <td class="src "></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l387" href="#l387">387</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">vsx_3_00_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ppc_simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">vsx_3_00_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
+      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">vsx_</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="n">ppc_simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">vsx_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l388" href="#l388">388</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">vsx_3_01_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ppc_simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">vsx_3_01_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
+      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">vsx_2_06_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ppc_simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">vsx_2_06_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l389" href="#l389">389</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "></td>
+      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">vsx_2_07_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ppc_simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">vsx_2_07_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l390" href="#l390">390</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">template</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="w"> </span><span class="n">V</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">undefined_</span><span class="o">&gt;</span></td>
+      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">vsx_3_00_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ppc_simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">vsx_3_00_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l391" href="#l391">391</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">arm_simd_info</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_isa</span><span class="o">::</span><span class="n">arm_</span><span class="p">,</span><span class="w"> </span><span class="n">V</span><span class="o">&gt;</span><span class="p">;</span></td>
+      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">vsx_3_01_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ppc_simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">vsx_3_01_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l392" href="#l392">392</a></td>
@@ -2879,7 +2879,7 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">sve_simd_info</span><span class="w">               </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_isa</span><span class="o">::</span><span class="n">arm_sve_</span><span class="p">,</span><span class="w"> </span><span class="n">V</span><span class="o">&gt;</span><span class="p">;</span></td>
+      <td class="src "><span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">arm_simd_info</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_isa</span><span class="o">::</span><span class="n">arm_</span><span class="p">,</span><span class="w"> </span><span class="n">V</span><span class="o">&gt;</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l395" href="#l395">395</a></td>
@@ -2893,101 +2893,122 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">arm_simd_</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">arm_simd_info</span><span class="o">&lt;&gt;</span><span class="w"> </span><span class="p">{};</span></td>
+      <td class="src "><span class="w">  </span><span class="k">template</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="w"> </span><span class="n">V</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">undefined_</span><span class="o">&gt;</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l397" href="#l397">397</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">neon_</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="n">arm_simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">neon_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
+      <td class="src "><span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">sve_simd_info</span><span class="w">               </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_isa</span><span class="o">::</span><span class="n">arm_sve_</span><span class="p">,</span><span class="w"> </span><span class="n">V</span><span class="o">&gt;</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l398" href="#l398">398</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">asimd_</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="n">arm_simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">asimd_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
+      <td class="src "></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l399" href="#l399">399</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">sve_</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="n">sve_simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">sve_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
+      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">arm_simd_</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">arm_simd_info</span><span class="o">&lt;&gt;</span><span class="w"> </span><span class="p">{};</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l400" href="#l400">400</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">fixed_sve_</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">sve_simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">fixed_sve_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
+      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">neon_</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="n">arm_simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">neon_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l401" href="#l401">401</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">sve2_</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="n">sve_simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">sve2_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
+      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">asimd_</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="n">arm_simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">asimd_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l402" href="#l402">402</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">fixed_sve2_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sve_simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">fixed_sve2_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
+      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">sve_</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="n">sve_simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">sve_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l403" href="#l403">403</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "></td>
+      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">fixed_sve_</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">sve_simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">fixed_sve_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l404" href="#l404">404</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">template</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="w"> </span><span class="n">V</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">undefined_</span><span class="o">&gt;</span></td>
+      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">sve2_</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="n">sve_simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">sve2_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l405" href="#l405">405</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">riscv_simd_info</span><span class="w">             </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_isa</span><span class="o">::</span><span class="n">riscv_</span><span class="p">,</span><span class="w"> </span><span class="n">V</span><span class="o">&gt;</span><span class="p">;</span></td>
+      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">fixed_sve2_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sve_simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">fixed_sve2_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l406" href="#l406">406</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">riscv_simd_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">riscv_simd_info</span><span class="o">&lt;&gt;</span><span class="w"> </span><span class="p">{};</span></td>
+      <td class="src "></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l407" href="#l407">407</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">rvv_</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="n">riscv_simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">rvv_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
+      <td class="src "><span class="w">  </span><span class="k">template</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="w"> </span><span class="n">V</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">undefined_</span><span class="o">&gt;</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l408" href="#l408">408</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">fixed_rvv_</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">riscv_simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">fixed_rvv_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
+      <td class="src "><span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">riscv_simd_info</span><span class="w">             </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_isa</span><span class="o">::</span><span class="n">riscv_</span><span class="p">,</span><span class="w"> </span><span class="n">V</span><span class="o">&gt;</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l409" href="#l409">409</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="p">}</span></td>
+      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">riscv_simd_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">riscv_simd_info</span><span class="o">&lt;&gt;</span><span class="w"> </span><span class="p">{};</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l410" href="#l410">410</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">rvv_</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="n">riscv_simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">rvv_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l411" href="#l411">411</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">fixed_rvv_</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">riscv_simd_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">simd_version</span><span class="o">::</span><span class="n">fixed_rvv_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l412" href="#l412">412</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="p">}</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l413" href="#l413">413</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>

@@ -137,6 +137,13 @@
     </member>
     <member kind="function">
       <type>consteval auto</type>
+      <name>operator&quot;&quot;_gnucpp</name>
+      <anchorfile>group__spy__standards.html</anchorfile>
+      <anchor>gaa439e0cb8457f4be72884818c4182312</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function">
+      <type>consteval auto</type>
       <name>operator&quot;&quot;_hip</name>
       <anchorfile>group__spy__accelerator.html</anchorfile>
       <anchor>gab81b4248d714480bb32c47acddaa0623</anchor>
@@ -147,6 +154,13 @@
       <name>operator&quot;&quot;_intel</name>
       <anchorfile>group__spy__compiler.html</anchorfile>
       <anchor>gae2398fd5f44696d3d390e5b9e6394914</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function">
+      <type>consteval auto</type>
+      <name>operator&quot;&quot;_libcpp</name>
+      <anchorfile>group__spy__standards.html</anchorfile>
+      <anchor>ga35678f3838c548a933029fc031de24ca</anchor>
       <arglist>()</arglist>
     </member>
     <member kind="function">
@@ -471,6 +485,20 @@
       <name>spy::literal::operator&quot;&quot;_gnu</name>
       <anchorfile>group__spy__standards.html</anchorfile>
       <anchor>ga61b6c2a2a168e93c0957667c8365bd70</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function">
+      <type>consteval auto</type>
+      <name>spy::literal::operator&quot;&quot;_gnucpp</name>
+      <anchorfile>group__spy__standards.html</anchorfile>
+      <anchor>gaa439e0cb8457f4be72884818c4182312</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function">
+      <type>consteval auto</type>
+      <name>spy::literal::operator&quot;&quot;_libcpp</name>
+      <anchorfile>group__spy__standards.html</anchorfile>
+      <anchor>ga35678f3838c548a933029fc031de24ca</anchor>
       <arglist>()</arglist>
     </member>
     <member kind="function">
