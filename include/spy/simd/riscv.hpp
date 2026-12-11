@@ -7,7 +7,7 @@
 //==================================================================================================
 #pragma once
 
-#if defined(__riscv_vector)
+#if defined(__riscv_v)
 // Flexible RISC-V Vector has no __riscv_v_fixed_vlen defined
 #if !defined(__riscv_v_fixed_vlen)
 #define SPY_SIMD_IS_RISCV_FLEXIBLE_RVV
@@ -19,7 +19,7 @@
 #endif
 #endif
 
-#if defined(__riscv_vector)
+#if defined(__riscv_v)
 #define SPY_SIMD_IS_RISCV_RVV
 #define SPY_SIMD_VENDOR ::spy::_::simd_isa::riscv_
 #endif

@@ -29,6 +29,8 @@ Change Log {#changelog}
   - Compare a SIMD set as equivalent to its family marker, so that `spy::avx2_ <= spy::x86_simd_`
     agrees with `==`.
   - Report `spy::neon_` on a 32-bit ARMv8-A build with NEON, which reported no SIMD set.
+  - Report no SIMD set on a RISC-V build with a Zve subset alone, which reported `spy::rvv_`
+    without the V extension.
 
 # Version 3.0.0 - Andrée Borrel
 
