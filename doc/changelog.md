@@ -27,6 +27,9 @@ Change Log {#changelog}
     defines `SPY_SIMD_SUPPORTS_ASIMD`.
   - Compare the CUDA, HIP, and SYCL versions with the `_cuda`, `_hip`, and `_sycl` literals,
     as in `spy::supports::cuda >= 12'0_cuda`.
+  - Report the accelerator model in use as `spy::accelerator`, compared to `spy::cuda_`,
+    `spy::hip_`, and `spy::sycl_`, with `SPY_ACCELERATOR_IS_CUDA`, `SPY_ACCELERATOR_IS_HIP`, and
+    `SPY_ACCELERATOR_IS_SYCL`.
 
 - Bugs:
   - Compile `<spy/accelerator.hpp>` included alone, which missed the declarations of
