@@ -125,6 +125,9 @@
 //!   has. Each indicator is true for a unit compiled under its own model, whatever device is
 //!   present. A false indicator is unordered with every version of its model.
 //!
+//!   `spy::accelerator` names the model of the unit as one value, compared to `spy::cuda_`,
+//!   `spy::hip_`, or `spy::sycl_`.
+//!
 //!   @defgroup spy_sanitizers Sanitizers
 //!   @brief The sanitizers the code is compiled with
 //!

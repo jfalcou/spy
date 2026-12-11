@@ -30,9 +30,37 @@ int main()
     SPY_ASSERT("cuda is not reported", !spy::supports::cuda);
 #endif
   }
+  std::cout << "== the accelerator names the model in use\n";
   {
-    SPY_ASSERT("cuda 13.0 is reported", spy::supports::cuda_t<13, 0, 0> {});
-    SPY_ASSERT("hip 0.0 is reported", spy::supports::hip_t<0, 0, 0> {});
+#if defined(__CUDACC__)
+    SPY_ASSERT("the accelerator is cuda", spy::accelerator == spy::cuda_);
+    SPY_ASSERT("cuda_ converts to true", spy::cuda_);
+    SPY_ASSERT("the accelerator is the cuda indicator", spy::accelerator == spy::supports::cuda);
+#elif defined(__HIP__)
+    SPY_ASSERT("the accelerator is hip", spy::accelerator == spy::hip_);
+    SPY_ASSERT("hip_ converts to true", spy::hip_);
+    SPY_ASSERT("the accelerator is the hip indicator", spy::accelerator == spy::supports::hip);
+#elif defined(SYCL_LANGUAGE_VERSION) && defined(__INTEL_LLVM_COMPILER)
+    SPY_ASSERT("the accelerator is sycl", spy::accelerator == spy::sycl_);
+    SPY_ASSERT("sycl_ converts to true", spy::sycl_);
+    SPY_ASSERT("the accelerator is the sycl indicator", spy::accelerator == spy::supports::sycl);
+#else
+    SPY_ASSERT("no accelerator converts to false", !spy::accelerator);
+    SPY_ASSERT("the accelerator is not cuda", !(spy::accelerator == spy::cuda_));
+    SPY_ASSERT("cuda_ converts to false", !spy::cuda_);
+    SPY_ASSERT("no accelerator is unordered", !(spy::accelerator <= spy::cuda_));
+#endif
+    std::cout << "Accelerator: " << spy::accelerator << "\n";
+  }
+  {
+    using namespace spy::literal;
+
+    SPY_ASSERT("cuda_ == 12.4", spy::cuda_ == 12'4_cuda);
+    SPY_ASSERT("cuda_ <= 12.4", spy::cuda_ <= 12'4_cuda);
+    SPY_ASSERT("cuda_ >= 12.4", spy::cuda_ >= 12'4_cuda);
+    SPY_ASSERT("cuda_ is not hip_", !(spy::cuda_ == spy::hip_));
+    SPY_ASSERT("cuda_ and hip_ are unordered", !(spy::cuda_ <= spy::hip_));
+    SPY_ASSERT("no cuda is not cuda_", !(spy::supports::cuda_t<-1, -1, -1> {} == spy::cuda_));
   }
   {
     using namespace spy::literal;
@@ -68,4 +96,10 @@ int main()
 #if ((defined(__CUDACC__) && defined(__CUDA_ARCH__)) || defined(__HIP_DEVICE_COMPILE__)) !=        \
     defined(SPY_ACCELERATOR_DEVICE_PASS)
 #error "SPY_ACCELERATOR_DEVICE_PASS does not follow the device pass"
+#endif
+
+#if defined(SPY_ACCELERATOR_IS_CUDA) != defined(SPY_ACCELERATOR_SUPPORTS_CUDA) ||                  \
+    defined(SPY_ACCELERATOR_IS_HIP) != defined(SPY_ACCELERATOR_SUPPORTS_HIP) ||                    \
+    defined(SPY_ACCELERATOR_IS_SYCL) != defined(SPY_ACCELERATOR_SUPPORTS_SYCL)
+#error "SPY_ACCELERATOR_IS_* does not follow the model in use"
 #endif

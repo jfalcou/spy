@@ -9,101 +9,78 @@
 
 #include <spy/detail.hpp>
 
+namespace spy::_
+{
+  enum class accelerators
+  {
+    undefined_ = -1,
+    cuda_,
+    hip_,
+    sycl_
+  };
+
+  template<accelerators Model, int M, int N, int P> struct accelerator_info
+  {
+    static constexpr accelerators        vendor  = Model;
+    static constexpr version_id<M, N, P> version = {};
+
+    constexpr explicit                   operator bool() const noexcept;
+
+    template<accelerators A2, int M2, int N2, int P2>
+    friend constexpr bool operator==(accelerator_info, accelerator_info<A2, M2, N2, P2>) noexcept
+    {
+      if constexpr(N < 0 || N2 < 0) return false;
+      else return A2 == vendor && (M == -1 || M2 == -1 || version == version_id<M2, N2, P2> {});
+    }
+
+    template<accelerators A2, int M2, int N2, int P2>
+    friend constexpr std::partial_ordering operator<=>(accelerator_info,
+                                                       accelerator_info<A2, M2, N2, P2>) noexcept
+    {
+      if constexpr(vendor != A2 || N < 0 || N2 < 0) return std::partial_ordering::unordered;
+      else if constexpr(M == -1 || M2 == -1) return std::partial_ordering::equivalent;
+      else return version <=> version_id<M2, N2, P2> {};
+    }
+
+    template<_::stream OS> friend auto& operator<<(OS& os, accelerator_info const&)
+    {
+      using enum accelerators;
+      if constexpr(vendor == undefined_) return os << "Undefined Accelerator";
+      else if constexpr(M < 0)
+      {
+        if constexpr(vendor == cuda_) return os << "Undefined CUDA version";
+        else if constexpr(vendor == hip_) return os << "Undefined HIP version";
+        else return os << "Undefined SYCL version";
+      }
+      else
+      {
+        if constexpr(vendor == cuda_)
+        {
+#if defined(__NVCC__)
+          os << "NVCC ";
+#elif defined(__NVCOMPILER)
+          os << "NVHPC ";
+#elif defined(__clang__)
+          os << "Clang ";
+#endif
+          os << "CUDA v";
+        }
+        else if constexpr(vendor == hip_) os << "HIP v";
+        else os << "SYCL v";
+
+        os << M << '.' << N;
+        if(P > 0) os << '.' << P;
+        return os;
+      }
+    }
+  };
+}
+
 namespace spy::supports
 {
-  template<int M, int N, int P> struct sycl_t
-  {
-    explicit constexpr                  operator bool() const noexcept { return M > 0 && N > 0; }
-
-    template<_::stream OS> friend auto& operator<<(OS& os, sycl_t)
-    {
-      if constexpr(M < 0) os << "Undefined SYCL version";
-      else
-      {
-        os << "SYCL v" << M << '.' << N;
-        if(P > 0) os << '.' << P;
-      }
-      return os;
-    }
-
-    template<int M1, int N1, int P1>
-    constexpr bool operator==(sycl_t<M1, N1, P1> const&) const noexcept
-    {
-      return M == M1 && N == N1 && P == P1;
-    }
-
-    template<int M1, int N1, int P1>
-    friend constexpr std::partial_ordering operator<=>(sycl_t, sycl_t<M1, N1, P1>) noexcept
-    {
-      if constexpr(M < 0 || M1 < 0) return std::partial_ordering::unordered;
-      else return _::version_id<M, N, P> {} <=> _::version_id<M1, N1, P1> {};
-    }
-  };
-
-  template<int M, int N, int P> struct cuda_t
-  {
-    explicit constexpr operator bool() const noexcept { return M >= 0; }
-
-    template<int M1, int N1, int P1>
-    constexpr bool operator==(cuda_t<M1, N1, P1> const&) const noexcept
-    {
-      return M == M1 && N == N1 && P == P1;
-    }
-
-    template<int M1, int N1, int P1>
-    friend constexpr std::partial_ordering operator<=>(cuda_t, cuda_t<M1, N1, P1>) noexcept
-    {
-      if constexpr(M < 0 || M1 < 0) return std::partial_ordering::unordered;
-      else return _::version_id<M, N, P> {} <=> _::version_id<M1, N1, P1> {};
-    }
-
-    template<_::stream OS> friend auto& operator<<(OS& os, cuda_t)
-    {
-      if constexpr(M < 0) os << "Undefined CUDA version";
-      else
-      {
-#if defined(__NVCC__)
-        os << "NVCC ";
-#elif defined(__NVCOMPILER)
-        os << "NVHPC ";
-#elif defined(__clang__)
-        os << "Clang ";
-#endif
-        os << "CUDA v" << M << '.' << N;
-        if(P > 0) os << '.' << P;
-      }
-      return os;
-    }
-  };
-
-  template<int M, int N, int P> struct hip_t
-  {
-    explicit constexpr operator bool() const noexcept { return M >= 0; }
-
-    template<int M1, int N1, int P1>
-    constexpr bool operator==(hip_t<M1, N1, P1> const&) const noexcept
-    {
-      return M == M1 && N == N1 && P == P1;
-    }
-
-    template<int M1, int N1, int P1>
-    friend constexpr std::partial_ordering operator<=>(hip_t, hip_t<M1, N1, P1>) noexcept
-    {
-      if constexpr(M < 0 || M1 < 0) return std::partial_ordering::unordered;
-      else return _::version_id<M, N, P> {} <=> _::version_id<M1, N1, P1> {};
-    }
-
-    template<_::stream OS> friend auto& operator<<(OS& os, hip_t)
-    {
-      if constexpr(M < 0) os << "Undefined HIP version";
-      else
-      {
-        os << "HIP v" << M << '.' << N;
-        if(P > 0) os << '.' << P;
-      }
-      return os;
-    }
-  };
+  template<int M, int N, int P> using cuda_t = _::accelerator_info<_::accelerators::cuda_, M, N, P>;
+  template<int M, int N, int P> using hip_t  = _::accelerator_info<_::accelerators::hip_, M, N, P>;
+  template<int M, int N, int P> using sycl_t = _::accelerator_info<_::accelerators::sycl_, M, N, P>;
 
 #if defined(SYCL_LANGUAGE_VERSION) && defined(__INTEL_LLVM_COMPILER)
 #define SPY_ACCELERATOR_SUPPORTS_SYCL
@@ -186,6 +163,66 @@ namespace spy::supports
 #else
   constexpr inline auto hip = hip_t<-1, -1, -1> {};
 #endif
+}
+
+namespace spy
+{
+#if defined(SPY_ACCELERATOR_SUPPORTS_CUDA)
+#define SPY_ACCELERATOR_IS_CUDA
+  constexpr inline auto accelerator = supports::cuda;
+#elif defined(SPY_ACCELERATOR_SUPPORTS_HIP)
+#define SPY_ACCELERATOR_IS_HIP
+  constexpr inline auto accelerator = supports::hip;
+#elif defined(SPY_ACCELERATOR_SUPPORTS_SYCL)
+#define SPY_ACCELERATOR_IS_SYCL
+  constexpr inline auto accelerator = supports::sycl;
+#elif defined(SPY_DOXYGEN_INVOKED)
+  //================================================================================================
+  //! @ingroup spy_accelerator
+  //! @brief Accelerator programming model reporting value
+  //!
+  //! `spy::accelerator` names the accelerator programming model the current file is compiled
+  //! with, and its version. It compares to a model, `spy::accelerator == spy::cuda_`, and to a
+  //! version of a model written with a literal, `spy::accelerator >= 12'0_cuda`. It prints the
+  //! model and its version, `NVCC CUDA v12.4`, and `Undefined Accelerator` without a model.
+  //!
+  //! It converts to `true` when the file is compiled under a model, and `spy::cuda_`, `spy::hip_`,
+  //! and `spy::sycl_` convert to `true` in a file compiled under their model. Without a model,
+  //! `spy::accelerator` is unordered with every value of a model.
+  //!
+  //! The macro of the model in use is defined with the `SPY_ACCELERATOR_SUPPORTS_*` macro of its
+  //! indicator. Code that the toolchain of one model alone accepts goes under `#if` with that
+  //! macro, since outside a template the compiler checks the discarded branch of `if constexpr`.
+  //!
+  //! @groupheader{Supported Value}
+  //!
+  //! Name         | Model | Macro
+  //! ------------ | ----- | -------------------------
+  //! `spy::cuda_` | CUDA  | `SPY_ACCELERATOR_IS_CUDA`
+  //! `spy::hip_`  | HIP   | `SPY_ACCELERATOR_IS_HIP`
+  //! `spy::sycl_` | SYCL  | `SPY_ACCELERATOR_IS_SYCL`
+  //!
+  //! @groupheader{Example}
+  //! @godbolt{samples/accelerator.cpp}
+  //================================================================================================
+  constexpr inline auto accelerator = _::implementation_defined {};
+#else
+  constexpr inline auto accelerator =
+      _::accelerator_info<_::accelerators::undefined_, -1, -1, -1> {};
+#endif
+
+  constexpr inline auto cuda_ = supports::cuda_t<-1, 0, 0> {};
+  constexpr inline auto hip_  = supports::hip_t<-1, 0, 0> {};
+  constexpr inline auto sycl_ = supports::sycl_t<-1, 0, 0> {};
+}
+
+namespace spy::_
+{
+  template<accelerators Model, int M, int N, int P>
+  constexpr accelerator_info<Model, M, N, P>::operator bool() const noexcept
+  {
+    return spy::accelerator == *this;
+  }
 }
 
 #if (defined(__CUDACC__) && defined(__CUDA_ARCH__)) || defined(__HIP_DEVICE_COMPILE__)
