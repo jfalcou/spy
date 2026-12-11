@@ -94,6 +94,17 @@ namespace spy::_
     else return -1;
   }
 
+  template<simd_version Version> constexpr bool is_vsx()
+  {
+    return Version >= simd_version::vsx_ && Version <= simd_version::vsx_3_01_;
+  }
+
+  template<simd_version Version> constexpr int power_isa_level()
+  {
+    if constexpr(Version == simd_version::vsx_) return 206;
+    else return static_cast<int>(Version) % 1000; // NOSONAR - std::to_underlying needs C++23
+  }
+
   template<_::stream OS> void print_supplemental_sets(OS& os)
   {
     if constexpr(spy::supports::fma_) os << " (with FMA3 support)";
@@ -126,6 +137,14 @@ namespace spy::_
       {
         if constexpr(Version == simd_version::undefined_ || V2 == simd_version::undefined_)
           return std::partial_ordering::equivalent;
+        else if constexpr(is_vsx<Version>() && !is_vsx<V2>())
+          return power_isa_level<V2>() <= power_isa_level<Version>()
+                     ? std::partial_ordering::greater
+                     : std::partial_ordering::unordered;
+        else if constexpr(!is_vsx<Version>() && is_vsx<V2>())
+          return power_isa_level<Version>() <= power_isa_level<V2>()
+                     ? std::partial_ordering::less
+                     : std::partial_ordering::unordered;
         else return Version <=> V2;
       }
       else if constexpr(InsSetArch == simd_isa::arm_sve_ && I2 == simd_isa::arm_)
@@ -227,6 +246,11 @@ namespace spy
 //! example, `spy::avx_` is greater than `spy::sse41_` as the former is a super-set of the latter.
 //! The SVE sets are ordered by their instructions, then by the presence of a fixed vector length:
 //! `spy::sve_ < spy::fixed_sve_ < spy::sve2_ < spy::fixed_sve2_`.
+//!
+//! A VSX set compares above the VMX sets up to its Power ISA level, and is unordered relative to
+//! the VMX sets of higher levels. `spy::vsx_` compares to the VMX sets as ISA 2.06 does, and below
+//! the other VSX sets.
+//!
 //! Sets of two architectures are unordered, except an SVE set, which compares above every NEON and
 //! ASIMD set. `SPY_SIMD_SUPPORTS_ASIMD` is defined on every AArch64 build with Advanced SIMD, SVE
 //! included.
