@@ -95,6 +95,13 @@
     </member>
     <member kind="function">
       <type>consteval auto</type>
+      <name>operator&quot;&quot;_cuda</name>
+      <anchorfile>group__spy__accelerator.html</anchorfile>
+      <anchor>ga2b611c03a797c512793320f72aec2f8f</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function">
+      <type>consteval auto</type>
       <name>operator&quot;&quot;_dpcpp</name>
       <anchorfile>group__spy__compiler.html</anchorfile>
       <anchor>ga615bd5bd7fdf3aded150f3cc966acb60</anchor>
@@ -119,6 +126,13 @@
       <name>operator&quot;&quot;_gnu</name>
       <anchorfile>group__spy__standards.html</anchorfile>
       <anchor>ga61b6c2a2a168e93c0957667c8365bd70</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function">
+      <type>consteval auto</type>
+      <name>operator&quot;&quot;_hip</name>
+      <anchorfile>group__spy__accelerator.html</anchorfile>
+      <anchor>gab81b4248d714480bb32c47acddaa0623</anchor>
       <arglist>()</arglist>
     </member>
     <member kind="function">
@@ -161,6 +175,13 @@
       <name>operator&quot;&quot;_nvhpc</name>
       <anchorfile>group__spy__compiler.html</anchorfile>
       <anchor>gaffdc5e15a5e8f562791917417230a6b3</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function">
+      <type>consteval auto</type>
+      <name>operator&quot;&quot;_sycl</name>
+      <anchorfile>group__spy__accelerator.html</anchorfile>
+      <anchor>ga9951b2cf876f2590cf7b472c89feded3</anchor>
       <arglist>()</arglist>
     </member>
     <member kind="function">
@@ -684,6 +705,27 @@
       <anchorfile>group__spy__accelerator.html</anchorfile>
       <anchor>ga03e4a3ae6533a43cdf9bcbf1317707cd</anchor>
       <arglist></arglist>
+    </member>
+    <member kind="function">
+      <type>consteval auto</type>
+      <name>spy::literal::operator&quot;&quot;_cuda</name>
+      <anchorfile>group__spy__accelerator.html</anchorfile>
+      <anchor>ga2b611c03a797c512793320f72aec2f8f</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function">
+      <type>consteval auto</type>
+      <name>spy::literal::operator&quot;&quot;_hip</name>
+      <anchorfile>group__spy__accelerator.html</anchorfile>
+      <anchor>gab81b4248d714480bb32c47acddaa0623</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function">
+      <type>consteval auto</type>
+      <name>spy::literal::operator&quot;&quot;_sycl</name>
+      <anchorfile>group__spy__accelerator.html</anchorfile>
+      <anchor>ga9951b2cf876f2590cf7b472c89feded3</anchor>
+      <arglist>()</arglist>
     </member>
   </compound>
   <compound kind="group">

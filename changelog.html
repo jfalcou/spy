@@ -151,6 +151,7 @@ Changelog</h2>
 <li>Features:<ul>
 <li>Detect the NVIDIA HPC SDK, which <span class="tt">spy::nvhpc_</span> and the <span class="tt">_nvhpc</span> literal name, and HIP, which <span class="tt"><a class="el" href="group__spy__accelerator.html#ga3c11ea2993e55a58c1bc465fafca358c" title="HIP usage indicator.">spy::supports::hip</a></span> reports with its version and <span class="tt">SPY_ACCELERATOR_SUPPORTS_HIP</span> marks. Define <span class="tt"><a class="el" href="group__spy__accelerator.html#ga6421ef0d49424112b39260461ed4eef9" title="Defined during each device pass of a CUDA or a HIP compilation.">SPY_ACCELERATOR_DEVICE_PASS</a></span> while CUDA or HIP compiles the device code.</li>
 <li>Define <span class="tt">SPY_SIMD_SUPPORTS_ASIMD</span> on every AArch64 build with Advanced SIMD, SVE included.</li>
+<li>Compare the CUDA, HIP, and SYCL versions with the <span class="tt">_cuda</span>, <span class="tt">_hip</span>, and <span class="tt">_sycl</span> literals, as in <span class="tt"><a class="el" href="group__spy__accelerator.html#gaad706954aedb6aaf6ff1a9858a971e00" title="CUDA usage indicator.">spy::supports::cuda</a> &gt;= 12'0_cuda</span>.</li>
 </ul>
 </li>
 <li>Bugs:<ul>
