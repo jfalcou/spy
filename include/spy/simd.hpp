@@ -298,6 +298,10 @@ namespace spy
 //! Moreover, the `spy::simd_instruction_set` object exposes a constexpr `width` static field that
 //! contains the size in bits of the current SIMD instructions set registers.
 //!
+//! `width` is -1 on a build without a SIMD set, and on an SVE, SVE2, or RVV build without a fixed
+//! vector length. `spy::simd_instruction_set.has_fixed_cardinal()` is `true` when `width` is
+//! not -1.
+//!
 //! @subgroupheader{Example - SIMD Instructions Sets}
 //! @godbolt{samples/simd.cpp}
 //!
