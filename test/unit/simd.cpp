@@ -21,6 +21,16 @@ int main()
     SPY_ASSERT("sve_ is not avx2_", !(spy::sve_ >= spy::avx2_));
   }
 
+  std::cout << "== a VSX set compares above the VMX of its level and below\n";
+  {
+    SPY_ASSERT("vsx_2_06_ >= vmx_2_06_", spy::vsx_2_06_ >= spy::vmx_2_06_);
+    SPY_ASSERT("vmx_2_05_ < vsx_2_06_", spy::vmx_2_05_ < spy::vsx_2_06_);
+    SPY_ASSERT("vsx_2_06_ >= vmx_2_07_ is false", !(spy::vsx_2_06_ >= spy::vmx_2_07_));
+    SPY_ASSERT("vsx_2_06_ < vmx_2_07_ is false", !(spy::vsx_2_06_ < spy::vmx_2_07_));
+    SPY_ASSERT("vsx_ >= vmx_2_07_ is false", !(spy::vsx_ >= spy::vmx_2_07_));
+    SPY_ASSERT("vsx_3_01_ >= vmx_3_01_", spy::vsx_3_01_ >= spy::vmx_3_01_);
+  }
+
   std::cout << "== a family marker is equivalent to every set of its family\n";
   {
     SPY_ASSERT("avx2_ == x86_simd_", spy::avx2_ == spy::x86_simd_);

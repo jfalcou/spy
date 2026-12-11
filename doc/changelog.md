@@ -15,6 +15,8 @@ Change Log {#changelog}
   - Compare two C libraries as unordered, as two compilers are, so that `spy::cloudabi_ < spy::gnu_`
     is false.
   - Define `SPY_COMPILER_IS_EMSCRIPTEN` under Emscripten, in place of `SPY_COMPILER_IS_CLANG`.
+  - Order a VSX set above the VMX sets up to its Power ISA level and leave it unordered with the
+    higher ones, so that `spy::vsx_2_06_ >= spy::vmx_3_01_` is false.
 
 - Features:
   - Detect the NVIDIA HPC SDK, which `spy::nvhpc_` and the `_nvhpc` literal name, and HIP, which
