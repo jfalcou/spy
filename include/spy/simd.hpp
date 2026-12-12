@@ -214,7 +214,7 @@ namespace spy
 //! | **X86 SSE**         | `spy::sse42_`      | `SPY_SIMD_IS_X86_SSE4_2`         |
 //! | **X86 AVX**         | `spy::avx_`        | `SPY_SIMD_IS_X86_AVX`            |
 //! | **X86 AVX**         | `spy::avx2_`       | `SPY_SIMD_IS_X86_AVX2`           |
-//! | **X86 AVX**         | `spy::avx512_`     | `SPY_SIMD_IS_X86_AVX512`         |
+//! | **X86 AVX-512F**    | `spy::avx512_`     | `SPY_SIMD_IS_X86_AVX512`         |
 //! | **Power PC VMX**    | `spy::vmx_`        | `SPY_SIMD_IS_PPC_VMX`            |
 //! | **Power PC VMX**    | `spy::vmx_2_03_`   | `SPY_SIMD_IS_PPC_VMX_2_03`       |
 //! | **Power PC VMX**    | `spy::vmx_2_05_`   | `SPY_SIMD_IS_PPC_VMX_2_05`       |
@@ -339,6 +339,9 @@ namespace spy
 //! `spy::supports::fma4_`, `spy::supports::xop_` and `spy::supports::f16c_` for the AVX family, and
 //! the `spy::supports::avx512` namespace for the AVX-512 subsets. Their entries are in the group
 //! @ref spy_isa_supplemental.
+//!
+//! `spy::avx512_` requires AVX-512F alone. The other AVX-512 subsets have their indicators in
+//! `spy::supports::avx512`, except AVX512-FP16, whose indicators are in `spy::supports::fp16`.
 //!
 //! The macro of a supplemental set is defined when its indicator is `true`, beside the macro of the
 //! detected set.
