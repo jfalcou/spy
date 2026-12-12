@@ -13,4 +13,7 @@ int main()
 
   if constexpr(spy::simd_instruction_set == spy::avx512_ && spy::supports::avx512::bw_)
     std::cout << "This code has been compiled with AVX512 and its BW subset.\n";
+
+  if constexpr(spy::supports::arm::bf16_)
+    std::cout << "This code has been compiled with ARM BF16 support.\n";
 }

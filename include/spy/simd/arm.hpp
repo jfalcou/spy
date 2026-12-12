@@ -96,3 +96,27 @@
     defined(SPY_SIMD_IS_ARM_NEON)
 #define SPY_SIMD_SUPPORTS_NEON
 #endif
+
+namespace spy::supports::arm
+{
+#if defined(__ARM_FEATURE_BF16) || defined(__ARM_FEATURE_BF16_VECTOR_ARITHMETIC)
+#define SPY_SIMD_SUPPORTS_ARM_BF16
+  constexpr inline bool bf16_ = true;
+#elif defined(SPY_DOXYGEN_INVOKED)
+  //================================================================================================
+  //! @ingroup spy_isa_supplemental
+  //! @brief ARM bfloat16 availability indicator
+  //!
+  //! Evaluates to `true` when the optional FEAT_BF16 of Armv8.2-A is enabled, in AArch32 or AArch64
+  //! (`__ARM_FEATURE_BF16` or `__ARM_FEATURE_BF16_VECTOR_ARITHMETIC`).
+  //!
+  //! `SPY_SIMD_SUPPORTS_ARM_BF16` is defined when the indicator is `true`.
+  //!
+  //! @groupheader{Example}
+  //! @godbolt{samples/simd-additional.cpp}
+  //================================================================================================
+  constexpr inline bool bf16_ = _::implementation_defined {};
+#else
+  constexpr inline bool bf16_ = false;
+#endif
+}

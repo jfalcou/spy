@@ -114,8 +114,11 @@
 //!     @defgroup spy_isa_supplemental Supplemental Instruction Sets
 //!     @brief The instructions some extensions add on top of an existing set
 //!
-//!     One indicator per supplemental set, `true` when the flags turned it on. The AVX family
-//!     adds FMA3, FMA4, XOP and F16C, and the AVX-512 subsets live in their own namespace.
+//!     Each supplemental set has an indicator, which is `true` when the compiler flags enable the
+//!     set:
+//!     - The AVX family adds FMA3, FMA4, XOP, and F16C.
+//!     - The NEON, ASIMD, and SVE sets add BF16.
+//!     - The indicators of the AVX-512 subsets are in the namespace `spy::supports::avx512`.
 //!   @}
 //!
 //!   @defgroup spy_accelerator Accelerators
@@ -140,6 +143,11 @@
 //======================================================================================================================
 //! @namespace spy::supports
 //! @brief Support detection SPY namespace
+//======================================================================================================================
+
+//======================================================================================================================
+//! @namespace spy::supports::arm
+//! @brief Indicators of the ARM extensions enabled by the compiler flags
 //======================================================================================================================
 
 //======================================================================================================================

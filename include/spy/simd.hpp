@@ -336,9 +336,9 @@ namespace spy
 //!
 //! Some SIMD instructions sets add supplemental instructions to an existing set. The
 //! `spy::supports` namespace contains one indicator per supplemental set, `spy::supports::fma_`,
-//! `spy::supports::fma4_`, `spy::supports::xop_` and `spy::supports::f16c_` for the AVX family, and
-//! the `spy::supports::avx512` namespace for the AVX-512 subsets. Their entries are in the group
-//! @ref spy_isa_supplemental.
+//! `spy::supports::fma4_`, `spy::supports::xop_` and `spy::supports::f16c_` for the AVX family,
+//! `spy::supports::arm::bf16_` for the NEON, ASIMD, and SVE sets, and the `spy::supports::avx512`
+//! namespace for the AVX-512 subsets. Their entries are in the group @ref spy_isa_supplemental.
 //!
 //! `spy::avx512_` requires AVX-512F alone. The other AVX-512 subsets have their indicators in
 //! `spy::supports::avx512`, except AVX512-FP16, whose indicators are in `spy::supports::fp16`.
