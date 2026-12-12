@@ -19,21 +19,22 @@
 #if defined(__ARM_FEATURE_FP16_VECTOR_ARITHMETIC)
 #define SPY_SUPPORTS_FP16_VECTOR_OPS
 #define SPY_SUPPORTS_FP16_VECTOR_CONVERSION
-#elif defined(__aarch64__)
+#elif (defined(__aarch64__) && defined(__ARM_NEON)) ||                                             \
+    (defined(__ARM_NEON_FP) && (__ARM_NEON_FP & 2) != 0)
 #define SPY_SUPPORTS_FP16_VECTOR_CONVERSION
 #endif
 #endif
-#elif defined(SPY_ARCH_IS_X86)
-#define SPY_SUPPORTS_FP16_TYPE
-#elif defined(SPY_ARCH_IS_AMD64)
+#elif defined(SPY_ARCH_IS_X86) || defined(SPY_ARCH_IS_AMD64)
+#if defined(__SSE2__) && defined(__FLT16_MANT_DIG__)
 #define SPY_SUPPORTS_FP16_TYPE
 
 #if defined(__AVX512FP16__)
 #define SPY_SUPPORTS_FP16_SCALAR_OPS
 #define SPY_SUPPORTS_FP16_VECTOR_OPS
 #define SPY_SUPPORTS_FP16_VECTOR_CONVERSION
-#elif defined(__F16C__)
+#elif defined(__F16C__) || defined(__AVX512F__)
 #define SPY_SUPPORTS_FP16_VECTOR_CONVERSION
+#endif
 #endif
 #elif defined(SPY_ARCH_IS_RISCV)
 #define SPY_SUPPORTS_FP16_TYPE
@@ -59,8 +60,13 @@ namespace spy::supports::fp16
   //! @ingroup spy_isa
   //! @brief Half-precision type availability indicator
   //!
-  //! Evaluates to `true` when the `_Float16` type is provided by the compiler on the current
-  //! platform. The three other indicators of this namespace are `false` when this one is `false`.
+  //! Evaluates to `true` when the compiler provides the `_Float16` type under the flags of the
+  //! build:
+  //! - x86: SSE2 (`__SSE2__`) and a compiler that defines `__FLT16_MANT_DIG__`.
+  //! - ARM: the IEEE-754 format of half-precision (`__ARM_FP16_FORMAT_IEEE`).
+  //! - RISC-V: any build.
+  //!
+  //! Otherwise, it is `false`, and so are the three other indicators of the namespace.
   //!
   //! `SPY_SUPPORTS_FP16_TYPE` is defined when the indicator is `true`.
   //!
@@ -81,11 +87,11 @@ namespace spy::supports::fp16
   //!
   //! Evaluates to `true` when the compiler flags of the build enable scalar operations on IEEE-754
   //! half-precision floating-point numbers, through one of these extensions:
-  //! - x86-64: AVX512-FP16, `__AVX512FP16__`.
-  //! - ARM: FEAT_FP16 of Armv8.2-A, `__ARM_FEATURE_FP16_SCALAR_ARITHMETIC`.
-  //! - RISC-V: Zfh, `__riscv_zfh`.
+  //! - x86: AVX512-FP16 (`__AVX512FP16__`).
+  //! - ARM: the optional FEAT_FP16 of Armv8.2-A (`__ARM_FEATURE_FP16_SCALAR_ARITHMETIC`).
+  //! - RISC-V: Zfh (`__riscv_zfh`).
   //!
-  //! It is `false` on any other build, 32-bit x86 included.
+  //! It is `false` on any other build.
   //!
   //! `SPY_SUPPORTS_FP16_SCALAR_OPS` is defined when the indicator is `true`.
   //!
@@ -107,12 +113,13 @@ namespace spy::supports::fp16
   //! Evaluates to `true` when the compiler flags of the build enable packed conversion operations
   //! between IEEE-754 half-precision floating-point numbers and at least one other IEEE-754
   //! floating-point type, through one of these extensions:
-  //! - x86-64: AVX512-FP16, `__AVX512FP16__`, or F16C, `__F16C__`.
-  //! - ARM: FEAT_FP16 of Armv8.2-A, `__ARM_FEATURE_FP16_VECTOR_ARITHMETIC`, or any AArch64 build.
-  //! - RISC-V: Zvfh, `__riscv_zvfh`, or Zvfhmin, `__riscv_zvfhmin`.
+  //! - x86: AVX512-FP16 (`__AVX512FP16__`), AVX-512F (`__AVX512F__`), or F16C (`__F16C__`).
+  //! - AArch64: Advanced SIMD (`__ARM_NEON`).
+  //! - 32-bit ARM: the optional FEAT_FP16 of Armv8.2-A (`__ARM_FEATURE_FP16_VECTOR_ARITHMETIC`) or
+  //!   the half-precision extension of NEON (`__ARM_NEON_FP & 2`).
+  //! - RISC-V: Zvfh (`__riscv_zvfh`) or Zvfhmin (`__riscv_zvfhmin`).
   //!
-  //! It is `false` on any other build, 32-bit x86 included, and it is implied by
-  //! spy::supports::fp16::vector_ops.
+  //! It is `false` on any other build, and it is implied by spy::supports::fp16::vector_ops.
   //!
   //! `SPY_SUPPORTS_FP16_VECTOR_CONVERSION` is defined when the indicator is `true`.
   //!
@@ -133,11 +140,11 @@ namespace spy::supports::fp16
   //!
   //! Evaluates to `true` when the compiler flags of the build enable vector operations on IEEE-754
   //! half-precision floating-point numbers, through one of these extensions:
-  //! - x86-64: AVX512-FP16, `__AVX512FP16__`.
-  //! - ARM: FEAT_FP16 of Armv8.2-A, `__ARM_FEATURE_FP16_VECTOR_ARITHMETIC`.
-  //! - RISC-V: Zvfh, `__riscv_zvfh`.
+  //! - x86: AVX512-FP16 (`__AVX512FP16__`).
+  //! - ARM: the optional FEAT_FP16 of Armv8.2-A (`__ARM_FEATURE_FP16_VECTOR_ARITHMETIC`).
+  //! - RISC-V: Zvfh (`__riscv_zvfh`).
   //!
-  //! It is `false` on any other build, 32-bit x86 included.
+  //! It is `false` on any other build.
   //!
   //! `SPY_SUPPORTS_FP16_VECTOR_OPS` is defined when the indicator is `true`.
   //!

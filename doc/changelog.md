@@ -49,6 +49,9 @@ Change Log {#changelog}
   - Report no SIMD set on an AArch64 build without Advanced SIMD, `+nosimd`, which reported
     `spy::asimd_`.
   - Report the version of libc++ 10 and later correctly.
+  - Report `spy::supports::fp16::type` on x86 only where the compiler accepts `_Float16`, the
+    half-precision conversions of AVX-512F, of 32-bit x86, and of 32-bit NEON, and no conversion on
+    an AArch64 build without Advanced SIMD.
 
 # Version 3.0.0 - Andrée Borrel
 
