@@ -10,4 +10,7 @@ int main()
     std::cout << "This code has been compiled with XOP support.\n";
   else if constexpr(spy::supports::avx512::cd_)
     std::cout << "This code has been compiled with AVX512-CD support.\n";
+
+  if constexpr(spy::simd_instruction_set == spy::avx512_ && spy::supports::avx512::bw_)
+    std::cout << "This code has been compiled with AVX512 and its BW subset.\n";
 }
