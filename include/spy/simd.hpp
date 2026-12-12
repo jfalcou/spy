@@ -237,9 +237,9 @@ namespace spy
 //! | **RISC-V**          | `spy::rvv_`        | `SPY_SIMD_IS_RISCV_FLEXIBLE_RVV` |
 //! | **RISC-V**          | `spy::fixed_rvv_`  | `SPY_SIMD_IS_RISCV_FIXED_RVV`    |
 //!
-//! The macro of a set is defined when that set is detected, and not for the sets below it.
-//! `SPY_SIMD_IS_PPC_VMX` is defined with every VMX set, and `SPY_SIMD_IS_PPC_VSX` with every VSX
-//! set.
+//! The macro of a set of this table is defined when that set is detected, not for the sets that
+//! compare below it. `SPY_SIMD_IS_PPC_VMX` is defined with every VMX set, and `SPY_SIMD_IS_PPC_VSX`
+//! with every VSX set.
 //!
 //! A set compares above every set it supersedes: `spy::avx_` is greater than `spy::sse41_`, a
 //! subset of its instructions.
@@ -330,11 +330,14 @@ namespace spy
 //!
 //! @groupheader{Supplemental Instructions sets}
 //!
-//! Some SIMD instructions sets provide supplemental instructions on top of an existing set. The
-//! `spy::supports` namespace carries one indicator per supplemental set, `spy::supports::fma_`,
+//! Some SIMD instructions sets add supplemental instructions to an existing set. The
+//! `spy::supports` namespace contains one indicator per supplemental set, `spy::supports::fma_`,
 //! `spy::supports::fma4_`, `spy::supports::xop_` and `spy::supports::f16c_` for the AVX family, and
 //! the `spy::supports::avx512` namespace for the AVX-512 subsets. Their entries are in the group
 //! @ref spy_isa_supplemental.
+//!
+//! The macro of a supplemental set is defined when its indicator is `true`, beside the macro of the
+//! detected set.
 //!
 //! @subgroupheader{Example - Supplemental Instructions Sets}
 //! @godbolt{samples/simd-additional.cpp}
