@@ -29,4 +29,4 @@ jobs:
       project: spy
       series: true
       exclude: '^samples\.'
-      image: ghcr.io/jfalcou/compilers:v11
+      image: ghcr.io/jfalcou/compilers:minimal-v1

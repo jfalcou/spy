@@ -18,4 +18,4 @@ jobs:
     uses: jfalcou/copacabana/.github/workflows/package-standalone.yml@abd0b36a3c809d11f992a5fa2636d9f77b677a11
     with:
       project: spy
-      image: ghcr.io/jfalcou/compilers:v11
+      image: ghcr.io/jfalcou/compilers:minimal-v1

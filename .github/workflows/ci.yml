@@ -37,7 +37,7 @@ jobs:
     name: Standalone Generation
     runs-on: ubuntu-latest
     container:
-      image: ghcr.io/jfalcou/compilers:v11
+      image: ghcr.io/jfalcou/compilers:minimal-v1
     steps:
       - name: Fetch current branch
         uses: actions/checkout@v7
@@ -59,7 +59,7 @@ jobs:
     name: Sanitizers
     uses: jfalcou/copacabana/.github/workflows/sanitizers.yml@abd0b36a3c809d11f992a5fa2636d9f77b677a11
     with:
-      image: ghcr.io/jfalcou/compilers:v11
+      image: ghcr.io/jfalcou/compilers:minimal-v1
 
   ##################################################################################################
   ## Coverage report - informational, runs alongside the gate without blocking the matrix
@@ -69,7 +69,7 @@ jobs:
     uses: jfalcou/copacabana/.github/workflows/coverage.yml@abd0b36a3c809d11f992a5fa2636d9f77b677a11
     with:
       project: spy
-      image: ghcr.io/jfalcou/compilers:v11
+      image: ghcr.io/jfalcou/compilers:doc-v1
 
   ##################################################################################################
   ## Unit Tests - the full compiler matrix, gated behind the fast checks above all passing
