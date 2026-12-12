@@ -226,11 +226,16 @@ Variables</h2></td></tr>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with XOP support.\n&quot;</span>;</div>
 <div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gabf31c12f588b3734de504c27ddbc9d93">spy::supports::avx512::cd_</a>)</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AVX512-CD support.\n&quot;</span>;</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__isa.html#ga45f64b82d4939d55865b0e6a311b2dde">spy::simd_instruction_set</a> == spy::avx512_ &amp;&amp; <a class="code hl_variable" href="#ga8b99db5de4cf8742a9291ca384e6acbd">spy::supports::avx512::bw_</a>)</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AVX512 and its BW subset.\n&quot;</span>;</div>
 <div class="line">}</div>
 <div class="ttc" id="agroup__spy__isa__supplemental_html_ga0200f9494553c13698aeb5afbaa62c22"><div class="ttname"><a href="#ga0200f9494553c13698aeb5afbaa62c22">spy::supports::fma_</a></div><div class="ttdeci">constexpr bool fma_</div><div class="ttdoc">Fused multiply-add availability indicator.</div><div class="ttdef"><b>Definition</b> x86.hpp:181</div></div>
+<div class="ttc" id="agroup__spy__isa__supplemental_html_ga8b99db5de4cf8742a9291ca384e6acbd"><div class="ttname"><a href="#ga8b99db5de4cf8742a9291ca384e6acbd">spy::supports::avx512::bw_</a></div><div class="ttdeci">constexpr bool bw_</div><div class="ttdoc">AVX-512 Byte and Word availability indicator.</div><div class="ttdef"><b>Definition</b> x86.hpp:264</div></div>
 <div class="ttc" id="agroup__spy__isa__supplemental_html_gab4eea9623f65aa8bdf398321323a6256"><div class="ttname"><a href="#gab4eea9623f65aa8bdf398321323a6256">spy::supports::xop_</a></div><div class="ttdeci">constexpr bool xop_</div><div class="ttdoc">XOP availability indicator.</div><div class="ttdef"><b>Definition</b> x86.hpp:221</div></div>
 <div class="ttc" id="agroup__spy__isa__supplemental_html_gab9f3868171c0d7fb154d4b1977a74291"><div class="ttname"><a href="#gab9f3868171c0d7fb154d4b1977a74291">spy::supports::fma4_</a></div><div class="ttdeci">constexpr bool fma4_</div><div class="ttdoc">FMA4 availability indicator.</div><div class="ttdef"><b>Definition</b> x86.hpp:201</div></div>
 <div class="ttc" id="agroup__spy__isa__supplemental_html_gabf31c12f588b3734de504c27ddbc9d93"><div class="ttname"><a href="#gabf31c12f588b3734de504c27ddbc9d93">spy::supports::avx512::cd_</a></div><div class="ttdeci">constexpr bool cd_</div><div class="ttdoc">AVX-512 Conflict Detection availability indicator.</div><div class="ttdef"><b>Definition</b> x86.hpp:284</div></div>
+<div class="ttc" id="agroup__spy__isa_html_ga45f64b82d4939d55865b0e6a311b2dde"><div class="ttname"><a href="group__spy__isa.html#ga45f64b82d4939d55865b0e6a311b2dde">spy::simd_instruction_set</a></div><div class="ttdeci">constexpr auto simd_instruction_set</div><div class="ttdoc">SIMD extensions set reporting value.</div><div class="ttdef"><b>Definition</b> simd.hpp:350</div></div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -272,6 +277,9 @@ Variables</h2></td></tr>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with XOP support.\n&quot;</span>;</div>
 <div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gabf31c12f588b3734de504c27ddbc9d93">spy::supports::avx512::cd_</a>)</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AVX512-CD support.\n&quot;</span>;</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__isa.html#ga45f64b82d4939d55865b0e6a311b2dde">spy::simd_instruction_set</a> == spy::avx512_ &amp;&amp; <a class="code hl_variable" href="#ga8b99db5de4cf8742a9291ca384e6acbd">spy::supports::avx512::bw_</a>)</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AVX512 and its BW subset.\n&quot;</span>;</div>
 <div class="line">}</div>
 </div><!-- fragment --> 
 </div>
@@ -314,6 +322,9 @@ Variables</h2></td></tr>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with XOP support.\n&quot;</span>;</div>
 <div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gabf31c12f588b3734de504c27ddbc9d93">spy::supports::avx512::cd_</a>)</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AVX512-CD support.\n&quot;</span>;</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__isa.html#ga45f64b82d4939d55865b0e6a311b2dde">spy::simd_instruction_set</a> == spy::avx512_ &amp;&amp; <a class="code hl_variable" href="#ga8b99db5de4cf8742a9291ca384e6acbd">spy::supports::avx512::bw_</a>)</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AVX512 and its BW subset.\n&quot;</span>;</div>
 <div class="line">}</div>
 </div><!-- fragment --> 
 </div>
@@ -356,6 +367,9 @@ Variables</h2></td></tr>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with XOP support.\n&quot;</span>;</div>
 <div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gabf31c12f588b3734de504c27ddbc9d93">spy::supports::avx512::cd_</a>)</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AVX512-CD support.\n&quot;</span>;</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__isa.html#ga45f64b82d4939d55865b0e6a311b2dde">spy::simd_instruction_set</a> == spy::avx512_ &amp;&amp; <a class="code hl_variable" href="#ga8b99db5de4cf8742a9291ca384e6acbd">spy::supports::avx512::bw_</a>)</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AVX512 and its BW subset.\n&quot;</span>;</div>
 <div class="line">}</div>
 </div><!-- fragment --> 
 </div>
@@ -398,6 +412,9 @@ Variables</h2></td></tr>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with XOP support.\n&quot;</span>;</div>
 <div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gabf31c12f588b3734de504c27ddbc9d93">spy::supports::avx512::cd_</a>)</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AVX512-CD support.\n&quot;</span>;</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__isa.html#ga45f64b82d4939d55865b0e6a311b2dde">spy::simd_instruction_set</a> == spy::avx512_ &amp;&amp; <a class="code hl_variable" href="#ga8b99db5de4cf8742a9291ca384e6acbd">spy::supports::avx512::bw_</a>)</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AVX512 and its BW subset.\n&quot;</span>;</div>
 <div class="line">}</div>
 </div><!-- fragment --> 
 </div>
@@ -440,6 +457,9 @@ Variables</h2></td></tr>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with XOP support.\n&quot;</span>;</div>
 <div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gabf31c12f588b3734de504c27ddbc9d93">spy::supports::avx512::cd_</a>)</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AVX512-CD support.\n&quot;</span>;</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__isa.html#ga45f64b82d4939d55865b0e6a311b2dde">spy::simd_instruction_set</a> == spy::avx512_ &amp;&amp; <a class="code hl_variable" href="#ga8b99db5de4cf8742a9291ca384e6acbd">spy::supports::avx512::bw_</a>)</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AVX512 and its BW subset.\n&quot;</span>;</div>
 <div class="line">}</div>
 </div><!-- fragment --> 
 </div>
@@ -482,6 +502,9 @@ Variables</h2></td></tr>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with XOP support.\n&quot;</span>;</div>
 <div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gabf31c12f588b3734de504c27ddbc9d93">spy::supports::avx512::cd_</a>)</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AVX512-CD support.\n&quot;</span>;</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__isa.html#ga45f64b82d4939d55865b0e6a311b2dde">spy::simd_instruction_set</a> == spy::avx512_ &amp;&amp; <a class="code hl_variable" href="#ga8b99db5de4cf8742a9291ca384e6acbd">spy::supports::avx512::bw_</a>)</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AVX512 and its BW subset.\n&quot;</span>;</div>
 <div class="line">}</div>
 </div><!-- fragment --> 
 </div>
@@ -524,6 +547,9 @@ Variables</h2></td></tr>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with XOP support.\n&quot;</span>;</div>
 <div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gabf31c12f588b3734de504c27ddbc9d93">spy::supports::avx512::cd_</a>)</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AVX512-CD support.\n&quot;</span>;</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__isa.html#ga45f64b82d4939d55865b0e6a311b2dde">spy::simd_instruction_set</a> == spy::avx512_ &amp;&amp; <a class="code hl_variable" href="#ga8b99db5de4cf8742a9291ca384e6acbd">spy::supports::avx512::bw_</a>)</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AVX512 and its BW subset.\n&quot;</span>;</div>
 <div class="line">}</div>
 </div><!-- fragment --> 
 </div>
@@ -566,6 +592,9 @@ Variables</h2></td></tr>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with XOP support.\n&quot;</span>;</div>
 <div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gabf31c12f588b3734de504c27ddbc9d93">spy::supports::avx512::cd_</a>)</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AVX512-CD support.\n&quot;</span>;</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__isa.html#ga45f64b82d4939d55865b0e6a311b2dde">spy::simd_instruction_set</a> == spy::avx512_ &amp;&amp; <a class="code hl_variable" href="#ga8b99db5de4cf8742a9291ca384e6acbd">spy::supports::avx512::bw_</a>)</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AVX512 and its BW subset.\n&quot;</span>;</div>
 <div class="line">}</div>
 </div><!-- fragment --> 
 </div>
@@ -608,6 +637,9 @@ Variables</h2></td></tr>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with XOP support.\n&quot;</span>;</div>
 <div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gabf31c12f588b3734de504c27ddbc9d93">spy::supports::avx512::cd_</a>)</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AVX512-CD support.\n&quot;</span>;</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__isa.html#ga45f64b82d4939d55865b0e6a311b2dde">spy::simd_instruction_set</a> == spy::avx512_ &amp;&amp; <a class="code hl_variable" href="#ga8b99db5de4cf8742a9291ca384e6acbd">spy::supports::avx512::bw_</a>)</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AVX512 and its BW subset.\n&quot;</span>;</div>
 <div class="line">}</div>
 </div><!-- fragment --> 
 </div>
@@ -650,6 +682,9 @@ Variables</h2></td></tr>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with XOP support.\n&quot;</span>;</div>
 <div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gabf31c12f588b3734de504c27ddbc9d93">spy::supports::avx512::cd_</a>)</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AVX512-CD support.\n&quot;</span>;</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__isa.html#ga45f64b82d4939d55865b0e6a311b2dde">spy::simd_instruction_set</a> == spy::avx512_ &amp;&amp; <a class="code hl_variable" href="#ga8b99db5de4cf8742a9291ca384e6acbd">spy::supports::avx512::bw_</a>)</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AVX512 and its BW subset.\n&quot;</span>;</div>
 <div class="line">}</div>
 </div><!-- fragment --> 
 </div>
@@ -692,6 +727,9 @@ Variables</h2></td></tr>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with XOP support.\n&quot;</span>;</div>
 <div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gabf31c12f588b3734de504c27ddbc9d93">spy::supports::avx512::cd_</a>)</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AVX512-CD support.\n&quot;</span>;</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__isa.html#ga45f64b82d4939d55865b0e6a311b2dde">spy::simd_instruction_set</a> == spy::avx512_ &amp;&amp; <a class="code hl_variable" href="#ga8b99db5de4cf8742a9291ca384e6acbd">spy::supports::avx512::bw_</a>)</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AVX512 and its BW subset.\n&quot;</span>;</div>
 <div class="line">}</div>
 </div><!-- fragment --> 
 </div>
@@ -734,6 +772,9 @@ Variables</h2></td></tr>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with XOP support.\n&quot;</span>;</div>
 <div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gabf31c12f588b3734de504c27ddbc9d93">spy::supports::avx512::cd_</a>)</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AVX512-CD support.\n&quot;</span>;</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__isa.html#ga45f64b82d4939d55865b0e6a311b2dde">spy::simd_instruction_set</a> == spy::avx512_ &amp;&amp; <a class="code hl_variable" href="#ga8b99db5de4cf8742a9291ca384e6acbd">spy::supports::avx512::bw_</a>)</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AVX512 and its BW subset.\n&quot;</span>;</div>
 <div class="line">}</div>
 </div><!-- fragment --> 
 </div>
@@ -776,6 +817,9 @@ Variables</h2></td></tr>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with XOP support.\n&quot;</span>;</div>
 <div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gabf31c12f588b3734de504c27ddbc9d93">spy::supports::avx512::cd_</a>)</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AVX512-CD support.\n&quot;</span>;</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__isa.html#ga45f64b82d4939d55865b0e6a311b2dde">spy::simd_instruction_set</a> == spy::avx512_ &amp;&amp; <a class="code hl_variable" href="#ga8b99db5de4cf8742a9291ca384e6acbd">spy::supports::avx512::bw_</a>)</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AVX512 and its BW subset.\n&quot;</span>;</div>
 <div class="line">}</div>
 </div><!-- fragment --> 
 </div>
@@ -818,6 +862,9 @@ Variables</h2></td></tr>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with XOP support.\n&quot;</span>;</div>
 <div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gabf31c12f588b3734de504c27ddbc9d93">spy::supports::avx512::cd_</a>)</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AVX512-CD support.\n&quot;</span>;</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__isa.html#ga45f64b82d4939d55865b0e6a311b2dde">spy::simd_instruction_set</a> == spy::avx512_ &amp;&amp; <a class="code hl_variable" href="#ga8b99db5de4cf8742a9291ca384e6acbd">spy::supports::avx512::bw_</a>)</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AVX512 and its BW subset.\n&quot;</span>;</div>
 <div class="line">}</div>
 </div><!-- fragment --> 
 </div>
@@ -860,6 +907,9 @@ Variables</h2></td></tr>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with XOP support.\n&quot;</span>;</div>
 <div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gabf31c12f588b3734de504c27ddbc9d93">spy::supports::avx512::cd_</a>)</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AVX512-CD support.\n&quot;</span>;</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__isa.html#ga45f64b82d4939d55865b0e6a311b2dde">spy::simd_instruction_set</a> == spy::avx512_ &amp;&amp; <a class="code hl_variable" href="#ga8b99db5de4cf8742a9291ca384e6acbd">spy::supports::avx512::bw_</a>)</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AVX512 and its BW subset.\n&quot;</span>;</div>
 <div class="line">}</div>
 </div><!-- fragment --> 
 </div>
@@ -902,6 +952,9 @@ Variables</h2></td></tr>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with XOP support.\n&quot;</span>;</div>
 <div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gabf31c12f588b3734de504c27ddbc9d93">spy::supports::avx512::cd_</a>)</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AVX512-CD support.\n&quot;</span>;</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__isa.html#ga45f64b82d4939d55865b0e6a311b2dde">spy::simd_instruction_set</a> == spy::avx512_ &amp;&amp; <a class="code hl_variable" href="#ga8b99db5de4cf8742a9291ca384e6acbd">spy::supports::avx512::bw_</a>)</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AVX512 and its BW subset.\n&quot;</span>;</div>
 <div class="line">}</div>
 </div><!-- fragment --> 
 </div>
@@ -944,6 +997,9 @@ Variables</h2></td></tr>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with XOP support.\n&quot;</span>;</div>
 <div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gabf31c12f588b3734de504c27ddbc9d93">spy::supports::avx512::cd_</a>)</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AVX512-CD support.\n&quot;</span>;</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__isa.html#ga45f64b82d4939d55865b0e6a311b2dde">spy::simd_instruction_set</a> == spy::avx512_ &amp;&amp; <a class="code hl_variable" href="#ga8b99db5de4cf8742a9291ca384e6acbd">spy::supports::avx512::bw_</a>)</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AVX512 and its BW subset.\n&quot;</span>;</div>
 <div class="line">}</div>
 </div><!-- fragment --> 
 </div>
@@ -986,6 +1042,9 @@ Variables</h2></td></tr>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with XOP support.\n&quot;</span>;</div>
 <div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gabf31c12f588b3734de504c27ddbc9d93">spy::supports::avx512::cd_</a>)</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AVX512-CD support.\n&quot;</span>;</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__isa.html#ga45f64b82d4939d55865b0e6a311b2dde">spy::simd_instruction_set</a> == spy::avx512_ &amp;&amp; <a class="code hl_variable" href="#ga8b99db5de4cf8742a9291ca384e6acbd">spy::supports::avx512::bw_</a>)</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AVX512 and its BW subset.\n&quot;</span>;</div>
 <div class="line">}</div>
 </div><!-- fragment --> 
 </div>
@@ -1028,6 +1087,9 @@ Variables</h2></td></tr>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with XOP support.\n&quot;</span>;</div>
 <div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gabf31c12f588b3734de504c27ddbc9d93">spy::supports::avx512::cd_</a>)</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AVX512-CD support.\n&quot;</span>;</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__isa.html#ga45f64b82d4939d55865b0e6a311b2dde">spy::simd_instruction_set</a> == spy::avx512_ &amp;&amp; <a class="code hl_variable" href="#ga8b99db5de4cf8742a9291ca384e6acbd">spy::supports::avx512::bw_</a>)</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code has been compiled with AVX512 and its BW subset.\n&quot;</span>;</div>
 <div class="line">}</div>
 </div><!-- fragment --> 
 </div>

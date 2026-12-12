@@ -230,6 +230,8 @@
   <compound kind="namespace">
     <name>spy::supports</name>
     <filename>namespacespy_1_1supports.html</filename>
+    <namespace>spy::supports::avx512</namespace>
+    <namespace>spy::supports::fp16</namespace>
     <member kind="variable">
       <type>constexpr bool</type>
       <name>address_sanitizers_status</name>
@@ -305,6 +307,154 @@
       <name>xop_</name>
       <anchorfile>group__spy__isa__supplemental.html</anchorfile>
       <anchor>gab4eea9623f65aa8bdf398321323a6256</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="namespace">
+    <name>spy::supports::avx512</name>
+    <filename>namespacespy_1_1supports_1_1avx512.html</filename>
+    <member kind="variable">
+      <type>constexpr bool</type>
+      <name>_4fmaps_</name>
+      <anchorfile>group__spy__isa__supplemental.html</anchorfile>
+      <anchor>ga4d7a6ebf565e6f398494ea4d467f966b</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>constexpr bool</type>
+      <name>bf16_</name>
+      <anchorfile>group__spy__isa__supplemental.html</anchorfile>
+      <anchor>gaad74194b830d14e7de25a91dca120e72</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>constexpr bool</type>
+      <name>bitalg_</name>
+      <anchorfile>group__spy__isa__supplemental.html</anchorfile>
+      <anchor>gac326653ca2f5ddfe568e1f67297ee750</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>constexpr bool</type>
+      <name>bw_</name>
+      <anchorfile>group__spy__isa__supplemental.html</anchorfile>
+      <anchor>ga8b99db5de4cf8742a9291ca384e6acbd</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>constexpr bool</type>
+      <name>cd_</name>
+      <anchorfile>group__spy__isa__supplemental.html</anchorfile>
+      <anchor>gabf31c12f588b3734de504c27ddbc9d93</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>constexpr bool</type>
+      <name>dq_</name>
+      <anchorfile>group__spy__isa__supplemental.html</anchorfile>
+      <anchor>gaeb0dadd49626bc55f8942b3dba363d93</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>constexpr bool</type>
+      <name>er_</name>
+      <anchorfile>group__spy__isa__supplemental.html</anchorfile>
+      <anchor>ga2af7a619473903840c09de8ea05978c0</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>constexpr bool</type>
+      <name>ifma_</name>
+      <anchorfile>group__spy__isa__supplemental.html</anchorfile>
+      <anchor>ga8be411c1c71014efb4e349e2743002e1</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>constexpr bool</type>
+      <name>pf_</name>
+      <anchorfile>group__spy__isa__supplemental.html</anchorfile>
+      <anchor>gae3bf2afc9dd574fa58ce5ffad209a72f</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>constexpr bool</type>
+      <name>popcntdq_</name>
+      <anchorfile>group__spy__isa__supplemental.html</anchorfile>
+      <anchor>ga2711360fdeec2d6a0e3055596333053d</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>constexpr bool</type>
+      <name>vbmi2_</name>
+      <anchorfile>group__spy__isa__supplemental.html</anchorfile>
+      <anchor>ga16c633b77a552a2f7a8b34fa43a204fa</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>constexpr bool</type>
+      <name>vbmi_</name>
+      <anchorfile>group__spy__isa__supplemental.html</anchorfile>
+      <anchor>gaac2ded2d1baadb3952fdcef4a22a4c59</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>constexpr bool</type>
+      <name>vl_</name>
+      <anchorfile>group__spy__isa__supplemental.html</anchorfile>
+      <anchor>ga8ef38479e925ae87773717fdefbdf27c</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>constexpr bool</type>
+      <name>vnni_</name>
+      <anchorfile>group__spy__isa__supplemental.html</anchorfile>
+      <anchor>ga2cfbfe03b917cfa2a8121bc3e72ac32b</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>constexpr bool</type>
+      <name>vnniw_</name>
+      <anchorfile>group__spy__isa__supplemental.html</anchorfile>
+      <anchor>ga762cc8d0ac7ad267e3c2b02ed7326b3c</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>constexpr bool</type>
+      <name>vp2intersect_</name>
+      <anchorfile>group__spy__isa__supplemental.html</anchorfile>
+      <anchor>ga0a88f489fab5a96c28fea4030645c6e2</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="namespace">
+    <name>spy::supports::fp16</name>
+    <filename>namespacespy_1_1supports_1_1fp16.html</filename>
+    <member kind="variable">
+      <type>constexpr bool</type>
+      <name>scalar_ops</name>
+      <anchorfile>group__spy__isa.html</anchorfile>
+      <anchor>gacb467de2dd95487df026f548109427c2</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>constexpr bool</type>
+      <name>type</name>
+      <anchorfile>group__spy__isa.html</anchorfile>
+      <anchor>ga878333415f4bd4faba6f926c40c06761</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>constexpr bool</type>
+      <name>vector_conversion</name>
+      <anchorfile>group__spy__isa.html</anchorfile>
+      <anchor>ga0c7ac286255786bb6af162c95f559368</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>constexpr bool</type>
+      <name>vector_ops</name>
+      <anchorfile>group__spy__isa.html</anchorfile>
+      <anchor>ga9e2d4e00eebeefba6c87ec8327cce1a8</anchor>
       <arglist></arglist>
     </member>
   </compound>

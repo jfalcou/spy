@@ -221,10 +221,9 @@ Functions</h2></td></tr>
 <div class="line">  <span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacespy_1_1literal.html">spy::literal</a>;</div>
 <div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#ga2c2e1cf01b09e160c5aff3a529f47c15">spy::cpp_standard</a> == 20_cpp) std::cout &lt;&lt; <span class="stringliteral">&quot;This code compiled with C++ 20.\n&quot;</span>;</div>
 <div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#ga2c2e1cf01b09e160c5aff3a529f47c15">spy::cpp_standard</a> == 20) std::cout &lt;&lt; <span class="stringliteral">&quot;This code compiled with C++ 20.\n&quot;</span>;</div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#ga2c2e1cf01b09e160c5aff3a529f47c15">spy::cpp_standard</a> &gt;= 17_cpp)</div>
-<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code compiled with C++ 17 or ulterior.\n&quot;</span>;</div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#ga2c2e1cf01b09e160c5aff3a529f47c15">spy::cpp_standard</a> &gt;= 17)</div>
-<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code compiled with C++ 17 or ulterior.\n&quot;</span>;</div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#ga2c2e1cf01b09e160c5aff3a529f47c15">spy::cpp_standard</a> &gt;= 23_cpp)</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code compiled with C++ 23 or later.\n&quot;</span>;</div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#ga2c2e1cf01b09e160c5aff3a529f47c15">spy::cpp_standard</a> &gt;= 23) std::cout &lt;&lt; <span class="stringliteral">&quot;This code compiled with C++ 23 or later.\n&quot;</span>;</div>
 <div class="line">}</div>
 <div class="ttc" id="agroup__spy__standards_html_ga2c2e1cf01b09e160c5aff3a529f47c15"><div class="ttname"><a href="#ga2c2e1cf01b09e160c5aff3a529f47c15">spy::cpp_standard</a></div><div class="ttdeci">constexpr spy_implementation_defined cpp_standard</div><div class="ttdoc">C++ standard version reporting value.</div><div class="ttdef"><b>Definition</b> standard.hpp:80</div></div>
 <div class="ttc" id="anamespacespy_1_1literal_html"><div class="ttname"><a href="namespacespy_1_1literal.html">spy::literal</a></div><div class="ttdoc">SPY User-defined literal namespace.</div><div class="ttdef"><b>Definition</b> accelerator.hpp:244</div></div>
@@ -345,7 +344,7 @@ Functions</h2></td></tr>
 <div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(spy::gnucpp_) std::cout &lt;&lt; <span class="stringliteral">&quot;This code is compiled with the GNU stdlib.\n&quot;</span>;</div>
 <div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(spy::libcpp_) std::cout &lt;&lt; <span class="stringliteral">&quot;This code is compiled with the Clang stdlib.\n&quot;</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__spy__standards_html_gafe99b815db524eacf659ba8348ca2e0d"><div class="ttname"><a href="#gafe99b815db524eacf659ba8348ca2e0d">spy::stdlib</a></div><div class="ttdeci">constexpr auto stdlib</div><div class="ttdoc">C++ Standard Library version reporting value.</div><div class="ttdef"><b>Definition</b> stdlib.hpp:97</div></div>
+<div class="ttc" id="agroup__spy__standards_html_gafe99b815db524eacf659ba8348ca2e0d"><div class="ttname"><a href="#gafe99b815db524eacf659ba8348ca2e0d">spy::stdlib</a></div><div class="ttdeci">constexpr auto stdlib</div><div class="ttdoc">C++ Standard Library version reporting value.</div><div class="ttdef"><b>Definition</b> stdlib.hpp:102</div></div>
 </div><!-- fragment --> 
 </div>
 </div>
