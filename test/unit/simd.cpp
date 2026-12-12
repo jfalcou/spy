@@ -5,10 +5,21 @@
   SPDX-License-Identifier: BSL-1.0
 **/
 //==================================================================================================
+#include <cstdlib>
 #include <iostream>
+#include <sstream>
+#include <string>
 #include <spy/spy.hpp>
 
 #include "assert.hpp"
+
+template<typename Set> void expect_name(Set set, std::string const& name)
+{
+  std::ostringstream os;
+  os << set;
+  std::cout << name << " prints its name: " << (os.str() == name ? "OK" : "ERROR") << std::endl;
+  if(os.str() != name) std::abort();
+}
 
 int main()
 {
@@ -184,6 +195,25 @@ int main()
     SPY_ASSERT("SPY_SIMD_SUPPORTS_RVV", spy::simd_instruction_set >= spy::rvv_);
 #else
     SPY_ASSERT("SPY_SIMD_SUPPORTS_RVV", !(spy::simd_instruction_set >= spy::rvv_));
+#endif
+  }
+
+  std::cout << "== a set prints its family, its name, and its level or its width\n";
+  {
+    expect_name(spy::undefined_simd_, "Undefined SIMD instructions set");
+    expect_name(spy::x86_simd_, "Undefined SIMD instructions set");
+    expect_name(spy::neon_, "ARM NEON");
+    expect_name(spy::sve_, "ARM SVE (scalable)");
+    expect_name(spy::sve2_, "ARM SVE2 (scalable)");
+    expect_name(spy::rvv_, "RISC-V RVV (scalable)");
+    expect_name(spy::vmx_, "PPC VMX");
+    expect_name(spy::vmx_2_07_, "PPC VMX with ISA v2.07");
+    expect_name(spy::vsx_3_00_, "PPC VSX with ISA v3.0");
+    expect_name(spy::vsx_3_01_, "PPC VSX with ISA v3.1");
+#if defined(SPY_SIMD_SUPPORTS_FMA)
+    expect_name(spy::avx2_, "X86 AVX2 (with FMA3 support)");
+#else
+    expect_name(spy::avx2_, "X86 AVX2");
 #endif
   }
 
