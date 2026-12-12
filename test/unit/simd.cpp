@@ -217,6 +217,15 @@ int main()
 #endif
   }
 
+  std::cout << "== a fixed SVE set reports the width of the build\n";
+  {
+#if defined(__ARM_FEATURE_SVE_BITS) && __ARM_FEATURE_SVE_BITS > 0
+    SPY_ASSERT("the width is fixed", spy::simd_instruction_set.has_fixed_cardinal());
+    SPY_ASSERT("the width is the one of the build",
+               spy::simd_instruction_set.width == __ARM_FEATURE_SVE_BITS);
+#endif
+  }
+
   std::cout << "== spy::supports::arm::bf16_ follows the bfloat16 macros of ARM\n";
   {
 #if defined(__ARM_FEATURE_BF16) || defined(__ARM_FEATURE_BF16_VECTOR_ARITHMETIC)

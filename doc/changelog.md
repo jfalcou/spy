@@ -56,6 +56,7 @@ Change Log {#changelog}
     an AArch64 build without Advanced SIMD.
   - Print the Power ISA level of a SIMD set as `v2.07` or `v3.1`, a set without a fixed vector
     length as `(scalable)`, and the FMA3, FMA4, and XOP support after an x86 set alone.
+  - Detect the SVE and SVE2 sets of 2048 bits.
 
 # Version 3.0.0 - Andrée Borrel
 
