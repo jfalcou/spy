@@ -65,8 +65,7 @@ namespace spy::_
   {
     using enum simd_version;
     if constexpr(Version == simd128_ || (Version >= sse1_ && Version <= sse42_) ||
-                 Version == neon_ || Version == asimd_ ||
-                 (Version >= vmx_2_03_ && Version <= vsx_3_01_))
+                 Version == neon_ || Version == asimd_ || (Version >= vmx_ && Version <= vsx_3_01_))
       return 128;
     else if constexpr(Version == avx_ || Version == avx2_) return 256;
     else if constexpr(Version == avx512_) return 512;
@@ -246,22 +245,27 @@ namespace spy
 //! | **RISC-V**          | `spy::rvv_`        | `SPY_SIMD_IS_RISCV_FLEXIBLE_RVV` |
 //! | **RISC-V**          | `spy::fixed_rvv_`  | `SPY_SIMD_IS_RISCV_FIXED_RVV`    |
 //!
-//! The macro of a set of this table is defined when that set is detected, not for the sets that
-//! compare below it. `SPY_SIMD_IS_PPC_VMX` is defined with every VMX set, and `SPY_SIMD_IS_PPC_VSX`
-//! with every VSX set.
+//! The macro of a set of this table is defined only if `spy::simd_instruction_set == spy::<set>_`
+//! is true. However, `SPY_SIMD_IS_PPC_VMX` is defined for every VMX set and `SPY_SIMD_IS_PPC_VSX`
+//! for every VSX set.
 //!
 //! A set compares above every set it supersedes: `spy::avx_` is greater than `spy::sse41_`, a
 //! subset of its instructions.
 //! The SVE sets are ordered by their instructions, then by the presence of a fixed vector length:
 //! `spy::sve_ < spy::fixed_sve_ < spy::sve2_ < spy::fixed_sve2_`.
 //!
-//! A VSX set compares above the VMX sets up to its Power ISA level, and is unordered relative to
+//! The suffix of a Power PC set corresponds to the Power ISA level of the vector instructions
+//! enabled by the compiler flags. If VSX is disabled, the highest set that can be detected is
+//! `spy::vmx_2_06_`, since VMX intrinsics of ISA 2.07 or higher require VSX. The higher VMX sets
+//! and `spy::vsx_` can be used in comparisons, but no build reports them.
+//!
+//! A VSX set compares above the VMX sets up to its Power ISA level, but is unordered relative to
 //! the VMX sets of higher levels. `spy::vsx_` compares to the VMX sets as ISA 2.06 does, and below
 //! the other VSX sets.
 //!
 //! Sets of two families (x86, Power PC, ARM, SVE, WASM, or RISC-V) are unordered, except an SVE
-//! set, which compares above every NEON and ASIMD set. Similarly, in the ARM family, `spy::asimd_`
-//! compares above `spy::neon_`.
+//! set, which compares above every NEON and ASIMD set. `spy::asimd_` also compares above
+//! `spy::neon_`.
 //!
 //! A build defines `SPY_SIMD_SUPPORTS_<SET>` for its set and for every set below it, where
 //! `spy::simd_instruction_set >= spy::<set>_` is true: an AVX-512 build defines
@@ -304,11 +308,11 @@ namespace spy
 //! | `SPY_SIMD_SUPPORTS_SVE2`     | `spy::sve2_`     |
 //! | `SPY_SIMD_SUPPORTS_RVV`      | `spy::rvv_`      |
 //!
-//! Moreover, the `spy::simd_instruction_set` object exposes a constexpr `width` static field that
-//! contains the size in bits of the current SIMD instructions set registers.
+//! The constexpr static field `width` of `spy::simd_instruction_set` contains the register size of
+//! the detected set in bits.
 //!
-//! `width` is -1 on a build without a SIMD set, and on an SVE, SVE2, or RVV build without a fixed
-//! vector length. `spy::simd_instruction_set.has_fixed_cardinal()` is `true` when `width` is
+//! `width` is -1 for a build without a SIMD set, or for an SVE, SVE2, or RVV build without a fixed
+//! vector length. `spy::simd_instruction_set.has_fixed_cardinal()` is `true` if `width` is
 //! not -1.
 //!
 //! @subgroupheader{Example - SIMD Instructions Sets}

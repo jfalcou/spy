@@ -217,6 +217,22 @@ int main()
 #endif
   }
 
+  std::cout << "== a Power set reports the level of the instructions enabled\n";
+  {
+    SPY_ASSERT("vmx_ has registers of 128 bits", spy::vmx_.width == 128);
+#if defined(__VSX__) && defined(__POWER9_VECTOR__)
+    SPY_ASSERT("the level is at least 3.0", spy::simd_instruction_set >= spy::vsx_3_00_);
+#elif defined(__VSX__) && defined(__POWER8_VECTOR__)
+    SPY_ASSERT("the level is 2.07", spy::simd_instruction_set == spy::vsx_2_07_);
+#elif defined(__VSX__)
+    SPY_ASSERT("the level is 2.06", spy::simd_instruction_set == spy::vsx_2_06_);
+#elif defined(__ALTIVEC__) && defined(_ARCH_PWR7)
+    SPY_ASSERT("the level without VSX is 2.06", spy::simd_instruction_set == spy::vmx_2_06_);
+#elif defined(__ALTIVEC__) && !defined(_ARCH_PWR5)
+    SPY_ASSERT("a VMX set before ISA 2.03 has no level", spy::simd_instruction_set == spy::vmx_);
+#endif
+  }
+
   std::cout << "== a fixed SVE set reports the width of the build\n";
   {
 #if defined(__ARM_FEATURE_SVE_BITS) && __ARM_FEATURE_SVE_BITS > 0
