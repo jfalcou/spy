@@ -1,0 +1,16 @@
+"clang","test/CMakeFiles/unit.arch.exe.dir/Debug/unit/arch.cpp.o",437908,399916,136868
+"clang","test/CMakeFiles/unit.accelerator.exe.dir/Debug/unit/accelerator.cpp.o",484442,443490,138520
+"clang","test/CMakeFiles/unit.compiler.exe.dir/Debug/unit/compiler.cpp.o",453160,419148,137292
+"clang","test/CMakeFiles/unit.data_model.exe.dir/Debug/unit/data_model.cpp.o",470915,438921,139400
+"clang","test/CMakeFiles/unit.libc.exe.dir/Debug/unit/libc.cpp.o",428221,403209,135784
+"clang","test/CMakeFiles/unit.os.exe.dir/Debug/unit/os.cpp.o",419113,395107,135268
+"clang","test/CMakeFiles/unit.simd.exe.dir/Debug/unit/simd.cpp.o",470010,441010,138512
+"clang","test/CMakeFiles/unit.stdlib.exe.dir/Debug/unit/stdlib.cpp.o",426808,393823,135020
+"ld","unit/Debug/unit.accelerator.exe",44754,28480,76884
+"ld","unit/Debug/unit.arch.exe",44076,32189,76492
+"ld","unit/Debug/unit.compiler.exe",43035,33102,76196
+"ld","unit/Debug/unit.data_model.exe",44128,34177,77160
+"ld","unit/Debug/unit.libc.exe",43961,31109,76236
+"ld","unit/Debug/unit.os.exe",43855,31824,76160
+"ld","unit/Debug/unit.simd.exe",45163,29251,75900
+"ld","unit/Debug/unit.stdlib.exe",43912,33098,77028
