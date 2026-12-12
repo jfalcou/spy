@@ -47,6 +47,7 @@ Change Log {#changelog}
     `Undefined SYCL version`, which printed a version of -1.-1.
   - Report no SIMD set on an AArch64 build without Advanced SIMD, `+nosimd`, which reported
     `spy::asimd_`.
+  - Report the version of libc++ 10 and later correctly.
 
 # Version 3.0.0 - Andrée Borrel
 

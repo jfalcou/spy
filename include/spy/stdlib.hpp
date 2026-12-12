@@ -60,7 +60,12 @@ namespace spy
 {
 #if defined(_LIBCPP_VERSION)
 #define SPY_STDLIB_IS_LIBCPP
-  using stdlib_type = _::libcpp_t<(_LIBCPP_VERSION / 1000) % 10, 0, _LIBCPP_VERSION % 1000>;
+#if _LIBCPP_VERSION >= 160000
+  using stdlib_type =
+      _::libcpp_t<_LIBCPP_VERSION / 10000, (_LIBCPP_VERSION / 100) % 100, _LIBCPP_VERSION % 100>;
+#else
+  using stdlib_type = _::libcpp_t<_LIBCPP_VERSION / 1000, 0, 0>;
+#endif
 #elif defined(__GLIBCXX__)
 #define SPY_STDLIB_IS_GLIBCXX
 #define SPY0 (__GLIBCXX__ / 100)

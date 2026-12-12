@@ -28,6 +28,15 @@ int main()
   }
   std::cout << "Detected stdlib: " << spy::stdlib << std::endl;
 
+#if defined(_LIBCPP_VERSION)
+  std::cout << "== the version of libc++ is decoded\n";
+  {
+    using namespace spy::literal;
+
+    SPY_ASSERT("libc++ is version 13 or later", spy::stdlib >= 13'0_libcpp);
+  }
+#endif
+
   std::cout << "== a value without a version matches every version of its vendor\n";
   {
     using namespace spy::literal;
