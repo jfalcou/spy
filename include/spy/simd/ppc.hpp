@@ -9,16 +9,17 @@
 
 #if !defined(SPY_SIMD_DETECTED) && defined(__VSX__)
 #define SPY_SIMD_IS_PPC_VSX
-#if defined(_ARCH_PWR10)
+#if defined(__POWER10_VECTOR__) ||                                                                 \
+    (defined(_ARCH_PWR10) && defined(__POWER9_VECTOR__) && !defined(__clang__))
 #define SPY_SIMD_IS_PPC_VSX_3_01
 #define SPY_SIMD_DETECTED ::spy::_::simd_version::vsx_3_01_
-#elif defined(_ARCH_PWR9)
+#elif defined(__POWER9_VECTOR__)
 #define SPY_SIMD_IS_PPC_VSX_3_00
 #define SPY_SIMD_DETECTED ::spy::_::simd_version::vsx_3_00_
-#elif defined(_ARCH_PWR8)
+#elif defined(__POWER8_VECTOR__)
 #define SPY_SIMD_IS_PPC_VSX_2_07
 #define SPY_SIMD_DETECTED ::spy::_::simd_version::vsx_2_07_
-#elif defined(_ARCH_PWR7)
+#else
 #define SPY_SIMD_IS_PPC_VSX_2_06
 #define SPY_SIMD_DETECTED ::spy::_::simd_version::vsx_2_06_
 #endif
@@ -26,13 +27,13 @@
 
 #if !defined(SPY_SIMD_DETECTED) && (defined(__ALTIVEC__) || defined(__VEC__))
 #define SPY_SIMD_IS_PPC_VMX
-#if defined(_ARCH_PWR10)
+#if defined(__POWER10_VECTOR__)
 #define SPY_SIMD_IS_PPC_VMX_3_01
 #define SPY_SIMD_DETECTED ::spy::_::simd_version::vmx_3_01_
-#elif defined(_ARCH_PWR9)
+#elif defined(__POWER9_VECTOR__)
 #define SPY_SIMD_IS_PPC_VMX_3_00
 #define SPY_SIMD_DETECTED ::spy::_::simd_version::vmx_3_00_
-#elif defined(_ARCH_PWR8)
+#elif defined(__POWER8_VECTOR__)
 #define SPY_SIMD_IS_PPC_VMX_2_07
 #define SPY_SIMD_DETECTED ::spy::_::simd_version::vmx_2_07_
 #elif defined(_ARCH_PWR7)
@@ -44,8 +45,9 @@
 #elif defined(_ARCH_PWR5)
 #define SPY_SIMD_IS_PPC_VMX_2_03
 #define SPY_SIMD_DETECTED ::spy::_::simd_version::vmx_2_03_
-#endif
+#else
 #define SPY_SIMD_DETECTED ::spy::_::simd_version::vmx_
+#endif
 #endif
 
 #if defined(SPY_SIMD_DETECTED) && !defined(SPY_SIMD_VENDOR)
