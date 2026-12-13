@@ -5,6 +5,6 @@ int main()
 {
   if constexpr(spy::supports::posix_)
   {
-    std::cout << "This is a POSIX platform.\n";
+    std::cout << "This code is compiled for a POSIX system.\n";
   }
 }

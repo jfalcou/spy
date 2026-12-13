@@ -37,10 +37,13 @@ namespace spy::supports
   constexpr inline bool address_sanitizers_status = true;
 #elif defined(SPY_DOXYGEN_INVOKED)
   //==================================================================================================
+  //! @defgroup spy_supports_address_sanitizers_status spy::supports::address_sanitizers_status
   //! @ingroup spy_sanitizers
-  //! @brief Address sanitizer status indicator.
+  //! @brief Address sanitizer indicator
+  //================================================================================================
+  //! @ingroup spy_supports_address_sanitizers_status
   //!
-  //! Evaluates to `true` when the current code is compiled with `-fsanitize=address`.
+  //! Evaluates to `true` when the current translation unit is compiled with `-fsanitize=address`.
   //!
   //! `SPY_ADDRESS_SANITIZERS_ENABLED` is defined when the indicator is `true`.
   //!
@@ -56,10 +59,13 @@ namespace spy::supports
   constexpr inline bool thread_sanitizers_status = true;
 #elif defined(SPY_DOXYGEN_INVOKED)
   //==================================================================================================
+  //! @defgroup spy_supports_thread_sanitizers_status spy::supports::thread_sanitizers_status
   //! @ingroup spy_sanitizers
-  //! @brief Thread sanitizer status indicator.
+  //! @brief Thread sanitizer indicator
+  //================================================================================================
+  //! @ingroup spy_supports_thread_sanitizers_status
   //!
-  //! Evaluates to `true` when the current code is compiled with `-fsanitize=thread`.
+  //! Evaluates to `true` when the current translation unit is compiled with `-fsanitize=thread`.
   //!
   //! `SPY_THREAD_SANITIZERS_ENABLED` is defined when the indicator is `true`.
   //!
@@ -72,10 +78,13 @@ namespace spy::supports
 #endif
 
   //==================================================================================================
+  //! @defgroup spy_supports_sanitizers_status spy::supports::sanitizers_status
   //! @ingroup spy_sanitizers
-  //! @brief Sanitizers status indicator.
+  //! @brief Sanitizer indicator
+  //================================================================================================
+  //! @ingroup spy_supports_sanitizers_status
   //!
-  //! Evaluates to `true` when any of the sanitizers spy detects is enabled.
+  //! Evaluates to `true` when the address or the thread sanitizer is enabled.
   //!
   //! @groupheader{Example}
   //! @godbolt{samples/sanitizers.cpp}
@@ -89,8 +98,11 @@ namespace spy::supports
 #define SPY_DISABLE_SANITIZERS __declspec(no_sanitize_address)
 #elif defined(SPY_DOXYGEN_INVOKED)
 //==================================================================================================
+//! @defgroup spy_disable_address_sanitizers SPY_DISABLE_ADDRESS_SANITIZERS
 //! @ingroup spy_sanitizers
-//! @brief Prevents the address sanitizer from analyzing the function following this macro.
+//! @brief Excludes the function that follows from the instrumentation of the address sanitizer
+//==================================================================================================
+//! @ingroup spy_disable_address_sanitizers
 //!
 //! @groupheader{Example}
 //! @godbolt{samples/disable-sanitizers.cpp}
@@ -98,8 +110,11 @@ namespace spy::supports
 #define SPY_DISABLE_ADDRESS_SANITIZERS _::implementation_defined
 
 //==================================================================================================
+//! @defgroup spy_disable_thread_sanitizers SPY_DISABLE_THREAD_SANITIZERS
 //! @ingroup spy_sanitizers
-//! @brief Prevents the thread sanitizer from analyzing the function following this macro.
+//! @brief Excludes the function that follows from the instrumentation of the thread sanitizer
+//==================================================================================================
+//! @ingroup spy_disable_thread_sanitizers
 //!
 //! @groupheader{Example}
 //! @godbolt{samples/disable-sanitizers.cpp}
@@ -107,8 +122,12 @@ namespace spy::supports
 #define SPY_DISABLE_THREAD_SANITIZERS  _::implementation_defined
 
 //==================================================================================================
+//! @defgroup spy_disable_sanitizers SPY_DISABLE_SANITIZERS
 //! @ingroup spy_sanitizers
-//! @brief Prevents the sanitizers from analyzing the function following this macro.
+//! @brief Excludes the function that follows from the instrumentation of the address and thread
+//! sanitizers
+//==================================================================================================
+//! @ingroup spy_disable_sanitizers
 //!
 //! @groupheader{Example}
 //! @godbolt{samples/disable-sanitizers.cpp}

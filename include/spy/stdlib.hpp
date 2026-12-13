@@ -77,24 +77,26 @@ namespace spy
 #endif
 
   //================================================================================================
+  //! @defgroup spy_stdlib spy::stdlib
   //! @ingroup spy_standards
-  //! @brief C++ Standard Library version reporting value
+  //! @brief Detected C++ standard library
+  //================================================================================================
+  //! @ingroup spy_stdlib
   //!
-  //! The `spy::stdlib` object can be compared to any other stdlib related value to verify
-  //! if the code being compiled with a specific version of the C++ standard library.
+  //! `spy::stdlib` can be compared to the values in the table with `==` and `!=`. It can also be
+  //! compared to a [version](@ref usage-versions), such as `17'0_libcpp`, with `==`, `!=`, `<`,
+  //! `<=`, `>`, and `>=`.
   //!
-  //! Any stdlib related value can be checked for equality or ordering for a given version. The
-  //! targeted version is then specified using a stdlib-dependent literal.
+  //! The version of libstdc++ is its release date, given by `__GLIBCXX__`.
   //!
-  //! Additionally, any stdlib related value is convertible to `bool`. It evaluates to `true` if it
-  //! matches the standard library currently used.
+  //! A value in the table converts to `true` if it is the C++ standard library of the build.
   //!
-  //! @groupheader{Supported Value}
+  //! @groupheader{Supported Values}
   //!
-  //! Name              | Vendor                   | Macro
+  //! Name              | Library                  | Macro
   //! ----------------- | ------------------------ | -----------------------
-  //! `spy::libcpp_`    | Clang libcpp             | `SPY_STDLIB_IS_LIBCPP`
-  //! `spy::gnucpp_`    | GNU C++ standard library | `SPY_STDLIB_IS_GLIBCXX`
+  //! `spy::libcpp_`    | LLVM libc++              | `SPY_STDLIB_IS_LIBCPP`
+  //! `spy::gnucpp_`    | GNU libstdc++            | `SPY_STDLIB_IS_GLIBCXX`
   //!
   //! @groupheader{Example}
   //! @godbolt{samples/stdlib.cpp}
@@ -122,20 +124,27 @@ namespace spy
 
 namespace spy::literal
 {
+  //! @defgroup spy_literal_libcpp spy::literal::_libcpp
   //! @ingroup spy_standards
-  //! @brief User-defined suffix for the libc++ version definition
+  //! @brief User-defined literal for libc++ versions
+
+  //! @ingroup spy_literal_libcpp
   //!
-  //! `17'0_libcpp` is `spy::libcpp_` at version 17.0.0, compared to `spy::stdlib`.
+  //! `17'0_libcpp` is [version](@ref usage-versions) 17.0.0 of libc++. It can be compared to
+  //! `spy::stdlib`.
   template<char... c> consteval auto operator""_libcpp()
   {
     return _::literal_wrap<_::libcpp_t, c...>();
   }
 
+  //! @defgroup spy_literal_gnucpp spy::literal::_gnucpp
   //! @ingroup spy_standards
-  //! @brief User-defined suffix for the libstdc++ version definition
+  //! @brief User-defined literal for libstdc++ versions
+
+  //! @ingroup spy_literal_gnucpp
   //!
-  //! `2024'9'4_gnucpp` is `spy::gnucpp_` at version 2024.9.4, the release date that `__GLIBCXX__`
-  //! gives, compared to `spy::stdlib`.
+  //! `2024'9'4_gnucpp` is the libstdc++ [release](@ref usage-versions) of 2024-09-04. It can be
+  //! compared to `spy::stdlib`.
   template<char... c> consteval auto operator""_gnucpp()
   {
     return _::literal_wrap<_::gnucpp_t, c...>();

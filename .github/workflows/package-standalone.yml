@@ -15,7 +15,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
-    uses: jfalcou/copacabana/.github/workflows/package-standalone.yml@e31f959a3c84f5c18c47b7dea3a342a60bb4fa9a
+    uses: jfalcou/copacabana/.github/workflows/package-standalone.yml@38a5956c623fd607fad31ee0e8ea79ff823edec3
     with:
       project: spy
       image: ghcr.io/jfalcou/compilers:minimal-v1

@@ -88,12 +88,15 @@ namespace spy::supports
       sycl_t<SYCL_LANGUAGE_VERSION / 100, SYCL_LANGUAGE_VERSION % 100, 0> {};
 #elif defined(SPY_DOXYGEN_INVOKED)
   //================================================================================================
-  //! @ingroup spy_accelerator
-  //! @brief SYCL usage indicator.
+  //! @defgroup spy_supports_sycl spy::supports::sycl
+  //! @ingroup spy_accelerators
+  //! @brief SYCL indicator
+  //================================================================================================
+  //! @ingroup spy_supports_sycl
   //!
-  //! Evaluates to `true` when the current file is compiled as SYCL by the Intel oneAPI DPC++/C++
-  //! compiler, and prints the SYCL version. The version compares with a
-  //! [`_sycl` literal](@ref api).
+  //! Converts to `true` when the current translation unit is compiled as SYCL by the Intel oneAPI
+  //! DPC++/C++ compiler. Its version is the SYCL version, and can be compared to a
+  //! [`_sycl` literal](@ref spy_literal_sycl).
   //!
   //! `SPY_ACCELERATOR_SUPPORTS_SYCL` is defined when the indicator is `true`.
   //!
@@ -117,12 +120,15 @@ namespace spy::supports
 #endif
 #elif defined(SPY_DOXYGEN_INVOKED)
   //================================================================================================
-  //! @ingroup spy_accelerator
-  //! @brief CUDA usage indicator.
+  //! @defgroup spy_supports_cuda spy::supports::cuda
+  //! @ingroup spy_accelerators
+  //! @brief CUDA indicator
+  //================================================================================================
+  //! @ingroup spy_supports_cuda
   //!
-  //! Evaluates to `true` when the current file is compiled as CUDA, by NVCC, by clang, or by
-  //! `nvc++ -%cuda`, and prints the CUDA Toolkit version. The version compares with a
-  //! [`_cuda` literal](@ref api).
+  //! Converts to `true` when the current translation unit is compiled as CUDA by NVCC, by clang, or
+  //! by `nvc++ -%cuda`. Its version is the version of the CUDA Toolkit, and can be compared to a
+  //! [`_cuda` literal](@ref spy_literal_cuda).
   //!
   //! `SPY_ACCELERATOR_SUPPORTS_CUDA` is defined when the indicator is `true`.
   //!
@@ -143,16 +149,21 @@ namespace spy::supports
 #endif
 #elif defined(SPY_DOXYGEN_INVOKED)
   //================================================================================================
-  //! @ingroup spy_accelerator
-  //! @brief HIP usage indicator.
+  //! @defgroup spy_supports_hip spy::supports::hip
+  //! @ingroup spy_accelerators
+  //! @brief HIP indicator
+  //================================================================================================
+  //! @ingroup spy_supports_hip
   //!
-  //! Evaluates to `true` when the current file is compiled as HIP by clang, and prints the HIP
-  //! version that `<hip/hip_version.h>` defines. Its version is 0.0 under `-nogpuinc` or
-  //! `-nohipwrapperinc`, unless the file includes `<hip/hip_version.h>` before SPY. The version
-  //! compares with a [`_hip` literal](@ref api).
+  //! Converts to `true` when the current translation unit is compiled as HIP by clang. Its version
+  //! is the HIP version defined by `<hip/hip_version.h>`, and can be compared to a
+  //! [`_hip` literal](@ref spy_literal_hip).
   //!
-  //! HIP on NVIDIA compiles as CUDA through NVCC, so `spy::supports::cuda` is `true` there and
-  //! `spy::supports::hip` is `false`.
+  //! With `-nogpuinc` or `-nohipwrapperinc`, the version is 0.0 unless `<hip/hip_version.h>` is
+  //! included before **SPY**.
+  //!
+  //! For an NVIDIA target, HIP code is compiled as CUDA by NVCC: `spy::supports::cuda` is `true`
+  //! and `spy::supports::hip` is `false`.
   //!
   //! `SPY_ACCELERATOR_SUPPORTS_HIP` is defined when the indicator is `true`.
   //!
@@ -178,23 +189,23 @@ namespace spy
   constexpr inline auto accelerator = supports::sycl;
 #elif defined(SPY_DOXYGEN_INVOKED)
   //================================================================================================
+  //! @defgroup spy_accelerator spy::accelerator
+  //! @ingroup spy_accelerators
+  //! @brief Detected accelerator programming model
+  //================================================================================================
   //! @ingroup spy_accelerator
-  //! @brief Accelerator programming model reporting value
   //!
-  //! `spy::accelerator` names the accelerator programming model the current file is compiled
-  //! with, and its version. It compares to a model, `spy::accelerator == spy::cuda_`, and to a
-  //! version of a model written with a literal, `spy::accelerator >= 12'0_cuda`. It prints the
-  //! model and its version, `NVCC CUDA v12.4`, and `Undefined Accelerator` without a model.
+  //! `spy::accelerator` can be compared to the values in the table with `==` and `!=`. It can also
+  //! be compared to a [version](@ref usage-versions), such as `12'0_cuda`, with `==`, `!=`, `<`,
+  //! `<=`, `>`, and `>=`.
   //!
-  //! It converts to `true` when the file is compiled under a model, and `spy::cuda_`, `spy::hip_`,
-  //! and `spy::sycl_` convert to `true` in a file compiled under their model. Without a model,
-  //! `spy::accelerator` is unordered with every value of a model.
+  //! A value in the table converts to `true` if it is the model of the current translation unit.
+  //! Without a model, `spy::accelerator` converts to `false` and is unordered with every value in
+  //! the table.
   //!
-  //! The macro of the model in use is defined with the `SPY_ACCELERATOR_SUPPORTS_*` macro of its
-  //! indicator. Code that the toolchain of one model alone accepts goes under `#if` with that
-  //! macro, since outside a template the compiler checks the discarded branch of `if constexpr`.
+  //! `SPY_ACCELERATOR_SUPPORTS_<MODEL>` is also defined when `SPY_ACCELERATOR_IS_<MODEL>` is.
   //!
-  //! @groupheader{Supported Value}
+  //! @groupheader{Supported Values}
   //!
   //! Name         | Model | Macro
   //! ------------ | ----- | -------------------------
@@ -229,10 +240,13 @@ namespace spy::_
 #define SPY_ACCELERATOR_DEVICE_PASS
 #elif defined(SPY_DOXYGEN_INVOKED)
 //==================================================================================================
-//! @ingroup spy_accelerator
+//! @defgroup spy_accelerator_device_pass SPY_ACCELERATOR_DEVICE_PASS
+//! @ingroup spy_accelerators
 //! @brief Defined during each [device
 //! pass](https://docs.nvidia.com/cuda/cuda-compiler-driver-nvcc/index.html#the-cuda-compilation-trajectory)
-//! of a CUDA or a HIP compilation.
+//! of a CUDA or HIP compilation
+//==================================================================================================
+//! @ingroup spy_accelerator_device_pass
 //!
 //! @groupheader{Example}
 //! @godbolt{samples/device-pass.cpp}
@@ -242,31 +256,40 @@ namespace spy::_
 
 namespace spy::literal
 {
-  //! @ingroup spy_accelerator
-  //! @brief User-defined suffix for CUDA version definition
+  //! @defgroup spy_literal_cuda spy::literal::_cuda
+  //! @ingroup spy_accelerators
+  //! @brief User-defined literal for CUDA versions
+
+  //! @ingroup spy_literal_cuda
   //!
-  //! `12'4_cuda` is `spy::cuda_` at version 12.4.0, compared to `spy::accelerator` and
-  //! `spy::supports::cuda`.
+  //! `12'4_cuda` is [version](@ref usage-versions) 12.4.0 of CUDA. It can be compared to
+  //! `spy::accelerator` and to `spy::supports::cuda`.
   template<char... c> consteval auto operator""_cuda()
   {
     return _::literal_wrap<supports::cuda_t, c...>();
   }
 
-  //! @ingroup spy_accelerator
-  //! @brief User-defined suffix for HIP version definition
+  //! @defgroup spy_literal_hip spy::literal::_hip
+  //! @ingroup spy_accelerators
+  //! @brief User-defined literal for HIP versions
+
+  //! @ingroup spy_literal_hip
   //!
-  //! `6'2_hip` is `spy::hip_` at version 6.2.0, compared to `spy::accelerator` and
-  //! `spy::supports::hip`.
+  //! `6'2_hip` is [version](@ref usage-versions) 6.2.0 of HIP. It can be compared to
+  //! `spy::accelerator` and to `spy::supports::hip`.
   template<char... c> consteval auto operator""_hip()
   {
     return _::literal_wrap<supports::hip_t, c...>();
   }
 
-  //! @ingroup spy_accelerator
-  //! @brief User-defined suffix for SYCL version definition
+  //! @defgroup spy_literal_sycl spy::literal::_sycl
+  //! @ingroup spy_accelerators
+  //! @brief User-defined literal for SYCL versions
+
+  //! @ingroup spy_literal_sycl
   //!
-  //! `2020'12_sycl` is `spy::sycl_` at version 2020.12.0, compared to `spy::accelerator` and
-  //! `spy::supports::sycl`.
+  //! `2020'12_sycl` is [version](@ref usage-versions) 2020.12.0 of SYCL. It can be compared to
+  //! `spy::accelerator` and to `spy::supports::sycl`.
   template<char... c> consteval auto operator""_sycl()
   {
     return _::literal_wrap<supports::sycl_t, c...>();

@@ -168,10 +168,13 @@ namespace spy::supports
   constexpr inline bool fma_ = true;
 #elif defined(SPY_DOXYGEN_INVOKED)
   //================================================================================================
+  //! @defgroup spy_supports_fma spy::supports::fma_
   //! @ingroup spy_isa_supplemental
-  //! @brief Fused multiply-add availability indicator
+  //! @brief FMA3 indicator
+  //================================================================================================
+  //! @ingroup spy_supports_fma
   //!
-  //! Evaluates to `true` when the FMA3 instructions of the AVX family are enabled.
+  //! Evaluates to `true` when the FMA3 fused multiply-add instructions are enabled.
   //!
   //! `SPY_SIMD_SUPPORTS_FMA` is defined when the indicator is `true`.
   //!
@@ -188,10 +191,13 @@ namespace spy::supports
   constexpr inline bool fma4_ = true;
 #elif defined(SPY_DOXYGEN_INVOKED)
   //================================================================================================
+  //! @defgroup spy_supports_fma4 spy::supports::fma4_
   //! @ingroup spy_isa_supplemental
-  //! @brief FMA4 availability indicator
+  //! @brief FMA4 indicator
+  //================================================================================================
+  //! @ingroup spy_supports_fma4
   //!
-  //! Evaluates to `true` when the FMA4 instructions of AMD's AVX implementation are enabled.
+  //! Evaluates to `true` when the FMA4 fused multiply-add instructions of AMD are enabled.
   //!
   //! `SPY_SIMD_SUPPORTS_FMA4` is defined when the indicator is `true`.
   //!
@@ -208,10 +214,13 @@ namespace spy::supports
   constexpr inline bool xop_ = true;
 #elif defined(SPY_DOXYGEN_INVOKED)
   //================================================================================================
+  //! @defgroup spy_supports_xop spy::supports::xop_
   //! @ingroup spy_isa_supplemental
-  //! @brief XOP availability indicator
+  //! @brief XOP indicator
+  //================================================================================================
+  //! @ingroup spy_supports_xop
   //!
-  //! Evaluates to `true` when the XOP instructions of AMD's AVX implementation are enabled.
+  //! Evaluates to `true` when the XOP instructions of AMD are enabled.
   //!
   //! `SPY_SIMD_SUPPORTS_XOP` is defined when the indicator is `true`.
   //!
@@ -228,8 +237,11 @@ namespace spy::supports
   constexpr inline bool f16c_ = true;
 #elif defined(SPY_DOXYGEN_INVOKED)
   //================================================================================================
+  //! @defgroup spy_supports_f16c spy::supports::f16c_
   //! @ingroup spy_isa_supplemental
-  //! @brief Half-precision conversion availability indicator
+  //! @brief F16C indicator
+  //================================================================================================
+  //! @ingroup spy_supports_f16c
   //!
   //! Evaluates to `true` when the F16C instructions converting between half and single
   //! precision are enabled.
@@ -251,8 +263,11 @@ namespace spy::supports
     constexpr inline bool bw_ = true;
 #elif defined(SPY_DOXYGEN_INVOKED)
     //==============================================================================================
+    //! @defgroup spy_supports_avx512_bw spy::supports::avx512::bw_
     //! @ingroup spy_isa_supplemental
-    //! @brief AVX-512 Byte and Word availability indicator
+    //! @brief AVX-512 Byte and Word indicator
+    //==============================================================================================
+    //! @ingroup spy_supports_avx512_bw
     //!
     //! Evaluates to `true` when the AVX-512 Byte and Word subset is enabled.
     //!
@@ -271,8 +286,11 @@ namespace spy::supports
     constexpr inline bool cd_ = true;
 #elif defined(SPY_DOXYGEN_INVOKED)
     //==============================================================================================
+    //! @defgroup spy_supports_avx512_cd spy::supports::avx512::cd_
     //! @ingroup spy_isa_supplemental
-    //! @brief AVX-512 Conflict Detection availability indicator
+    //! @brief AVX-512 Conflict Detection indicator
+    //==============================================================================================
+    //! @ingroup spy_supports_avx512_cd
     //!
     //! Evaluates to `true` when the AVX-512 Conflict Detection subset is enabled.
     //!
@@ -291,8 +309,11 @@ namespace spy::supports
     constexpr inline bool dq_ = true;
 #elif defined(SPY_DOXYGEN_INVOKED)
     //==============================================================================================
+    //! @defgroup spy_supports_avx512_dq spy::supports::avx512::dq_
     //! @ingroup spy_isa_supplemental
-    //! @brief AVX-512 Doubleword and Quadword availability indicator
+    //! @brief AVX-512 Doubleword and Quadword indicator
+    //==============================================================================================
+    //! @ingroup spy_supports_avx512_dq
     //!
     //! Evaluates to `true` when the AVX-512 Doubleword and Quadword subset is enabled.
     //!
@@ -311,8 +332,11 @@ namespace spy::supports
     constexpr inline bool er_ = true;
 #elif defined(SPY_DOXYGEN_INVOKED)
     //==============================================================================================
+    //! @defgroup spy_supports_avx512_er spy::supports::avx512::er_
     //! @ingroup spy_isa_supplemental
-    //! @brief AVX-512 Exponential and Reciprocal availability indicator
+    //! @brief AVX-512 Exponential and Reciprocal indicator
+    //==============================================================================================
+    //! @ingroup spy_supports_avx512_er
     //!
     //! Evaluates to `true` when the AVX-512 Exponential and Reciprocal subset is enabled.
     //!
@@ -331,8 +355,11 @@ namespace spy::supports
     constexpr inline bool ifma_ = true;
 #elif defined(SPY_DOXYGEN_INVOKED)
     //==============================================================================================
+    //! @defgroup spy_supports_avx512_ifma spy::supports::avx512::ifma_
     //! @ingroup spy_isa_supplemental
-    //! @brief AVX-512 Integer Fused Multiply-Add availability indicator
+    //! @brief AVX-512 Integer Fused Multiply-Add indicator
+    //==============================================================================================
+    //! @ingroup spy_supports_avx512_ifma
     //!
     //! Evaluates to `true` when the AVX-512 Integer Fused Multiply-Add subset is enabled.
     //!
@@ -351,8 +378,11 @@ namespace spy::supports
     constexpr inline bool pf_ = true;
 #elif defined(SPY_DOXYGEN_INVOKED)
     //==============================================================================================
+    //! @defgroup spy_supports_avx512_pf spy::supports::avx512::pf_
     //! @ingroup spy_isa_supplemental
-    //! @brief AVX-512 Prefetch availability indicator
+    //! @brief AVX-512 Prefetch indicator
+    //==============================================================================================
+    //! @ingroup spy_supports_avx512_pf
     //!
     //! Evaluates to `true` when the AVX-512 Prefetch subset is enabled.
     //!
@@ -371,11 +401,13 @@ namespace spy::supports
     constexpr inline bool vl_ = true;
 #elif defined(SPY_DOXYGEN_INVOKED)
     //==============================================================================================
+    //! @defgroup spy_supports_avx512_vl spy::supports::avx512::vl_
     //! @ingroup spy_isa_supplemental
-    //! @brief AVX-512 Vector Length availability indicator
+    //! @brief AVX-512 Vector Length indicator
+    //==============================================================================================
+    //! @ingroup spy_supports_avx512_vl
     //!
-    //! Evaluates to `true` when the AVX-512 Vector Length subset, which applies the AVX-512
-    //! instructions to 128 and 256 bit registers, is enabled.
+    //! Evaluates to `true` when the AVX-512 Vector Length subset is enabled.
     //!
     //! `SPY_SIMD_IS_X86_AVX512_VL` is defined when the indicator is `true`.
     //!
@@ -392,8 +424,11 @@ namespace spy::supports
     constexpr inline bool popcntdq_ = true;
 #elif defined(SPY_DOXYGEN_INVOKED)
     //==============================================================================================
+    //! @defgroup spy_supports_avx512_popcntdq spy::supports::avx512::popcntdq_
     //! @ingroup spy_isa_supplemental
-    //! @brief AVX-512 population count availability indicator
+    //! @brief AVX-512 population count indicator
+    //==============================================================================================
+    //! @ingroup spy_supports_avx512_popcntdq
     //!
     //! Evaluates to `true` when the AVX-512 population count subset for doubleword and quadword
     //! elements is enabled.
@@ -413,11 +448,13 @@ namespace spy::supports
     constexpr inline bool _4fmaps_ = true;
 #elif defined(SPY_DOXYGEN_INVOKED)
     //==============================================================================================
+    //! @defgroup spy_supports_avx512_4fmaps spy::supports::avx512::\_4fmaps\_
     //! @ingroup spy_isa_supplemental
-    //! @brief AVX-512 4FMAPS availability indicator
+    //! @brief AVX-512 4FMAPS indicator
+    //==============================================================================================
+    //! @ingroup spy_supports_avx512_4fmaps
     //!
-    //! Evaluates to `true` when the AVX-512 four-iteration packed single-precision fused
-    //! multiply-add subset is enabled.
+    //! Evaluates to `true` when the AVX-512 4FMAPS subset is enabled.
     //!
     //! `SPY_SIMD_IS_X86_AVX512_4FMAPS` is defined when the indicator is `true`.
     //!
@@ -434,10 +471,13 @@ namespace spy::supports
     constexpr inline bool vnniw_ = true;
 #elif defined(SPY_DOXYGEN_INVOKED)
     //==============================================================================================
+    //! @defgroup spy_supports_avx512_vnniw spy::supports::avx512::vnniw_
     //! @ingroup spy_isa_supplemental
-    //! @brief AVX-512 4VNNIW availability indicator
+    //! @brief AVX-512 4VNNIW indicator
+    //==============================================================================================
+    //! @ingroup spy_supports_avx512_vnniw
     //!
-    //! Evaluates to `true` when the AVX-512 four-iteration word neural network subset is enabled.
+    //! Evaluates to `true` when the AVX-512 4VNNIW subset is enabled.
     //!
     //! `SPY_SIMD_IS_X86_AVX512_VNNIW` is defined when the indicator is `true`.
     //!
@@ -454,8 +494,11 @@ namespace spy::supports
     constexpr inline bool vbmi_ = true;
 #elif defined(SPY_DOXYGEN_INVOKED)
     //==============================================================================================
+    //! @defgroup spy_supports_avx512_vbmi spy::supports::avx512::vbmi_
     //! @ingroup spy_isa_supplemental
-    //! @brief AVX-512 Vector Byte Manipulation availability indicator
+    //! @brief AVX-512 Vector Byte Manipulation indicator
+    //==============================================================================================
+    //! @ingroup spy_supports_avx512_vbmi
     //!
     //! Evaluates to `true` when the AVX-512 Vector Byte Manipulation subset is enabled.
     //!
@@ -474,8 +517,11 @@ namespace spy::supports
     constexpr inline bool bf16_ = true;
 #elif defined(SPY_DOXYGEN_INVOKED)
     //==============================================================================================
+    //! @defgroup spy_supports_avx512_bf16 spy::supports::avx512::bf16_
     //! @ingroup spy_isa_supplemental
-    //! @brief AVX-512 bfloat16 availability indicator
+    //! @brief AVX-512 bfloat16 indicator
+    //==============================================================================================
+    //! @ingroup spy_supports_avx512_bf16
     //!
     //! Evaluates to `true` when the AVX-512 bfloat16 subset is enabled.
     //!
@@ -494,8 +540,11 @@ namespace spy::supports
     constexpr inline bool bitalg_ = true;
 #elif defined(SPY_DOXYGEN_INVOKED)
     //==============================================================================================
+    //! @defgroup spy_supports_avx512_bitalg spy::supports::avx512::bitalg_
     //! @ingroup spy_isa_supplemental
-    //! @brief AVX-512 Bit Algorithms availability indicator
+    //! @brief AVX-512 Bit Algorithms indicator
+    //==============================================================================================
+    //! @ingroup spy_supports_avx512_bitalg
     //!
     //! Evaluates to `true` when the AVX-512 Bit Algorithms subset is enabled.
     //!
@@ -514,10 +563,13 @@ namespace spy::supports
     constexpr inline bool vbmi2_ = true;
 #elif defined(SPY_DOXYGEN_INVOKED)
     //==============================================================================================
+    //! @defgroup spy_supports_avx512_vbmi2 spy::supports::avx512::vbmi2_
     //! @ingroup spy_isa_supplemental
-    //! @brief AVX-512 Vector Byte Manipulation 2 availability indicator
+    //! @brief AVX-512 Vector Byte Manipulation 2 indicator
+    //==============================================================================================
+    //! @ingroup spy_supports_avx512_vbmi2
     //!
-    //! Evaluates to `true` when the second AVX-512 Vector Byte Manipulation subset is enabled.
+    //! Evaluates to `true` when the AVX-512 Vector Byte Manipulation 2 subset is enabled.
     //!
     //! `SPY_SIMD_IS_X86_AVX512_VBMI2` is defined when the indicator is `true`.
     //!
@@ -534,8 +586,11 @@ namespace spy::supports
     constexpr inline bool vnni_ = true;
 #elif defined(SPY_DOXYGEN_INVOKED)
     //==============================================================================================
+    //! @defgroup spy_supports_avx512_vnni spy::supports::avx512::vnni_
     //! @ingroup spy_isa_supplemental
-    //! @brief AVX-512 Vector Neural Network availability indicator
+    //! @brief AVX-512 Vector Neural Network indicator
+    //==============================================================================================
+    //! @ingroup spy_supports_avx512_vnni
     //!
     //! Evaluates to `true` when the AVX-512 Vector Neural Network subset is enabled.
     //!
@@ -554,8 +609,11 @@ namespace spy::supports
     constexpr inline bool vp2intersect_ = true;
 #elif defined(SPY_DOXYGEN_INVOKED)
     //==============================================================================================
+    //! @defgroup spy_supports_avx512_vp2intersect spy::supports::avx512::vp2intersect_
     //! @ingroup spy_isa_supplemental
-    //! @brief AVX-512 vector pair intersection availability indicator
+    //! @brief AVX-512 vector pair intersection indicator
+    //==============================================================================================
+    //! @ingroup spy_supports_avx512_vp2intersect
     //!
     //! Evaluates to `true` when the AVX-512 vector pair intersection subset is enabled.
     //!

@@ -43,25 +43,27 @@ namespace spy
       _::data_model_info<sizeof(short), sizeof(int), sizeof(long), sizeof(void*)>;
 
   //================================================================================================
+  //! @defgroup spy_data_model spy::data_model
   //! @ingroup spy_platform
-  //! @brief Data Model reporting value
+  //! @brief Detected data model
+  //================================================================================================
+  //! @ingroup spy_data_model
   //!
-  //! The `spy::data_model` object can be compared to any other data model related value to verify
-  //! if the code being compiled for a specific data model
+  //! `spy::data_model` identifies the sizes of `short`, `int`, `long`, and pointers. It can be
+  //! compared to the values in the table with `==` and `!=`.
   //!
-  //! Additionally, any data model related value is convertible to `bool`. It evaluates to `true` if
-  //! it matches the data model currently used.
+  //! A value in the table converts to `true` if it is the data model of the target.
   //!
-  //! @groupheader{Supported Value}
+  //! @groupheader{Supported Values}
   //!
-  //! Name           | Data Model
-  //! -------------- | -------------
-  //! `spy::ilp32_`  | ILP32
-  //! `spy::lp32_`   | LP32
-  //! `spy::silp64_` | SILP64
-  //! `spy::ilp64_`  | ILP64
-  //! `spy::llp64_`  | LLP64
-  //! `spy::lp64_`   | LP64
+  //! Name           | Sizes
+  //! -------------- | -------------------------------------------------
+  //! `spy::ilp32_`  | 32-bit `int`, `long`, and pointers
+  //! `spy::lp32_`   | 16-bit `int`, 32-bit `long` and pointers
+  //! `spy::silp64_` | 64-bit `short`, `int`, `long`, and pointers
+  //! `spy::ilp64_`  | 64-bit `int`, `long`, and pointers
+  //! `spy::llp64_`  | 32-bit `int` and `long`, 64-bit pointers
+  //! `spy::lp64_`   | 32-bit `int`, 64-bit `long` and pointers
   //!
   //! @groupheader{Example}
   //! @godbolt{samples/data_model.cpp}
