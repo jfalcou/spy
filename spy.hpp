@@ -36,6 +36,8 @@ namespace spy::_
   }
   template<char... c> constexpr int parse(int i0, int i1)
   {
+    static_assert(((c == '\'' || (c >= '0' && c <= '9')) && ...),
+                  "[SPY] - A version is written with digits separated by '");
     char arr[] = {c...};
     int  value = 0;
     while(i0 < i1 && arr[ i0 ] != '\'') value = value * 10 + (arr[ i0++ ] - 48);
