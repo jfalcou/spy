@@ -23,8 +23,7 @@ concurrency:
 
 jobs:
   ##################################################################################################
-  ## Fast gate: pre-commit checks, standalone generation and sanitizers all start together with no
-  ## interdependency - only once all three pass does the (much heavier) compiler matrix start below.
+  ## Pre-commit checks
   ##################################################################################################
   precommit:
     name: Meta Checks
@@ -62,7 +61,7 @@ jobs:
       image: ghcr.io/jfalcou/compilers:minimal-v1
 
   ##################################################################################################
-  ## Coverage report - informational, runs alongside the gate without blocking the matrix
+  ## Coverage report - informational
   ##################################################################################################
   coverage-report:
     name: Coverage
@@ -72,39 +71,34 @@ jobs:
       image: ghcr.io/jfalcou/compilers:doc-v1
 
   ##################################################################################################
-  ## Unit Tests - the full compiler matrix, gated behind the fast checks above all passing
+  ## Unit Tests - the full compiler matrix
   ##################################################################################################
   linux-tests:
     name: Linux
-    needs: [precommit, standalone-generation, sanitizer-tests]
     uses: jfalcou/copacabana/.github/workflows/matrix.yml@5749549c866cf86123ce6a395e9674fd0c19d7d8
     with:
       file: .github/matrices/linux.yml
 
   arm-tests:
     name: Linux
-    needs: [precommit, standalone-generation, sanitizer-tests]
     uses: jfalcou/copacabana/.github/workflows/matrix.yml@5749549c866cf86123ce6a395e9674fd0c19d7d8
     with:
       file: .github/matrices/arm.yml
 
   macos-tests:
     name: MacOS
-    needs: [precommit, standalone-generation, sanitizer-tests]
     uses: jfalcou/copacabana/.github/workflows/matrix.yml@5749549c866cf86123ce6a395e9674fd0c19d7d8
     with:
       file: .github/matrices/macos.yml
 
   windows-tests:
     name: Windows
-    needs: [precommit, standalone-generation, sanitizer-tests]
     uses: jfalcou/copacabana/.github/workflows/matrix.yml@5749549c866cf86123ce6a395e9674fd0c19d7d8
     with:
       file: .github/matrices/windows.yml
 
   nvidia-tests:
     name: Nvidia
-    needs: [precommit, standalone-generation, sanitizer-tests]
     uses: jfalcou/copacabana/.github/workflows/matrix.yml@5749549c866cf86123ce6a395e9674fd0c19d7d8
     with:
       file: .github/matrices/nvidia.yml
