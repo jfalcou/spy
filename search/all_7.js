@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['bf16_5f_0',['bf16_',['../group__spy__isa__supplemental.html#gaad74194b830d14e7de25a91dca120e72',1,'spy::supports::avx512']]],
+  ['bf16_5f_0',['bf16_',['../group__spy__isa__supplemental.html#ga90a8f18b5f7cbf20213794cdd00ad161',1,'spy::supports::arm::bf16_'],['../group__spy__isa__supplemental.html#gaad74194b830d14e7de25a91dca120e72',1,'spy::supports::avx512::bf16_']]],
   ['bitalg_5f_1',['bitalg_',['../group__spy__isa__supplemental.html#gac326653ca2f5ddfe568e1f67297ee750',1,'spy::supports::avx512']]],
   ['blanche_20charlet_2',['Version 0.0.2 - Blanche Charlet',['../changelog.html#autotoc_md21',1,'']]],
   ['bloch_3',['Version 2.0.0 - Denise Bloch',['../changelog.html#autotoc_md5',1,'']]],

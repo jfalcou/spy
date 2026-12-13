@@ -230,6 +230,7 @@
   <compound kind="namespace">
     <name>spy::supports</name>
     <filename>namespacespy_1_1supports.html</filename>
+    <namespace>spy::supports::arm</namespace>
     <namespace>spy::supports::avx512</namespace>
     <namespace>spy::supports::fp16</namespace>
     <member kind="variable">
@@ -307,6 +308,17 @@
       <name>xop_</name>
       <anchorfile>group__spy__isa__supplemental.html</anchorfile>
       <anchor>gab4eea9623f65aa8bdf398321323a6256</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="namespace">
+    <name>spy::supports::arm</name>
+    <filename>namespacespy_1_1supports_1_1arm.html</filename>
+    <member kind="variable">
+      <type>constexpr bool</type>
+      <name>bf16_</name>
+      <anchorfile>group__spy__isa__supplemental.html</anchorfile>
+      <anchor>ga90a8f18b5f7cbf20213794cdd00ad161</anchor>
       <arglist></arglist>
     </member>
   </compound>
@@ -723,6 +735,13 @@
       <name>spy::supports::avx512::_4fmaps_</name>
       <anchorfile>group__spy__isa__supplemental.html</anchorfile>
       <anchor>ga4d7a6ebf565e6f398494ea4d467f966b</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>constexpr bool</type>
+      <name>spy::supports::arm::bf16_</name>
+      <anchorfile>group__spy__isa__supplemental.html</anchorfile>
+      <anchor>ga90a8f18b5f7cbf20213794cdd00ad161</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
