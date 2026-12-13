@@ -14,13 +14,9 @@
 
 ## Purpose
 
-Detection and versioning of operating systems, compilers, architecture, and SIMD extensions are traditionally done using messy preprocessor macros.
-
-**SPY** is a C++20 library that gathers this information and provides a `constexpr` compatible interface. This replaces `#ifdef` spaghetti with clean, compile-time control flow.
+**SPY** is a C++20 library that detects the operating system, the architecture, the compiler, the standard libraries, and the SIMD instruction set of a build. Each property is a `constexpr` object, which can be tested with `if constexpr` instead of the predefined macros of each compiler.
 
 ## Quick Start
-
-SPY turns compile-time detection into simple boolean checks:
 
 ```cpp
 #include <spy/spy.hpp>
@@ -28,83 +24,86 @@ SPY turns compile-time detection into simple boolean checks:
 
 int main()
 {
-  // Check Compiler
+  // Compiler
   if constexpr( spy::compiler == spy::clang_ )
   {
-    std::cout << "Optimizing with Clang version " << spy::compiler.version << "\n";
+    std::cout << "Compiled with clang " << spy::compiler.version << "\n";
   }
 
-  // Check Architecture
+  // Architecture
   if constexpr( spy::architecture == spy::amd64_ )
   {
-    std::cout << "Running on x86-64\n";
+    std::cout << "Compiled for x86-64\n";
   }
 
-  // Check SIMD capabilities (hierarchical)
+  // SIMD instruction set, AVX2 or a higher one
   if constexpr( spy::simd_instruction_set >= spy::avx2_ )
   {
-    std::cout << "AVX2 or better is available\n";
+    std::cout << "Compiled with AVX2 or a higher set\n";
   }
 }
 ```
 
 ## Supported Features
 
-SPY detects and versions a wide range of environments:
-
-| Category | Supported Detection |
+| Category | Detected values |
 | --- | --- |
-| **Compilers** | GCC, Clang, MSVC, Intel (Classic & OneAPI), NVCC, NVIDIA HPC SDK, Emscripten |
-| **Architectures** | x86, AMD64, ARM (incl. AArch64), PowerPC, RISC-V, WebAssembly |
-| **SIMD** | SSE1-4.2, AVX, AVX2, AVX512, Neon, ASIMD, SVE, SVE2, VMX, VSX, RVV, SIMD128 |
-| **OS** | Windows, Linux, macOS, Android, iOS, BSD, Emscripten, CUDA |
+| **Compilers** | g++, clang, MSVC, Clang-CL, MinGW, Intel ICC and ICPX, NVCC, NVIDIA HPC SDK, Emscripten |
+| **Architectures** | x86, AMD64, ARM and AArch64, PowerPC, RISC-V, WebAssembly |
+| **SIMD** | SSE to SSE4.2, AVX, AVX2, AVX-512, NEON, ASIMD, SVE, SVE2, VMX, VSX, RVV, SIMD128 |
+| **C standard libraries** | GNU libc, uClibc, CloudABI, VMS, z/OS |
+| **C++ standard libraries** | libstdc++, libc++ |
+| **Operating systems** | Windows, Linux, macOS, Android, iOS, BSD, Cygwin, UNIX |
 | **Accelerators** | CUDA, HIP, SYCL |
 
 ## Integration
 
-### 1. Single Header (Easiest)
+### Standalone header
 
-You can grab the standalone single-header file from the `standalone` branch.
+The `standalone` branch contains the whole library as a single header. Download it into `include/spy`, where `include` is in the include path of the project:
 
 ```bash
-wget https://github.com/jfalcou/spy/raw/standalone/spy.hpp
+wget -P include/spy https://raw.githubusercontent.com/jfalcou/spy/refs/heads/standalone/spy.hpp
 ```
 
-### 2. CMake FetchContent
-
-SPY has no dependencies, making it easy to fetch compile-time:
+### CMake FetchContent
 
 ```cmake
 include(FetchContent)
 FetchContent_Declare(
   spy
-  GIT_REPOSITORY [https://github.com/jfalcou/spy.git](https://github.com/jfalcou/spy.git)
-  GIT_TAG        3.0.0 # Replace with latest tag
+  GIT_REPOSITORY https://github.com/jfalcou/spy.git
+  GIT_TAG        v3.0.0
 )
+set(SPY_BUILD_TEST OFF CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(spy)
 
 target_link_libraries(your_target PRIVATE spy::spy)
 ```
 
-### 3. CPM (Package Manager)
+### CPM
 
 ```cmake
 CPMAddPackage(
   NAME spy
   GITHUB_REPOSITORY jfalcou/spy
-  GIT_TAG 3.0.0
+  GIT_TAG v3.0.0
+  OPTIONS "SPY_BUILD_TEST OFF"
 )
+
 target_link_libraries(your_target PRIVATE spy::spy)
 ```
 
 ## Documentation
 
-The complete [API documentation can be found here](https://jfalcou.github.io/spy).
+The API is described in the [reference documentation](https://jfalcou.github.io/spy).
 
-## Useful Links
-- [Our CppCon 2019 Ligthning talk slides](https://docs.google.com/presentation/d/1nSBhU4pr5EWznni0MYsyDkMCr3O3q2XS-KQdz2_BRRI/edit?usp=sharing)
-- [Our CppCon 2019 Ligthning talk video](https://www.youtube.com/watch?v=t406o2EhG-A)
+## Talk
+
+**SPY** was presented in a lightning talk at CppCon 2019:
+- [Slides](https://docs.google.com/presentation/d/1nSBhU4pr5EWznni0MYsyDkMCr3O3q2XS-KQdz2_BRRI/edit?usp=sharing)
+- [Video](https://www.youtube.com/watch?v=t406o2EhG-A)
 
 ## License
 
-This project is licensed under the [Boost Software License 1.0](LICENSE.md).
+**SPY** is licensed under the [Boost Software License 1.0](LICENSE.md).
