@@ -27,14 +27,14 @@ jobs:
   ##################################################################################################
   precommit:
     name: Meta Checks
-    uses: jfalcou/copacabana/.github/workflows/precommit.yml@5749549c866cf86123ce6a395e9674fd0c19d7d8
+    uses: jfalcou/copacabana/.github/workflows/precommit.yml@39bc073d522268fd195ba150b67787276d3554d2
 
   ##################################################################################################
   ## Coverage report - informational
   ##################################################################################################
   coverage-report:
     name: Coverage
-    uses: jfalcou/copacabana/.github/workflows/coverage.yml@5749549c866cf86123ce6a395e9674fd0c19d7d8
+    uses: jfalcou/copacabana/.github/workflows/coverage.yml@39bc073d522268fd195ba150b67787276d3554d2
     with:
       project: spy
       image: ghcr.io/jfalcou/compilers:doc-v1
@@ -47,7 +47,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: write
-    uses: jfalcou/copacabana/.github/workflows/architectures.yml@5749549c866cf86123ce6a395e9674fd0c19d7d8
+    uses: jfalcou/copacabana/.github/workflows/architectures.yml@39bc073d522268fd195ba150b67787276d3554d2
     with:
       runs-on: avx512
       files: |
@@ -56,18 +56,18 @@ jobs:
 
   arm-tests:
     name: Linux
-    uses: jfalcou/copacabana/.github/workflows/matrix.yml@5749549c866cf86123ce6a395e9674fd0c19d7d8
+    uses: jfalcou/copacabana/.github/workflows/matrix.yml@39bc073d522268fd195ba150b67787276d3554d2
     with:
       file: .github/matrices/arm.yml
 
   macos-tests:
     name: MacOS
-    uses: jfalcou/copacabana/.github/workflows/matrix.yml@5749549c866cf86123ce6a395e9674fd0c19d7d8
+    uses: jfalcou/copacabana/.github/workflows/matrix.yml@39bc073d522268fd195ba150b67787276d3554d2
     with:
       file: .github/matrices/macos.yml
 
   windows-tests:
     name: Windows
-    uses: jfalcou/copacabana/.github/workflows/matrix.yml@5749549c866cf86123ce6a395e9674fd0c19d7d8
+    uses: jfalcou/copacabana/.github/workflows/matrix.yml@39bc073d522268fd195ba150b67787276d3554d2
     with:
       file: .github/matrices/windows.yml
