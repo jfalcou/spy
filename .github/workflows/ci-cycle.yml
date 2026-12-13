@@ -34,9 +34,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" --jq '.stack as $s
-            | ($s == null or $s.position == $s.size or any(.labels[]; .name == "ci:full"))
-            | "run=\(.)"' >> "$GITHUB_OUTPUT"
+          gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" --jq '.stack == null or .stack.position == .stack.size
+            or any(.labels[]; .name == "ci:full") | "run=\(.)"' >> "$GITHUB_OUTPUT"
 
       - name: Report the cycle
         if: steps.gate.outputs.run == 'true'
