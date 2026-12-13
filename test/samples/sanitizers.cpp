@@ -3,12 +3,11 @@
 
 int main()
 {
-  std::cout << "Address sanitizers status: "
+  std::cout << "Address sanitizer: "
             << (spy::supports::address_sanitizers_status ? "true" : "false") << "\n";
 
-  std::cout << "Threads sanitizers status: "
-            << (spy::supports::thread_sanitizers_status ? "true" : "false") << "\n";
-
-  std::cout << "Any sanitizers status: " << (spy::supports::sanitizers_status ? "true" : "false")
+  std::cout << "Thread sanitizer: " << (spy::supports::thread_sanitizers_status ? "true" : "false")
             << "\n";
+
+  std::cout << "Any sanitizer: " << (spy::supports::sanitizers_status ? "true" : "false") << "\n";
 }
