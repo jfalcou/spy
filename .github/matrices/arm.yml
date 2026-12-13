@@ -1,0 +1,11 @@
+##======================================================================================================================
+##  SPY - C++ Informations Broker
+##  Copyright : SPY Project Contributors
+##  SPDX-License-Identifier: BSL-1.0
+##======================================================================================================================
+## Read by copacabana's matrix.yml: the linux jobs on the ARM runner, one per row and configuration.
+runs-on: ubuntu-26.04-arm
+rows:
+  - { name: "aarch64"         , preset: "gcc-aarch64"     , setup: ".github/scripts/install-gcc.sh" }
+  - { name: "aarch64 sve 128" , preset: "gcc-aarch64-sve" , setup: ".github/scripts/install-gcc.sh" }
+  - { name: "aarch64 sve2 128", preset: "gcc-aarch64-sve2", setup: ".github/scripts/install-gcc.sh" }
