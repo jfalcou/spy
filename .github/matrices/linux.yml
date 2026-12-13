@@ -3,15 +3,21 @@
 ##  Copyright : SPY Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
-## Read by copacabana's matrix.yml: the linux jobs, one per row and configuration.
-runs-on: ubuntu-latest
+## Read by copacabana's architectures.yml: the linux rows, one job per image.
+runs-on: avx512
+image: minimal-v1
+container-options: --ulimit nofile=65536:65536
+slots: 8
+build-targets: spy-test
 rows:
-  - { name: "gcc"          , preset: "gcc"             , image: "minimal-v1" }
-  - { name: "clang"        , preset: "clang"           , image: "minimal-v1" }
-  - { name: "aarch64 sve"  , preset: "gcc-aarch64-sve" , image: "cross-v1"   }
-  - { name: "aarch64 sve2" , preset: "gcc-aarch64-sve2", image: "cross-v1"   }
-  - { name: "ppc64"        , preset: "gcc-ppc64"       , image: "cross-v1"   }
-  - { name: "wasm"         , preset: "wasm"            , image: "wasm-v1"    }
-  - { name: "rvv128"       , preset: "rvv128"          , image: "cross-v1"   }
-  - { name: "icpx"         , preset: "icpx"            , image: "sycl-v1"   , setup: "/opt/intel/oneapi/setvars.sh" }
-  - { name: "icpx sycl"    , preset: "icpx-sycl"       , image: "sycl-v1"   , setup: "/opt/intel/oneapi/setvars.sh" }
+  - { name: "gcc"             , preset: "gcc"             }
+  - { name: "clang"           , preset: "clang"           }
+  - { name: "gcc asan+ubsan"  , preset: "gcc-sanitize"    }
+  - { name: "clang asan+ubsan", preset: "clang-sanitize"  }
+  - { name: "aarch64 sve"     , preset: "gcc-aarch64-sve" , job: "cross", image: "cross-v1" }
+  - { name: "aarch64 sve2"    , preset: "gcc-aarch64-sve2", job: "cross", image: "cross-v1" }
+  - { name: "ppc64"           , preset: "gcc-ppc64"       , job: "cross", image: "cross-v1" }
+  - { name: "rvv128"          , preset: "rvv128"          , job: "cross", image: "cross-v1" }
+  - { name: "wasm"            , preset: "wasm"            , job: "wasm" , image: "wasm-v1"  }
+  - { name: "icpx"            , preset: "icpx"            , job: "intel", image: "sycl-v1"  , setup: "/opt/intel/oneapi/setvars.sh" }
+  - { name: "icpx sycl"       , preset: "icpx-sycl"       , job: "intel", image: "sycl-v1"  , setup: "/opt/intel/oneapi/setvars.sh" }
