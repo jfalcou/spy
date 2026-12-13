@@ -41,6 +41,16 @@ int main()
     SPY_ASSERT("avx2_ > x86_simd_ is false", !(spy::avx2_ > spy::x86_simd_));
     SPY_ASSERT("neon_ is not a x86 set", !(spy::neon_ >= spy::x86_simd_));
     SPY_ASSERT("sve_ > arm_simd_", spy::sve_ > spy::arm_simd_);
+    SPY_ASSERT("sve_ == sve_simd_", spy::sve_ == spy::sve_simd_);
+    SPY_ASSERT("fixed_sve_ == sve_simd_", spy::fixed_sve_ == spy::sve_simd_);
+    SPY_ASSERT("sve2_ == sve_simd_", spy::sve2_ == spy::sve_simd_);
+    SPY_ASSERT("fixed_sve2_ == sve_simd_", spy::fixed_sve2_ == spy::sve_simd_);
+    SPY_ASSERT("asimd_ is not an SVE set", !(spy::asimd_ == spy::sve_simd_));
+#if defined(SPY_SIMD_IS_ARM_SVE) || defined(SPY_SIMD_IS_ARM_SVE2)
+    SPY_ASSERT("sve_simd_ is detected", spy::simd_instruction_set == spy::sve_simd_);
+#else
+    SPY_ASSERT("sve_simd_ is not detected", !(spy::simd_instruction_set == spy::sve_simd_));
+#endif
   }
 
   std::cout << "== SPY_SIMD_SUPPORTS_* follows the order of the sets\n";

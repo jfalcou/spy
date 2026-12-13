@@ -320,10 +320,14 @@ namespace spy
 //! | **ARM**      | `spy::arm_simd_`   | `SPY_SIMD_IS_ARM`       |
 //! | **WASM**     | `spy::wasm_simd_`  | `SPY_SIMD_IS_WASM`      |
 //! | **RISC-V**   | `spy::riscv_simd_` | `SPY_SIMD_IS_RISCV_RVV` |
+//! | **ARM SVE**  | `spy::sve_simd_`   | `SPY_SIMD_IS_ARM_SVE`   |
+//! | **ARM SVE2** | `spy::sve_simd_`   | `SPY_SIMD_IS_ARM_SVE2`  |
 //!
-//! The macro of a family is defined with every set of the family. The SVE sets form a family apart,
-//! which no generic indicator names and which defines `SPY_SIMD_IS_ARM_SVE` or
-//! `SPY_SIMD_IS_ARM_SVE2` in place of `SPY_SIMD_IS_ARM`.
+//! The macro of a family is defined with every set of the family, except for the SVE family, which
+//! has one marker and two macros:
+//! - A build on `spy::sve_` or `spy::fixed_sve_` defines `SPY_SIMD_IS_ARM_SVE`.
+//! - A build on `spy::sve2_` or `spy::fixed_sve2_` defines `SPY_SIMD_IS_ARM_SVE2`.
+//! - Both builds define `SPY_SIMD_SUPPORTS_SVE`, and neither defines `SPY_SIMD_IS_ARM`.
 //!
 //! @subgroupheader{Example - SIMD Architectures}
 //! @godbolt{samples/simd-arch.cpp}
@@ -402,6 +406,7 @@ namespace spy
   constexpr inline auto arm_simd_   = arm_simd_info<> {};
   constexpr inline auto neon_       = arm_simd_info<_::simd_version::neon_> {};
   constexpr inline auto asimd_      = arm_simd_info<_::simd_version::asimd_> {};
+  constexpr inline auto sve_simd_   = sve_simd_info<> {};
   constexpr inline auto sve_        = sve_simd_info<_::simd_version::sve_> {};
   constexpr inline auto fixed_sve_  = sve_simd_info<_::simd_version::fixed_sve_> {};
   constexpr inline auto sve2_       = sve_simd_info<_::simd_version::sve2_> {};

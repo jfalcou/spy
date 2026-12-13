@@ -13,7 +13,7 @@ int main()
     std::cout << "This code has been compiled with some ARM NEON or ASIMD instructions set.\n";
   }
 
-  if constexpr(spy::simd_instruction_set >= spy::sve_)
+  if constexpr(spy::simd_instruction_set == spy::sve_simd_)
   {
     std::cout << "This code has been compiled with some ARM SVE instructions set.\n";
   }
