@@ -180,6 +180,7 @@ Changelog</h2>
 <li>Fix output of SIMD sets. Power ISA levels are printed as <span class="tt">v2.07</span>, sets without a fixed vector length as <span class="tt">(scalable)</span>. FMA3, FMA4, and XOP are printed after an x86 set only.</li>
 <li>Fix SVE and SVE2 detection for 2048-bit vectors.</li>
 <li>Fix Power ISA level detection when the compiler flags disable vector instructions.</li>
+<li>Reject literals with a character other than a digit or <span class="tt">'</span>, such as <span class="tt">14.2_gcc</span>.</li>
 </ul>
 </li>
 </ul>
