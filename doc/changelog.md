@@ -5,99 +5,75 @@ Change Log {#changelog}
 
 ## Changelog
 
-- **BREAKING CHANGES**
-  - Report the NVIDIA HPC SDK as `spy::nvhpc_` with `SPY_COMPILER_IS_NVHPC`.
-  - Detect the BSD systems from the macros the compiler predefines, so that macOS reports
-    `spy::macos_` and FreeBSD and OpenBSD report `spy::bsd_` whatever `<sys/param.h>` defines.
-  - Order every SVE set above the NEON and ASIMD sets, so that `spy::sve_ >= spy::asimd_` is true.
-  - Rename `spy::supports::avx512::vpintersect_` to `spy::supports::avx512::vp2intersect_`, the name
-    of the AVX512_VP2INTERSECT extension.
-  - Compare two C libraries as unordered, as two compilers are, so that `spy::cloudabi_ < spy::gnu_`
-    is false.
-  - Define `SPY_COMPILER_IS_EMSCRIPTEN` under Emscripten, in place of `SPY_COMPILER_IS_CLANG`.
-  - Order a VSX set above the VMX sets up to its Power ISA level and leave it unordered with the
-    higher ones, so that `spy::vsx_2_06_ >= spy::vmx_3_01_` is false.
+- **Breaking Changes**
+  - Report nvc++ as `spy::nvhpc_` (`SPY_COMPILER_IS_NVHPC`) instead of `spy::gcc_`.
+  - Detect `spy::bsd_` and `spy::macos_` from compiler macros only.
+  - Order SVE sets above NEON and ASIMD sets: `spy::sve_ >= spy::asimd_` is true.
+  - Rename `spy::supports::avx512::vpintersect_` to `spy::supports::avx512::vp2intersect_`.
+  - Leave different C libraries unordered: `spy::cloudabi_ < spy::gnu_` is false.
+  - Define `SPY_COMPILER_IS_EMSCRIPTEN` for Emscripten instead of `SPY_COMPILER_IS_CLANG`.
+  - Leave VSX sets unordered with VMX sets from a higher Power ISA level:
+    `spy::vsx_2_06_ >= spy::vmx_3_01_` is false.
 
 - Features:
-  - Detect the NVIDIA HPC SDK, which `spy::nvhpc_` and the `_nvhpc` literal name, and HIP, which
-    `spy::supports::hip` reports with its version and `SPY_ACCELERATOR_SUPPORTS_HIP` marks. Define
-    `SPY_ACCELERATOR_DEVICE_PASS` while CUDA or HIP compiles the device code.
-  - Define `SPY_SIMD_SUPPORTS_<SET>` with a SIMD set and every set above it, so that an AVX-512
-    build defines `SPY_SIMD_SUPPORTS_AVX2` and every AArch64 build with Advanced SIMD, SVE included,
-    defines `SPY_SIMD_SUPPORTS_ASIMD`.
-  - Compare the CUDA, HIP, and SYCL versions with the `_cuda`, `_hip`, and `_sycl` literals,
-    as in `spy::supports::cuda >= 12'0_cuda`.
-  - Report the accelerator model in use as `spy::accelerator`, compared to `spy::cuda_`,
-    `spy::hip_`, and `spy::sycl_`, with `SPY_ACCELERATOR_IS_CUDA`, `SPY_ACCELERATOR_IS_HIP`, and
-    `SPY_ACCELERATOR_IS_SYCL`.
-  - Add `spy::sve_simd_`, the family marker of the SVE and SVE2 sets.
-  - Add `spy::supports::arm::bf16_`, the indicator of the ARM bfloat16 instructions, with
-    `SPY_SIMD_SUPPORTS_ARM_BF16`.
+  - Detect the NVIDIA HPC SDK (`spy::nvhpc_`, `_nvhpc`).
+  - Detect HIP (`spy::supports::hip`, `SPY_ACCELERATOR_SUPPORTS_HIP`).
+  - Define `SPY_ACCELERATOR_DEVICE_PASS` during the device passes of CUDA and HIP.
+  - Add `SPY_SIMD_SUPPORTS_<SET>`, defined if a SIMD set or a higher one is enabled.
+  - Add literals for CUDA, HIP, and SYCL versions: `spy::supports::cuda >= 12'0_cuda`.
+  - Add `spy::accelerator`, which can be compared to `spy::cuda_`, `spy::hip_`, or `spy::sycl_`.
+    The macros are `SPY_ACCELERATOR_IS_CUDA`, `SPY_ACCELERATOR_IS_HIP`, `SPY_ACCELERATOR_IS_SYCL`.
+  - Add `spy::sve_simd_` for the SVE and SVE2 sets.
+  - Detect ARM bfloat16 instructions (`spy::supports::arm::bf16_`, `SPY_SIMD_SUPPORTS_ARM_BF16`).
 
 - Bugs:
-  - Compile `<spy/accelerator.hpp>` included alone, which missed the declarations of
-    `<spy/detail.hpp>`.
-  - Report CUDA 12.0 and 13.0 through `spy::supports::cuda`, which converted to `false` on a minor
-    version of 0.
-  - Compare a SIMD set as equivalent to its family marker, so that `spy::avx2_ <= spy::x86_simd_`
-    agrees with `==`.
-  - Report `spy::neon_` on a 32-bit ARMv8-A build with NEON, which reported no SIMD set.
-  - Report no SIMD set on a RISC-V build with a Zve subset alone, which reported `spy::rvv_`
-    without the V extension.
-  - Compare a value without a version, such as `spy::clang_`, the same on either side of `==`,
-    and as equivalent to every version of its vendor under `<=>`.
-  - Print an accelerator that is off as `Undefined CUDA version`, `Undefined HIP version`, or
-    `Undefined SYCL version`, which printed a version of -1.-1.
-  - Report no SIMD set on an AArch64 build without Advanced SIMD, `+nosimd`, which reported
-    `spy::asimd_`.
-  - Report the version of libc++ 10 and later correctly.
-  - Report `spy::supports::fp16::type` on x86 only where the compiler accepts `_Float16`, the
-    half-precision conversions of AVX-512F, of 32-bit x86, and of 32-bit NEON, and no conversion on
-    an AArch64 build without Advanced SIMD.
-  - Print the Power ISA level of a SIMD set as `v2.07` or `v3.1`, a set without a fixed vector
-    length as `(scalable)`, and the FMA3, FMA4, and XOP support after an x86 set alone.
-  - Detect the SVE and SVE2 sets of 2048 bits.
-  - Report the Power ISA level of the instructions that the compiler flags enable. Every build
-    without VSX reported `spy::vmx_`, with a width of -1.
+  - Fix compilation when `<spy/accelerator.hpp>` is included alone.
+  - Fix `spy::supports::cuda` for CUDA versions with a minor number of 0.
+  - Fix ordering of a SIMD set and its family: `spy::avx2_ <= spy::x86_simd_` is true.
+  - Fix NEON detection for 32-bit ARMv8-A.
+  - Fix RVV detection for RISC-V builds with a Zve subset only.
+  - Fix comparison of a value without a version, such as `spy::clang_`: `==` is symmetric, and `<=>`
+    returns `equivalent` for every version of its vendor.
+  - Fix output of a disabled accelerator, which is now `Undefined CUDA version` for CUDA.
+  - Fix ASIMD detection for AArch64 builds with `+nosimd`.
+  - Fix the version reported for libc++ 10 and later.
+  - Fix `spy::supports::fp16::type` for x86 compilers without `_Float16`.
+  - Fix half-precision conversion detection for AVX-512F, 32-bit x86, 32-bit NEON, and AArch64
+    without Advanced SIMD.
+  - Fix output of SIMD sets. Power ISA levels are printed as `v2.07`, sets without a fixed vector
+    length as `(scalable)`. FMA3, FMA4, and XOP are printed after an x86 set only.
+  - Fix SVE and SVE2 detection for 2048-bit vectors.
+  - Fix Power ISA level detection when the compiler flags disable vector instructions.
 
 # Version 3.0.0 - Andrée Borrel
 
 ## Changelog
 
-- **BREAKING CHANGES**
-  - Clang-CL now reports as `spy::clangcl_` and defines `SPY_COMPILER_IS_CLANGCL`. It reported as
-    `spy::msvc_` up to 2.0.0.
-  - MINGW32 and MINGW64 now report as `spy::mingw32_` and `spy::mingw64_` and define
-    `SPY_COMPILER_IS_MINGW32` or `SPY_COMPILER_IS_MINGW64`. They reported as `spy::gcc_` up to
-    2.0.0.
+- **Breaking Changes**
+  - Report Clang-CL as `spy::clangcl_` (`SPY_COMPILER_IS_CLANGCL`) instead of `spy::msvc_`.
+  - Report MINGW32 as `spy::mingw32_` (`SPY_COMPILER_IS_MINGW32`) and MINGW64 as `spy::mingw64_`
+    (`SPY_COMPILER_IS_MINGW64`) instead of `spy::gcc_`.
 
 - Features:
-  - Report the C++ standard version through `spy::cpp_standard` and the `_cpp` literal.
-  - Detect half-precision support through `spy::supports::fp16`, covering the `_Float16` type,
-    scalar and vector arithmetic, and packed conversions.
-  - Detect the x86 F16C extension through `spy::supports::f16c_`.
-  - Compiling below C++20 now stops on a diagnostic that names the required standard.
+  - Detect the C++ standard (`spy::cpp_standard`, `_cpp`).
+  - Detect half-precision support (`spy::supports::fp16`): `_Float16` type, scalar and vector
+    arithmetic, packed conversions.
+  - Detect F16C (`spy::supports::f16c_`).
+  - Emit an error that names the required standard when compiling below C++20.
 
 - Bugs:
-  - Restore `SPY_DISABLE_ADDRESS_SANITIZERS` and `SPY_DISABLE_THREAD_SANITIZERS` under MINGW, where
-    the compiler reclassification had left them empty.
-  - Lower the MINGW version floors of the unit tests to the one gcc has, `7'2`. They asked for 15.2,
-    which no runner carries, and the assertion had never run.
-  - Give every `spy::supports` indicator one object per program. The `fp16` ones were declared
-    `static` and the sanitizer ones had no `inline`, so each translation unit held its own copy at
-    its own address.
-  - Accept both spellings of the Emscripten version macros, renamed in Emscripten 5.
-  - Compile cleanly under `-Wshadow`.
+  - Fix `SPY_DISABLE_ADDRESS_SANITIZERS` and `SPY_DISABLE_THREAD_SANITIZERS` for MINGW.
+  - Lower the minimum MINGW version in unit tests to 7.2, as for g++.
+  - Fix linkage of `spy::supports` indicators: each one is a single object in a program.
+  - Support version macros of Emscripten 5.
+  - Fix `-Wshadow` warnings.
 
 - Infrastructure:
-  - Vendor CPM.cmake at v0.43.1, so a configure step no longer downloads it.
-  - Drive the CI from CMake presets and the copacabana v8 shared workflows, with coverage,
-    sanitizers, standalone generation and pre-commit checks.
-  - Add Clang-CL and MINGW64 jobs to the Windows matrix, and cover every compiler tag in the unit
-    tests.
-  - Check what a test claims under `NDEBUG` too: `assert` is compiled out in Release, so half the
-    matrix only ever checked that the tests build. `test/assert.hpp` holds a `spy::check` that takes
-    the condition as a template argument and names what it looked at either way.
+  - Vendor CPM.cmake v0.43.1 instead of downloading it.
+  - Use CMake presets and copacabana v8 workflows in CI: coverage, sanitizers, standalone generation,
+    pre-commit checks.
+  - Add Clang-CL and MINGW64 to the Windows CI, and test every compiler tag.
+  - Check unit tests in Release builds, where `assert` is disabled by `NDEBUG`.
 
 ## Our SPY:
 
@@ -158,7 +134,7 @@ Change Log {#changelog}
 # Version 1.0.0 - Alix d'Unienville
 
 ## Changelog
-- **BREAKING CHANGES**
+- **Breaking Changes**
   - ARM Neon and ASIMD discrimination are in line with SSE-like extensions. `spy::asimd_` is now a descendant of `spy::neon_`. This leads to the removal of `spy::supports_aarch64`
 
 - Bugs:
