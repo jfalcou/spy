@@ -148,27 +148,29 @@ namespace spy
 #endif
 
   //================================================================================================
+  //! @defgroup spy_compiler spy::compiler
+  //! @ingroup spy_compilers
+  //! @brief Detected compiler
+  //================================================================================================
   //! @ingroup spy_compiler
-  //! @brief Compiler reporting value
   //!
-  //! The `spy::compiler` object can be compared to any other compiler related value to verify
-  //! if the code being compiled with a specific compiler.
+  //! `spy::compiler` can be compared to the values in the table with `==` and `!=`. It can also be
+  //! compared to a [version](@ref usage-versions), such as `16'0_clang`, with `==`, `!=`, `<`,
+  //! `<=`, `>`, and `>=`.
   //!
-  //! Any compiler related value can be checked for equality or ordering for a given version. The
-  //! targeted version is then specified using a compiler-dependent literal.
+  //! A value in the table converts to `true` if it is the compiler of the current translation unit.
   //!
-  //! Additionally, any compiler related value is convertible to `bool`. It evaluates to `true` if
-  //! it matches the compiler currently used.
+  //! Apple Clang is reported as `spy::clang_`, with the Apple version number.
   //!
-  //! @groupheader{Supported Value}
+  //! @groupheader{Supported Values}
   //!
   //! Name               | Compiler                              | Macro
   //! ------------------ | ------------------------------------- | -----------------------------
-  //! `spy::clang_`      | Clang                                 | `SPY_COMPILER_IS_CLANG`
-  //! `spy::clangcl_`    | Clang-CL, Clang on the MSVC toolchain | `SPY_COMPILER_IS_CLANGCL`
+  //! `spy::clang_`      | clang                                 | `SPY_COMPILER_IS_CLANG`
+  //! `spy::clangcl_`    | Clang-CL, clang on the MSVC toolchain | `SPY_COMPILER_IS_CLANGCL`
   //! `spy::dpcpp_`      | Intel DPC++/ICPX                      | `SPY_COMPILER_IS_INTEL_DPCPP`
   //! `spy::emscripten_` | Emscripten                            | `SPY_COMPILER_IS_EMSCRIPTEN`
-  //! `spy::gcc_`        | G++                                   | `SPY_COMPILER_IS_GCC`
+  //! `spy::gcc_`        | g++                                   | `SPY_COMPILER_IS_GCC`
   //! `spy::intel_`      | Intel ICC                             | `SPY_COMPILER_IS_INTEL`
   //! `spy::mingw32_`    | MINGW32                               | `SPY_COMPILER_IS_MINGW32`
   //! `spy::mingw64_`    | MINGW64                               | `SPY_COMPILER_IS_MINGW64`
@@ -211,98 +213,141 @@ namespace spy
 
 namespace spy::literal
 {
-  //! @ingroup spy_compiler
-  //! @brief User-defined suffix for NVCC version definition
+  //! @defgroup spy_literal_nvcc spy::literal::_nvcc
+  //! @ingroup spy_compilers
+  //! @brief User-defined literal for NVCC versions
+
+  //! @ingroup spy_literal_nvcc
   //!
-  //! `12'4_nvcc` is `spy::nvcc_` at version 12.4.0, compared to `spy::compiler`.
+  //! `12'4_nvcc` is [version](@ref usage-versions) 12.4.0 of NVCC. It can be compared to
+  //! `spy::compiler`.
   template<char... c> consteval auto operator""_nvcc()
   {
     return _::literal_wrap<_::nvcc_t, c...>();
   }
 
-  //! @ingroup spy_compiler
-  //! @brief User-defined suffix for NVIDIA HPC SDK version definition
+  //! @defgroup spy_literal_nvhpc spy::literal::_nvhpc
+  //! @ingroup spy_compilers
+  //! @brief User-defined literal for NVIDIA HPC SDK versions
+
+  //! @ingroup spy_literal_nvhpc
   //!
-  //! `24'5_nvhpc` is `spy::nvhpc_` at version 24.5.0, compared to `spy::compiler`.
+  //! `24'5_nvhpc` is [version](@ref usage-versions) 24.5.0 of the NVIDIA HPC SDK. It can be
+  //! compared to `spy::compiler`.
   template<char... c> consteval auto operator""_nvhpc()
   {
     return _::literal_wrap<_::nvhpc_t, c...>();
   }
 
-  //! @ingroup spy_compiler
-  //! @brief User-defined suffix for MSVC version definition
+  //! @defgroup spy_literal_msvc spy::literal::_msvc
+  //! @ingroup spy_compilers
+  //! @brief User-defined literal for MSVC versions
+
+  //! @ingroup spy_literal_msvc
   //!
-  //! `19'38_msvc` is `spy::msvc_` at version 19.38.0, compared to `spy::compiler`.
+  //! `19'38_msvc` is [version](@ref usage-versions) 19.38.0 of MSVC. It can be compared to
+  //! `spy::compiler`.
   template<char... c> consteval auto operator""_msvc()
   {
     return _::literal_wrap<_::msvc_t, c...>();
   }
 
-  //! @ingroup spy_compiler
-  //! @brief User-defined suffix for MINGW32 version definition
+  //! @defgroup spy_literal_mingw32 spy::literal::_mingw32
+  //! @ingroup spy_compilers
+  //! @brief User-defined literal for MINGW32 versions
+
+  //! @ingroup spy_literal_mingw32
   //!
-  //! `13'2_mingw32` is `spy::mingw32_` at version 13.2.0, compared to `spy::compiler`.
+  //! `13'2_mingw32` is [version](@ref usage-versions) 13.2.0 of MINGW32. It can be compared to
+  //! `spy::compiler`.
   template<char... c> consteval auto operator""_mingw32()
   {
     return _::literal_wrap<_::mingw32_t, c...>();
   }
 
-  //! @ingroup spy_compiler
-  //! @brief User-defined suffix for MINGW64 version definition
+  //! @defgroup spy_literal_mingw64 spy::literal::_mingw64
+  //! @ingroup spy_compilers
+  //! @brief User-defined literal for MINGW64 versions
+
+  //! @ingroup spy_literal_mingw64
   //!
-  //! `13'2_mingw64` is `spy::mingw64_` at version 13.2.0, compared to `spy::compiler`.
+  //! `13'2_mingw64` is [version](@ref usage-versions) 13.2.0 of MINGW64. It can be compared to
+  //! `spy::compiler`.
   template<char... c> consteval auto operator""_mingw64()
   {
     return _::literal_wrap<_::mingw64_t, c...>();
   }
 
-  //! @ingroup spy_compiler
-  //! @brief User-defined suffix for Intel ICC version definition
+  //! @defgroup spy_literal_intel spy::literal::_intel
+  //! @ingroup spy_compilers
+  //! @brief User-defined literal for Intel ICC versions
+
+  //! @ingroup spy_literal_intel
   //!
-  //! `19'10_intel` is `spy::intel_` at version 19.10.0, the version of ICC 19.1, whose
-  //! `__INTEL_COMPILER` is 1910, compared to `spy::compiler`.
+  //! `19'10_intel` is [version](@ref usage-versions) 19.1 of Intel ICC, for which
+  //! `__INTEL_COMPILER` is 1910. It can be compared to `spy::compiler`.
   template<char... c> consteval auto operator""_intel()
   {
     return _::literal_wrap<_::intel_t, c...>();
   }
 
-  //! @ingroup spy_compiler
-  //! @brief User-defined suffix for Intel DPC++/ICPX version definition
+  //! @defgroup spy_literal_dpcpp spy::literal::_dpcpp
+  //! @ingroup spy_compilers
+  //! @brief User-defined literal for Intel DPC++/ICPX versions
+
+  //! @ingroup spy_literal_dpcpp
   //!
-  //! `2024'2_dpcpp` is `spy::dpcpp_` at version 2024.2.0, compared to `spy::compiler`.
+  //! `2024'2_dpcpp` is [version](@ref usage-versions) 2024.2.0 of Intel DPC++/ICPX. It can be
+  //! compared to `spy::compiler`.
   template<char... c> consteval auto operator""_dpcpp()
   {
     return _::literal_wrap<_::dpcpp_t, c...>();
   }
 
-  //! @ingroup spy_compiler
-  //! @brief User-defined suffix for Clang version definition
+  //! @defgroup spy_literal_clang spy::literal::_clang
+  //! @ingroup spy_compilers
+  //! @brief User-defined literal for clang versions
+
+  //! @ingroup spy_literal_clang
   //!
-  //! `16'0_clang` is `spy::clang_` at version 16.0.0, compared to `spy::compiler`.
+  //! `16'0_clang` is [version](@ref usage-versions) 16.0.0 of clang. It can be compared to
+  //! `spy::compiler`.
   template<char... c> consteval auto operator""_clang()
   {
     return _::literal_wrap<_::clang_t, c...>();
   }
 
-  //! @ingroup spy_compiler
-  //! @brief User-defined suffix for G++ version definition
+  //! @defgroup spy_literal_gcc spy::literal::_gcc
+  //! @ingroup spy_compilers
+  //! @brief User-defined literal for g++ versions
+
+  //! @ingroup spy_literal_gcc
   //!
-  //! `13'2_gcc` is `spy::gcc_` at version 13.2.0, compared to `spy::compiler`.
+  //! `13'2_gcc` is [version](@ref usage-versions) 13.2.0 of g++. It can be compared to
+  //! `spy::compiler`.
   template<char... c> consteval auto operator""_gcc() { return _::literal_wrap<_::gcc_t, c...>(); }
 
-  //! @ingroup spy_compiler
-  //! @brief User-defined suffix for Emscripten version definition
+  //! @defgroup spy_literal_em spy::literal::_em
+  //! @ingroup spy_compilers
+  //! @brief User-defined literal for Emscripten versions
+
+  //! @ingroup spy_literal_em
   //!
-  //! `3'1'50_em` is `spy::emscripten_` at version 3.1.50, compared to `spy::compiler`.
+  //! `3'1'50_em` is [version](@ref usage-versions) 3.1.50 of Emscripten. It can be compared to
+  //! `spy::compiler`.
   template<char... c> consteval auto operator""_em()
   {
     return _::literal_wrap<_::emscripten_t, c...>();
   }
 
-  //! @ingroup spy_compiler
-  //! @brief User-defined suffix for ClangCL version definition
+  //! @defgroup spy_literal_clangcl spy::literal::_clangcl
+  //! @ingroup spy_compilers
+  //! @brief User-defined literal for Clang-CL versions
+
+  //! @ingroup spy_literal_clangcl
   //!
-  //! `17'0_clangcl` is `spy::clangcl_` at version 17.0.0, compared to `spy::compiler`.
+  //! `17'0_clangcl` is [version](@ref usage-versions) 17.0.0 of Clang-CL. It can be compared to
+  //! `spy::compiler`.
   template<char... c> consteval auto operator""_clangcl()
   {
     return _::literal_wrap<_::clangcl_t, c...>();

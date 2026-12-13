@@ -78,10 +78,13 @@ namespace spy::supports::arm
   constexpr inline bool bf16_ = true;
 #elif defined(SPY_DOXYGEN_INVOKED)
   //================================================================================================
+  //! @defgroup spy_supports_arm_bf16 spy::supports::arm::bf16_
   //! @ingroup spy_isa_supplemental
-  //! @brief ARM bfloat16 availability indicator
+  //! @brief ARM bfloat16 indicator
+  //================================================================================================
+  //! @ingroup spy_supports_arm_bf16
   //!
-  //! Evaluates to `true` when the optional FEAT_BF16 of Armv8.2-A is enabled, in AArch32 or AArch64
+  //! Evaluates to `true` when the optional BF16 extension of Armv8.2-A is enabled
   //! (`__ARM_FEATURE_BF16` or `__ARM_FEATURE_BF16_VECTOR_ARITHMETIC`).
   //!
   //! `SPY_SIMD_SUPPORTS_ARM_BF16` is defined when the indicator is `true`.

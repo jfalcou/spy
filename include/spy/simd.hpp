@@ -205,36 +205,41 @@ namespace spy
 {
   // clang-format off
 //================================================================================================
+//! @defgroup spy_simd_instruction_set spy::simd_instruction_set
 //! @ingroup spy_isa
-//! @brief SIMD extensions set  reporting value
+//! @brief Detected SIMD instruction set
+//==================================================================================================
+//! @ingroup spy_simd_instruction_set
 //!
-//! @groupheader{SIMD Instructions Sets}
-//! `spy::simd_instruction_set` compares to a reference instruction set by `==`, `<`, `<=`, `>`, and
-//! `>=`. The sets detected depend on the instruction set architecture of the target.
+//! @groupheader{SIMD Instruction Sets}
 //!
-//! | Extension           | Instructions set   | Macro                            |
+//! `spy::simd_instruction_set` is the highest SIMD instruction set enabled by the compiler flags,
+//! such as `-mavx2`. It can be compared to the sets in the table with `==`, `!=`, `<`, `<=`, `>`,
+//! and `>=`.
+//!
+//! | Extension           | Instruction set    | Macro                            |
 //! | ------------------- | ------------------ | -------------------------------- |
-//! | **X86 SSE**         | `spy::sse1_`       | `SPY_SIMD_IS_X86_SSE`            |
-//! | **X86 SSE**         | `spy::sse2_`       | `SPY_SIMD_IS_X86_SSE2`           |
-//! | **X86 SSE**         | `spy::sse3_`       | `SPY_SIMD_IS_X86_SSE3`           |
-//! | **X86 SSE**         | `spy::ssse3_`      | `SPY_SIMD_IS_X86_SSSE3`          |
-//! | **X86 SSE**         | `spy::sse41_`      | `SPY_SIMD_IS_X86_SSE4_1`         |
-//! | **X86 SSE**         | `spy::sse42_`      | `SPY_SIMD_IS_X86_SSE4_2`         |
-//! | **X86 AVX**         | `spy::avx_`        | `SPY_SIMD_IS_X86_AVX`            |
-//! | **X86 AVX**         | `spy::avx2_`       | `SPY_SIMD_IS_X86_AVX2`           |
-//! | **X86 AVX-512F**    | `spy::avx512_`     | `SPY_SIMD_IS_X86_AVX512`         |
-//! | **Power PC VMX**    | `spy::vmx_`        | `SPY_SIMD_IS_PPC_VMX`            |
-//! | **Power PC VMX**    | `spy::vmx_2_03_`   | `SPY_SIMD_IS_PPC_VMX_2_03`       |
-//! | **Power PC VMX**    | `spy::vmx_2_05_`   | `SPY_SIMD_IS_PPC_VMX_2_05`       |
-//! | **Power PC VMX**    | `spy::vmx_2_06_`   | `SPY_SIMD_IS_PPC_VMX_2_06`       |
-//! | **Power PC VMX**    | `spy::vmx_2_07_`   | `SPY_SIMD_IS_PPC_VMX_2_07`       |
-//! | **Power PC VMX**    | `spy::vmx_3_00_`   | `SPY_SIMD_IS_PPC_VMX_3_00`       |
-//! | **Power PC VMX**    | `spy::vmx_3_01_`   | `SPY_SIMD_IS_PPC_VMX_3_01`       |
-//! | **Power PC VSX**    | `spy::vsx_`        | `SPY_SIMD_IS_PPC_VSX`            |
-//! | **Power PC VSX**    | `spy::vsx_2_06_`   | `SPY_SIMD_IS_PPC_VSX_2_06`       |
-//! | **Power PC VSX**    | `spy::vsx_2_07_`   | `SPY_SIMD_IS_PPC_VSX_2_07`       |
-//! | **Power PC VSX**    | `spy::vsx_3_00_`   | `SPY_SIMD_IS_PPC_VSX_3_00`       |
-//! | **Power PC VSX**    | `spy::vsx_3_01_`   | `SPY_SIMD_IS_PPC_VSX_3_01`       |
+//! | **x86 SSE**         | `spy::sse1_`       | `SPY_SIMD_IS_X86_SSE`            |
+//! | **x86 SSE**         | `spy::sse2_`       | `SPY_SIMD_IS_X86_SSE2`           |
+//! | **x86 SSE**         | `spy::sse3_`       | `SPY_SIMD_IS_X86_SSE3`           |
+//! | **x86 SSE**         | `spy::ssse3_`      | `SPY_SIMD_IS_X86_SSSE3`          |
+//! | **x86 SSE**         | `spy::sse41_`      | `SPY_SIMD_IS_X86_SSE4_1`         |
+//! | **x86 SSE**         | `spy::sse42_`      | `SPY_SIMD_IS_X86_SSE4_2`         |
+//! | **x86 AVX**         | `spy::avx_`        | `SPY_SIMD_IS_X86_AVX`            |
+//! | **x86 AVX**         | `spy::avx2_`       | `SPY_SIMD_IS_X86_AVX2`           |
+//! | **x86 AVX-512F**    | `spy::avx512_`     | `SPY_SIMD_IS_X86_AVX512`         |
+//! | **PowerPC VMX**     | `spy::vmx_`        | `SPY_SIMD_IS_PPC_VMX`            |
+//! | **PowerPC VMX**     | `spy::vmx_2_03_`   | `SPY_SIMD_IS_PPC_VMX_2_03`       |
+//! | **PowerPC VMX**     | `spy::vmx_2_05_`   | `SPY_SIMD_IS_PPC_VMX_2_05`       |
+//! | **PowerPC VMX**     | `spy::vmx_2_06_`   | `SPY_SIMD_IS_PPC_VMX_2_06`       |
+//! | **PowerPC VMX**     | `spy::vmx_2_07_`   | `SPY_SIMD_IS_PPC_VMX_2_07`       |
+//! | **PowerPC VMX**     | `spy::vmx_3_00_`   | `SPY_SIMD_IS_PPC_VMX_3_00`       |
+//! | **PowerPC VMX**     | `spy::vmx_3_01_`   | `SPY_SIMD_IS_PPC_VMX_3_01`       |
+//! | **PowerPC VSX**     | `spy::vsx_`        | `SPY_SIMD_IS_PPC_VSX`            |
+//! | **PowerPC VSX**     | `spy::vsx_2_06_`   | `SPY_SIMD_IS_PPC_VSX_2_06`       |
+//! | **PowerPC VSX**     | `spy::vsx_2_07_`   | `SPY_SIMD_IS_PPC_VSX_2_07`       |
+//! | **PowerPC VSX**     | `spy::vsx_3_00_`   | `SPY_SIMD_IS_PPC_VSX_3_00`       |
+//! | **PowerPC VSX**     | `spy::vsx_3_01_`   | `SPY_SIMD_IS_PPC_VSX_3_01`       |
 //! | **ARM 32-bit NEON** | `spy::neon_`       | `SPY_SIMD_IS_ARM_NEON`           |
 //! | **AArch64 ASIMD**   | `spy::asimd_`      | `SPY_SIMD_IS_ARM_ASIMD`          |
 //! | **ARM SVE**         | `spy::sve_`        | `SPY_SIMD_IS_ARM_FLEXIBLE_SVE`   |
@@ -245,35 +250,43 @@ namespace spy
 //! | **RISC-V**          | `spy::rvv_`        | `SPY_SIMD_IS_RISCV_FLEXIBLE_RVV` |
 //! | **RISC-V**          | `spy::fixed_rvv_`  | `SPY_SIMD_IS_RISCV_FIXED_RVV`    |
 //!
-//! The macro of a set of this table is defined only if `spy::simd_instruction_set == spy::<set>_`
-//! is true. However, `SPY_SIMD_IS_PPC_VMX` is defined for every VMX set and `SPY_SIMD_IS_PPC_VSX`
-//! for every VSX set.
+//! A macro in this table is defined only if its set is the detected one, with two exceptions:
+//! `SPY_SIMD_IS_PPC_VMX` is defined for every VMX set, and `SPY_SIMD_IS_PPC_VSX` for every VSX set.
 //!
-//! A set compares above every set it supersedes: `spy::avx_` is greater than `spy::sse41_`, a
-//! subset of its instructions.
-//! The SVE sets are ordered by their instructions, then by the presence of a fixed vector length:
+//! The printed form of an x86 set includes the supplemental sets FMA3, FMA4, and XOP when they are
+//! enabled: `X86 AVX2 (with FMA3 support)`.
+//!
+//! @subgroupheader{Comparison}
+//!
+//! A set compares greater than the sets it includes: `spy::avx_ > spy::sse41_` returns `true`. The
+//! SVE sets are ordered by their instructions, then by the presence of a fixed vector length:
 //! `spy::sve_ < spy::fixed_sve_ < spy::sve2_ < spy::fixed_sve2_`.
 //!
-//! The suffix of a Power PC set corresponds to the Power ISA level of the vector instructions
-//! enabled by the compiler flags. If VSX is disabled, the highest set that can be detected is
-//! `spy::vmx_2_06_`, since VMX intrinsics of ISA 2.07 or higher require VSX. The higher VMX sets
-//! and `spy::vsx_` can be used in comparisons, but no build reports them.
+//! The suffix of a PowerPC set is its Power ISA level. The VMX intrinsics of ISA 2.07 and later
+//! require VSX. Without VSX, the highest detected set is `spy::vmx_2_06_`. The higher VMX sets and
+//! `spy::vsx_` are only used in comparisons.
 //!
-//! A VSX set compares above the VMX sets up to its Power ISA level, but is unordered relative to
-//! the VMX sets of higher levels. `spy::vsx_` compares to the VMX sets as ISA 2.06 does, and below
-//! the other VSX sets.
+//! A VSX set compares greater than the VMX sets of the same or a lower Power ISA level, and
+//! unordered with those of a higher level. `spy::vsx_` compares with the VMX sets as a set of
+//! ISA 2.06, and less than the other VSX sets.
 //!
-//! Sets of two families (x86, Power PC, ARM, SVE, WASM, or RISC-V) are unordered, except an SVE
-//! set, which compares above every NEON and ASIMD set. `spy::asimd_` also compares above
-//! `spy::neon_`.
+//! Sets of different families (x86, PowerPC, ARM, SVE, WASM, RISC-V) compare unordered, except that
+//! the SVE sets compare greater than `spy::neon_` and `spy::asimd_`. Within the ARM family,
+//! `spy::asimd_` compares greater than `spy::neon_`.
 //!
-//! A build defines `SPY_SIMD_SUPPORTS_<SET>` for its set and for every set below it, where
-//! `spy::simd_instruction_set >= spy::<set>_` is true: an AVX-512 build defines
-//! `SPY_SIMD_SUPPORTS_AVX2`, and an SVE build defines `SPY_SIMD_SUPPORTS_ASIMD`. Every AArch64
-//! build with Advanced SIMD defines `SPY_SIMD_SUPPORTS_NEON`, since `spy::asimd_` compares above
-//! `spy::neon_`. The fixed SVE and RVV sets and the WASM set have no such macro.
+//! In a build without a SIMD set, `spy::simd_instruction_set` compares unordered with every set in
+//! the table.
+//!
+//! @subgroupheader{Macros of the Supported Sets}
+//!
+//! `SPY_SIMD_SUPPORTS_<SET>` is defined if `spy::simd_instruction_set >= spy::<set>_` returns
+//! `true`. An AVX-512 build defines `SPY_SIMD_SUPPORTS_AVX2`, an SVE build defines
+//! `SPY_SIMD_SUPPORTS_ASIMD`. The fixed SVE sets, the fixed RVV set, and the WASM set have no
+//! corresponding macro.
 //!
 //! @code
+//! #include <spy/spy.hpp>
+//!
 //! #if defined(SPY_SIMD_SUPPORTS_AVX2)
 //! #include <immintrin.h>
 //! #endif
@@ -308,58 +321,52 @@ namespace spy
 //! | `SPY_SIMD_SUPPORTS_SVE2`     | `spy::sve2_`     |
 //! | `SPY_SIMD_SUPPORTS_RVV`      | `spy::rvv_`      |
 //!
-//! The constexpr static field `width` of `spy::simd_instruction_set` contains the register size of
-//! the detected set in bits.
+//! @subgroupheader{Register Width}
 //!
-//! `width` is -1 for a build without a SIMD set, or for an SVE, SVE2, or RVV build without a fixed
-//! vector length. `spy::simd_instruction_set.has_fixed_cardinal()` is `true` if `width` is
-//! not -1.
+//! `spy::simd_instruction_set.width` is the size in bits of a register of the detected set.
 //!
-//! @subgroupheader{Example - SIMD Instructions Sets}
+//! Its value is -1 for a build without a SIMD set, or for an SVE, SVE2, or RVV build without a
+//! fixed vector length. `spy::simd_instruction_set.has_fixed_cardinal()` returns `true` if `width`
+//! is known at compile time.
+//!
+//! @subgroupheader{Example - SIMD Instruction Sets}
 //! @godbolt{samples/simd.cpp}
 //!
 //! @groupheader{SIMD Architectures}
 //!
-//! `spy::simd_instruction_set` also compares to the marker of a family of instruction sets.
+//! `spy::simd_instruction_set` can also be compared to a family of instruction sets.
 //!
-//! A family marker compares as equivalent to every set of its family: `spy::avx2_ == spy::x86_simd_`,
-//! `spy::avx2_ <= spy::x86_simd_`, and `spy::avx2_ >= spy::x86_simd_` are true, and `<` and `>` are
-//! false.
+//! A family compares equivalent to each of its sets. For `spy::avx2_` and `spy::x86_simd_`, `==`,
+//! `<=`, and `>=` return `true`, `!=`, `<`, and `>` return `false`.
 //!
-//! | Architecture | Generic indicator  | Macro                   |
+//! | Architecture | Family             | Macro                   |
 //! | ------------ | ------------------ | ----------------------- |
-//! | **X86**      | `spy::x86_simd_`   | `SPY_SIMD_IS_X86`       |
-//! | **Power PC** | `spy::ppc_simd_`   | `SPY_SIMD_IS_PPC`       |
+//! | **x86**      | `spy::x86_simd_`   | `SPY_SIMD_IS_X86`       |
+//! | **PowerPC**  | `spy::ppc_simd_`   | `SPY_SIMD_IS_PPC`       |
 //! | **ARM**      | `spy::arm_simd_`   | `SPY_SIMD_IS_ARM`       |
 //! | **WASM**     | `spy::wasm_simd_`  | `SPY_SIMD_IS_WASM`      |
 //! | **RISC-V**   | `spy::riscv_simd_` | `SPY_SIMD_IS_RISCV_RVV` |
 //! | **ARM SVE**  | `spy::sve_simd_`   | `SPY_SIMD_IS_ARM_SVE`   |
 //! | **ARM SVE2** | `spy::sve_simd_`   | `SPY_SIMD_IS_ARM_SVE2`  |
 //!
-//! The macro of a family is defined with every set of the family, except for the SVE family, which
-//! has one marker and two macros:
-//! - A build on `spy::sve_` or `spy::fixed_sve_` defines `SPY_SIMD_IS_ARM_SVE`.
-//! - A build on `spy::sve2_` or `spy::fixed_sve2_` defines `SPY_SIMD_IS_ARM_SVE2`.
-//! - Both builds define `SPY_SIMD_SUPPORTS_SVE`, and neither defines `SPY_SIMD_IS_ARM`.
+//! The macro of a family is defined for every set of the family. SVE and SVE2 share
+//! `spy::sve_simd_` and have one macro each:
+//! - `SPY_SIMD_IS_ARM_SVE` is defined for `spy::sve_` and `spy::fixed_sve_`.
+//! - `SPY_SIMD_IS_ARM_SVE2` is defined for `spy::sve2_` and `spy::fixed_sve2_`.
+//! - `SPY_SIMD_SUPPORTS_SVE` is defined for these four sets, and `SPY_SIMD_IS_ARM` for none of
+//!   them.
 //!
 //! @subgroupheader{Example - SIMD Architectures}
 //! @godbolt{samples/simd-arch.cpp}
 //!
-//! @groupheader{Supplemental Instructions sets}
+//! @groupheader{Supplemental Instruction Sets}
 //!
-//! Some SIMD instructions sets add supplemental instructions to an existing set. The
-//! `spy::supports` namespace contains one indicator per supplemental set, `spy::supports::fma_`,
-//! `spy::supports::fma4_`, `spy::supports::xop_` and `spy::supports::f16c_` for the AVX family,
-//! `spy::supports::arm::bf16_` for the NEON, ASIMD, and SVE sets, and the `spy::supports::avx512`
-//! namespace for the AVX-512 subsets. Their entries are in the group @ref spy_isa_supplemental.
+//! A [supplemental set](@ref spy_isa_supplemental) adds instructions to a SIMD instruction set, and
+//! has an indicator. The macro of the set is defined when its indicator is `true`.
 //!
-//! `spy::avx512_` requires AVX-512F alone. The other AVX-512 subsets have their indicators in
-//! `spy::supports::avx512`, except AVX512-FP16, whose indicators are in `spy::supports::fp16`.
+//! `spy::avx512_` only requires AVX-512F. The other AVX-512 subsets are supplemental sets.
 //!
-//! The macro of a supplemental set is defined when its indicator is `true`, beside the macro of the
-//! detected set.
-//!
-//! @subgroupheader{Example - Supplemental Instructions Sets}
+//! @subgroupheader{Example - Supplemental Instruction Sets}
 //! @godbolt{samples/simd-additional.cpp}
 //!
 //================================================================================================

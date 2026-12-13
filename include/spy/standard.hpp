@@ -63,16 +63,16 @@ namespace spy
 #endif
 
   //================================================================================================
+  //! @defgroup spy_cpp_standard spy::cpp_standard
   //! @ingroup spy_standards
-  //! @brief C++ standard version reporting value
+  //! @brief Detected C++ standard
+  //================================================================================================
+  //! @ingroup spy_cpp_standard
   //!
-  //! The `spy::cpp_standard` object can be compared to any other C++ standard related value to
-  //! verify if the code being compiled with a specific version of the C++ standard. It reports
-  //! `20`, `23` or `26`, and `0` when the standard version is unknown.
+  //! `spy::cpp_standard` is C++20, C++23, or C++26. It can be compared to an integer, such as `20`,
+  //! or to a literal, such as `20_cpp`, with `==`, `!=`, `<`, `<=`, `>`, and `>=`.
   //!
-  //! The targeted version is specified either as an integer or with the `_cpp` literal.
-  //!
-  //! `SPY_CXX_VERSION` is defined to the same number.
+  //! `SPY_CXX_VERSION` is defined as 20, 23, or 26, and as 0 for an unknown standard.
   //!
   //! @groupheader{Example}
   //! @godbolt{samples/standard.cpp}
@@ -82,10 +82,13 @@ namespace spy
 
 namespace spy::literal
 {
+  //! @defgroup spy_literal_cpp spy::literal::_cpp
   //! @ingroup spy_standards
-  //! @brief User-defined suffix for C++ standard definition
+  //! @brief User-defined literal for C++ standards
+
+  //! @ingroup spy_literal_cpp
   //!
-  //! `20_cpp` is C++20, compared to `spy::cpp_standard`. The literal takes two digits.
+  //! `20_cpp` is C++20. It can be compared to `spy::cpp_standard`. The literal has two digits.
   template<char... c>
     requires(sizeof...(c) == 2)
   consteval auto operator""_cpp()

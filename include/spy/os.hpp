@@ -89,26 +89,27 @@ namespace spy
 #endif
 
   //================================================================================================
+  //! @defgroup spy_operating_system spy::operating_system
   //! @ingroup spy_platform
-  //! @brief OS reporting value
+  //! @brief Detected operating system
+  //================================================================================================
+  //! @ingroup spy_operating_system
   //!
-  //! The `spy::operating_system` object can be compared to any other OS related value to verify
-  //! if the code being compiled is compiled on a given Operating Systems.
+  //! `spy::operating_system` can be compared to the values in the table with `==` and `!=`.
   //!
-  //! Additionally, any OS related value is convertible to `bool`. It evaluates to `true` if it
-  //! matches the OS currently used.
+  //! A value in the table converts to `true` if it is the operating system of the target.
   //!
-  //! @groupheader{Supported Value}
+  //! @groupheader{Supported Values}
   //!
   //! Name            | Operating System | Macro
   //! --------------- | ---------------- | ------------------
   //! `spy::android_` | Android          | `SPY_OS_IS_ANDROID`
   //! `spy::bsd_`     | BSD              | `SPY_OS_IS_BSD`
-  //! `spy::cygwin_`  | CYGWIN           | `SPY_OS_IS_CYGWIN`
+  //! `spy::cygwin_`  | Cygwin           | `SPY_OS_IS_CYGWIN`
   //! `spy::ios_`     | iOS              | `SPY_OS_IS_IOS`
   //! `spy::linux_`   | Linux            | `SPY_OS_IS_LINUX`
-  //! `spy::macos_`   | MacOS            | `SPY_OS_IS_MACOS`
-  //! `spy::unix_`    | UNIX             | `SPY_OS_IS_UNIX`
+  //! `spy::macos_`   | macOS            | `SPY_OS_IS_MACOS`
+  //! `spy::unix_`    | Other UNIX       | `SPY_OS_IS_UNIX`
   //! `spy::windows_` | Windows          | `SPY_OS_IS_WINDOWS`
   //!
   //! @groupheader{Example}
@@ -141,10 +142,15 @@ namespace spy::supports
 {
 #if defined(SPY_DOXYGEN_INVOKED)
   //================================================================================================
+  //! @defgroup spy_supports_posix spy::supports::posix_
   //! @ingroup spy_platform
-  //! @brief POSIX supports indicator.
+  //! @brief POSIX indicator
+  //================================================================================================
+  //! @ingroup spy_supports_posix
   //!
-  //! Evaluates to `true` if current OS supports POSIX system calls and functions.
+  //! Evaluates to `true` when `_POSIX_C_SOURCE` or `_XOPEN_SOURCE` selects POSIX.1-2001 or later,
+  //! or when the target is macOS 10.9 or later. The GNU C library defines `_POSIX_C_SOURCE` by
+  //! default.
   //!
   //! `SPY_SUPPORTS_POSIX` is defined when the indicator is `true`.
   //!

@@ -99,26 +99,26 @@ namespace spy
 #endif
 
   //================================================================================================
+  //! @defgroup spy_libc spy::libc
   //! @ingroup spy_standards
-  //! @brief LIBC version reporting value
+  //! @brief Detected C standard library
+  //================================================================================================
+  //! @ingroup spy_libc
   //!
-  //! The `spy::libc` object can be compared to any other libc related value to verify
-  //! if the code being compiled with a specific version of the libc.
+  //! `spy::libc` can be compared to the values in the table with `==` and `!=`. It can also be
+  //! compared to a [version](@ref usage-versions), such as `2'35_gnu`, with `==`, `!=`, `<`, `<=`,
+  //! `>`, and `>=`.
   //!
-  //! Any libc related value can be checked for equality or ordering for a given version. The
-  //! targeted version is then specified using a libc-dependent literal.
+  //! A value in the table converts to `true` if it is the C standard library of the build.
   //!
-  //! Additionally, any libc related value is convertible to `bool`. It evaluates to `true` if it
-  //! matches the libc currently used.
+  //! @groupheader{Supported Values}
   //!
-  //! @groupheader{Supported Value}
-  //!
-  //! Name              | Vendor   | Macro
+  //! Name              | Library  | Macro
   //! ----------------- | -------- | ----------------------
   //! `spy::cloudabi_`  | CloudABI | `SPY_LIBC_IS_CLOUDABI`
   //! `spy::uc_`        | uClibc   | `SPY_LIBC_IS_UCLIBC`
   //! `spy::vms_`       | VMS      | `SPY_LIBC_IS_VMS`
-  //! `spy::zos_`       | zOS      | `SPY_LIBC_IS_ZOS`
+  //! `spy::zos_`       | z/OS     | `SPY_LIBC_IS_ZOS`
   //! `spy::gnu_`       | GNU      | `SPY_LIBC_IS_GNU`
   //!
   //! @groupheader{Example}
@@ -150,36 +150,56 @@ namespace spy
 
 namespace spy::literal
 {
+  //! @defgroup spy_literal_cloud spy::literal::_cloud
   //! @ingroup spy_standards
-  //! @brief User-defined suffix for the CloudABI libc version definition
+  //! @brief User-defined literal for CloudABI libc versions
+
+  //! @ingroup spy_literal_cloud
   //!
-  //! `0'1_cloud` is `spy::cloudabi_` at version 0.1.0, compared to `spy::libc`.
+  //! `0'1_cloud` is [version](@ref usage-versions) 0.1.0 of the CloudABI libc. It can be compared
+  //! to `spy::libc`.
   template<char... c> consteval auto operator""_cloud()
   {
     return _::literal_wrap<_::cloudabi_t, c...>();
   }
 
+  //! @defgroup spy_literal_uc spy::literal::_uc
   //! @ingroup spy_standards
-  //! @brief User-defined suffix for the uClibc version definition
+  //! @brief User-defined literal for uClibc versions
+
+  //! @ingroup spy_literal_uc
   //!
-  //! `1'0'45_uc` is `spy::uc_` at version 1.0.45, compared to `spy::libc`.
+  //! `1'0'45_uc` is [version](@ref usage-versions) 1.0.45 of uClibc. It can be compared to
+  //! `spy::libc`.
   template<char... c> consteval auto operator""_uc() { return _::literal_wrap<_::uc_t, c...>(); }
 
+  //! @defgroup spy_literal_vms spy::literal::_vms
   //! @ingroup spy_standards
-  //! @brief User-defined suffix for the VMS libc version definition
+  //! @brief User-defined literal for VMS libc versions
+
+  //! @ingroup spy_literal_vms
   //!
-  //! `8'4_vms` is `spy::vms_` at version 8.4.0, compared to `spy::libc`.
+  //! `8'4_vms` is [version](@ref usage-versions) 8.4.0 of the VMS libc. It can be compared to
+  //! `spy::libc`.
   template<char... c> consteval auto operator""_vms() { return _::literal_wrap<_::vms_t, c...>(); }
 
+  //! @defgroup spy_literal_zos spy::literal::_zos
   //! @ingroup spy_standards
-  //! @brief User-defined suffix for the zOS libc version definition
+  //! @brief User-defined literal for z/OS libc versions
+
+  //! @ingroup spy_literal_zos
   //!
-  //! `2'5_zos` is `spy::zos_` at version 2.5.0, compared to `spy::libc`.
+  //! `2'5_zos` is [version](@ref usage-versions) 2.5.0 of the z/OS libc. It can be compared to
+  //! `spy::libc`.
   template<char... c> consteval auto operator""_zos() { return _::literal_wrap<_::zos_t, c...>(); }
 
+  //! @defgroup spy_literal_gnu spy::literal::_gnu
   //! @ingroup spy_standards
-  //! @brief User-defined suffix for the GNU libc version definition
+  //! @brief User-defined literal for GNU libc versions
+
+  //! @ingroup spy_literal_gnu
   //!
-  //! `2'35_gnu` is `spy::gnu_` at version 2.35.0, compared to `spy::libc`.
+  //! `2'35_gnu` is [version](@ref usage-versions) 2.35.0 of the GNU libc. It can be compared to
+  //! `spy::libc`.
   template<char... c> consteval auto operator""_gnu() { return _::literal_wrap<_::gnu_t, c...>(); }
 }

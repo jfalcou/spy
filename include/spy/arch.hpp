@@ -78,25 +78,26 @@ namespace spy
 #endif
 
   //================================================================================================
+  //! @defgroup spy_architecture spy::architecture
   //! @ingroup spy_platform
-  //! @brief Architecture reporting value
+  //! @brief Detected processor architecture
+  //================================================================================================
+  //! @ingroup spy_architecture
   //!
-  //! The `spy::architecture` object can be compared to any other architecture related value to
-  //! verify if the code being compiled is compiled for a given CPU architecture.
+  //! `spy::architecture` can be compared to the values in the table with `==` and `!=`.
   //!
-  //! Additionally, any architecture related value is convertible to `bool`. It evaluates to `true`
-  //! if it matches the architecture currently targeted.
+  //! A value in the table converts to `true` if it is the architecture of the target.
   //!
-  //! @groupheader{Supported Value}
+  //! @groupheader{Supported Values}
   //!
   //! Name            | Architecture                            | Macro
   //! --------------- | --------------------------------------- | ------------------
-  //! `spy::amd64_`   | AMD64, also named x86-64 or Intel 64.   | `SPY_ARCH_IS_AMD64`
-  //! `spy::arm_`     | ARM, AArch32 and AArch64.               | `SPY_ARCH_IS_ARM`
-  //! `spy::ppc_`     | PowerPC.                                | `SPY_ARCH_IS_PPC`
-  //! `spy::riscv_`   | RISC-V.                                 | `SPY_ARCH_IS_RISCV`
-  //! `spy::wasm_`    | WASM pseudo-architecture.               | `SPY_ARCH_IS_WASM`
-  //! `spy::x86_`     | IA-32, the 32-bit x86.                  | `SPY_ARCH_IS_X86`
+  //! `spy::amd64_`   | AMD64, also named x86-64 or Intel 64    | `SPY_ARCH_IS_AMD64`
+  //! `spy::arm_`     | ARM, AArch32 and AArch64                | `SPY_ARCH_IS_ARM`
+  //! `spy::ppc_`     | PowerPC                                 | `SPY_ARCH_IS_PPC`
+  //! `spy::riscv_`   | RISC-V                                  | `SPY_ARCH_IS_RISCV`
+  //! `spy::wasm_`    | WebAssembly                             | `SPY_ARCH_IS_WASM`
+  //! `spy::x86_`     | IA-32, the 32-bit x86                   | `SPY_ARCH_IS_X86`
   //!
   //! @groupheader{Example}
   //! @godbolt{samples/architecture.cpp}
