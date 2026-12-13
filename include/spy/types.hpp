@@ -60,8 +60,7 @@ namespace spy::supports::fp16
   //! @brief Half-precision type availability indicator
   //!
   //! Evaluates to `true` when the `_Float16` type is provided by the compiler on the current
-  //! platform. The three other indicators of this namespace are meaningful only when this one
-  //! is `true`.
+  //! platform. The three other indicators of this namespace are `false` when this one is `false`.
   //!
   //! `SPY_SUPPORTS_FP16_TYPE` is defined when the indicator is `true`.
   //!
@@ -80,8 +79,13 @@ namespace spy::supports::fp16
   //! @ingroup spy_isa
   //! @brief Half-precision scalar arithmetic indicator
   //!
-  //! Evaluates to `true` when the current architecture supports scalar operations on IEEE-754
-  //! half-precision floating-point numbers.
+  //! Evaluates to `true` when the compiler flags of the build enable scalar operations on IEEE-754
+  //! half-precision floating-point numbers, through one of these extensions:
+  //! - x86-64: AVX512-FP16, `__AVX512FP16__`.
+  //! - ARM: FEAT_FP16 of Armv8.2-A, `__ARM_FEATURE_FP16_SCALAR_ARITHMETIC`.
+  //! - RISC-V: Zfh, `__riscv_zfh`.
+  //!
+  //! It is `false` on any other build, 32-bit x86 included.
   //!
   //! `SPY_SUPPORTS_FP16_SCALAR_OPS` is defined when the indicator is `true`.
   //!
@@ -100,9 +104,15 @@ namespace spy::supports::fp16
   //! @ingroup spy_isa
   //! @brief Half-precision packed conversion indicator
   //!
-  //! Evaluates to `true` when the current architecture supports packed conversion operations
+  //! Evaluates to `true` when the compiler flags of the build enable packed conversion operations
   //! between IEEE-754 half-precision floating-point numbers and at least one other IEEE-754
-  //! floating-point type. It is implied by spy::supports::fp16::vector_ops.
+  //! floating-point type, through one of these extensions:
+  //! - x86-64: AVX512-FP16, `__AVX512FP16__`, or F16C, `__F16C__`.
+  //! - ARM: FEAT_FP16 of Armv8.2-A, `__ARM_FEATURE_FP16_VECTOR_ARITHMETIC`, or any AArch64 build.
+  //! - RISC-V: Zvfh, `__riscv_zvfh`, or Zvfhmin, `__riscv_zvfhmin`.
+  //!
+  //! It is `false` on any other build, 32-bit x86 included, and it is implied by
+  //! spy::supports::fp16::vector_ops.
   //!
   //! `SPY_SUPPORTS_FP16_VECTOR_CONVERSION` is defined when the indicator is `true`.
   //!
@@ -121,8 +131,13 @@ namespace spy::supports::fp16
   //! @ingroup spy_isa
   //! @brief Half-precision vector arithmetic indicator
   //!
-  //! Evaluates to `true` when the current architecture supports vector operations on IEEE-754
-  //! half-precision floating-point numbers.
+  //! Evaluates to `true` when the compiler flags of the build enable vector operations on IEEE-754
+  //! half-precision floating-point numbers, through one of these extensions:
+  //! - x86-64: AVX512-FP16, `__AVX512FP16__`.
+  //! - ARM: FEAT_FP16 of Armv8.2-A, `__ARM_FEATURE_FP16_VECTOR_ARITHMETIC`.
+  //! - RISC-V: Zvfh, `__riscv_zvfh`.
+  //!
+  //! It is `false` on any other build, 32-bit x86 included.
   //!
   //! `SPY_SUPPORTS_FP16_VECTOR_OPS` is defined when the indicator is `true`.
   //!
