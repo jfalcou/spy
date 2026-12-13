@@ -4,10 +4,9 @@
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
 ## Read by copacabana's architectures.yml: the linux rows, one job per image.
-runs-on: avx512
+runs-on: ubuntu-latest
 image: minimal-v1
 container-options: --ulimit nofile=65536:65536
-slots: 8
 build-targets: spy-test
 rows:
   - { name: "gcc"             , preset: "gcc"             }
