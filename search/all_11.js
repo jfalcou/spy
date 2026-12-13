@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['main_20api_0',['Main API',['../group__api.html',1,'']]]
+  ['macros_0',['Macros',['../spy_usage.html#usage-macros',1,'']]],
+  ['main_20api_1',['Main API',['../group__api.html',1,'']]]
 ];

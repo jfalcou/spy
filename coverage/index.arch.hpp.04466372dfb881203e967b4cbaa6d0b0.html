@@ -27,7 +27,7 @@
     </tr>
     <tr>
       <th scope="row">Date:</th>
-      <td>2026-12-13 20:03:02</td>
+      <td>2026-12-13 21:58:38</td>
     </tr>
   </table>
 </div>
@@ -41,14 +41,14 @@
     </tr>
     <tr>
       <th scope="row">Lines:</th>
-      <td>2</td>
-      <td>2</td>
+      <td>4</td>
+      <td>4</td>
       <td class="coverage-high">100.0%</td>
     </tr>
     <tr>
       <th scope="row">Functions:</th>
-      <td>6</td>
-      <td>6</td>
+      <td>7</td>
+      <td>7</td>
       <td class="coverage-high">100.0%</td>
     </tr>
     <tr>
@@ -73,6 +73,7 @@
       <th>Call count</th>
       <th>Block coverage</th>
     </tr>
+    <tr><td><a href="#l34">auto&amp; spy::_::operator&lt;&lt; &lt;std::ostream&gt;(std::ostream&amp;, spy::_::arch_info&lt;(spy::_::archs)11&gt; const&amp;) (line 34)</a></td><td>called 1 time, returned 1 time</td><td>100.0%</td></tr>
     <tr><td><a href="#l29">bool spy::_::arch_info&lt;(spy::_::archs)11&gt;::operator==&lt;(spy::_::archs)10&gt;(spy::_::arch_info&lt;(spy::_::archs)10&gt; const&amp;) const (line 29)</a></td><td>called 1 time, returned 1 time</td><td>100.0%</td></tr>
     <tr><td><a href="#l29">bool spy::_::arch_info&lt;(spy::_::archs)11&gt;::operator==&lt;(spy::_::archs)11&gt;(spy::_::arch_info&lt;(spy::_::archs)11&gt; const&amp;) const (line 29)</a></td><td>called 1 time, returned 1 time</td><td>100.0%</td></tr>
     <tr><td><a href="#l29">bool spy::_::arch_info&lt;(spy::_::archs)11&gt;::operator==&lt;(spy::_::archs)20&gt;(spy::_::arch_info&lt;(spy::_::archs)20&gt; const&amp;) const (line 29)</a></td><td>called 1 time, returned 1 time</td><td>100.0%</td></tr>
@@ -328,8 +329,8 @@
       <td class="lineno"><a id="l34" href="#l34">34</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount "></td>
-      <td class="src "><span class="w">    </span><span class="k">template</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">stream</span><span class="w"> </span><span class="n">OS</span><span class="o">&gt;</span><span class="w"> </span><span class="k">friend</span><span class="w"> </span><span class="k">auto</span><span class="o">&amp;</span><span class="w"> </span><span class="k">operator</span><span class="o">&lt;&lt;</span><span class="p">(</span><span class="n">OS</span><span class="o">&amp;</span><span class="w"> </span><span class="n">os</span><span class="p">,</span><span class="w"> </span><span class="n">arch_info</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="p">)</span></td>
+      <td class="linecount coveredLine">1</td>
+      <td class="src coveredLine"><span class="w">    </span><span class="k">template</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">stream</span><span class="w"> </span><span class="n">OS</span><span class="o">&gt;</span><span class="w"> </span><span class="k">friend</span><span class="w"> </span><span class="k">auto</span><span class="o">&amp;</span><span class="w"> </span><span class="k">operator</span><span class="o">&lt;&lt;</span><span class="p">(</span><span class="n">OS</span><span class="o">&amp;</span><span class="w"> </span><span class="n">os</span><span class="p">,</span><span class="w"> </span><span class="n">arch_info</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="p">)</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l35" href="#l35">35</a></td>
@@ -356,8 +357,8 @@
       <td class="lineno"><a id="l38" href="#l38">38</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount "></td>
-      <td class="src "><span class="w">      </span><span class="k">if</span><span class="p">(</span><span class="n">Arch</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">amd64_</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">os</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;AMD64&quot;</span><span class="p">;</span></td>
+      <td class="linecount coveredLine">1</td>
+      <td class="src coveredLine"><span class="w">      </span><span class="k">if</span><span class="p">(</span><span class="n">Arch</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">amd64_</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">os</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;AMD64&quot;</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l39" href="#l39">39</a></td>
@@ -658,35 +659,35 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//! @ingroup spy_platform</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//! @defgroup spy_architecture spy::architecture</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l82" href="#l82">82</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//! @brief Architecture reporting value</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//! @ingroup spy_platform</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l83" href="#l83">83</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//!</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//! @brief Detected processor architecture</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l84" href="#l84">84</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//! The `spy::architecture` object can be compared to any other architecture related value to</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//================================================================================================</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l85" href="#l85">85</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//! verify if the code being compiled is compiled for a given CPU architecture.</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//! @ingroup spy_architecture</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l86" href="#l86">86</a></td>
@@ -700,283 +701,290 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//! Additionally, any architecture related value is convertible to `bool`. It evaluates to `true`</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//! `spy::architecture` can be compared to the values in the table with `==` and `!=`.</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l88" href="#l88">88</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//! if it matches the architecture currently targeted.</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//!</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l89" href="#l89">89</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//!</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//! A value in the table converts to `true` if it is the architecture of the target.</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l90" href="#l90">90</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//! @groupheader{Supported Value}</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//!</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l91" href="#l91">91</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//!</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//! @groupheader{Supported Values}</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l92" href="#l92">92</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//! Name            | Architecture                            | Macro</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//!</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l93" href="#l93">93</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//! --------------- | --------------------------------------- | ------------------</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//! Name            | Architecture                            | Macro</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l94" href="#l94">94</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//! `spy::amd64_`   | AMD64, also named x86-64 or Intel 64.   | `SPY_ARCH_IS_AMD64`</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//! --------------- | --------------------------------------- | ------------------</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l95" href="#l95">95</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//! `spy::arm_`     | ARM, AArch32 and AArch64.               | `SPY_ARCH_IS_ARM`</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//! `spy::amd64_`   | AMD64, also named x86-64 or Intel 64    | `SPY_ARCH_IS_AMD64`</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l96" href="#l96">96</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//! `spy::ppc_`     | PowerPC.                                | `SPY_ARCH_IS_PPC`</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//! `spy::arm_`     | ARM, AArch32 and AArch64                | `SPY_ARCH_IS_ARM`</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l97" href="#l97">97</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//! `spy::riscv_`   | RISC-V.                                 | `SPY_ARCH_IS_RISCV`</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//! `spy::ppc_`     | PowerPC                                 | `SPY_ARCH_IS_PPC`</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l98" href="#l98">98</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//! `spy::wasm_`    | WASM pseudo-architecture.               | `SPY_ARCH_IS_WASM`</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//! `spy::riscv_`   | RISC-V                                  | `SPY_ARCH_IS_RISCV`</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l99" href="#l99">99</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//! `spy::x86_`     | IA-32, the 32-bit x86.                  | `SPY_ARCH_IS_X86`</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//! `spy::wasm_`    | WebAssembly                             | `SPY_ARCH_IS_WASM`</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l100" href="#l100">100</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//!</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//! `spy::x86_`     | IA-32, the 32-bit x86                   | `SPY_ARCH_IS_X86`</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l101" href="#l101">101</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//! @groupheader{Example}</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//!</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l102" href="#l102">102</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//! @godbolt{samples/architecture.cpp}</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//! @groupheader{Example}</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l103" href="#l103">103</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//================================================================================================</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//! @godbolt{samples/architecture.cpp}</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l104" href="#l104">104</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="n">arch_type</span><span class="w"> </span><span class="n">architecture</span><span class="p">;</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//================================================================================================</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l105" href="#l105">105</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="p">}</span></td>
+      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="n">arch_type</span><span class="w"> </span><span class="n">architecture</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l106" href="#l106">106</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "></td>
+      <td class="src "><span class="p">}</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l107" href="#l107">107</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="k">namespace</span><span class="w"> </span><span class="nn">spy</span><span class="o">::</span><span class="nn">_</span></td>
+      <td class="src "></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l108" href="#l108">108</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="p">{</span></td>
+      <td class="src "><span class="k">namespace</span><span class="w"> </span><span class="nn">spy</span><span class="o">::</span><span class="nn">_</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l109" href="#l109">109</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">template</span><span class="o">&lt;</span><span class="n">archs</span><span class="w"> </span><span class="n">Arch</span><span class="o">&gt;</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="n">arch_info</span><span class="o">&lt;</span><span class="n">Arch</span><span class="o">&gt;::</span><span class="k">operator</span><span class="w"> </span><span class="kt">bool</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">noexcept</span></td>
+      <td class="src "><span class="p">{</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l110" href="#l110">110</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="p">{</span></td>
+      <td class="src "><span class="w">  </span><span class="k">template</span><span class="o">&lt;</span><span class="n">archs</span><span class="w"> </span><span class="n">Arch</span><span class="o">&gt;</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="n">arch_info</span><span class="o">&lt;</span><span class="n">Arch</span><span class="o">&gt;::</span><span class="k">operator</span><span class="w"> </span><span class="kt">bool</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">noexcept</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l111" href="#l111">111</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">spy</span><span class="o">::</span><span class="n">architecture</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="o">*</span><span class="k">this</span><span class="p">;</span></td>
+      <td class="src "><span class="w">  </span><span class="p">{</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l112" href="#l112">112</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="p">}</span></td>
+      <td class="src "><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">spy</span><span class="o">::</span><span class="n">architecture</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="o">*</span><span class="k">this</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l113" href="#l113">113</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="p">}</span></td>
+      <td class="src "><span class="w">  </span><span class="p">}</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l114" href="#l114">114</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "></td>
+      <td class="src "><span class="p">}</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l115" href="#l115">115</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="k">namespace</span><span class="w"> </span><span class="nn">spy</span></td>
+      <td class="src "></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l116" href="#l116">116</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="p">{</span></td>
+      <td class="src "><span class="k">namespace</span><span class="w"> </span><span class="nn">spy</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l117" href="#l117">117</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//================================================================================================</span></td>
+      <td class="src "><span class="p">{</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l118" href="#l118">118</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">// Architecture detector stand-alone instances</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//================================================================================================</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l119" href="#l119">119</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//================================================================================================</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">// Architecture detector stand-alone instances</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l120" href="#l120">120</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">x86_</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">arch_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">archs</span><span class="o">::</span><span class="n">x86_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//================================================================================================</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l121" href="#l121">121</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">amd64_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">arch_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">archs</span><span class="o">::</span><span class="n">amd64_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
+      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">x86_</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">arch_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">archs</span><span class="o">::</span><span class="n">x86_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l122" href="#l122">122</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">ppc_</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">arch_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">archs</span><span class="o">::</span><span class="n">ppc_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
+      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">amd64_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">arch_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">archs</span><span class="o">::</span><span class="n">amd64_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l123" href="#l123">123</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">arm_</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">arch_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">archs</span><span class="o">::</span><span class="n">arm_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
+      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">ppc_</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">arch_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">archs</span><span class="o">::</span><span class="n">ppc_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l124" href="#l124">124</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">wasm_</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">arch_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">archs</span><span class="o">::</span><span class="n">wasm_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
+      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">arm_</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">arch_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">archs</span><span class="o">::</span><span class="n">arm_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l125" href="#l125">125</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">riscv_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">arch_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">archs</span><span class="o">::</span><span class="n">riscv_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
+      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">wasm_</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">arch_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">archs</span><span class="o">::</span><span class="n">wasm_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l126" href="#l126">126</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="p">}</span></td>
+      <td class="src "><span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">riscv_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">arch_info</span><span class="o">&lt;</span><span class="n">_</span><span class="o">::</span><span class="n">archs</span><span class="o">::</span><span class="n">riscv_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{};</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l127" href="#l127">127</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="p">}</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l128" href="#l128">128</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>

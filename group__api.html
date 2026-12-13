@@ -29,6 +29,8 @@
 <script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
 <script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
 <script type="text/javascript" src="doxygen-awesome-tabs.js"></script>
+<script type="text/javascript" src="highlight.min.js"></script>
+<script type="text/javascript" src="cmake.min.js"></script>
 <script type="text/javascript" src="copacabana.js"></script>
 <script type="text/javascript">
   DoxygenAwesomeParagraphLink.init()
@@ -36,6 +38,7 @@
   DoxygenAwesomeFragmentCopyButton.init()
   SendToGodbolt.init(GODBOLT_LIBRARIES, GODBOLT_COMPILER, GODBOLT_OPTIONS)
   Copacabana.hideImplementationDefined()
+  Copacabana.highlight()
 </script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -67,7 +70,7 @@ MathJax.Hub.Config({
 <table cellspacing="0" cellpadding="0">
  <tbody>
  <tr id="projectrow">
-  <td id="projectlogo"><img alt="Logo" src="logo.svg"/></td>
+  <td id="projectlogo"><a href="index.html"><img alt="Logo" src="logo.svg"/></a></td>
   <td id="projectalign">
    <div id="projectname">spy<span id="projectnumber">&#160;v3.0.0</span>
    </div>
@@ -137,67 +140,24 @@ $(function(){initNavTree('group__api.html','',''); });
   <div class="headertitle"><div class="title">Main API </div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>Everything spy reports about the target, the toolchain and the flags it was given.  
-<a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Everything spy reports about the target, the toolchain and the flags it was given. </p>
-<p>Every axis spy detects is a <span class="tt">constexpr</span> object living in namespace <span class="tt"><a class="el" href="namespacespy.html" title="Main SPY namespace.">spy</a></span>, so a question the preprocessor used to answer becomes a value any <span class="tt">constexpr</span> context can read. The six groups below sort those values by the question they answer.</p>
-<p>A value is read in three ways, shown here on the compiler:</p>
-<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
-<div class="line"><span class="preprocessor">#include &lt;spy/spy.hpp&gt;</span></div>
-<div class="line"> </div>
-<div class="line"><span class="keywordtype">int</span> main()</div>
-<div class="line">{</div>
-<div class="line">  <span class="comment">// compared to a named value</span></div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__compiler.html#ga2d96c18fea5b9a06ac37487ab570599d">spy::compiler</a> == spy::gcc_) std::cout &lt;&lt; <span class="stringliteral">&quot;g++\n&quot;</span>;</div>
-<div class="line"> </div>
-<div class="line">  <span class="comment">// or the named value itself, which converts to bool</span></div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(spy::gcc_) std::cout &lt;&lt; <span class="stringliteral">&quot;g++\n&quot;</span>;</div>
-<div class="line"> </div>
-<div class="line">  <span class="comment">// and any of them prints</span></div>
-<div class="line">  std::cout &lt;&lt; <a class="code hl_variable" href="group__spy__compiler.html#ga2d96c18fea5b9a06ac37487ab570599d">spy::compiler</a> &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
-<div class="line">}</div>
-<div class="ttc" id="agroup__spy__compiler_html_ga2d96c18fea5b9a06ac37487ab570599d"><div class="ttname"><a href="group__spy__compiler.html#ga2d96c18fea5b9a06ac37487ab570599d">spy::compiler</a></div><div class="ttdeci">constexpr compiler_type compiler</div><div class="ttdoc">Compiler reporting value.</div><div class="ttdef"><b>Definition</b> compiler.hpp:182</div></div>
-</div><!-- fragment --><p>Versions are named by a user-defined literal per vendor, gathered in <span class="tt"><a class="el" href="namespacespy_1_1literal.html" title="SPY User-defined literal namespace.">spy::literal</a></span>, and the ordering operators compare against them:</p>
-<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
-<div class="line"><span class="preprocessor">#include &lt;spy/spy.hpp&gt;</span></div>
-<div class="line"> </div>
-<div class="line"><span class="keywordtype">int</span> main()</div>
-<div class="line">{</div>
-<div class="line">  <span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacespy_1_1literal.html">spy::literal</a>;</div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__compiler.html#ga2d96c18fea5b9a06ac37487ab570599d">spy::compiler</a> &gt;= 15&#39;0_clang) std::cout &lt;&lt; <span class="stringliteral">&quot;clang 15 or later\n&quot;</span>;</div>
-<div class="line">}</div>
-<div class="ttc" id="anamespacespy_1_1literal_html"><div class="ttname"><a href="namespacespy_1_1literal.html">spy::literal</a></div><div class="ttdoc">SPY User-defined literal namespace.</div><div class="ttdef"><b>Definition</b> accelerator.hpp:244</div></div>
-</div><!-- fragment --><p>A literal gives the major, the minor, and the patch number, separated by digit separators, and a number left out is 0: <span class="tt">16'0_clang</span> and <span class="tt">16_clang</span> both name clang 16.0.0. <span class="tt">==</span> compares the vendor and the three numbers: <span class="tt"><a class="el" href="group__spy__compiler.html#ga2d96c18fea5b9a06ac37487ab570599d" title="Compiler reporting value.">spy::compiler</a> == 16'0_clang</span> is true on clang 16.0.0 alone. The ordering operators compare the major number, then the minor, then the patch.</p>
-<p><span class="tt"><a class="el" href="group__spy__compiler.html#ga2d96c18fea5b9a06ac37487ab570599d" title="Compiler reporting value.">spy::compiler</a></span> compared with a value without a version, such as <span class="tt">spy::clang_</span>, matches on the vendor alone.</p>
-<p>Values of two different vendors compare as <span class="tt">std::partial_ordering::unordered</span>, which makes <span class="tt">&lt;</span>, <span class="tt">&lt;=</span>, <span class="tt">&gt;</span>, and <span class="tt">&gt;=</span> all <span class="tt">false</span>.</p>
-<p>Outside a template, the compiler checks the discarded branch of <span class="tt">if constexpr</span> and looks up its names. Code that one toolchain alone accepts goes under <span class="tt">#if</span>, with the macro that the table of each value names:</p>
-<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;spy/spy.hpp&gt;</span></div>
-<div class="line"> </div>
-<div class="line"><span class="keywordtype">int</span> f(<span class="keywordtype">int</span> n)</div>
-<div class="line">{</div>
-<div class="line"><span class="preprocessor">#if defined(SPY_COMPILER_IS_CLANG)</span></div>
-<div class="line">  __builtin_assume(n &gt; 0); <span class="comment">// a clang builtin, which g++ rejects</span></div>
-<div class="line"><span class="preprocessor">#endif</span></div>
-<div class="line">  <span class="keywordflow">return</span> n;</div>
-<div class="line">}</div>
-</div><!-- fragment --><p>Capabilities that are not an axis of their own are in <a class="el" href="namespacespy_1_1supports.html" title="spy::supports"><span class="tt">spy::supports</span></a>. </p>
+<div class="textblock"><p>Compile-time values for the properties of a build. </p>
+<p>Each property is a <span class="tt">constexpr</span> object of namespace <span class="tt"><a class="el" href="namespacespy.html" title="Main SPY namespace.">spy</a></span>, which can be <a class="el" href="spy_usage.html" title="Usage">compared and printed</a>. </p>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-groups" class="groupheader"><a id="groups" name="groups"></a>
 Topics</h2></td></tr>
 <tr class="memitem:spy_5Fplatform" id="r_spy_5Fplatform"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__spy__platform.html">Target Platforms</a></td></tr>
-<tr class="memdesc:group__spy__platform"><td class="mdescLeft">&#160;</td><td class="mdescRight">The system, the processor and the data model the code is compiled for. <br /></td></tr>
-<tr class="memitem:spy_5Fcompiler" id="r_spy_5Fcompiler"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__spy__compiler.html">Compilers</a></td></tr>
-<tr class="memdesc:group__spy__compiler"><td class="mdescLeft">&#160;</td><td class="mdescRight">The compiler processing the code, and the literals naming its versions. <br /></td></tr>
+<tr class="memdesc:group__spy__platform"><td class="mdescLeft">&#160;</td><td class="mdescRight">Operating system, processor architecture, and data model of the target. <br /></td></tr>
+<tr class="memitem:spy_5Fcompilers" id="r_spy_5Fcompilers"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__spy__compilers.html">Compilers</a></td></tr>
+<tr class="memdesc:group__spy__compilers"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compiler of the current translation unit, and literals for compiler versions. <br /></td></tr>
 <tr class="memitem:spy_5Fstandards" id="r_spy_5Fstandards"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__spy__standards.html">Language Standards</a></td></tr>
-<tr class="memdesc:group__spy__standards"><td class="mdescLeft">&#160;</td><td class="mdescRight">The C++ standard in force, and the C and C++ standard library implementations. <br /></td></tr>
+<tr class="memdesc:group__spy__standards"><td class="mdescLeft">&#160;</td><td class="mdescRight">C++ standard, C standard library, and C++ standard library of the build. <br /></td></tr>
 <tr class="memitem:spy_5Fisa" id="r_spy_5Fisa"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__spy__isa.html">Instruction Sets</a></td></tr>
-<tr class="memdesc:group__spy__isa"><td class="mdescLeft">&#160;</td><td class="mdescRight">The SIMD extensions the flags turn on, and what they can compute. <br /></td></tr>
-<tr class="memitem:spy_5Faccelerator" id="r_spy_5Faccelerator"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__spy__accelerator.html">Accelerators</a></td></tr>
-<tr class="memdesc:group__spy__accelerator"><td class="mdescLeft">&#160;</td><td class="mdescRight">The accelerator programming models the code is compiled with. <br /></td></tr>
+<tr class="memdesc:group__spy__isa"><td class="mdescLeft">&#160;</td><td class="mdescRight">SIMD instruction set and half-precision support enabled by the compiler flags. <br /></td></tr>
+<tr class="memitem:spy_5Faccelerators" id="r_spy_5Faccelerators"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__spy__accelerators.html">Accelerators</a></td></tr>
+<tr class="memdesc:group__spy__accelerators"><td class="mdescLeft">&#160;</td><td class="mdescRight">Accelerator programming model of the current translation unit. <br /></td></tr>
 <tr class="memitem:spy_5Fsanitizers" id="r_spy_5Fsanitizers"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__spy__sanitizers.html">Sanitizers</a></td></tr>
-<tr class="memdesc:group__spy__sanitizers"><td class="mdescLeft">&#160;</td><td class="mdescRight">The sanitizers the code is compiled with. <br /></td></tr>
+<tr class="memdesc:group__spy__sanitizers"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indicators and function attributes for the address and thread sanitizers. <br /></td></tr>
 </table>
 </div><!-- contents -->
 </div><!-- doc-content -->

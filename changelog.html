@@ -29,6 +29,8 @@
 <script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
 <script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
 <script type="text/javascript" src="doxygen-awesome-tabs.js"></script>
+<script type="text/javascript" src="highlight.min.js"></script>
+<script type="text/javascript" src="cmake.min.js"></script>
 <script type="text/javascript" src="copacabana.js"></script>
 <script type="text/javascript">
   DoxygenAwesomeParagraphLink.init()
@@ -36,6 +38,7 @@
   DoxygenAwesomeFragmentCopyButton.init()
   SendToGodbolt.init(GODBOLT_LIBRARIES, GODBOLT_COMPILER, GODBOLT_OPTIONS)
   Copacabana.hideImplementationDefined()
+  Copacabana.highlight()
 </script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -67,7 +70,7 @@ MathJax.Hub.Config({
 <table cellspacing="0" cellpadding="0">
  <tbody>
  <tr id="projectrow">
-  <td id="projectlogo"><img alt="Logo" src="logo.svg"/></td>
+  <td id="projectlogo"><a href="index.html"><img alt="Logo" src="logo.svg"/></a></td>
   <td id="projectalign">
    <div id="projectname">spy<span id="projectnumber">&#160;v3.0.0</span>
    </div>
@@ -141,39 +144,42 @@ Upcoming version</h1>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md1"></a>
 Changelog</h2>
 <ul>
-<li><b>BREAKING CHANGES</b><ul>
-<li>Report the NVIDIA HPC SDK as <span class="tt">spy::nvhpc_</span> with <span class="tt">SPY_COMPILER_IS_NVHPC</span>.</li>
-<li>Detect the BSD systems from the macros the compiler predefines, so that macOS reports <span class="tt">spy::macos_</span> and FreeBSD and OpenBSD report <span class="tt">spy::bsd_</span> whatever <span class="tt">&lt;sys/param.h&gt;</span> defines.</li>
-<li>Order every SVE set above the NEON and ASIMD sets, so that <span class="tt">spy::sve_ &gt;= spy::asimd_</span> is true.</li>
-<li>Rename <span class="tt">spy::supports::avx512::vpintersect_</span> to <span class="tt"><a class="el" href="group__spy__isa__supplemental.html#ga0a88f489fab5a96c28fea4030645c6e2" title="AVX-512 vector pair intersection availability indicator.">spy::supports::avx512::vp2intersect_</a></span>, the name of the AVX512_VP2INTERSECT extension.</li>
-<li>Compare two C libraries as unordered, as two compilers are, so that <span class="tt">spy::cloudabi_ &lt; spy::gnu_</span> is false.</li>
-<li>Define <span class="tt">SPY_COMPILER_IS_EMSCRIPTEN</span> under Emscripten, in place of <span class="tt">SPY_COMPILER_IS_CLANG</span>.</li>
-<li>Order a VSX set above the VMX sets up to its Power ISA level and leave it unordered with the higher ones, so that <span class="tt">spy::vsx_2_06_ &gt;= spy::vmx_3_01_</span> is false.</li>
+<li><b>Breaking Changes</b><ul>
+<li>Report nvc++ as <span class="tt">spy::nvhpc_</span> (<span class="tt">SPY_COMPILER_IS_NVHPC</span>) instead of <span class="tt">spy::gcc_</span>.</li>
+<li>Detect <span class="tt">spy::bsd_</span> and <span class="tt">spy::macos_</span> from compiler macros only.</li>
+<li>Order SVE sets above NEON and ASIMD sets: <span class="tt">spy::sve_ &gt;= spy::asimd_</span> is true.</li>
+<li>Rename <span class="tt">spy::supports::avx512::vpintersect_</span> to <span class="tt"><a class="el" href="group__spy__supports__avx512__vp2intersect.html#ga0a88f489fab5a96c28fea4030645c6e2">spy::supports::avx512::vp2intersect_</a></span>.</li>
+<li>Leave different C libraries unordered: <span class="tt">spy::cloudabi_ &lt; spy::gnu_</span> is false.</li>
+<li>Define <span class="tt">SPY_COMPILER_IS_EMSCRIPTEN</span> for Emscripten instead of <span class="tt">SPY_COMPILER_IS_CLANG</span>.</li>
+<li>Leave VSX sets unordered with VMX sets from a higher Power ISA level: <span class="tt">spy::vsx_2_06_ &gt;= spy::vmx_3_01_</span> is false.</li>
 </ul>
 </li>
 <li>Features:<ul>
-<li>Detect the NVIDIA HPC SDK, which <span class="tt">spy::nvhpc_</span> and the <span class="tt">_nvhpc</span> literal name, and HIP, which <span class="tt"><a class="el" href="group__spy__accelerator.html#ga3c11ea2993e55a58c1bc465fafca358c" title="HIP usage indicator.">spy::supports::hip</a></span> reports with its version and <span class="tt">SPY_ACCELERATOR_SUPPORTS_HIP</span> marks. Define <span class="tt"><a class="el" href="group__spy__accelerator.html#ga6421ef0d49424112b39260461ed4eef9" title="Defined during each device pass of a CUDA or a HIP compilation.">SPY_ACCELERATOR_DEVICE_PASS</a></span> while CUDA or HIP compiles the device code.</li>
-<li>Define <span class="tt">SPY_SIMD_SUPPORTS_&lt;SET&gt;</span> with a SIMD set and every set above it, so that an AVX-512 build defines <span class="tt">SPY_SIMD_SUPPORTS_AVX2</span> and every AArch64 build with Advanced SIMD, SVE included, defines <span class="tt">SPY_SIMD_SUPPORTS_ASIMD</span>.</li>
-<li>Compare the CUDA, HIP, and SYCL versions with the <span class="tt">_cuda</span>, <span class="tt">_hip</span>, and <span class="tt">_sycl</span> literals, as in <span class="tt"><a class="el" href="group__spy__accelerator.html#gaad706954aedb6aaf6ff1a9858a971e00" title="CUDA usage indicator.">spy::supports::cuda</a> &gt;= 12'0_cuda</span>.</li>
-<li>Report the accelerator model in use as <span class="tt"><a class="el" href="group__spy__accelerator.html#ga74f9256a3c764807e60aa05c26bb57c9" title="Accelerator programming model reporting value.">spy::accelerator</a></span>, compared to <span class="tt">spy::cuda_</span>, <span class="tt">spy::hip_</span>, and <span class="tt">spy::sycl_</span>, with <span class="tt">SPY_ACCELERATOR_IS_CUDA</span>, <span class="tt">SPY_ACCELERATOR_IS_HIP</span>, and <span class="tt">SPY_ACCELERATOR_IS_SYCL</span>.</li>
-<li>Add <span class="tt">spy::sve_simd_</span>, the family marker of the SVE and SVE2 sets.</li>
-<li>Add <span class="tt"><a class="el" href="group__spy__isa__supplemental.html#ga90a8f18b5f7cbf20213794cdd00ad161" title="ARM bfloat16 availability indicator.">spy::supports::arm::bf16_</a></span>, the indicator of the ARM bfloat16 instructions, with <span class="tt">SPY_SIMD_SUPPORTS_ARM_BF16</span>.</li>
+<li>Detect the NVIDIA HPC SDK (<span class="tt">spy::nvhpc_</span>, <span class="tt">_nvhpc</span>).</li>
+<li>Detect HIP (<span class="tt"><a class="el" href="group__spy__supports__hip.html#ga3c11ea2993e55a58c1bc465fafca358c">spy::supports::hip</a></span>, <span class="tt">SPY_ACCELERATOR_SUPPORTS_HIP</span>).</li>
+<li>Define <span class="tt"><a class="el" href="group__spy__accelerator__device__pass.html#ga6421ef0d49424112b39260461ed4eef9">SPY_ACCELERATOR_DEVICE_PASS</a></span> during the device passes of CUDA and HIP.</li>
+<li>Add <span class="tt">SPY_SIMD_SUPPORTS_&lt;SET&gt;</span>, defined if a SIMD set or a higher one is enabled.</li>
+<li>Add literals for CUDA, HIP, and SYCL versions: <span class="tt"><a class="el" href="group__spy__supports__cuda.html#gaad706954aedb6aaf6ff1a9858a971e00">spy::supports::cuda</a> &gt;= 12'0_cuda</span>.</li>
+<li>Add <span class="tt"><a class="el" href="group__spy__accelerator.html#ga74f9256a3c764807e60aa05c26bb57c9">spy::accelerator</a></span>, which can be compared to <span class="tt">spy::cuda_</span>, <span class="tt">spy::hip_</span>, or <span class="tt">spy::sycl_</span>. The macros are <span class="tt">SPY_ACCELERATOR_IS_CUDA</span>, <span class="tt">SPY_ACCELERATOR_IS_HIP</span>, <span class="tt">SPY_ACCELERATOR_IS_SYCL</span>.</li>
+<li>Add <span class="tt">spy::sve_simd_</span> for the SVE and SVE2 sets.</li>
+<li>Detect ARM bfloat16 instructions (<span class="tt"><a class="el" href="group__spy__supports__arm__bf16.html#ga90a8f18b5f7cbf20213794cdd00ad161">spy::supports::arm::bf16_</a></span>, <span class="tt">SPY_SIMD_SUPPORTS_ARM_BF16</span>).</li>
 </ul>
 </li>
 <li>Bugs:<ul>
-<li>Compile <span class="tt">&lt;spy/accelerator.hpp&gt;</span> included alone, which missed the declarations of <span class="tt">&lt;spy/detail.hpp&gt;</span>.</li>
-<li>Report CUDA 12.0 and 13.0 through <span class="tt"><a class="el" href="group__spy__accelerator.html#gaad706954aedb6aaf6ff1a9858a971e00" title="CUDA usage indicator.">spy::supports::cuda</a></span>, which converted to <span class="tt">false</span> on a minor version of 0.</li>
-<li>Compare a SIMD set as equivalent to its family marker, so that <span class="tt">spy::avx2_ &lt;= spy::x86_simd_</span> agrees with <span class="tt">==</span>.</li>
-<li>Report <span class="tt">spy::neon_</span> on a 32-bit ARMv8-A build with NEON, which reported no SIMD set.</li>
-<li>Report no SIMD set on a RISC-V build with a Zve subset alone, which reported <span class="tt">spy::rvv_</span> without the V extension.</li>
-<li>Compare a value without a version, such as <span class="tt">spy::clang_</span>, the same on either side of <span class="tt">==</span>, and as equivalent to every version of its vendor under <span class="tt">&lt;=&gt;</span>.</li>
-<li>Print an accelerator that is off as <span class="tt">Undefined CUDA version</span>, <span class="tt">Undefined HIP version</span>, or <span class="tt">Undefined SYCL version</span>, which printed a version of -1.-1.</li>
-<li>Report no SIMD set on an AArch64 build without Advanced SIMD, <span class="tt">+nosimd</span>, which reported <span class="tt">spy::asimd_</span>.</li>
-<li>Report the version of libc++ 10 and later correctly.</li>
-<li>Report <span class="tt"><a class="el" href="group__spy__isa.html#ga878333415f4bd4faba6f926c40c06761" title="Half-precision type availability indicator.">spy::supports::fp16::type</a></span> on x86 only where the compiler accepts <span class="tt">_Float16</span>, the half-precision conversions of AVX-512F, of 32-bit x86, and of 32-bit NEON, and no conversion on an AArch64 build without Advanced SIMD.</li>
-<li>Print the Power ISA level of a SIMD set as <span class="tt">v2.07</span> or <span class="tt">v3.1</span>, a set without a fixed vector length as <span class="tt">(scalable)</span>, and the FMA3, FMA4, and XOP support after an x86 set alone.</li>
-<li>Detect the SVE and SVE2 sets of 2048 bits.</li>
-<li>Report the Power ISA level of the instructions that the compiler flags enable. Every build without VSX reported <span class="tt">spy::vmx_</span>, with a width of -1.</li>
+<li>Fix compilation when <span class="tt">&lt;spy/accelerator.hpp&gt;</span> is included alone.</li>
+<li>Fix <span class="tt"><a class="el" href="group__spy__supports__cuda.html#gaad706954aedb6aaf6ff1a9858a971e00">spy::supports::cuda</a></span> for CUDA versions with a minor number of 0.</li>
+<li>Fix ordering of a SIMD set and its family: <span class="tt">spy::avx2_ &lt;= spy::x86_simd_</span> is true.</li>
+<li>Fix NEON detection for 32-bit ARMv8-A.</li>
+<li>Fix RVV detection for RISC-V builds with a Zve subset only.</li>
+<li>Fix comparison of a value without a version, such as <span class="tt">spy::clang_</span>: <span class="tt">==</span> is symmetric, and <span class="tt">&lt;=&gt;</span> returns <span class="tt">equivalent</span> for every version of its vendor.</li>
+<li>Fix output of a disabled accelerator, which is now <span class="tt">Undefined CUDA version</span> for CUDA.</li>
+<li>Fix ASIMD detection for AArch64 builds with <span class="tt">+nosimd</span>.</li>
+<li>Fix the version reported for libc++ 10 and later.</li>
+<li>Fix <span class="tt"><a class="el" href="group__spy__supports__fp16__type.html#ga878333415f4bd4faba6f926c40c06761">spy::supports::fp16::type</a></span> for x86 compilers without <span class="tt">_Float16</span>.</li>
+<li>Fix half-precision conversion detection for AVX-512F, 32-bit x86, 32-bit NEON, and AArch64 without Advanced SIMD.</li>
+<li>Fix output of SIMD sets. Power ISA levels are printed as <span class="tt">v2.07</span>, sets without a fixed vector length as <span class="tt">(scalable)</span>. FMA3, FMA4, and XOP are printed after an x86 set only.</li>
+<li>Fix SVE and SVE2 detection for 2048-bit vectors.</li>
+<li>Fix Power ISA level detection when the compiler flags disable vector instructions.</li>
 </ul>
 </li>
 </ul>
@@ -182,31 +188,31 @@ Version 3.0.0 - Andrée Borrel</h1>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
 Changelog</h2>
 <ul>
-<li><b>BREAKING CHANGES</b><ul>
-<li>Clang-CL now reports as <span class="tt">spy::clangcl_</span> and defines <span class="tt">SPY_COMPILER_IS_CLANGCL</span>. It reported as <span class="tt">spy::msvc_</span> up to 2.0.0.</li>
-<li>MINGW32 and MINGW64 now report as <span class="tt">spy::mingw32_</span> and <span class="tt">spy::mingw64_</span> and define <span class="tt">SPY_COMPILER_IS_MINGW32</span> or <span class="tt">SPY_COMPILER_IS_MINGW64</span>. They reported as <span class="tt">spy::gcc_</span> up to 2.0.0.</li>
+<li><b>Breaking Changes</b><ul>
+<li>Report Clang-CL as <span class="tt">spy::clangcl_</span> (<span class="tt">SPY_COMPILER_IS_CLANGCL</span>) instead of <span class="tt">spy::msvc_</span>.</li>
+<li>Report MINGW32 as <span class="tt">spy::mingw32_</span> (<span class="tt">SPY_COMPILER_IS_MINGW32</span>) and MINGW64 as <span class="tt">spy::mingw64_</span> (<span class="tt">SPY_COMPILER_IS_MINGW64</span>) instead of <span class="tt">spy::gcc_</span>.</li>
 </ul>
 </li>
 <li>Features:<ul>
-<li>Report the C++ standard version through <span class="tt"><a class="el" href="group__spy__standards.html#ga2c2e1cf01b09e160c5aff3a529f47c15" title="C++ standard version reporting value.">spy::cpp_standard</a></span> and the <span class="tt">_cpp</span> literal.</li>
-<li>Detect half-precision support through <span class="tt"><a class="el" href="namespacespy_1_1supports_1_1fp16.html" title="Indicators of the half-precision support of the target.">spy::supports::fp16</a></span>, covering the <span class="tt">_Float16</span> type, scalar and vector arithmetic, and packed conversions.</li>
-<li>Detect the x86 F16C extension through <span class="tt"><a class="el" href="group__spy__isa__supplemental.html#ga41d35d12c0c667cd4bff56e34f63db0e" title="Half-precision conversion availability indicator.">spy::supports::f16c_</a></span>.</li>
-<li>Compiling below C++20 now stops on a diagnostic that names the required standard.</li>
+<li>Detect the C++ standard (<span class="tt"><a class="el" href="group__spy__cpp__standard.html#ga2c2e1cf01b09e160c5aff3a529f47c15">spy::cpp_standard</a></span>, <span class="tt">_cpp</span>).</li>
+<li>Detect half-precision support (<span class="tt"><a class="el" href="namespacespy_1_1supports_1_1fp16.html" title="Indicators of the half-precision support of the target.">spy::supports::fp16</a></span>): <span class="tt">_Float16</span> type, scalar and vector arithmetic, packed conversions.</li>
+<li>Detect F16C (<span class="tt"><a class="el" href="group__spy__supports__f16c.html#ga41d35d12c0c667cd4bff56e34f63db0e">spy::supports::f16c_</a></span>).</li>
+<li>Emit an error that names the required standard when compiling below C++20.</li>
 </ul>
 </li>
 <li>Bugs:<ul>
-<li>Restore <span class="tt"><a class="el" href="group__spy__sanitizers.html#ga1dcd5b477c5678ec92012c142fc388ac" title="Prevents the address sanitizer from analyzing the function following this macro.">SPY_DISABLE_ADDRESS_SANITIZERS</a></span> and <span class="tt"><a class="el" href="group__spy__sanitizers.html#ga2c7f48eb3736dff40ef075a2e079259a" title="Prevents the thread sanitizer from analyzing the function following this macro.">SPY_DISABLE_THREAD_SANITIZERS</a></span> under MINGW, where the compiler reclassification had left them empty.</li>
-<li>Lower the MINGW version floors of the unit tests to the one gcc has, <span class="tt">7'2</span>. They asked for 15.2, which no runner carries, and the assertion had never run.</li>
-<li>Give every <span class="tt"><a class="el" href="namespacespy_1_1supports.html" title="Support detection SPY namespace.">spy::supports</a></span> indicator one object per program. The <span class="tt">fp16</span> ones were declared <span class="tt">static</span> and the sanitizer ones had no <span class="tt">inline</span>, so each translation unit held its own copy at its own address.</li>
-<li>Accept both spellings of the Emscripten version macros, renamed in Emscripten 5.</li>
-<li>Compile cleanly under <span class="tt">-Wshadow</span>.</li>
+<li>Fix <span class="tt"><a class="el" href="group__spy__disable__address__sanitizers.html#ga1dcd5b477c5678ec92012c142fc388ac">SPY_DISABLE_ADDRESS_SANITIZERS</a></span> and <span class="tt"><a class="el" href="group__spy__disable__thread__sanitizers.html#ga2c7f48eb3736dff40ef075a2e079259a">SPY_DISABLE_THREAD_SANITIZERS</a></span> for MINGW.</li>
+<li>Lower the minimum MINGW version in unit tests to 7.2, as for g++.</li>
+<li>Fix linkage of <span class="tt"><a class="el" href="namespacespy_1_1supports.html" title="Indicators of the optional features enabled in a build.">spy::supports</a></span> indicators: each one is a single object in a program.</li>
+<li>Support version macros of Emscripten 5.</li>
+<li>Fix <span class="tt">-Wshadow</span> warnings.</li>
 </ul>
 </li>
 <li>Infrastructure:<ul>
-<li>Vendor CPM.cmake at v0.43.1, so a configure step no longer downloads it.</li>
-<li>Drive the CI from CMake presets and the copacabana v8 shared workflows, with coverage, sanitizers, standalone generation and pre-commit checks.</li>
-<li>Add Clang-CL and MINGW64 jobs to the Windows matrix, and cover every compiler tag in the unit tests.</li>
-<li>Check what a test claims under <span class="tt">NDEBUG</span> too: <span class="tt">assert</span> is compiled out in Release, so half the matrix only ever checked that the tests build. <span class="tt">test/assert.hpp</span> holds a <span class="tt">spy::check</span> that takes the condition as a template argument and names what it looked at either way.</li>
+<li>Vendor CPM.cmake v0.43.1 instead of downloading it.</li>
+<li>Use CMake presets and copacabana v8 workflows in CI: coverage, sanitizers, standalone generation, pre-commit checks.</li>
+<li>Add Clang-CL and MINGW64 to the Windows CI, and test every compiler tag.</li>
+<li>Check unit tests in Release builds, where <span class="tt">assert</span> is disabled by <span class="tt">NDEBUG</span>.</li>
 </ul>
 </li>
 </ul>
@@ -280,7 +286,7 @@ Version 1.0.0 - Alix d'Unienville</h1>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md13"></a>
 Changelog</h2>
 <ul>
-<li><b>BREAKING CHANGES</b><ul>
+<li><b>Breaking Changes</b><ul>
 <li>ARM Neon and ASIMD discrimination are in line with SSE-like extensions. <span class="tt">spy::asimd_</span> is now a descendant of <span class="tt">spy::neon_</span>. This leads to the removal of <span class="tt">spy::supports_aarch64</span></li>
 </ul>
 </li>

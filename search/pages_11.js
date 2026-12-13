@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['our_20spy_3a_0',['Our SPY:',['../changelog.html#autotoc_md4',1,'Our SPY:'],['../changelog.html#autotoc_md7',1,'Our SPY:'],['../changelog.html#autotoc_md11',1,'Our SPY:'],['../changelog.html#autotoc_md14',1,'Our SPY:'],['../changelog.html#autotoc_md17',1,'Our SPY:'],['../changelog.html#autotoc_md20',1,'Our SPY:'],['../changelog.html#autotoc_md23',1,'Our SPY:'],['../changelog.html#autotoc_md26',1,'Our SPY:']]]
+  ['nearne_0',['Version 0.0.4 - Eileen Nearne',['../changelog.html#autotoc_md15',1,'']]],
+  ['new_20contributors_1',['New Contributors',['../changelog.html#autotoc_md10',1,'']]]
 ];

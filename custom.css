@@ -92,6 +92,31 @@ code, div.code-output, pre.code-output {
     overflow: hidden;
 }
 
+.fragment .line.hljs {
+    padding-left: 0;
+    text-indent: 0;
+}
+
+.fragment .hljs-title, .fragment .hljs-attr, .fragment .hljs-built_in {
+    color: var(--fragment-keyword);
+}
+
+.fragment .hljs-keyword, .fragment .hljs-literal {
+    color: var(--fragment-keywordtype);
+}
+
+.fragment .hljs-variable, .fragment .hljs-number, .fragment .hljs-meta {
+    color: var(--fragment-preprocessor);
+}
+
+.fragment .hljs-string {
+    color: var(--fragment-token);
+}
+
+.fragment .hljs-comment {
+    color: var(--fragment-comment);
+}
+
 dl.compiler {
     background: var(--warning-color);
     border-left: 8px solid var(--warning-color-dark);

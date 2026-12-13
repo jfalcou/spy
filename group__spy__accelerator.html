@@ -20,7 +20,7 @@
 <meta name="twitter:title" content="SPY - C++ Information Broker" />
 <meta name="twitter:description" content="SPY gathers compiler, operating system, architecture and SIMD information behind a constexpr interface, replacing preprocessor conditionals with plain control flow." />
 <meta name="twitter:image" content="https://jfalcou.github.io/spy/card.png" />
-<title>spy: Accelerators</title>
+<title>spy: spy::accelerator</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -29,6 +29,8 @@
 <script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
 <script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
 <script type="text/javascript" src="doxygen-awesome-tabs.js"></script>
+<script type="text/javascript" src="highlight.min.js"></script>
+<script type="text/javascript" src="cmake.min.js"></script>
 <script type="text/javascript" src="copacabana.js"></script>
 <script type="text/javascript">
   DoxygenAwesomeParagraphLink.init()
@@ -36,6 +38,7 @@
   DoxygenAwesomeFragmentCopyButton.init()
   SendToGodbolt.init(GODBOLT_LIBRARIES, GODBOLT_COMPILER, GODBOLT_OPTIONS)
   Copacabana.hideImplementationDefined()
+  Copacabana.highlight()
 </script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -67,7 +70,7 @@ MathJax.Hub.Config({
 <table cellspacing="0" cellpadding="0">
  <tbody>
  <tr id="projectrow">
-  <td id="projectlogo"><img alt="Logo" src="logo.svg"/></td>
+  <td id="projectlogo"><a href="index.html"><img alt="Logo" src="logo.svg"/></a></td>
   <td id="projectalign">
    <div id="projectname">spy<span id="projectnumber">&#160;v3.0.0</span>
    </div>
@@ -133,82 +136,17 @@ $(function(){initNavTree('group__spy__accelerator.html','',''); });
 
 <div class="header">
   <div class="summary">
-<a href="#define-members">Macros</a> &#124;
-<a href="#var-members">Variables</a> &#124;
-<a href="#func-members">Functions</a>  </div>
-  <div class="headertitle"><div class="title">Accelerators <div class="ingroups"><a class="el" href="group__api.html">Main API</a></div></div></div>
+<a href="#var-members">Variables</a>  </div>
+  <div class="headertitle"><div class="title">spy::accelerator <div class="ingroups"><a class="el" href="group__api.html">Main API</a> &raquo; <a class="el" href="group__spy__accelerators.html">Accelerators</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>The accelerator programming models the code is compiled with.  
-<a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>The accelerator programming models the code is compiled with. </p>
-<p>They report how the current translation unit is compiled, and not which devices the machine has. Each indicator is true for a unit compiled under its own model, whatever device is present. A false indicator is unordered with every version of its model.</p>
-<p><span class="tt"><a class="el" href="#ga74f9256a3c764807e60aa05c26bb57c9" title="Accelerator programming model reporting value.">spy::accelerator</a></span> names the model of the unit as one value, compared to <span class="tt">spy::cuda_</span>, <span class="tt">spy::hip_</span>, or <span class="tt">spy::sycl_</span>. </p>
+<div class="textblock"><p>Detected accelerator programming model. </p>
 </div><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
-Macros</h2></td></tr>
-<tr class="memitem:ga6421ef0d49424112b39260461ed4eef9" id="r_ga6421ef0d49424112b39260461ed4eef9"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ga6421ef0d49424112b39260461ed4eef9">SPY_ACCELERATOR_DEVICE_PASS</a></td></tr>
-<tr class="memdesc:ga6421ef0d49424112b39260461ed4eef9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Defined during each <a href="https://docs.nvidia.com/cuda/cuda-compiler-driver-nvcc/index.html#the-cuda-compilation-trajectory">device pass</a> of a CUDA or a HIP compilation.  <br /></td></tr>
-</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
 <tr class="memitem:ga74f9256a3c764807e60aa05c26bb57c9" id="r_ga74f9256a3c764807e60aa05c26bb57c9"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ga74f9256a3c764807e60aa05c26bb57c9">spy::accelerator</a> = spy_implementation_defined {}</td></tr>
-<tr class="memdesc:ga74f9256a3c764807e60aa05c26bb57c9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Accelerator programming model reporting value.  <br /></td></tr>
-<tr class="memitem:gaad706954aedb6aaf6ff1a9858a971e00" id="r_gaad706954aedb6aaf6ff1a9858a971e00"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#gaad706954aedb6aaf6ff1a9858a971e00">spy::supports::cuda</a> = spy_implementation_defined {}</td></tr>
-<tr class="memdesc:gaad706954aedb6aaf6ff1a9858a971e00"><td class="mdescLeft">&#160;</td><td class="mdescRight">CUDA usage indicator.  <br /></td></tr>
-<tr class="memitem:ga3c11ea2993e55a58c1bc465fafca358c" id="r_ga3c11ea2993e55a58c1bc465fafca358c"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ga3c11ea2993e55a58c1bc465fafca358c">spy::supports::hip</a> = spy_implementation_defined {}</td></tr>
-<tr class="memdesc:ga3c11ea2993e55a58c1bc465fafca358c"><td class="mdescLeft">&#160;</td><td class="mdescRight">HIP usage indicator.  <br /></td></tr>
-<tr class="memitem:ga03e4a3ae6533a43cdf9bcbf1317707cd" id="r_ga03e4a3ae6533a43cdf9bcbf1317707cd"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ga03e4a3ae6533a43cdf9bcbf1317707cd">spy::supports::sycl</a> = spy_implementation_defined {}</td></tr>
-<tr class="memdesc:ga03e4a3ae6533a43cdf9bcbf1317707cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">SYCL usage indicator.  <br /></td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
-Functions</h2></td></tr>
-<tr class="memitem:ga2b611c03a797c512793320f72aec2f8f" id="r_ga2b611c03a797c512793320f72aec2f8f"><td class="memTemplParams" colspan="2">template&lt;char... c&gt; </td></tr>
-<tr class="memitem:ga2b611c03a797c512793320f72aec2f8f template"><td class="memItemLeft">consteval auto&#160;</td><td class="memItemRight"><a class="el" href="#ga2b611c03a797c512793320f72aec2f8f">spy::literal::operator&quot;&quot;_cuda</a> ()</td></tr>
-<tr class="memdesc:ga2b611c03a797c512793320f72aec2f8f"><td class="mdescLeft">&#160;</td><td class="mdescRight">User-defined suffix for CUDA version definition.  <br /></td></tr>
-<tr class="memitem:gab81b4248d714480bb32c47acddaa0623" id="r_gab81b4248d714480bb32c47acddaa0623"><td class="memTemplParams" colspan="2">template&lt;char... c&gt; </td></tr>
-<tr class="memitem:gab81b4248d714480bb32c47acddaa0623 template"><td class="memItemLeft">consteval auto&#160;</td><td class="memItemRight"><a class="el" href="#gab81b4248d714480bb32c47acddaa0623">spy::literal::operator&quot;&quot;_hip</a> ()</td></tr>
-<tr class="memdesc:gab81b4248d714480bb32c47acddaa0623"><td class="mdescLeft">&#160;</td><td class="mdescRight">User-defined suffix for HIP version definition.  <br /></td></tr>
-<tr class="memitem:ga9951b2cf876f2590cf7b472c89feded3" id="r_ga9951b2cf876f2590cf7b472c89feded3"><td class="memTemplParams" colspan="2">template&lt;char... c&gt; </td></tr>
-<tr class="memitem:ga9951b2cf876f2590cf7b472c89feded3 template"><td class="memItemLeft">consteval auto&#160;</td><td class="memItemRight"><a class="el" href="#ga9951b2cf876f2590cf7b472c89feded3">spy::literal::operator&quot;&quot;_sycl</a> ()</td></tr>
-<tr class="memdesc:ga9951b2cf876f2590cf7b472c89feded3"><td class="mdescLeft">&#160;</td><td class="mdescRight">User-defined suffix for SYCL version definition.  <br /></td></tr>
 </table>
-<a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
-<a id="ga6421ef0d49424112b39260461ed4eef9" name="ga6421ef0d49424112b39260461ed4eef9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga6421ef0d49424112b39260461ed4eef9">&#9670;&#160;</a></span>SPY_ACCELERATOR_DEVICE_PASS</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define SPY_ACCELERATOR_DEVICE_PASS</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Defined during each <a href="https://docs.nvidia.com/cuda/cuda-compiler-driver-nvcc/index.html#the-cuda-compilation-trajectory">device pass</a> of a CUDA or a HIP compilation. </p>
-<h2 class="groupheader">Example </h2>
-<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
-<div class="line"><span class="preprocessor">#include &lt;spy/spy.hpp&gt;</span></div>
-<div class="line"> </div>
-<div class="line"><span class="preprocessor">#if defined(SPY_ACCELERATOR_DEVICE_PASS)</span></div>
-<div class="line"><span class="preprocessor">#define SAMPLE_TABLE __device__</span></div>
-<div class="line"><span class="preprocessor">#else</span></div>
-<div class="line"><span class="preprocessor">#define SAMPLE_TABLE</span></div>
-<div class="line"><span class="preprocessor">#endif</span></div>
-<div class="line"> </div>
-<div class="line"><span class="keyword">namespace </span>sample</div>
-<div class="line">{</div>
-<div class="line">  <span class="comment">// A device variable in the device pass, a host variable in the host pass</span></div>
-<div class="line">  SAMPLE_TABLE <span class="keyword">constexpr</span> <span class="keywordtype">int</span> table[] = {1, 2, 3};</div>
-<div class="line">}</div>
-<div class="line"> </div>
-<div class="line"><span class="keywordtype">int</span> main() { std::cout &lt;&lt; <span class="stringliteral">&quot;Last entry: &quot;</span> &lt;&lt; sample::table[ 2 ] &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>; }</div>
-</div><!-- fragment --> 
-</div>
-</div>
 <a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
 <a id="ga74f9256a3c764807e60aa05c26bb57c9" name="ga74f9256a3c764807e60aa05c26bb57c9"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga74f9256a3c764807e60aa05c26bb57c9">&#9670;&#160;</a></span>accelerator</h2>
@@ -229,12 +167,10 @@ Functions</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p>Accelerator programming model reporting value. </p>
-<p><span class="tt"><a class="el" href="#ga74f9256a3c764807e60aa05c26bb57c9" title="Accelerator programming model reporting value.">spy::accelerator</a></span> names the accelerator programming model the current file is compiled with, and its version. It compares to a model, <span class="tt"><a class="el" href="#ga74f9256a3c764807e60aa05c26bb57c9" title="Accelerator programming model reporting value.">spy::accelerator</a> == spy::cuda_</span>, and to a version of a model written with a literal, <span class="tt"><a class="el" href="#ga74f9256a3c764807e60aa05c26bb57c9" title="Accelerator programming model reporting value.">spy::accelerator</a> &gt;= 12'0_cuda</span>. It prints the model and its version, <span class="tt">NVCC CUDA v12.4</span>, and <span class="tt">Undefined Accelerator</span> without a model.</p>
-<p>It converts to <span class="tt">true</span> when the file is compiled under a model, and <span class="tt">spy::cuda_</span>, <span class="tt">spy::hip_</span>, and <span class="tt">spy::sycl_</span> convert to <span class="tt">true</span> in a file compiled under their model. Without a model, <span class="tt"><a class="el" href="#ga74f9256a3c764807e60aa05c26bb57c9" title="Accelerator programming model reporting value.">spy::accelerator</a></span> is unordered with every value of a model.</p>
-<p>The macro of the model in use is defined with the <span class="tt">SPY_ACCELERATOR_SUPPORTS_*</span> macro of its indicator. Code that the toolchain of one model alone accepts goes under <span class="tt">#if</span> with that macro, since outside a template the compiler checks the discarded branch of <span class="tt">if constexpr</span>.</p>
-<h2 class="groupheader">Supported Value </h2>
+<p><span class="tt"><a class="el" href="#ga74f9256a3c764807e60aa05c26bb57c9">spy::accelerator</a></span> can be compared to the values in the table with <span class="tt">==</span> and <span class="tt">!=</span>. It can also be compared to a <a class="el" href="spy_usage.html#usage-versions" title="Versions">version</a>, such as <span class="tt">12'0_cuda</span>, with <span class="tt">==</span>, <span class="tt">!=</span>, <span class="tt">&lt;</span>, <span class="tt">&lt;=</span>, <span class="tt">&gt;</span>, and <span class="tt">&gt;=</span>.</p>
+<p>A value in the table converts to <span class="tt">true</span> if it is the model of the current translation unit. Without a model, <span class="tt"><a class="el" href="#ga74f9256a3c764807e60aa05c26bb57c9">spy::accelerator</a></span> converts to <span class="tt">false</span> and is unordered with every value in the table.</p>
+<p><span class="tt">SPY_ACCELERATOR_SUPPORTS_&lt;MODEL&gt;</span> is also defined when <span class="tt">SPY_ACCELERATOR_IS_&lt;MODEL&gt;</span> is.</p>
+<h2 class="groupheader">Supported Values </h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Name  </th><th class="markdownTableHeadNone">Model  </th><th class="markdownTableHeadNone">Macro  </th></tr>
@@ -261,221 +197,9 @@ Functions</h2></td></tr>
 <div class="line">  <span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacespy_1_1literal.html">spy::literal</a>;</div>
 <div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#ga74f9256a3c764807e60aa05c26bb57c9">spy::accelerator</a> &gt;= 12&#39;0_cuda) std::cout &lt;&lt; <span class="stringliteral">&quot;CUDA 12.0 or later\n&quot;</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__spy__accelerator_html_ga74f9256a3c764807e60aa05c26bb57c9"><div class="ttname"><a href="#ga74f9256a3c764807e60aa05c26bb57c9">spy::accelerator</a></div><div class="ttdeci">constexpr auto accelerator</div><div class="ttdoc">Accelerator programming model reporting value.</div><div class="ttdef"><b>Definition</b> accelerator.hpp:208</div></div>
-<div class="ttc" id="anamespacespy_1_1literal_html"><div class="ttname"><a href="namespacespy_1_1literal.html">spy::literal</a></div><div class="ttdoc">SPY User-defined literal namespace.</div><div class="ttdef"><b>Definition</b> accelerator.hpp:244</div></div>
+<div class="ttc" id="agroup__spy__accelerator_html_ga74f9256a3c764807e60aa05c26bb57c9"><div class="ttname"><a href="#ga74f9256a3c764807e60aa05c26bb57c9">spy::accelerator</a></div><div class="ttdeci">constexpr auto accelerator</div><div class="ttdef"><b>Definition</b> accelerator.hpp:219</div></div>
+<div class="ttc" id="anamespacespy_1_1literal_html"><div class="ttname"><a href="namespacespy_1_1literal.html">spy::literal</a></div><div class="ttdoc">User-defined literals for C++ standards and for the versions of compilers, standard libraries,...</div><div class="ttdef"><b>Definition</b> accelerator.hpp:258</div></div>
 </div><!-- fragment --> 
-</div>
-</div>
-<a id="gaad706954aedb6aaf6ff1a9858a971e00" name="gaad706954aedb6aaf6ff1a9858a971e00"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#gaad706954aedb6aaf6ff1a9858a971e00">&#9670;&#160;</a></span>cuda</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">auto spy::supports::cuda = spy_implementation_defined {}</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>CUDA usage indicator. </p>
-<p>Evaluates to <span class="tt">true</span> when the current file is compiled as CUDA, by NVCC, by clang, or by <span class="tt">nvc++ -cuda</span>, and prints the CUDA Toolkit version. The version compares with a <a class="el" href="group__api.html" title="Main API"><span class="tt">_cuda</span> literal</a>.</p>
-<p><span class="tt">SPY_ACCELERATOR_SUPPORTS_CUDA</span> is defined when the indicator is <span class="tt">true</span>.</p>
-<h2 class="groupheader">Example </h2>
-<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
-<div class="line"><span class="preprocessor">#include &lt;spy/spy.hpp&gt;</span></div>
-<div class="line"> </div>
-<div class="line"><span class="keywordtype">int</span> main()</div>
-<div class="line">{</div>
-<div class="line">  <span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacespy_1_1literal.html">spy::literal</a>;</div>
-<div class="line"> </div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gaad706954aedb6aaf6ff1a9858a971e00">spy::supports::cuda</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;Compiling with &quot;</span> &lt;&lt; <a class="code hl_variable" href="#gaad706954aedb6aaf6ff1a9858a971e00">spy::supports::cuda</a> &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
-<div class="line">  <span class="keywordflow">else</span> std::cout &lt;&lt; <span class="stringliteral">&quot;Not compiled as CUDA\n&quot;</span>;</div>
-<div class="line"> </div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gaad706954aedb6aaf6ff1a9858a971e00">spy::supports::cuda</a> &gt;= 12&#39;0_cuda) std::cout &lt;&lt; <span class="stringliteral">&quot;CUDA 12.0 or later\n&quot;</span>;</div>
-<div class="line">}</div>
-<div class="ttc" id="agroup__spy__accelerator_html_gaad706954aedb6aaf6ff1a9858a971e00"><div class="ttname"><a href="#gaad706954aedb6aaf6ff1a9858a971e00">spy::supports::cuda</a></div><div class="ttdeci">constexpr auto cuda</div><div class="ttdoc">CUDA usage indicator.</div><div class="ttdef"><b>Definition</b> accelerator.hpp:132</div></div>
-</div><!-- fragment --> 
-</div>
-</div>
-<a id="ga3c11ea2993e55a58c1bc465fafca358c" name="ga3c11ea2993e55a58c1bc465fafca358c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga3c11ea2993e55a58c1bc465fafca358c">&#9670;&#160;</a></span>hip</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">auto spy::supports::hip = spy_implementation_defined {}</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>HIP usage indicator. </p>
-<p>Evaluates to <span class="tt">true</span> when the current file is compiled as HIP by clang, and prints the HIP version that <span class="tt">&lt;hip/hip_version.h&gt;</span> defines. Its version is 0.0 under <span class="tt">-nogpuinc</span> or <span class="tt">-nohipwrapperinc</span>, unless the file includes <span class="tt">&lt;hip/hip_version.h&gt;</span> before SPY. The version compares with a <a class="el" href="group__api.html" title="Main API"><span class="tt">_hip</span> literal</a>.</p>
-<p>HIP on NVIDIA compiles as CUDA through NVCC, so <span class="tt"><a class="el" href="#gaad706954aedb6aaf6ff1a9858a971e00" title="CUDA usage indicator.">spy::supports::cuda</a></span> is <span class="tt">true</span> there and <span class="tt"><a class="el" href="#ga3c11ea2993e55a58c1bc465fafca358c" title="HIP usage indicator.">spy::supports::hip</a></span> is <span class="tt">false</span>.</p>
-<p><span class="tt">SPY_ACCELERATOR_SUPPORTS_HIP</span> is defined when the indicator is <span class="tt">true</span>.</p>
-<h2 class="groupheader">Example </h2>
-<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
-<div class="line"><span class="preprocessor">#include &lt;spy/spy.hpp&gt;</span></div>
-<div class="line"> </div>
-<div class="line"><span class="keywordtype">int</span> main()</div>
-<div class="line">{</div>
-<div class="line">  <span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacespy_1_1literal.html">spy::literal</a>;</div>
-<div class="line"> </div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#ga3c11ea2993e55a58c1bc465fafca358c">spy::supports::hip</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;Compiling with &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga3c11ea2993e55a58c1bc465fafca358c">spy::supports::hip</a> &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
-<div class="line">  <span class="keywordflow">else</span> std::cout &lt;&lt; <span class="stringliteral">&quot;Not compiled as HIP\n&quot;</span>;</div>
-<div class="line"> </div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#ga3c11ea2993e55a58c1bc465fafca358c">spy::supports::hip</a> &gt;= 6&#39;0_hip) std::cout &lt;&lt; <span class="stringliteral">&quot;HIP 6.0 or later\n&quot;</span>;</div>
-<div class="line">}</div>
-<div class="ttc" id="agroup__spy__accelerator_html_ga3c11ea2993e55a58c1bc465fafca358c"><div class="ttname"><a href="#ga3c11ea2993e55a58c1bc465fafca358c">spy::supports::hip</a></div><div class="ttdeci">constexpr auto hip</div><div class="ttdoc">HIP usage indicator.</div><div class="ttdef"><b>Definition</b> accelerator.hpp:162</div></div>
-</div><!-- fragment --> 
-</div>
-</div>
-<a id="ga03e4a3ae6533a43cdf9bcbf1317707cd" name="ga03e4a3ae6533a43cdf9bcbf1317707cd"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga03e4a3ae6533a43cdf9bcbf1317707cd">&#9670;&#160;</a></span>sycl</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">auto spy::supports::sycl = spy_implementation_defined {}</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>SYCL usage indicator. </p>
-<p>Evaluates to <span class="tt">true</span> when the current file is compiled as SYCL by the Intel oneAPI DPC++/C++ compiler, and prints the SYCL version. The version compares with a <a class="el" href="group__api.html" title="Main API"><span class="tt">_sycl</span> literal</a>.</p>
-<p><span class="tt">SPY_ACCELERATOR_SUPPORTS_SYCL</span> is defined when the indicator is <span class="tt">true</span>.</p>
-<h2 class="groupheader">Example </h2>
-<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
-<div class="line"><span class="preprocessor">#include &lt;spy/spy.hpp&gt;</span></div>
-<div class="line"> </div>
-<div class="line"><span class="keywordtype">int</span> main()</div>
-<div class="line">{</div>
-<div class="line">  <span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacespy_1_1literal.html">spy::literal</a>;</div>
-<div class="line"> </div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#ga03e4a3ae6533a43cdf9bcbf1317707cd">spy::supports::sycl</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;Compiling with &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga03e4a3ae6533a43cdf9bcbf1317707cd">spy::supports::sycl</a> &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
-<div class="line">  <span class="keywordflow">else</span> std::cout &lt;&lt; <span class="stringliteral">&quot;Not compiled as SYCL\n&quot;</span>;</div>
-<div class="line"> </div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#ga03e4a3ae6533a43cdf9bcbf1317707cd">spy::supports::sycl</a> &gt;= 2020_sycl) std::cout &lt;&lt; <span class="stringliteral">&quot;SYCL 2020 or later\n&quot;</span>;</div>
-<div class="line">}</div>
-<div class="ttc" id="agroup__spy__accelerator_html_ga03e4a3ae6533a43cdf9bcbf1317707cd"><div class="ttname"><a href="#ga03e4a3ae6533a43cdf9bcbf1317707cd">spy::supports::sycl</a></div><div class="ttdeci">constexpr auto sycl</div><div class="ttdoc">SYCL usage indicator.</div><div class="ttdef"><b>Definition</b> accelerator.hpp:103</div></div>
-</div><!-- fragment --> 
-</div>
-</div>
-<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
-<a id="ga2b611c03a797c512793320f72aec2f8f" name="ga2b611c03a797c512793320f72aec2f8f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga2b611c03a797c512793320f72aec2f8f">&#9670;&#160;</a></span>operator&quot;&quot;_cuda()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;char... c&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">auto spy::literal::operator&quot;&quot;_cuda </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel consteval">consteval</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>User-defined suffix for CUDA version definition. </p>
-<p><span class="tt">12'4_cuda</span> is <span class="tt">spy::cuda_</span> at version 12.4.0, compared to <span class="tt"><a class="el" href="#ga74f9256a3c764807e60aa05c26bb57c9" title="Accelerator programming model reporting value.">spy::accelerator</a></span> and <span class="tt"><a class="el" href="#gaad706954aedb6aaf6ff1a9858a971e00" title="CUDA usage indicator.">spy::supports::cuda</a></span>. </p>
-
-</div>
-</div>
-<a id="gab81b4248d714480bb32c47acddaa0623" name="gab81b4248d714480bb32c47acddaa0623"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#gab81b4248d714480bb32c47acddaa0623">&#9670;&#160;</a></span>operator&quot;&quot;_hip()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;char... c&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">auto spy::literal::operator&quot;&quot;_hip </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel consteval">consteval</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>User-defined suffix for HIP version definition. </p>
-<p><span class="tt">6'2_hip</span> is <span class="tt">spy::hip_</span> at version 6.2.0, compared to <span class="tt"><a class="el" href="#ga74f9256a3c764807e60aa05c26bb57c9" title="Accelerator programming model reporting value.">spy::accelerator</a></span> and <span class="tt"><a class="el" href="#ga3c11ea2993e55a58c1bc465fafca358c" title="HIP usage indicator.">spy::supports::hip</a></span>. </p>
-
-</div>
-</div>
-<a id="ga9951b2cf876f2590cf7b472c89feded3" name="ga9951b2cf876f2590cf7b472c89feded3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga9951b2cf876f2590cf7b472c89feded3">&#9670;&#160;</a></span>operator&quot;&quot;_sycl()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;char... c&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">auto spy::literal::operator&quot;&quot;_sycl </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel consteval">consteval</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>User-defined suffix for SYCL version definition. </p>
-<p><span class="tt">2020'12_sycl</span> is <span class="tt">spy::sycl_</span> at version 2020.12.0, compared to <span class="tt"><a class="el" href="#ga74f9256a3c764807e60aa05c26bb57c9" title="Accelerator programming model reporting value.">spy::accelerator</a></span> and <span class="tt"><a class="el" href="#ga03e4a3ae6533a43cdf9bcbf1317707cd" title="SYCL usage indicator.">spy::supports::sycl</a></span>. </p>
-
 </div>
 </div>
 </div><!-- contents -->

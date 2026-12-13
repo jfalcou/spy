@@ -29,6 +29,8 @@
 <script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
 <script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
 <script type="text/javascript" src="doxygen-awesome-tabs.js"></script>
+<script type="text/javascript" src="highlight.min.js"></script>
+<script type="text/javascript" src="cmake.min.js"></script>
 <script type="text/javascript" src="copacabana.js"></script>
 <script type="text/javascript">
   DoxygenAwesomeParagraphLink.init()
@@ -36,6 +38,7 @@
   DoxygenAwesomeFragmentCopyButton.init()
   SendToGodbolt.init(GODBOLT_LIBRARIES, GODBOLT_COMPILER, GODBOLT_OPTIONS)
   Copacabana.hideImplementationDefined()
+  Copacabana.highlight()
 </script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -67,7 +70,7 @@ MathJax.Hub.Config({
 <table cellspacing="0" cellpadding="0">
  <tbody>
  <tr id="projectrow">
-  <td id="projectlogo"><img alt="Logo" src="logo.svg"/></td>
+  <td id="projectlogo"><a href="index.html"><img alt="Logo" src="logo.svg"/></a></td>
   <td id="projectalign">
    <div id="projectname">spy<span id="projectnumber">&#160;v3.0.0</span>
    </div>
@@ -138,75 +141,73 @@ $(function(){initNavTree('setup.html','',''); });
 <div class="toc"><h3>Table of Contents</h3>
 <ul>
   <li class="level1">
-    <a href="#setup-source">Install from the source </a>
-  </li>
-  <li class="level1">
-    <a href="#setup-standalone">Standalone setup </a>
+    <a href="#setup-standalone">Standalone header </a>
   </li>
   <li class="level1">
     <a href="#setup-fetchcontent">CMake FetchContent </a>
   </li>
   <li class="level1">
-    <a href="#setup-cpm">Setup with CPM </a>
+    <a href="#setup-cpm">CPM </a>
+  </li>
+  <li class="level1">
+    <a href="#setup-source">Installation from source </a>
   </li>
 </ul>
 </div>
-<div class="textblock"><h1 class="doxsection"><a class="anchor" id="setup-source"></a>
-Install from the source</h1>
-<p>Code source of <b>SPY</b> is available on GitHub and can be retrieved via the following command:</p>
-<div class="fragment"><div class="line">$ git clone https:<span class="comment">//github.com/jfalcou/spy.git</span></div>
-</div><!-- fragment --><p>Once retrieved, you should have a <span class="tt"><a class="el" href="namespacespy.html" title="Main SPY namespace.">spy</a></span> folder which contains the whole source code.</p>
-<p>Create a <span class="tt">build</span> directory here and enter it. Once in the <span class="tt">build</span> directory, you can use <b>CMake</b> to generate the build system for <b>SPY</b>. We recommend using Ninja but any build system is fine.</p>
-<div class="fragment"><div class="line">$ mkdir build</div>
-<div class="line">$ cd build</div>
-<div class="line">$ cmake .. -G Ninja</div>
-</div><!-- fragment --><p>Once <b>CMake</b> completes, you can use the <span class="tt">install</span> target to build and install <b>SPY</b>. By default, the library will be installed in the <span class="tt">/usr/local</span> directory, thus requiring root privileges.</p>
-<div class="fragment"><div class="line">$ sudo ninja install</div>
-</div><!-- fragment --><p>You can select an alternative installation path by specifying the <span class="tt">CMAKE_INSTALL_PREFIX</span> option at configuration time.</p>
-<div class="fragment"><div class="line">$ cmake .. -G Ninja -DCMAKE_INSTALL_PREFIX=path/to/install</div>
-<div class="line">$ ninja install</div>
-</div><!-- fragment --><p>Once installed, <b>SPY</b> is usable directly by providing the path to its installed files.</p>
+<div class="textblock"><p><b>SPY</b> is a header-only library for C++20 and later. The standalone header only requires a compiler, while the other installation methods also require CMake 3.22 or later.</p>
+<p>All of them provide the library as the header <span class="tt">&lt;spy/spy.hpp&gt;</span>.</p>
 <h1 class="doxsection"><a class="anchor" id="setup-standalone"></a>
-Standalone setup</h1>
-<p>You can also use <b>SPY</b> via a single standalone file that can be vendored in your own project without having to deal with <b>SPY</b> as a dependency.</p>
-<p>Simply use <span class="tt">wget</span> to fetch the latest version and place it where you want:</p>
-<div class="fragment"><div class="line">wget https:<span class="comment">//raw.githubusercontent.com/jfalcou/spy/refs/heads/standalone/spy.hpp</span></div>
-</div><!-- fragment --><p>Use <b>SPY</b> by just compiling your code with the include path pointing to the location of this single file.</p>
-<h1 class="doxsection"><a class="anchor" id="setup-fetchcontent"></a>
+Standalone header</h1>
+<p>The <span class="tt">standalone</span> branch of the repository contains the whole library as a single header. Download it into <span class="tt">include/spy</span>, where <span class="tt">include</span> is in the include path of the project:</p>
+<div data-language="sh"></div><div class="fragment"><div class="line">wget -P include/spy https://raw.githubusercontent.com/jfalcou/spy/refs/heads/standalone/spy.hpp</div>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="setup-fetchcontent"></a>
 CMake FetchContent</h1>
-<p>You can also use CMake FetchContent operation and use the <span class="tt">spy::spy</span> library target that our CMake exports.</p>
-<div class="fragment"><div class="line">##==================================================================================================</div>
-<div class="line">## Your project setup</div>
-<div class="line">##==================================================================================================</div>
-<div class="line">cmake_minimum_required(VERSION 3.22)</div>
+<p>The CMake target of the library is <span class="tt">spy::spy</span>. It enables C++20 in the targets linked to it.</p>
+<p>The unit tests are enabled by default, and cannot be built from another project. Set <span class="tt">SPY_BUILD_TEST</span> to <span class="tt">OFF</span>:</p>
+<div data-language="cmake"></div><div class="fragment"><div class="line">cmake_minimum_required(VERSION 3.22)</div>
 <div class="line">project(spy-fetch LANGUAGES CXX)</div>
 <div class="line"> </div>
 <div class="line">include(FetchContent)</div>
-<div class="line">FetchContent_Declare(spy GIT_REPOSITORY &quot;https://github.com/jfalcou/spy.git&quot;)</div>
+<div class="line">FetchContent_Declare(</div>
+<div class="line">  spy</div>
+<div class="line">  GIT_REPOSITORY https://github.com/jfalcou/spy.git</div>
+<div class="line">  GIT_TAG v3.0.0)</div>
+<div class="line">set(SPY_BUILD_TEST OFF CACHE BOOL &quot;&quot; FORCE)</div>
 <div class="line">FetchContent_MakeAvailable(spy)</div>
 <div class="line"> </div>
-<div class="line">add_executable(test_spy ../main.cpp)</div>
-<div class="line">target_link_libraries(test_spy PUBLIC spy::spy)</div>
+<div class="line">add_executable(test_spy main.cpp)</div>
+<div class="line">target_link_libraries(test_spy PRIVATE spy::spy)</div>
 </div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="setup-cpm"></a>
-Setup with CPM</h1>
-<p>The <b>SPY</b> library can be setup using <a href="https://github.com/cpm-cmake/CPM.cmake">CPM</a>:</p>
-<div class="fragment"><div class="line">##==================================================================================================</div>
-<div class="line">## Your project setup</div>
-<div class="line">##==================================================================================================</div>
-<div class="line">cmake_minimum_required(VERSION 3.18)</div>
+CPM</h1>
+<p>With <a href="https://github.com/cpm-cmake/CPM.cmake#adding-cpm">CPM</a>, <span class="tt">SPY_BUILD_TEST</span> is set in the <span class="tt">OPTIONS</span> of <span class="tt">CPMAddPackage</span>:</p>
+<div data-language="cmake"></div><div class="fragment"><div class="line">cmake_minimum_required(VERSION 3.22)</div>
 <div class="line">project(spy-cpm LANGUAGES CXX)</div>
 <div class="line"> </div>
-<div class="line"># Setup CPM - See https://github.com/cpm-cmake/CPM.cmake#adding-cpm</div>
 <div class="line">include(cpm.cmake)</div>
+<div class="line">CPMAddPackage(</div>
+<div class="line">  NAME spy</div>
+<div class="line">  GITHUB_REPOSITORY jfalcou/spy</div>
+<div class="line">  GIT_TAG v3.0.0</div>
+<div class="line">  OPTIONS &quot;SPY_BUILD_TEST OFF&quot;)</div>
 <div class="line"> </div>
-<div class="line">CPMAddPackage ( NAME spy</div>
-<div class="line">                GIT_REPOSITORY &quot;https://github.com/jfalcou/spy.git&quot;</div>
-<div class="line">                OPTIONS &quot;SPY_BUILD_TEST OFF&quot;</div>
-<div class="line">              )</div>
-<div class="line"> </div>
-<div class="line">add_executable(test_spy ../main.cpp)</div>
-<div class="line">target_link_libraries(test_spy PUBLIC spy::spy)</div>
-</div><!-- fragment --> </div></div><!-- contents -->
+<div class="line">add_executable(test_spy main.cpp)</div>
+<div class="line">target_link_libraries(test_spy PRIVATE spy::spy)</div>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="setup-source"></a>
+Installation from source</h1>
+<p>Clone the repository, then generate a build tree with CMake. Any generator can replace Ninja:</p>
+<div data-language="sh"></div><div class="fragment"><div class="line">git clone https://github.com/jfalcou/spy.git</div>
+<div class="line">cd spy</div>
+<div class="line">cmake -S . -B build -G Ninja</div>
+</div><!-- fragment --><p>Build the <span class="tt">install</span> target. The headers are installed in <span class="tt">/usr/local</span> by default, which requires root privileges:</p>
+<div data-language="sh"></div><div class="fragment"><div class="line">sudo cmake --build build --target install</div>
+</div><!-- fragment --><p>To install in another directory, set <span class="tt">CMAKE_INSTALL_PREFIX</span> when generating the build tree:</p>
+<div data-language="sh"></div><div class="fragment"><div class="line">cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=path/to/install</div>
+<div class="line">cmake --build build --target install</div>
+</div><!-- fragment --><p><span class="tt">find_package</span> finds an installed <b>SPY</b>. If the installation directory is not a default one, add it to <span class="tt">CMAKE_PREFIX_PATH</span>:</p>
+<div data-language="cmake"></div><div class="fragment"><div class="line">find_package(spy CONFIG REQUIRED)</div>
+<div class="line">target_link_libraries(test_spy PRIVATE spy::spy)</div>
+</div><!-- fragment --><p>Without CMake, add the <span class="tt">include</span> subdirectory of the installation to the include path of the compiler. </p>
+</div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
 </div><!-- container -->

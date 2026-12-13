@@ -20,12 +20,12 @@
             "branch_percent": null,
             "branch_total": 0,
             "filename": "include/spy/arch.hpp",
-            "function_covered": 6,
+            "function_covered": 7,
             "function_percent": 100.0,
-            "function_total": 6,
-            "line_covered": 2,
+            "function_total": 7,
+            "line_covered": 4,
             "line_percent": 100.0,
-            "line_total": 2
+            "line_total": 4
         },
         {
             "branch_covered": 0,
@@ -124,12 +124,12 @@
             "line_total": 2
         }
     ],
-    "function_covered": 83,
+    "function_covered": 84,
     "function_percent": 100.0,
-    "function_total": 83,
+    "function_total": 84,
     "gcovr/summary_format_version": "0.6",
-    "line_covered": 54,
+    "line_covered": 56,
     "line_percent": 100.0,
-    "line_total": 54,
+    "line_total": 56,
     "root": "../../.."
 }

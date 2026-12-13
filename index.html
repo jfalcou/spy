@@ -20,7 +20,7 @@
 <meta name="twitter:title" content="SPY - C++ Information Broker" />
 <meta name="twitter:description" content="SPY gathers compiler, operating system, architecture and SIMD information behind a constexpr interface, replacing preprocessor conditionals with plain control flow." />
 <meta name="twitter:image" content="https://jfalcou.github.io/spy/card.png" />
-<title>spy: The C++ Information Broker</title>
+<title>spy: C++ Information Broker</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -29,6 +29,8 @@
 <script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
 <script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
 <script type="text/javascript" src="doxygen-awesome-tabs.js"></script>
+<script type="text/javascript" src="highlight.min.js"></script>
+<script type="text/javascript" src="cmake.min.js"></script>
 <script type="text/javascript" src="copacabana.js"></script>
 <script type="text/javascript">
   DoxygenAwesomeParagraphLink.init()
@@ -36,6 +38,7 @@
   DoxygenAwesomeFragmentCopyButton.init()
   SendToGodbolt.init(GODBOLT_LIBRARIES, GODBOLT_COMPILER, GODBOLT_OPTIONS)
   Copacabana.hideImplementationDefined()
+  Copacabana.highlight()
 </script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -67,7 +70,7 @@ MathJax.Hub.Config({
 <table cellspacing="0" cellpadding="0">
  <tbody>
  <tr id="projectrow">
-  <td id="projectlogo"><img alt="Logo" src="logo.svg"/></td>
+  <td id="projectlogo"><a href="index.html"><img alt="Logo" src="logo.svg"/></a></td>
   <td id="projectalign">
    <div id="projectname">spy<span id="projectnumber">&#160;v3.0.0</span>
    </div>
@@ -132,16 +135,44 @@ $(function(){initNavTree('index.html','',''); });
 </div>
 
 <div><div class="header">
-  <div class="headertitle"><div class="title">The C++ Information Broker </div></div>
+  <div class="headertitle"><div class="title">C++ Information Broker </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p>Detection and versioning of operating systems, compilers, architecture, and other elements are traditionally done using preprocessor macros. Libraries like <a href="https://www.boost.org/doc/libs/release/doc/html/predef.html">Boost.Predef</a> provide a sanitized interface on top of those but still exist in a world where the preprocessor is king.</p>
-<p>SPY is a C++20 (and onward) library that gathers similar information and provides a <span class="tt">constexpr</span> compatible interface to access this information, making its exploitation within <span class="tt">constexpr</span> contexts possible.</p>
+<div class="textblock"><p><b>SPY</b> is a C++20 library that detects the operating system, the architecture, the compiler, the standard libraries, and the SIMD instruction set of a build.</p>
+<p>Each compiler defines its own macros for these properties. <a href="https://www.boost.org/doc/libs/release/doc/html/predef.html">Boost.Predef</a> provides a common set of macros for them. <b>SPY</b> provides <span class="tt">constexpr</span> objects, which can be compared and printed.</p>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md27"></a>
-Some References</h1>
+Example</h1>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;spy/spy.hpp&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main()</div>
+<div class="line">{</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;Operating system: &quot;</span> &lt;&lt; <a class="code hl_variable" href="group__spy__operating__system.html#gadb7c5be967e00cff21ae5b98cc12a7dc">spy::operating_system</a> &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;Architecture: &quot;</span> &lt;&lt; <a class="code hl_variable" href="group__spy__architecture.html#gaad5f2aa34188a02b894a0d8c7e402d6e">spy::architecture</a> &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;SIMD instruction set: &quot;</span> &lt;&lt; <a class="code hl_variable" href="group__spy__simd__instruction__set.html#ga45f64b82d4939d55865b0e6a311b2dde">spy::simd_instruction_set</a> &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;Compiler: &quot;</span> &lt;&lt; <a class="code hl_variable" href="group__spy__compiler.html#ga2d96c18fea5b9a06ac37487ab570599d">spy::compiler</a> &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;C standard library: &quot;</span> &lt;&lt; <a class="code hl_variable" href="group__spy__libc.html#ga03dc3f2a9b02b025902f9df3b2db53ab">spy::libc</a> &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;C++ standard library: &quot;</span> &lt;&lt; <a class="code hl_variable" href="group__spy__stdlib.html#gafe99b815db524eacf659ba8348ca2e0d">spy::stdlib</a> &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+<div class="line">}</div>
+<div class="ttc" id="agroup__spy__architecture_html_gaad5f2aa34188a02b894a0d8c7e402d6e"><div class="ttname"><a href="group__spy__architecture.html#gaad5f2aa34188a02b894a0d8c7e402d6e">spy::architecture</a></div><div class="ttdeci">constexpr arch_type architecture</div><div class="ttdef"><b>Definition</b> arch.hpp:105</div></div>
+<div class="ttc" id="agroup__spy__compiler_html_ga2d96c18fea5b9a06ac37487ab570599d"><div class="ttname"><a href="group__spy__compiler.html#ga2d96c18fea5b9a06ac37487ab570599d">spy::compiler</a></div><div class="ttdeci">constexpr compiler_type compiler</div><div class="ttdef"><b>Definition</b> compiler.hpp:184</div></div>
+<div class="ttc" id="agroup__spy__libc_html_ga03dc3f2a9b02b025902f9df3b2db53ab"><div class="ttname"><a href="group__spy__libc.html#ga03dc3f2a9b02b025902f9df3b2db53ab">spy::libc</a></div><div class="ttdeci">constexpr auto libc</div><div class="ttdef"><b>Definition</b> libc.hpp:127</div></div>
+<div class="ttc" id="agroup__spy__operating__system_html_gadb7c5be967e00cff21ae5b98cc12a7dc"><div class="ttname"><a href="group__spy__operating__system.html#gadb7c5be967e00cff21ae5b98cc12a7dc">spy::operating_system</a></div><div class="ttdeci">constexpr os_type operating_system</div><div class="ttdef"><b>Definition</b> os.hpp:118</div></div>
+<div class="ttc" id="agroup__spy__simd__instruction__set_html_ga45f64b82d4939d55865b0e6a311b2dde"><div class="ttname"><a href="group__spy__simd__instruction__set.html#ga45f64b82d4939d55865b0e6a311b2dde">spy::simd_instruction_set</a></div><div class="ttdeci">constexpr auto simd_instruction_set</div><div class="ttdef"><b>Definition</b> simd.hpp:377</div></div>
+<div class="ttc" id="agroup__spy__stdlib_html_gafe99b815db524eacf659ba8348ca2e0d"><div class="ttname"><a href="group__spy__stdlib.html#gafe99b815db524eacf659ba8348ca2e0d">spy::stdlib</a></div><div class="ttdeci">constexpr auto stdlib</div><div class="ttdef"><b>Definition</b> stdlib.hpp:104</div></div>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md28"></a>
+Documentation</h1>
 <ul>
-<li><a href="https://docs.google.com/presentation/d/1nSBhU4pr5EWznni0MYsyDkMCr3O3q2XS-KQdz2_BRRI/edit?usp=sharing">Our CppCon 2019 Lightning talk slides</a></li>
-<li><a href="https://www.youtube.com/watch?v=t406o2EhG-A">Our CppCon 2019 Lightning talk</a></li>
+<li><a class="el" href="setup.html" title="Setup">Setup</a></li>
+<li><a class="el" href="spy_usage.html" title="Usage">Usage</a></li>
+<li><a class="el" href="group__api.html" title="Main API">Main API</a></li>
+<li><a class="el" href="changelog.html" title="Change Log">Changelog</a></li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md29"></a>
+Talk</h1>
+<p><b>SPY</b> was presented in a lightning talk at CppCon 2019:</p><ul>
+<li><a href="https://docs.google.com/presentation/d/1nSBhU4pr5EWznni0MYsyDkMCr3O3q2XS-KQdz2_BRRI/edit?usp=sharing">Slides</a></li>
+<li><a href="https://www.youtube.com/watch?v=t406o2EhG-A">Video</a></li>
 </ul>
 <p> 
 <center>
@@ -149,48 +180,10 @@ Some References</h1>
 </iframe>
 </center>
 </p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md28"></a>
-A Short Example</h1>
-<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
-<div class="line"><span class="preprocessor">#include &lt;spy/spy.hpp&gt;</span></div>
-<div class="line"> </div>
-<div class="line"><span class="keywordtype">int</span> main()</div>
-<div class="line">{</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;OS                : &quot;</span> &lt;&lt; <a class="code hl_variable" href="group__spy__platform.html#gadb7c5be967e00cff21ae5b98cc12a7dc">spy::operating_system</a>     &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;CPU Architecture  : &quot;</span> &lt;&lt; <a class="code hl_variable" href="group__spy__platform.html#gaad5f2aa34188a02b894a0d8c7e402d6e">spy::architecture</a>         &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;SIMD Instructions : &quot;</span> &lt;&lt; <a class="code hl_variable" href="group__spy__isa.html#ga45f64b82d4939d55865b0e6a311b2dde">spy::simd_instruction_set</a> &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;Compiler          : &quot;</span> &lt;&lt; <a class="code hl_variable" href="group__spy__compiler.html#ga2d96c18fea5b9a06ac37487ab570599d">spy::compiler</a>             &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;libc version      : &quot;</span> &lt;&lt; <a class="code hl_variable" href="group__spy__standards.html#ga03dc3f2a9b02b025902f9df3b2db53ab">spy::libc</a>                 &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;libstd            : &quot;</span> &lt;&lt; <a class="code hl_variable" href="group__spy__standards.html#gafe99b815db524eacf659ba8348ca2e0d">spy::stdlib</a>               &lt;&lt; std::endl;</div>
-<div class="line">}</div>
-<div class="ttc" id="agroup__spy__compiler_html_ga2d96c18fea5b9a06ac37487ab570599d"><div class="ttname"><a href="group__spy__compiler.html#ga2d96c18fea5b9a06ac37487ab570599d">spy::compiler</a></div><div class="ttdeci">constexpr compiler_type compiler</div><div class="ttdoc">Compiler reporting value.</div><div class="ttdef"><b>Definition</b> compiler.hpp:182</div></div>
-<div class="ttc" id="agroup__spy__isa_html_ga45f64b82d4939d55865b0e6a311b2dde"><div class="ttname"><a href="group__spy__isa.html#ga45f64b82d4939d55865b0e6a311b2dde">spy::simd_instruction_set</a></div><div class="ttdeci">constexpr auto simd_instruction_set</div><div class="ttdoc">SIMD extensions set reporting value.</div><div class="ttdef"><b>Definition</b> simd.hpp:370</div></div>
-<div class="ttc" id="agroup__spy__platform_html_gaad5f2aa34188a02b894a0d8c7e402d6e"><div class="ttname"><a href="group__spy__platform.html#gaad5f2aa34188a02b894a0d8c7e402d6e">spy::architecture</a></div><div class="ttdeci">constexpr arch_type architecture</div><div class="ttdoc">Architecture reporting value.</div><div class="ttdef"><b>Definition</b> arch.hpp:104</div></div>
-<div class="ttc" id="agroup__spy__platform_html_gadb7c5be967e00cff21ae5b98cc12a7dc"><div class="ttname"><a href="group__spy__platform.html#gadb7c5be967e00cff21ae5b98cc12a7dc">spy::operating_system</a></div><div class="ttdeci">constexpr os_type operating_system</div><div class="ttdoc">OS reporting value.</div><div class="ttdef"><b>Definition</b> os.hpp:117</div></div>
-<div class="ttc" id="agroup__spy__standards_html_ga03dc3f2a9b02b025902f9df3b2db53ab"><div class="ttname"><a href="group__spy__standards.html#ga03dc3f2a9b02b025902f9df3b2db53ab">spy::libc</a></div><div class="ttdeci">constexpr auto libc</div><div class="ttdoc">LIBC version reporting value.</div><div class="ttdef"><b>Definition</b> libc.hpp:127</div></div>
-<div class="ttc" id="agroup__spy__standards_html_gafe99b815db524eacf659ba8348ca2e0d"><div class="ttname"><a href="group__spy__standards.html#gafe99b815db524eacf659ba8348ca2e0d">spy::stdlib</a></div><div class="ttdeci">constexpr auto stdlib</div><div class="ttdoc">C++ Standard Library version reporting value.</div><div class="ttdef"><b>Definition</b> stdlib.hpp:102</div></div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md29"></a>
-Licence</h1>
-<p>This library is licensed under the <a href="https://opensource.org/licenses/BSL-1.0">Boost Software License</a>:</p>
-<div class="fragment"><div class="line">Copyright : SPY Project Contributors</div>
-<div class="line"> </div>
-<div class="line">Permission is hereby granted, free of charge, to any person or organization obtaining a copy of the</div>
-<div class="line">software and accompanying documentation covered by this license (the &quot;Software&quot;) to use, reproduce,</div>
-<div class="line">display, distribute, execute, and transmit the Software, and to prepare derivative works of the</div>
-<div class="line">Software, and to permit third-parties to whom the Software is furnished to do so, all subject to the</div>
-<div class="line">following:</div>
-<div class="line"> </div>
-<div class="line">The copyright notices in the Software and this entire statement, including the above license grant,</div>
-<div class="line">this restriction and the following disclaimer, must be included in all copies of the Software, in</div>
-<div class="line">whole or in part, and all derivative works of the Software, unless such copies or derivative works</div>
-<div class="line">are solely in the form of machine-executable object code generated by a source language processor.</div>
-<div class="line"> </div>
-<div class="line">THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT</div>
-<div class="line">NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE AND</div>
-<div class="line">NON-INFRINGEMENT. IN NO EVENT SHALL THE COPYRIGHT HOLDERS OR ANYONE DISTRIBUTING THE SOFTWARE</div>
-<div class="line">BE LIABLE FOR ANY DAMAGES OR OTHER LIABILITY, WHETHER IN CONTRACT, TORT OR OTHERWISE, ARISING</div>
-<div class="line">FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</div>
-</div><!-- fragment --> </div></div><!-- PageDoc -->
+<h1 class="doxsection"><a class="anchor" id="autotoc_md30"></a>
+License</h1>
+<p><b>SPY</b> is licensed under the <a class="el" href="licence.html" title="License">Boost Software License</a>. </p>
+</div></div><!-- PageDoc -->
 <a href="doxygen_crawl.html"></a>
 </div><!-- contents -->
 </div><!-- doc-content -->

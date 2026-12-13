@@ -29,6 +29,8 @@
 <script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
 <script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
 <script type="text/javascript" src="doxygen-awesome-tabs.js"></script>
+<script type="text/javascript" src="highlight.min.js"></script>
+<script type="text/javascript" src="cmake.min.js"></script>
 <script type="text/javascript" src="copacabana.js"></script>
 <script type="text/javascript">
   DoxygenAwesomeParagraphLink.init()
@@ -36,6 +38,7 @@
   DoxygenAwesomeFragmentCopyButton.init()
   SendToGodbolt.init(GODBOLT_LIBRARIES, GODBOLT_COMPILER, GODBOLT_OPTIONS)
   Copacabana.hideImplementationDefined()
+  Copacabana.highlight()
 </script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -67,7 +70,7 @@ MathJax.Hub.Config({
 <table cellspacing="0" cellpadding="0">
  <tbody>
  <tr id="projectrow">
-  <td id="projectlogo"><img alt="Logo" src="logo.svg"/></td>
+  <td id="projectlogo"><a href="index.html"><img alt="Logo" src="logo.svg"/></a></td>
   <td id="projectalign">
    <div id="projectname">spy<span id="projectnumber">&#160;v3.0.0</span>
    </div>
@@ -138,11 +141,8 @@ $(function(){initNavTree('namespacespy_1_1supports.html','',''); });
   <div class="headertitle"><div class="title">spy::supports Namespace Reference</div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>Support detection SPY namespace.  
-<a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Support detection SPY namespace. </p>
+<div class="textblock"><p>Indicators of the optional features enabled in a build. </p>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
 Namespaces</h2></td></tr>
@@ -155,28 +155,17 @@ Namespaces</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
-<tr class="memitem:ga37e2c07363dadf1eb40e89a9a91f8121" id="r_ga37e2c07363dadf1eb40e89a9a91f8121"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group__spy__sanitizers.html#ga37e2c07363dadf1eb40e89a9a91f8121">address_sanitizers_status</a> = spy_implementation_defined {}</td></tr>
-<tr class="memdesc:ga37e2c07363dadf1eb40e89a9a91f8121"><td class="mdescLeft">&#160;</td><td class="mdescRight">Address sanitizer status indicator.  <br /></td></tr>
-<tr class="memitem:gaad706954aedb6aaf6ff1a9858a971e00" id="r_gaad706954aedb6aaf6ff1a9858a971e00"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="group__spy__accelerator.html#gaad706954aedb6aaf6ff1a9858a971e00">cuda</a> = spy_implementation_defined {}</td></tr>
-<tr class="memdesc:gaad706954aedb6aaf6ff1a9858a971e00"><td class="mdescLeft">&#160;</td><td class="mdescRight">CUDA usage indicator.  <br /></td></tr>
-<tr class="memitem:ga41d35d12c0c667cd4bff56e34f63db0e" id="r_ga41d35d12c0c667cd4bff56e34f63db0e"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group__spy__isa__supplemental.html#ga41d35d12c0c667cd4bff56e34f63db0e">f16c_</a> = spy_implementation_defined {}</td></tr>
-<tr class="memdesc:ga41d35d12c0c667cd4bff56e34f63db0e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Half-precision conversion availability indicator.  <br /></td></tr>
-<tr class="memitem:gab9f3868171c0d7fb154d4b1977a74291" id="r_gab9f3868171c0d7fb154d4b1977a74291"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group__spy__isa__supplemental.html#gab9f3868171c0d7fb154d4b1977a74291">fma4_</a> = spy_implementation_defined {}</td></tr>
-<tr class="memdesc:gab9f3868171c0d7fb154d4b1977a74291"><td class="mdescLeft">&#160;</td><td class="mdescRight">FMA4 availability indicator.  <br /></td></tr>
-<tr class="memitem:ga0200f9494553c13698aeb5afbaa62c22" id="r_ga0200f9494553c13698aeb5afbaa62c22"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group__spy__isa__supplemental.html#ga0200f9494553c13698aeb5afbaa62c22">fma_</a> = spy_implementation_defined {}</td></tr>
-<tr class="memdesc:ga0200f9494553c13698aeb5afbaa62c22"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fused multiply-add availability indicator.  <br /></td></tr>
-<tr class="memitem:ga3c11ea2993e55a58c1bc465fafca358c" id="r_ga3c11ea2993e55a58c1bc465fafca358c"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="group__spy__accelerator.html#ga3c11ea2993e55a58c1bc465fafca358c">hip</a> = spy_implementation_defined {}</td></tr>
-<tr class="memdesc:ga3c11ea2993e55a58c1bc465fafca358c"><td class="mdescLeft">&#160;</td><td class="mdescRight">HIP usage indicator.  <br /></td></tr>
-<tr class="memitem:ga63eef44bc05ea6f77f278ba5b394ada8" id="r_ga63eef44bc05ea6f77f278ba5b394ada8"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="group__spy__platform.html#ga63eef44bc05ea6f77f278ba5b394ada8">posix_</a> = spy_implementation_defined {}</td></tr>
-<tr class="memdesc:ga63eef44bc05ea6f77f278ba5b394ada8"><td class="mdescLeft">&#160;</td><td class="mdescRight">POSIX supports indicator.  <br /></td></tr>
-<tr class="memitem:ga28313e4f9673ea0f5d0ca44ffd1a967a" id="r_ga28313e4f9673ea0f5d0ca44ffd1a967a"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group__spy__sanitizers.html#ga28313e4f9673ea0f5d0ca44ffd1a967a">sanitizers_status</a> = <a class="el" href="group__spy__sanitizers.html#ga37e2c07363dadf1eb40e89a9a91f8121">address_sanitizers_status</a> || <a class="el" href="group__spy__sanitizers.html#ga16591d3ea9aaa049682bfbedd519dc43">thread_sanitizers_status</a></td></tr>
-<tr class="memdesc:ga28313e4f9673ea0f5d0ca44ffd1a967a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sanitizers status indicator.  <br /></td></tr>
-<tr class="memitem:ga03e4a3ae6533a43cdf9bcbf1317707cd" id="r_ga03e4a3ae6533a43cdf9bcbf1317707cd"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="group__spy__accelerator.html#ga03e4a3ae6533a43cdf9bcbf1317707cd">sycl</a> = spy_implementation_defined {}</td></tr>
-<tr class="memdesc:ga03e4a3ae6533a43cdf9bcbf1317707cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">SYCL usage indicator.  <br /></td></tr>
-<tr class="memitem:ga16591d3ea9aaa049682bfbedd519dc43" id="r_ga16591d3ea9aaa049682bfbedd519dc43"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group__spy__sanitizers.html#ga16591d3ea9aaa049682bfbedd519dc43">thread_sanitizers_status</a> = spy_implementation_defined {}</td></tr>
-<tr class="memdesc:ga16591d3ea9aaa049682bfbedd519dc43"><td class="mdescLeft">&#160;</td><td class="mdescRight">Thread sanitizer status indicator.  <br /></td></tr>
-<tr class="memitem:gab4eea9623f65aa8bdf398321323a6256" id="r_gab4eea9623f65aa8bdf398321323a6256"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group__spy__isa__supplemental.html#gab4eea9623f65aa8bdf398321323a6256">xop_</a> = spy_implementation_defined {}</td></tr>
-<tr class="memdesc:gab4eea9623f65aa8bdf398321323a6256"><td class="mdescLeft">&#160;</td><td class="mdescRight">XOP availability indicator.  <br /></td></tr>
+<tr class="memitem:ga37e2c07363dadf1eb40e89a9a91f8121" id="r_ga37e2c07363dadf1eb40e89a9a91f8121"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group__spy__supports__address__sanitizers__status.html#ga37e2c07363dadf1eb40e89a9a91f8121">address_sanitizers_status</a> = spy_implementation_defined {}</td></tr>
+<tr class="memitem:gaad706954aedb6aaf6ff1a9858a971e00" id="r_gaad706954aedb6aaf6ff1a9858a971e00"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="group__spy__supports__cuda.html#gaad706954aedb6aaf6ff1a9858a971e00">cuda</a> = spy_implementation_defined {}</td></tr>
+<tr class="memitem:ga41d35d12c0c667cd4bff56e34f63db0e" id="r_ga41d35d12c0c667cd4bff56e34f63db0e"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group__spy__supports__f16c.html#ga41d35d12c0c667cd4bff56e34f63db0e">f16c_</a> = spy_implementation_defined {}</td></tr>
+<tr class="memitem:gab9f3868171c0d7fb154d4b1977a74291" id="r_gab9f3868171c0d7fb154d4b1977a74291"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group__spy__supports__fma4.html#gab9f3868171c0d7fb154d4b1977a74291">fma4_</a> = spy_implementation_defined {}</td></tr>
+<tr class="memitem:ga0200f9494553c13698aeb5afbaa62c22" id="r_ga0200f9494553c13698aeb5afbaa62c22"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group__spy__supports__fma.html#ga0200f9494553c13698aeb5afbaa62c22">fma_</a> = spy_implementation_defined {}</td></tr>
+<tr class="memitem:ga3c11ea2993e55a58c1bc465fafca358c" id="r_ga3c11ea2993e55a58c1bc465fafca358c"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="group__spy__supports__hip.html#ga3c11ea2993e55a58c1bc465fafca358c">hip</a> = spy_implementation_defined {}</td></tr>
+<tr class="memitem:ga63eef44bc05ea6f77f278ba5b394ada8" id="r_ga63eef44bc05ea6f77f278ba5b394ada8"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="group__spy__supports__posix.html#ga63eef44bc05ea6f77f278ba5b394ada8">posix_</a> = spy_implementation_defined {}</td></tr>
+<tr class="memitem:ga28313e4f9673ea0f5d0ca44ffd1a967a" id="r_ga28313e4f9673ea0f5d0ca44ffd1a967a"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group__spy__supports__sanitizers__status.html#ga28313e4f9673ea0f5d0ca44ffd1a967a">sanitizers_status</a> = <a class="el" href="group__spy__supports__address__sanitizers__status.html#ga37e2c07363dadf1eb40e89a9a91f8121">address_sanitizers_status</a> || <a class="el" href="group__spy__supports__thread__sanitizers__status.html#ga16591d3ea9aaa049682bfbedd519dc43">thread_sanitizers_status</a></td></tr>
+<tr class="memitem:ga03e4a3ae6533a43cdf9bcbf1317707cd" id="r_ga03e4a3ae6533a43cdf9bcbf1317707cd"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="group__spy__supports__sycl.html#ga03e4a3ae6533a43cdf9bcbf1317707cd">sycl</a> = spy_implementation_defined {}</td></tr>
+<tr class="memitem:ga16591d3ea9aaa049682bfbedd519dc43" id="r_ga16591d3ea9aaa049682bfbedd519dc43"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group__spy__supports__thread__sanitizers__status.html#ga16591d3ea9aaa049682bfbedd519dc43">thread_sanitizers_status</a> = spy_implementation_defined {}</td></tr>
+<tr class="memitem:gab4eea9623f65aa8bdf398321323a6256" id="r_gab4eea9623f65aa8bdf398321323a6256"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group__spy__supports__xop.html#gab4eea9623f65aa8bdf398321323a6256">xop_</a> = spy_implementation_defined {}</td></tr>
 </table>
 </div><!-- contents -->
 </div><!-- doc-content -->

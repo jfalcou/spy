@@ -1,9 +1,9 @@
 var NAVTREEINDEX0 =
 {
-"changelog.html":[2,1],
+"changelog.html":[2,2],
 "group__api.html":[1],
-"group__spy__accelerator.html":[1,4],
-"group__spy__compiler.html":[1,1],
+"group__spy__accelerators.html":[1,4],
+"group__spy__compilers.html":[1,1],
 "group__spy__isa.html":[1,3],
 "group__spy__isa__supplemental.html":[1,3,0],
 "group__spy__platform.html":[1,0],
@@ -14,8 +14,10 @@ var NAVTREEINDEX0 =
 "index.html#autotoc_md27":[0,0],
 "index.html#autotoc_md28":[0,1],
 "index.html#autotoc_md29":[0,2],
-"licence.html":[2,2],
+"index.html#autotoc_md30":[0,3],
+"licence.html":[2,3],
 "pages.html":[],
 "setup.html":[2],
-"setup.html":[2,0]
+"setup.html":[2,0],
+"spy_usage.html":[2,1]
 };

@@ -29,6 +29,8 @@
 <script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
 <script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
 <script type="text/javascript" src="doxygen-awesome-tabs.js"></script>
+<script type="text/javascript" src="highlight.min.js"></script>
+<script type="text/javascript" src="cmake.min.js"></script>
 <script type="text/javascript" src="copacabana.js"></script>
 <script type="text/javascript">
   DoxygenAwesomeParagraphLink.init()
@@ -36,6 +38,7 @@
   DoxygenAwesomeFragmentCopyButton.init()
   SendToGodbolt.init(GODBOLT_LIBRARIES, GODBOLT_COMPILER, GODBOLT_OPTIONS)
   Copacabana.hideImplementationDefined()
+  Copacabana.highlight()
 </script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -67,7 +70,7 @@ MathJax.Hub.Config({
 <table cellspacing="0" cellpadding="0">
  <tbody>
  <tr id="projectrow">
-  <td id="projectlogo"><img alt="Logo" src="logo.svg"/></td>
+  <td id="projectlogo"><a href="index.html"><img alt="Logo" src="logo.svg"/></a></td>
   <td id="projectalign">
    <div id="projectname">spy<span id="projectnumber">&#160;v3.0.0</span>
    </div>
@@ -137,16 +140,12 @@ $(function(){initNavTree('namespacespy_1_1supports_1_1arm.html','',''); });
   <div class="headertitle"><div class="title">spy::supports::arm Namespace Reference</div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>Indicators of the ARM extensions enabled by the compiler flags.  
-<a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Indicators of the ARM extensions enabled by the compiler flags. </p>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
-<tr class="memitem:ga90a8f18b5f7cbf20213794cdd00ad161" id="r_ga90a8f18b5f7cbf20213794cdd00ad161"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group__spy__isa__supplemental.html#ga90a8f18b5f7cbf20213794cdd00ad161">bf16_</a> = spy_implementation_defined {}</td></tr>
-<tr class="memdesc:ga90a8f18b5f7cbf20213794cdd00ad161"><td class="mdescLeft">&#160;</td><td class="mdescRight">ARM bfloat16 availability indicator.  <br /></td></tr>
+<tr class="memitem:ga90a8f18b5f7cbf20213794cdd00ad161" id="r_ga90a8f18b5f7cbf20213794cdd00ad161"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group__spy__supports__arm__bf16.html#ga90a8f18b5f7cbf20213794cdd00ad161">bf16_</a> = spy_implementation_defined {}</td></tr>
 </table>
 </div><!-- contents -->
 </div><!-- doc-content -->

@@ -29,6 +29,8 @@
 <script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
 <script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
 <script type="text/javascript" src="doxygen-awesome-tabs.js"></script>
+<script type="text/javascript" src="highlight.min.js"></script>
+<script type="text/javascript" src="cmake.min.js"></script>
 <script type="text/javascript" src="copacabana.js"></script>
 <script type="text/javascript">
   DoxygenAwesomeParagraphLink.init()
@@ -36,6 +38,7 @@
   DoxygenAwesomeFragmentCopyButton.init()
   SendToGodbolt.init(GODBOLT_LIBRARIES, GODBOLT_COMPILER, GODBOLT_OPTIONS)
   Copacabana.hideImplementationDefined()
+  Copacabana.highlight()
 </script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -67,7 +70,7 @@ MathJax.Hub.Config({
 <table cellspacing="0" cellpadding="0">
  <tbody>
  <tr id="projectrow">
-  <td id="projectlogo"><img alt="Logo" src="logo.svg"/></td>
+  <td id="projectlogo"><a href="index.html"><img alt="Logo" src="logo.svg"/></a></td>
   <td id="projectalign">
    <div id="projectname">spy<span id="projectnumber">&#160;v3.0.0</span>
    </div>
@@ -137,22 +140,15 @@ $(function(){initNavTree('namespacespy_1_1supports_1_1fp16.html','',''); });
   <div class="headertitle"><div class="title">spy::supports::fp16 Namespace Reference</div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>Indicators of the half-precision support of the target.  
-<a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Indicators of the half-precision support of the target. </p>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
-<tr class="memitem:gacb467de2dd95487df026f548109427c2" id="r_gacb467de2dd95487df026f548109427c2"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group__spy__isa.html#gacb467de2dd95487df026f548109427c2">scalar_ops</a> = spy_implementation_defined {}</td></tr>
-<tr class="memdesc:gacb467de2dd95487df026f548109427c2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Half-precision scalar arithmetic indicator.  <br /></td></tr>
-<tr class="memitem:ga878333415f4bd4faba6f926c40c06761" id="r_ga878333415f4bd4faba6f926c40c06761"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group__spy__isa.html#ga878333415f4bd4faba6f926c40c06761">type</a> = spy_implementation_defined {}</td></tr>
-<tr class="memdesc:ga878333415f4bd4faba6f926c40c06761"><td class="mdescLeft">&#160;</td><td class="mdescRight">Half-precision type availability indicator.  <br /></td></tr>
-<tr class="memitem:ga0c7ac286255786bb6af162c95f559368" id="r_ga0c7ac286255786bb6af162c95f559368"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group__spy__isa.html#ga0c7ac286255786bb6af162c95f559368">vector_conversion</a> = spy_implementation_defined {}</td></tr>
-<tr class="memdesc:ga0c7ac286255786bb6af162c95f559368"><td class="mdescLeft">&#160;</td><td class="mdescRight">Half-precision packed conversion indicator.  <br /></td></tr>
-<tr class="memitem:ga9e2d4e00eebeefba6c87ec8327cce1a8" id="r_ga9e2d4e00eebeefba6c87ec8327cce1a8"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group__spy__isa.html#ga9e2d4e00eebeefba6c87ec8327cce1a8">vector_ops</a> = spy_implementation_defined {}</td></tr>
-<tr class="memdesc:ga9e2d4e00eebeefba6c87ec8327cce1a8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Half-precision vector arithmetic indicator.  <br /></td></tr>
+<tr class="memitem:gacb467de2dd95487df026f548109427c2" id="r_gacb467de2dd95487df026f548109427c2"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group__spy__supports__fp16__scalar__ops.html#gacb467de2dd95487df026f548109427c2">scalar_ops</a> = spy_implementation_defined {}</td></tr>
+<tr class="memitem:ga878333415f4bd4faba6f926c40c06761" id="r_ga878333415f4bd4faba6f926c40c06761"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group__spy__supports__fp16__type.html#ga878333415f4bd4faba6f926c40c06761">type</a> = spy_implementation_defined {}</td></tr>
+<tr class="memitem:ga0c7ac286255786bb6af162c95f559368" id="r_ga0c7ac286255786bb6af162c95f559368"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group__spy__supports__fp16__vector__conversion.html#ga0c7ac286255786bb6af162c95f559368">vector_conversion</a> = spy_implementation_defined {}</td></tr>
+<tr class="memitem:ga9e2d4e00eebeefba6c87ec8327cce1a8" id="r_ga9e2d4e00eebeefba6c87ec8327cce1a8"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group__spy__supports__fp16__vector__ops.html#ga9e2d4e00eebeefba6c87ec8327cce1a8">vector_ops</a> = spy_implementation_defined {}</td></tr>
 </table>
 </div><!-- contents -->
 </div><!-- doc-content -->

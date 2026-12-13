@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['licence_0',['Licence',['../licence.html',1,'Licence'],['../index.html#autotoc_md29',1,'Licence']]],
+  ['license_0',['License',['../licence.html',1,'License'],['../index.html#autotoc_md30',1,'License']]],
   ['log_1',['Change Log',['../changelog.html',1,'']]]
 ];

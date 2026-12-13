@@ -36,4 +36,28 @@ class Copacabana
       });
     });
   }
+
+  // filter.py names the language of a block in an element before it. The CMake grammar of highlight.js has the commands
+  // of CMake alone, in any case: the calls of a project and the arguments in capitals are added to it.
+  static highlight()
+  {
+    const cmake = hljs.getLanguage("cmake").rawDefinition();
+    const words = [ { scope: "keyword", begin: /(?<![\w:\/.-])[A-Z][A-Z0-9_]+(?![\w:\/.-])/ }
+                  , { scope: "title"  , begin: /\b\w+(?=[ \t]*\()/ }
+                  ];
+    const contains = [...words, ...cmake.contains];
+    hljs.registerLanguage("cmake", () => ({ ...cmake, case_insensitive: false, keywords: {}, contains }));
+
+    document.addEventListener("DOMContentLoaded", function ()
+    {
+      document.querySelectorAll("[data-language]").forEach((mark) =>
+      {
+        const block    = mark.nextElementSibling;
+        const fragment = block.querySelector(".fragment") ?? block;
+        const source   = fragment.textContent.trimEnd();
+        const colored  = hljs.highlight(source, { language: mark.dataset.language }).value;
+        fragment.innerHTML = `<div class="line hljs">${colored}</div>`;
+      });
+    });
+  }
 }

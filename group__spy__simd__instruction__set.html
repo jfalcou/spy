@@ -1,0 +1,446 @@
+<!-- HTML header for doxygen 1.16.1-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="description" content="Compile-time detection of compiler, OS, architecture and SIMD extensions for C++20" />
+<link rel="canonical" href="https://jfalcou.github.io/spy/" />
+<link rel="icon" type="image/svg+xml" href="/logo.svg" />
+<meta property="og:title" content="SPY - C++ Information Broker" />
+<meta property="og:description" content="SPY gathers compiler, operating system, architecture and SIMD information behind a constexpr interface, replacing preprocessor conditionals with plain control flow." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://jfalcou.github.io/spy/" />
+<meta property="og:image" content="https://jfalcou.github.io/spy/card.png" />
+<meta property="og:site_name" content="SPY Documentation" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="SPY - C++ Information Broker" />
+<meta name="twitter:description" content="SPY gathers compiler, operating system, architecture and SIMD information behind a constexpr interface, replacing preprocessor conditionals with plain control flow." />
+<meta name="twitter:image" content="https://jfalcou.github.io/spy/card.png" />
+<title>spy: spy::simd_instruction_set</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="godbolt-config.js"></script>
+<script type="text/javascript" src="godbolt.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript" src="doxygen-awesome-tabs.js"></script>
+<script type="text/javascript" src="highlight.min.js"></script>
+<script type="text/javascript" src="cmake.min.js"></script>
+<script type="text/javascript" src="copacabana.js"></script>
+<script type="text/javascript">
+  DoxygenAwesomeParagraphLink.init()
+  DoxygenAwesomeTabs.init()
+  DoxygenAwesomeFragmentCopyButton.init()
+  SendToGodbolt.init(GODBOLT_LIBRARIES, GODBOLT_COMPILER, GODBOLT_OPTIONS)
+  Copacabana.hideImplementationDefined()
+  Copacabana.highlight()
+</script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/x-mathjax-config">
+MathJax.Hub.Config({
+  extensions: ["tex2jax.js"],
+  jax: ["input/TeX","output/HTML-CSS"],
+});
+</script>
+<script type="text/javascript" async="async" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+<link href="custom.css" rel="stylesheet" type="text/css"/>
+<link href="color.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<a href="https://github.com/jfalcou/spy" class="github-corner" title="View source on GitHub" target="_blank">
+    <svg viewBox="0 0 250 250" width="40" height="40" style="position: absolute; top: 0; border: 0; right: 0; z-index: 99;" aria-hidden="true">
+    <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></a>
+<style>.github-corner:hover .octo-arm{animation:octocat-wave 560ms ease-in-out}@keyframes octocat-wave{0%,100%{transform:rotate(0)}20%,60%{transform:rotate(-25deg)}40%,80%{transform:rotate(10deg)}}@media (max-width:500px){.github-corner:hover .octo-arm{animation:none}.github-corner .octo-arm{animation:octocat-wave 560ms ease-in-out}}</style>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><a href="index.html"><img alt="Logo" src="logo.svg"/></a></td>
+  <td id="projectalign">
+   <div id="projectname">spy<span id="projectnumber">&#160;v3.0.0</span>
+   </div>
+   <div id="projectbrief">Andrée Borrel</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Search',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('group__spy__simd__instruction__set.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="summary">
+<a href="#var-members">Variables</a>  </div>
+  <div class="headertitle"><div class="title">spy::simd_instruction_set <div class="ingroups"><a class="el" href="group__api.html">Main API</a> &raquo; <a class="el" href="group__spy__isa.html">Instruction Sets</a></div></div></div>
+</div><!--header-->
+<div class="contents">
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Detected SIMD instruction set. </p>
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:ga45f64b82d4939d55865b0e6a311b2dde" id="r_ga45f64b82d4939d55865b0e6a311b2dde"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ga45f64b82d4939d55865b0e6a311b2dde">spy::simd_instruction_set</a> = spy_implementation_defined {}</td></tr>
+</table>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
+<a id="ga45f64b82d4939d55865b0e6a311b2dde" name="ga45f64b82d4939d55865b0e6a311b2dde"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga45f64b82d4939d55865b0e6a311b2dde">&#9670;&#160;</a></span>simd_instruction_set</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto spy::simd_instruction_set = spy_implementation_defined {}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<h2 class="groupheader">SIMD Instruction Sets </h2>
+<p><span class="tt"><a class="el" href="#ga45f64b82d4939d55865b0e6a311b2dde">spy::simd_instruction_set</a></span> is the highest SIMD instruction set enabled by the compiler flags, such as <span class="tt">-mavx2</span>. It can be compared to the sets in the table with <span class="tt">==</span>, <span class="tt">!=</span>, <span class="tt">&lt;</span>, <span class="tt">&lt;=</span>, <span class="tt">&gt;</span>, and <span class="tt">&gt;=</span>.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Extension  </th><th class="markdownTableHeadNone">Instruction set  </th><th class="markdownTableHeadNone">Macro  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><b>x86 SSE</b>  </td><td class="markdownTableBodyNone"><span class="tt">spy::sse1_</span>  </td><td class="markdownTableBodyNone"><span class="tt">SPY_SIMD_IS_X86_SSE</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><b>x86 SSE</b>  </td><td class="markdownTableBodyNone"><span class="tt">spy::sse2_</span>  </td><td class="markdownTableBodyNone"><span class="tt">SPY_SIMD_IS_X86_SSE2</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><b>x86 SSE</b>  </td><td class="markdownTableBodyNone"><span class="tt">spy::sse3_</span>  </td><td class="markdownTableBodyNone"><span class="tt">SPY_SIMD_IS_X86_SSE3</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><b>x86 SSE</b>  </td><td class="markdownTableBodyNone"><span class="tt">spy::ssse3_</span>  </td><td class="markdownTableBodyNone"><span class="tt">SPY_SIMD_IS_X86_SSSE3</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><b>x86 SSE</b>  </td><td class="markdownTableBodyNone"><span class="tt">spy::sse41_</span>  </td><td class="markdownTableBodyNone"><span class="tt">SPY_SIMD_IS_X86_SSE4_1</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><b>x86 SSE</b>  </td><td class="markdownTableBodyNone"><span class="tt">spy::sse42_</span>  </td><td class="markdownTableBodyNone"><span class="tt">SPY_SIMD_IS_X86_SSE4_2</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><b>x86 AVX</b>  </td><td class="markdownTableBodyNone"><span class="tt">spy::avx_</span>  </td><td class="markdownTableBodyNone"><span class="tt">SPY_SIMD_IS_X86_AVX</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><b>x86 AVX</b>  </td><td class="markdownTableBodyNone"><span class="tt">spy::avx2_</span>  </td><td class="markdownTableBodyNone"><span class="tt">SPY_SIMD_IS_X86_AVX2</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><b>x86 AVX-512F</b>  </td><td class="markdownTableBodyNone"><span class="tt">spy::avx512_</span>  </td><td class="markdownTableBodyNone"><span class="tt">SPY_SIMD_IS_X86_AVX512</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><b>PowerPC VMX</b>  </td><td class="markdownTableBodyNone"><span class="tt">spy::vmx_</span>  </td><td class="markdownTableBodyNone"><span class="tt">SPY_SIMD_IS_PPC_VMX</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><b>PowerPC VMX</b>  </td><td class="markdownTableBodyNone"><span class="tt">spy::vmx_2_03_</span>  </td><td class="markdownTableBodyNone"><span class="tt">SPY_SIMD_IS_PPC_VMX_2_03</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><b>PowerPC VMX</b>  </td><td class="markdownTableBodyNone"><span class="tt">spy::vmx_2_05_</span>  </td><td class="markdownTableBodyNone"><span class="tt">SPY_SIMD_IS_PPC_VMX_2_05</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><b>PowerPC VMX</b>  </td><td class="markdownTableBodyNone"><span class="tt">spy::vmx_2_06_</span>  </td><td class="markdownTableBodyNone"><span class="tt">SPY_SIMD_IS_PPC_VMX_2_06</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><b>PowerPC VMX</b>  </td><td class="markdownTableBodyNone"><span class="tt">spy::vmx_2_07_</span>  </td><td class="markdownTableBodyNone"><span class="tt">SPY_SIMD_IS_PPC_VMX_2_07</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><b>PowerPC VMX</b>  </td><td class="markdownTableBodyNone"><span class="tt">spy::vmx_3_00_</span>  </td><td class="markdownTableBodyNone"><span class="tt">SPY_SIMD_IS_PPC_VMX_3_00</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><b>PowerPC VMX</b>  </td><td class="markdownTableBodyNone"><span class="tt">spy::vmx_3_01_</span>  </td><td class="markdownTableBodyNone"><span class="tt">SPY_SIMD_IS_PPC_VMX_3_01</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><b>PowerPC VSX</b>  </td><td class="markdownTableBodyNone"><span class="tt">spy::vsx_</span>  </td><td class="markdownTableBodyNone"><span class="tt">SPY_SIMD_IS_PPC_VSX</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><b>PowerPC VSX</b>  </td><td class="markdownTableBodyNone"><span class="tt">spy::vsx_2_06_</span>  </td><td class="markdownTableBodyNone"><span class="tt">SPY_SIMD_IS_PPC_VSX_2_06</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><b>PowerPC VSX</b>  </td><td class="markdownTableBodyNone"><span class="tt">spy::vsx_2_07_</span>  </td><td class="markdownTableBodyNone"><span class="tt">SPY_SIMD_IS_PPC_VSX_2_07</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><b>PowerPC VSX</b>  </td><td class="markdownTableBodyNone"><span class="tt">spy::vsx_3_00_</span>  </td><td class="markdownTableBodyNone"><span class="tt">SPY_SIMD_IS_PPC_VSX_3_00</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><b>PowerPC VSX</b>  </td><td class="markdownTableBodyNone"><span class="tt">spy::vsx_3_01_</span>  </td><td class="markdownTableBodyNone"><span class="tt">SPY_SIMD_IS_PPC_VSX_3_01</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><b>ARM 32-bit NEON</b>  </td><td class="markdownTableBodyNone"><span class="tt">spy::neon_</span>  </td><td class="markdownTableBodyNone"><span class="tt">SPY_SIMD_IS_ARM_NEON</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><b>AArch64 ASIMD</b>  </td><td class="markdownTableBodyNone"><span class="tt">spy::asimd_</span>  </td><td class="markdownTableBodyNone"><span class="tt">SPY_SIMD_IS_ARM_ASIMD</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><b>ARM SVE</b>  </td><td class="markdownTableBodyNone"><span class="tt">spy::sve_</span>  </td><td class="markdownTableBodyNone"><span class="tt">SPY_SIMD_IS_ARM_FLEXIBLE_SVE</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><b>ARM SVE</b>  </td><td class="markdownTableBodyNone"><span class="tt">spy::fixed_sve_</span>  </td><td class="markdownTableBodyNone"><span class="tt">SPY_SIMD_IS_ARM_FIXED_SVE</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><b>ARM SVE</b>  </td><td class="markdownTableBodyNone"><span class="tt">spy::sve2_</span>  </td><td class="markdownTableBodyNone"><span class="tt">SPY_SIMD_IS_ARM_FLEXIBLE_SVE2</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><b>ARM SVE</b>  </td><td class="markdownTableBodyNone"><span class="tt">spy::fixed_sve2_</span>  </td><td class="markdownTableBodyNone"><span class="tt">SPY_SIMD_IS_ARM_FIXED_SVE2</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><b>WASM</b>  </td><td class="markdownTableBodyNone"><span class="tt">spy::simd128_</span>  </td><td class="markdownTableBodyNone"><span class="tt">SPY_SIMD_IS_WASM</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><b>RISC-V</b>  </td><td class="markdownTableBodyNone"><span class="tt">spy::rvv_</span>  </td><td class="markdownTableBodyNone"><span class="tt">SPY_SIMD_IS_RISCV_FLEXIBLE_RVV</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><b>RISC-V</b>  </td><td class="markdownTableBodyNone"><span class="tt">spy::fixed_rvv_</span>  </td><td class="markdownTableBodyNone"><span class="tt">SPY_SIMD_IS_RISCV_FIXED_RVV</span>  </td></tr>
+</table>
+<p>A macro in this table is defined only if its set is the detected one, with two exceptions: <span class="tt">SPY_SIMD_IS_PPC_VMX</span> is defined for every VMX set, and <span class="tt">SPY_SIMD_IS_PPC_VSX</span> for every VSX set.</p>
+<p>The printed form of an x86 set includes the supplemental sets FMA3, FMA4, and XOP when they are enabled: <span class="tt">X86 AVX2 (with FMA3 support)</span>.</p>
+<h3 class="groupheader">Comparison </h3>
+<p>A set compares greater than the sets it includes: <span class="tt">spy::avx_ &gt; spy::sse41_</span> returns <span class="tt">true</span>. The SVE sets are ordered by their instructions, then by the presence of a fixed vector length: <span class="tt">spy::sve_ &lt; spy::fixed_sve_ &lt; spy::sve2_ &lt; spy::fixed_sve2_</span>.</p>
+<p>The suffix of a PowerPC set is its Power ISA level. The VMX intrinsics of ISA 2.07 and later require VSX. Without VSX, the highest detected set is <span class="tt">spy::vmx_2_06_</span>. The higher VMX sets and <span class="tt">spy::vsx_</span> are only used in comparisons.</p>
+<p>A VSX set compares greater than the VMX sets of the same or a lower Power ISA level, and unordered with those of a higher level. <span class="tt">spy::vsx_</span> compares with the VMX sets as a set of ISA 2.06, and less than the other VSX sets.</p>
+<p>Sets of different families (x86, PowerPC, ARM, SVE, WASM, RISC-V) compare unordered, except that the SVE sets compare greater than <span class="tt">spy::neon_</span> and <span class="tt">spy::asimd_</span>. Within the ARM family, <span class="tt">spy::asimd_</span> compares greater than <span class="tt">spy::neon_</span>.</p>
+<p>In a build without a SIMD set, <span class="tt"><a class="el" href="#ga45f64b82d4939d55865b0e6a311b2dde">spy::simd_instruction_set</a></span> compares unordered with every set in the table.</p>
+<h3 class="groupheader">Macros of the Supported Sets </h3>
+<p><span class="tt">SPY_SIMD_SUPPORTS_&lt;SET&gt;</span> is defined if <span class="tt"><a class="el" href="#ga45f64b82d4939d55865b0e6a311b2dde">spy::simd_instruction_set</a> &gt;= <a class="el" href="namespacespy.html" title="Main SPY namespace.">spy</a>::&lt;set&gt;_</span> returns <span class="tt">true</span>. An AVX-512 build defines <span class="tt">SPY_SIMD_SUPPORTS_AVX2</span>, an SVE build defines <span class="tt">SPY_SIMD_SUPPORTS_ASIMD</span>. The fixed SVE sets, the fixed RVV set, and the WASM set have no corresponding macro.</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;spy/spy.hpp&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="preprocessor">#if defined(SPY_SIMD_SUPPORTS_AVX2)</span></div>
+<div class="line"><span class="preprocessor">#include &lt;immintrin.h&gt;</span></div>
+<div class="line"><span class="preprocessor">#endif</span></div>
+</div><!-- fragment --><table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Macro  </th><th class="markdownTableHeadNone">Set  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">SPY_SIMD_SUPPORTS_SSE</span>  </td><td class="markdownTableBodyNone"><span class="tt">spy::sse1_</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">SPY_SIMD_SUPPORTS_SSE2</span>  </td><td class="markdownTableBodyNone"><span class="tt">spy::sse2_</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">SPY_SIMD_SUPPORTS_SSE3</span>  </td><td class="markdownTableBodyNone"><span class="tt">spy::sse3_</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">SPY_SIMD_SUPPORTS_SSSE3</span>  </td><td class="markdownTableBodyNone"><span class="tt">spy::ssse3_</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">SPY_SIMD_SUPPORTS_SSE4_1</span>  </td><td class="markdownTableBodyNone"><span class="tt">spy::sse41_</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">SPY_SIMD_SUPPORTS_SSE4_2</span>  </td><td class="markdownTableBodyNone"><span class="tt">spy::sse42_</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">SPY_SIMD_SUPPORTS_AVX</span>  </td><td class="markdownTableBodyNone"><span class="tt">spy::avx_</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">SPY_SIMD_SUPPORTS_AVX2</span>  </td><td class="markdownTableBodyNone"><span class="tt">spy::avx2_</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">SPY_SIMD_SUPPORTS_AVX512</span>  </td><td class="markdownTableBodyNone"><span class="tt">spy::avx512_</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">SPY_SIMD_SUPPORTS_VMX</span>  </td><td class="markdownTableBodyNone"><span class="tt">spy::vmx_</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">SPY_SIMD_SUPPORTS_VMX_2_03</span>  </td><td class="markdownTableBodyNone"><span class="tt">spy::vmx_2_03_</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">SPY_SIMD_SUPPORTS_VMX_2_05</span>  </td><td class="markdownTableBodyNone"><span class="tt">spy::vmx_2_05_</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">SPY_SIMD_SUPPORTS_VMX_2_06</span>  </td><td class="markdownTableBodyNone"><span class="tt">spy::vmx_2_06_</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">SPY_SIMD_SUPPORTS_VMX_2_07</span>  </td><td class="markdownTableBodyNone"><span class="tt">spy::vmx_2_07_</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">SPY_SIMD_SUPPORTS_VMX_3_00</span>  </td><td class="markdownTableBodyNone"><span class="tt">spy::vmx_3_00_</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">SPY_SIMD_SUPPORTS_VMX_3_01</span>  </td><td class="markdownTableBodyNone"><span class="tt">spy::vmx_3_01_</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">SPY_SIMD_SUPPORTS_VSX</span>  </td><td class="markdownTableBodyNone"><span class="tt">spy::vsx_</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">SPY_SIMD_SUPPORTS_VSX_2_06</span>  </td><td class="markdownTableBodyNone"><span class="tt">spy::vsx_2_06_</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">SPY_SIMD_SUPPORTS_VSX_2_07</span>  </td><td class="markdownTableBodyNone"><span class="tt">spy::vsx_2_07_</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">SPY_SIMD_SUPPORTS_VSX_3_00</span>  </td><td class="markdownTableBodyNone"><span class="tt">spy::vsx_3_00_</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">SPY_SIMD_SUPPORTS_VSX_3_01</span>  </td><td class="markdownTableBodyNone"><span class="tt">spy::vsx_3_01_</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">SPY_SIMD_SUPPORTS_NEON</span>  </td><td class="markdownTableBodyNone"><span class="tt">spy::neon_</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">SPY_SIMD_SUPPORTS_ASIMD</span>  </td><td class="markdownTableBodyNone"><span class="tt">spy::asimd_</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">SPY_SIMD_SUPPORTS_SVE</span>  </td><td class="markdownTableBodyNone"><span class="tt">spy::sve_</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">SPY_SIMD_SUPPORTS_SVE2</span>  </td><td class="markdownTableBodyNone"><span class="tt">spy::sve2_</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">SPY_SIMD_SUPPORTS_RVV</span>  </td><td class="markdownTableBodyNone"><span class="tt">spy::rvv_</span>  </td></tr>
+</table>
+<h3 class="groupheader">Register Width </h3>
+<p><span class="tt">spy::simd_instruction_set.width</span> is the size in bits of a register of the detected set.</p>
+<p>Its value is -1 for a build without a SIMD set, or for an SVE, SVE2, or RVV build without a fixed vector length. <span class="tt">spy::simd_instruction_set.has_fixed_cardinal()</span> returns <span class="tt">true</span> if <span class="tt">width</span> is known at compile time.</p>
+<h3 class="groupheader">Example - SIMD Instruction Sets </h3>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;spy/spy.hpp&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main()</div>
+<div class="line">{</div>
+<div class="line">  std::cout &lt;&lt; <a class="code hl_variable" href="#ga45f64b82d4939d55865b0e6a311b2dde">spy::simd_instruction_set</a> &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#ga45f64b82d4939d55865b0e6a311b2dde">spy::simd_instruction_set</a> == spy::avx_)</div>
+<div class="line">  {</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code is compiled with the AVX instruction set.\n&quot;</span>;</div>
+<div class="line">  }</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#ga45f64b82d4939d55865b0e6a311b2dde">spy::simd_instruction_set</a> &gt;= spy::sse41_)</div>
+<div class="line">  {</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code is compiled with SSE4.1 or a higher set.\n&quot;</span>;</div>
+<div class="line">  }</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#ga45f64b82d4939d55865b0e6a311b2dde">spy::simd_instruction_set</a> &lt;= spy::sse2_)</div>
+<div class="line">  {</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code is compiled with SSE2 at most.\n&quot;</span>;</div>
+<div class="line">  }</div>
+<div class="line"> </div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;Register size: &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga45f64b82d4939d55865b0e6a311b2dde">spy::simd_instruction_set</a>.width &lt;&lt; <span class="stringliteral">&quot; bits\n&quot;</span>;</div>
+<div class="line">}</div>
+<div class="ttc" id="agroup__spy__simd__instruction__set_html_ga45f64b82d4939d55865b0e6a311b2dde"><div class="ttname"><a href="#ga45f64b82d4939d55865b0e6a311b2dde">spy::simd_instruction_set</a></div><div class="ttdeci">constexpr auto simd_instruction_set</div><div class="ttdef"><b>Definition</b> simd.hpp:377</div></div>
+</div><!-- fragment --><h2 class="groupheader">SIMD Architectures </h2>
+<p><span class="tt"><a class="el" href="#ga45f64b82d4939d55865b0e6a311b2dde">spy::simd_instruction_set</a></span> can also be compared to a family of instruction sets.</p>
+<p>A family compares equivalent to each of its sets. For <span class="tt">spy::avx2_</span> and <span class="tt">spy::x86_simd_</span>, <span class="tt">==</span>, <span class="tt">&lt;=</span>, and <span class="tt">&gt;=</span> return <span class="tt">true</span>, <span class="tt">!=</span>, <span class="tt">&lt;</span>, and <span class="tt">&gt;</span> return <span class="tt">false</span>.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Architecture  </th><th class="markdownTableHeadNone">Family  </th><th class="markdownTableHeadNone">Macro  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><b>x86</b>  </td><td class="markdownTableBodyNone"><span class="tt">spy::x86_simd_</span>  </td><td class="markdownTableBodyNone"><span class="tt">SPY_SIMD_IS_X86</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><b>PowerPC</b>  </td><td class="markdownTableBodyNone"><span class="tt">spy::ppc_simd_</span>  </td><td class="markdownTableBodyNone"><span class="tt">SPY_SIMD_IS_PPC</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><b>ARM</b>  </td><td class="markdownTableBodyNone"><span class="tt">spy::arm_simd_</span>  </td><td class="markdownTableBodyNone"><span class="tt">SPY_SIMD_IS_ARM</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><b>WASM</b>  </td><td class="markdownTableBodyNone"><span class="tt">spy::wasm_simd_</span>  </td><td class="markdownTableBodyNone"><span class="tt">SPY_SIMD_IS_WASM</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><b>RISC-V</b>  </td><td class="markdownTableBodyNone"><span class="tt">spy::riscv_simd_</span>  </td><td class="markdownTableBodyNone"><span class="tt">SPY_SIMD_IS_RISCV_RVV</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><b>ARM SVE</b>  </td><td class="markdownTableBodyNone"><span class="tt">spy::sve_simd_</span>  </td><td class="markdownTableBodyNone"><span class="tt">SPY_SIMD_IS_ARM_SVE</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><b>ARM SVE2</b>  </td><td class="markdownTableBodyNone"><span class="tt">spy::sve_simd_</span>  </td><td class="markdownTableBodyNone"><span class="tt">SPY_SIMD_IS_ARM_SVE2</span>  </td></tr>
+</table>
+<p>The macro of a family is defined for every set of the family. SVE and SVE2 share <span class="tt">spy::sve_simd_</span> and have one macro each:</p><ul>
+<li><span class="tt">SPY_SIMD_IS_ARM_SVE</span> is defined for <span class="tt">spy::sve_</span> and <span class="tt">spy::fixed_sve_</span>.</li>
+<li><span class="tt">SPY_SIMD_IS_ARM_SVE2</span> is defined for <span class="tt">spy::sve2_</span> and <span class="tt">spy::fixed_sve2_</span>.</li>
+<li><span class="tt">SPY_SIMD_SUPPORTS_SVE</span> is defined for these four sets, and <span class="tt">SPY_SIMD_IS_ARM</span> for none of them.</li>
+</ul>
+<h3 class="groupheader">Example - SIMD Architectures </h3>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;spy/spy.hpp&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main()</div>
+<div class="line">{</div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#ga45f64b82d4939d55865b0e6a311b2dde">spy::simd_instruction_set</a> == spy::x86_simd_)</div>
+<div class="line">  {</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code is compiled with an x86 SIMD instruction set.\n&quot;</span>;</div>
+<div class="line">  }</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#ga45f64b82d4939d55865b0e6a311b2dde">spy::simd_instruction_set</a> == spy::arm_simd_)</div>
+<div class="line">  {</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code is compiled with the ARM NEON or ASIMD instruction set.\n&quot;</span>;</div>
+<div class="line">  }</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#ga45f64b82d4939d55865b0e6a311b2dde">spy::simd_instruction_set</a> == spy::sve_simd_)</div>
+<div class="line">  {</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code is compiled with an ARM SVE instruction set.\n&quot;</span>;</div>
+<div class="line">  }</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#ga45f64b82d4939d55865b0e6a311b2dde">spy::simd_instruction_set</a> == spy::ppc_simd_)</div>
+<div class="line">  {</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code is compiled with a PowerPC SIMD instruction set.\n&quot;</span>;</div>
+<div class="line">  }</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#ga45f64b82d4939d55865b0e6a311b2dde">spy::simd_instruction_set</a> == spy::wasm_simd_)</div>
+<div class="line">  {</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code is compiled with the WASM SIMD instruction set.\n&quot;</span>;</div>
+<div class="line">  }</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#ga45f64b82d4939d55865b0e6a311b2dde">spy::simd_instruction_set</a> == spy::riscv_simd_)</div>
+<div class="line">  {</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code is compiled with the RISC-V vector instruction set.\n&quot;</span>;</div>
+<div class="line">  }</div>
+<div class="line">}</div>
+</div><!-- fragment --><h2 class="groupheader">Supplemental Instruction Sets </h2>
+<p>A <a class="el" href="group__spy__isa__supplemental.html" title="Supplemental Instruction Sets">supplemental set</a> adds instructions to a SIMD instruction set, and has an indicator. The macro of the set is defined when its indicator is <span class="tt">true</span>.</p>
+<p><span class="tt">spy::avx512_</span> only requires AVX-512F. The other AVX-512 subsets are supplemental sets.</p>
+<h3 class="groupheader">Example - Supplemental Instruction Sets </h3>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;spy/spy.hpp&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main()</div>
+<div class="line">{</div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__supports__fma.html#ga0200f9494553c13698aeb5afbaa62c22">spy::supports::fma_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;This code is compiled with FMA3 support.\n&quot;</span>;</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__supports__fma4.html#gab9f3868171c0d7fb154d4b1977a74291">spy::supports::fma4_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;This code is compiled with FMA4 support.\n&quot;</span>;</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__supports__xop.html#gab4eea9623f65aa8bdf398321323a6256">spy::supports::xop_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;This code is compiled with XOP support.\n&quot;</span>;</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__supports__avx512__cd.html#gabf31c12f588b3734de504c27ddbc9d93">spy::supports::avx512::cd_</a>)</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code is compiled with the AVX-512 CD subset.\n&quot;</span>;</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#ga45f64b82d4939d55865b0e6a311b2dde">spy::simd_instruction_set</a> == spy::avx512_ &amp;&amp; <a class="code hl_variable" href="group__spy__supports__avx512__bw.html#ga8b99db5de4cf8742a9291ca384e6acbd">spy::supports::avx512::bw_</a>)</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code is compiled with AVX-512 and its BW subset.\n&quot;</span>;</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__supports__arm__bf16.html#ga90a8f18b5f7cbf20213794cdd00ad161">spy::supports::arm::bf16_</a>)</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code is compiled with ARM BF16 support.\n&quot;</span>;</div>
+<div class="line">}</div>
+<div class="ttc" id="agroup__spy__supports__arm__bf16_html_ga90a8f18b5f7cbf20213794cdd00ad161"><div class="ttname"><a href="group__spy__supports__arm__bf16.html#ga90a8f18b5f7cbf20213794cdd00ad161">spy::supports::arm::bf16_</a></div><div class="ttdeci">constexpr bool bf16_</div><div class="ttdef"><b>Definition</b> arm.hpp:95</div></div>
+<div class="ttc" id="agroup__spy__supports__avx512__bw_html_ga8b99db5de4cf8742a9291ca384e6acbd"><div class="ttname"><a href="group__spy__supports__avx512__bw.html#ga8b99db5de4cf8742a9291ca384e6acbd">spy::supports::avx512::bw_</a></div><div class="ttdeci">constexpr bool bw_</div><div class="ttdef"><b>Definition</b> x86.hpp:279</div></div>
+<div class="ttc" id="agroup__spy__supports__avx512__cd_html_gabf31c12f588b3734de504c27ddbc9d93"><div class="ttname"><a href="group__spy__supports__avx512__cd.html#gabf31c12f588b3734de504c27ddbc9d93">spy::supports::avx512::cd_</a></div><div class="ttdeci">constexpr bool cd_</div><div class="ttdef"><b>Definition</b> x86.hpp:302</div></div>
+<div class="ttc" id="agroup__spy__supports__fma4_html_gab9f3868171c0d7fb154d4b1977a74291"><div class="ttname"><a href="group__spy__supports__fma4.html#gab9f3868171c0d7fb154d4b1977a74291">spy::supports::fma4_</a></div><div class="ttdeci">constexpr bool fma4_</div><div class="ttdef"><b>Definition</b> x86.hpp:207</div></div>
+<div class="ttc" id="agroup__spy__supports__fma_html_ga0200f9494553c13698aeb5afbaa62c22"><div class="ttname"><a href="group__spy__supports__fma.html#ga0200f9494553c13698aeb5afbaa62c22">spy::supports::fma_</a></div><div class="ttdeci">constexpr bool fma_</div><div class="ttdef"><b>Definition</b> x86.hpp:184</div></div>
+<div class="ttc" id="agroup__spy__supports__xop_html_gab4eea9623f65aa8bdf398321323a6256"><div class="ttname"><a href="group__spy__supports__xop.html#gab4eea9623f65aa8bdf398321323a6256">spy::supports::xop_</a></div><div class="ttdeci">constexpr bool xop_</div><div class="ttdef"><b>Definition</b> x86.hpp:230</div></div>
+</div><!-- fragment --> 
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- HTML footer for doxygen 1.8.20-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+  </ul>
+</div>
+</div> <!-- DOXYSTRAP RELATED -->
+</div> <!-- DOXYSTRAP RELATED -->
+</div> <!-- DOXYSTRAP RELATED -->
+</div> <!-- DOXYSTRAP RELATED -->
+</div> <!-- DOXYSTRAP RELATED -->
+</body>
+</html>

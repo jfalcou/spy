@@ -29,6 +29,8 @@
 <script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
 <script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
 <script type="text/javascript" src="doxygen-awesome-tabs.js"></script>
+<script type="text/javascript" src="highlight.min.js"></script>
+<script type="text/javascript" src="cmake.min.js"></script>
 <script type="text/javascript" src="copacabana.js"></script>
 <script type="text/javascript">
   DoxygenAwesomeParagraphLink.init()
@@ -36,6 +38,7 @@
   DoxygenAwesomeFragmentCopyButton.init()
   SendToGodbolt.init(GODBOLT_LIBRARIES, GODBOLT_COMPILER, GODBOLT_OPTIONS)
   Copacabana.hideImplementationDefined()
+  Copacabana.highlight()
 </script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -67,7 +70,7 @@ MathJax.Hub.Config({
 <table cellspacing="0" cellpadding="0">
  <tbody>
  <tr id="projectrow">
-  <td id="projectlogo"><img alt="Logo" src="logo.svg"/></td>
+  <td id="projectlogo"><a href="index.html"><img alt="Logo" src="logo.svg"/></a></td>
   <td id="projectalign">
    <div id="projectname">spy<span id="projectnumber">&#160;v3.0.0</span>
    </div>
@@ -133,456 +136,38 @@ $(function(){initNavTree('group__spy__standards.html','',''); });
 
 <div class="header">
   <div class="summary">
-<a href="#var-members">Variables</a> &#124;
-<a href="#func-members">Functions</a>  </div>
+<a href="#groups">Topics</a>  </div>
   <div class="headertitle"><div class="title">Language Standards <div class="ingroups"><a class="el" href="group__api.html">Main API</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>The C++ standard in force, and the C and C++ standard library implementations.  
-<a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>The C++ standard in force, and the C and C++ standard library implementations. </p>
-<p>What the code is allowed to say and what it can call: the standard the compiler was told to follow, and the two library implementations behind the headers it includes. </p>
+<div class="textblock"><p>C++ standard, C standard library, and C++ standard library of the build. </p>
 </div><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
-Variables</h2></td></tr>
-<tr class="memitem:ga2c2e1cf01b09e160c5aff3a529f47c15" id="r_ga2c2e1cf01b09e160c5aff3a529f47c15"><td class="memItemLeft">constexpr spy_implementation_defined&#160;</td><td class="memItemRight"><a class="el" href="#ga2c2e1cf01b09e160c5aff3a529f47c15">spy::cpp_standard</a> {}</td></tr>
-<tr class="memdesc:ga2c2e1cf01b09e160c5aff3a529f47c15"><td class="mdescLeft">&#160;</td><td class="mdescRight">C++ standard version reporting value.  <br /></td></tr>
-<tr class="memitem:ga03dc3f2a9b02b025902f9df3b2db53ab" id="r_ga03dc3f2a9b02b025902f9df3b2db53ab"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ga03dc3f2a9b02b025902f9df3b2db53ab">spy::libc</a> = libc_type {}</td></tr>
-<tr class="memdesc:ga03dc3f2a9b02b025902f9df3b2db53ab"><td class="mdescLeft">&#160;</td><td class="mdescRight">LIBC version reporting value.  <br /></td></tr>
-<tr class="memitem:gafe99b815db524eacf659ba8348ca2e0d" id="r_gafe99b815db524eacf659ba8348ca2e0d"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#gafe99b815db524eacf659ba8348ca2e0d">spy::stdlib</a> = stdlib_type {}</td></tr>
-<tr class="memdesc:gafe99b815db524eacf659ba8348ca2e0d"><td class="mdescLeft">&#160;</td><td class="mdescRight">C++ Standard Library version reporting value.  <br /></td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
-Functions</h2></td></tr>
-<tr class="memitem:ga177242c184a25fccfb29f5f9106c7bdd" id="r_ga177242c184a25fccfb29f5f9106c7bdd"><td class="memTemplParams" colspan="2">template&lt;char... c&gt; </td></tr>
-<tr class="memitem:ga177242c184a25fccfb29f5f9106c7bdd template"><td class="memItemLeft">consteval auto&#160;</td><td class="memItemRight"><a class="el" href="#ga177242c184a25fccfb29f5f9106c7bdd">spy::literal::operator&quot;&quot;_cloud</a> ()</td></tr>
-<tr class="memdesc:ga177242c184a25fccfb29f5f9106c7bdd"><td class="mdescLeft">&#160;</td><td class="mdescRight">User-defined suffix for the CloudABI libc version definition.  <br /></td></tr>
-<tr class="memitem:ga6cbf736e8502fd81aee7022421d0d9d6" id="r_ga6cbf736e8502fd81aee7022421d0d9d6"><td class="memTemplParams" colspan="2">template&lt;char... c&gt; </td></tr>
-<tr class="memitem:ga6cbf736e8502fd81aee7022421d0d9d6 template"><td class="memItemLeft">consteval auto&#160;</td><td class="memItemRight"><a class="el" href="#ga6cbf736e8502fd81aee7022421d0d9d6">spy::literal::operator&quot;&quot;_cpp</a> ()</td></tr>
-<tr class="memdesc:ga6cbf736e8502fd81aee7022421d0d9d6"><td class="mdescLeft">&#160;</td><td class="mdescRight">User-defined suffix for C++ standard definition.  <br /></td></tr>
-<tr class="memitem:ga61b6c2a2a168e93c0957667c8365bd70" id="r_ga61b6c2a2a168e93c0957667c8365bd70"><td class="memTemplParams" colspan="2">template&lt;char... c&gt; </td></tr>
-<tr class="memitem:ga61b6c2a2a168e93c0957667c8365bd70 template"><td class="memItemLeft">consteval auto&#160;</td><td class="memItemRight"><a class="el" href="#ga61b6c2a2a168e93c0957667c8365bd70">spy::literal::operator&quot;&quot;_gnu</a> ()</td></tr>
-<tr class="memdesc:ga61b6c2a2a168e93c0957667c8365bd70"><td class="mdescLeft">&#160;</td><td class="mdescRight">User-defined suffix for the GNU libc version definition.  <br /></td></tr>
-<tr class="memitem:gaa439e0cb8457f4be72884818c4182312" id="r_gaa439e0cb8457f4be72884818c4182312"><td class="memTemplParams" colspan="2">template&lt;char... c&gt; </td></tr>
-<tr class="memitem:gaa439e0cb8457f4be72884818c4182312 template"><td class="memItemLeft">consteval auto&#160;</td><td class="memItemRight"><a class="el" href="#gaa439e0cb8457f4be72884818c4182312">spy::literal::operator&quot;&quot;_gnucpp</a> ()</td></tr>
-<tr class="memdesc:gaa439e0cb8457f4be72884818c4182312"><td class="mdescLeft">&#160;</td><td class="mdescRight">User-defined suffix for the libstdc++ version definition.  <br /></td></tr>
-<tr class="memitem:ga35678f3838c548a933029fc031de24ca" id="r_ga35678f3838c548a933029fc031de24ca"><td class="memTemplParams" colspan="2">template&lt;char... c&gt; </td></tr>
-<tr class="memitem:ga35678f3838c548a933029fc031de24ca template"><td class="memItemLeft">consteval auto&#160;</td><td class="memItemRight"><a class="el" href="#ga35678f3838c548a933029fc031de24ca">spy::literal::operator&quot;&quot;_libcpp</a> ()</td></tr>
-<tr class="memdesc:ga35678f3838c548a933029fc031de24ca"><td class="mdescLeft">&#160;</td><td class="mdescRight">User-defined suffix for the libc++ version definition.  <br /></td></tr>
-<tr class="memitem:ga141ca35abeaa849f24024f4be7f7f4ad" id="r_ga141ca35abeaa849f24024f4be7f7f4ad"><td class="memTemplParams" colspan="2">template&lt;char... c&gt; </td></tr>
-<tr class="memitem:ga141ca35abeaa849f24024f4be7f7f4ad template"><td class="memItemLeft">consteval auto&#160;</td><td class="memItemRight"><a class="el" href="#ga141ca35abeaa849f24024f4be7f7f4ad">spy::literal::operator&quot;&quot;_uc</a> ()</td></tr>
-<tr class="memdesc:ga141ca35abeaa849f24024f4be7f7f4ad"><td class="mdescLeft">&#160;</td><td class="mdescRight">User-defined suffix for the uClibc version definition.  <br /></td></tr>
-<tr class="memitem:ga0185af5f34808d630b5bb5ae3298ebd4" id="r_ga0185af5f34808d630b5bb5ae3298ebd4"><td class="memTemplParams" colspan="2">template&lt;char... c&gt; </td></tr>
-<tr class="memitem:ga0185af5f34808d630b5bb5ae3298ebd4 template"><td class="memItemLeft">consteval auto&#160;</td><td class="memItemRight"><a class="el" href="#ga0185af5f34808d630b5bb5ae3298ebd4">spy::literal::operator&quot;&quot;_vms</a> ()</td></tr>
-<tr class="memdesc:ga0185af5f34808d630b5bb5ae3298ebd4"><td class="mdescLeft">&#160;</td><td class="mdescRight">User-defined suffix for the VMS libc version definition.  <br /></td></tr>
-<tr class="memitem:gad3128246b59ebf104d95e6ad1656e6a6" id="r_gad3128246b59ebf104d95e6ad1656e6a6"><td class="memTemplParams" colspan="2">template&lt;char... c&gt; </td></tr>
-<tr class="memitem:gad3128246b59ebf104d95e6ad1656e6a6 template"><td class="memItemLeft">consteval auto&#160;</td><td class="memItemRight"><a class="el" href="#gad3128246b59ebf104d95e6ad1656e6a6">spy::literal::operator&quot;&quot;_zos</a> ()</td></tr>
-<tr class="memdesc:gad3128246b59ebf104d95e6ad1656e6a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">User-defined suffix for the zOS libc version definition.  <br /></td></tr>
+<tr class="heading"><td colspan="2"><h2 id="header-groups" class="groupheader"><a id="groups" name="groups"></a>
+Topics</h2></td></tr>
+<tr class="memitem:spy_5Flibc" id="r_spy_5Flibc"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__spy__libc.html">spy::libc</a></td></tr>
+<tr class="memdesc:group__spy__libc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Detected C standard library. <br /></td></tr>
+<tr class="memitem:spy_5Fliteral_5Fcloud" id="r_spy_5Fliteral_5Fcloud"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__spy__literal__cloud.html">spy::literal::_cloud</a></td></tr>
+<tr class="memdesc:group__spy__literal__cloud"><td class="mdescLeft">&#160;</td><td class="mdescRight">User-defined literal for CloudABI libc versions. <br /></td></tr>
+<tr class="memitem:spy_5Fliteral_5Fuc" id="r_spy_5Fliteral_5Fuc"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__spy__literal__uc.html">spy::literal::_uc</a></td></tr>
+<tr class="memdesc:group__spy__literal__uc"><td class="mdescLeft">&#160;</td><td class="mdescRight">User-defined literal for uClibc versions. <br /></td></tr>
+<tr class="memitem:spy_5Fliteral_5Fvms" id="r_spy_5Fliteral_5Fvms"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__spy__literal__vms.html">spy::literal::_vms</a></td></tr>
+<tr class="memdesc:group__spy__literal__vms"><td class="mdescLeft">&#160;</td><td class="mdescRight">User-defined literal for VMS libc versions. <br /></td></tr>
+<tr class="memitem:spy_5Fliteral_5Fzos" id="r_spy_5Fliteral_5Fzos"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__spy__literal__zos.html">spy::literal::_zos</a></td></tr>
+<tr class="memdesc:group__spy__literal__zos"><td class="mdescLeft">&#160;</td><td class="mdescRight">User-defined literal for z/OS libc versions. <br /></td></tr>
+<tr class="memitem:spy_5Fliteral_5Fgnu" id="r_spy_5Fliteral_5Fgnu"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__spy__literal__gnu.html">spy::literal::_gnu</a></td></tr>
+<tr class="memdesc:group__spy__literal__gnu"><td class="mdescLeft">&#160;</td><td class="mdescRight">User-defined literal for GNU libc versions. <br /></td></tr>
+<tr class="memitem:spy_5Fcpp_5Fstandard" id="r_spy_5Fcpp_5Fstandard"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__spy__cpp__standard.html">spy::cpp_standard</a></td></tr>
+<tr class="memdesc:group__spy__cpp__standard"><td class="mdescLeft">&#160;</td><td class="mdescRight">Detected C++ standard. <br /></td></tr>
+<tr class="memitem:spy_5Fliteral_5Fcpp" id="r_spy_5Fliteral_5Fcpp"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__spy__literal__cpp.html">spy::literal::_cpp</a></td></tr>
+<tr class="memdesc:group__spy__literal__cpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">User-defined literal for C++ standards. <br /></td></tr>
+<tr class="memitem:spy_5Fstdlib" id="r_spy_5Fstdlib"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__spy__stdlib.html">spy::stdlib</a></td></tr>
+<tr class="memdesc:group__spy__stdlib"><td class="mdescLeft">&#160;</td><td class="mdescRight">Detected C++ standard library. <br /></td></tr>
+<tr class="memitem:spy_5Fliteral_5Flibcpp" id="r_spy_5Fliteral_5Flibcpp"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__spy__literal__libcpp.html">spy::literal::_libcpp</a></td></tr>
+<tr class="memdesc:group__spy__literal__libcpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">User-defined literal for libc++ versions. <br /></td></tr>
+<tr class="memitem:spy_5Fliteral_5Fgnucpp" id="r_spy_5Fliteral_5Fgnucpp"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__spy__literal__gnucpp.html">spy::literal::_gnucpp</a></td></tr>
+<tr class="memdesc:group__spy__literal__gnucpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">User-defined literal for libstdc++ versions. <br /></td></tr>
 </table>
-<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
-<a id="ga2c2e1cf01b09e160c5aff3a529f47c15" name="ga2c2e1cf01b09e160c5aff3a529f47c15"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga2c2e1cf01b09e160c5aff3a529f47c15">&#9670;&#160;</a></span>cpp_standard</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">spy_implementation_defined spy::cpp_standard {}</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>C++ standard version reporting value. </p>
-<p>The <span class="tt"><a class="el" href="#ga2c2e1cf01b09e160c5aff3a529f47c15" title="C++ standard version reporting value.">spy::cpp_standard</a></span> object can be compared to any other C++ standard related value to verify if the code being compiled with a specific version of the C++ standard. It reports <span class="tt">20</span>, <span class="tt">23</span> or <span class="tt">26</span>, and <span class="tt">0</span> when the standard version is unknown.</p>
-<p>The targeted version is specified either as an integer or with the <span class="tt">_cpp</span> literal.</p>
-<p><span class="tt">SPY_CXX_VERSION</span> is defined to the same number.</p>
-<h2 class="groupheader">Example </h2>
-<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;spy/spy.hpp&gt;</span></div>
-<div class="line"> </div>
-<div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
-<div class="line"> </div>
-<div class="line"><span class="keywordtype">int</span> main()</div>
-<div class="line">{</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;This code compiled with &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga2c2e1cf01b09e160c5aff3a529f47c15">spy::cpp_standard</a> &lt;&lt; <span class="stringliteral">&quot;.\n&quot;</span>;</div>
-<div class="line"> </div>
-<div class="line">  <span class="comment">// Version checks</span></div>
-<div class="line">  <span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacespy_1_1literal.html">spy::literal</a>;</div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#ga2c2e1cf01b09e160c5aff3a529f47c15">spy::cpp_standard</a> == 20_cpp) std::cout &lt;&lt; <span class="stringliteral">&quot;This code compiled with C++ 20.\n&quot;</span>;</div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#ga2c2e1cf01b09e160c5aff3a529f47c15">spy::cpp_standard</a> == 20) std::cout &lt;&lt; <span class="stringliteral">&quot;This code compiled with C++ 20.\n&quot;</span>;</div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#ga2c2e1cf01b09e160c5aff3a529f47c15">spy::cpp_standard</a> &gt;= 23_cpp)</div>
-<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code compiled with C++ 23 or later.\n&quot;</span>;</div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#ga2c2e1cf01b09e160c5aff3a529f47c15">spy::cpp_standard</a> &gt;= 23) std::cout &lt;&lt; <span class="stringliteral">&quot;This code compiled with C++ 23 or later.\n&quot;</span>;</div>
-<div class="line">}</div>
-<div class="ttc" id="agroup__spy__standards_html_ga2c2e1cf01b09e160c5aff3a529f47c15"><div class="ttname"><a href="#ga2c2e1cf01b09e160c5aff3a529f47c15">spy::cpp_standard</a></div><div class="ttdeci">constexpr spy_implementation_defined cpp_standard</div><div class="ttdoc">C++ standard version reporting value.</div><div class="ttdef"><b>Definition</b> standard.hpp:80</div></div>
-<div class="ttc" id="anamespacespy_1_1literal_html"><div class="ttname"><a href="namespacespy_1_1literal.html">spy::literal</a></div><div class="ttdoc">SPY User-defined literal namespace.</div><div class="ttdef"><b>Definition</b> accelerator.hpp:244</div></div>
-</div><!-- fragment --> 
-</div>
-</div>
-<a id="ga03dc3f2a9b02b025902f9df3b2db53ab" name="ga03dc3f2a9b02b025902f9df3b2db53ab"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga03dc3f2a9b02b025902f9df3b2db53ab">&#9670;&#160;</a></span>libc</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">auto spy::libc = libc_type {}</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>LIBC version reporting value. </p>
-<p>The <span class="tt"><a class="el" href="#ga03dc3f2a9b02b025902f9df3b2db53ab" title="LIBC version reporting value.">spy::libc</a></span> object can be compared to any other libc related value to verify if the code being compiled with a specific version of the libc.</p>
-<p>Any libc related value can be checked for equality or ordering for a given version. The targeted version is then specified using a libc-dependent literal.</p>
-<p>Additionally, any libc related value is convertible to <span class="tt">bool</span>. It evaluates to <span class="tt">true</span> if it matches the libc currently used.</p>
-<h2 class="groupheader">Supported Value </h2>
-<table class="markdownTable">
-<tr class="markdownTableHead">
-<th class="markdownTableHeadNone">Name  </th><th class="markdownTableHeadNone">Vendor  </th><th class="markdownTableHeadNone">Macro  </th></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">spy::cloudabi_</span>  </td><td class="markdownTableBodyNone">CloudABI  </td><td class="markdownTableBodyNone"><span class="tt">SPY_LIBC_IS_CLOUDABI</span>  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">spy::uc_</span>  </td><td class="markdownTableBodyNone">uClibc  </td><td class="markdownTableBodyNone"><span class="tt">SPY_LIBC_IS_UCLIBC</span>  </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">spy::vms_</span>  </td><td class="markdownTableBodyNone">VMS  </td><td class="markdownTableBodyNone"><span class="tt">SPY_LIBC_IS_VMS</span>  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">spy::zos_</span>  </td><td class="markdownTableBodyNone">zOS  </td><td class="markdownTableBodyNone"><span class="tt">SPY_LIBC_IS_ZOS</span>  </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">spy::gnu_</span>  </td><td class="markdownTableBodyNone">GNU  </td><td class="markdownTableBodyNone"><span class="tt">SPY_LIBC_IS_GNU</span>  </td></tr>
-</table>
-<h2 class="groupheader">Example </h2>
-<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
-<div class="line"><span class="preprocessor">#include &lt;spy/spy.hpp&gt;</span></div>
-<div class="line"> </div>
-<div class="line"><span class="keywordtype">int</span> main()</div>
-<div class="line">{</div>
-<div class="line">  <span class="comment">// Comparisons</span></div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#ga03dc3f2a9b02b025902f9df3b2db53ab">spy::libc</a> == spy::gnu_) std::cout &lt;&lt; <span class="stringliteral">&quot;This code is compiled with the GNU libc.\n&quot;</span>;</div>
-<div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#ga03dc3f2a9b02b025902f9df3b2db53ab">spy::libc</a> == spy::zos_)</div>
-<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code is compiled with the zOS libc.\n&quot;</span>;</div>
-<div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#ga03dc3f2a9b02b025902f9df3b2db53ab">spy::libc</a> == spy::vms_)</div>
-<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code is compiled with the VMS libc.\n&quot;</span>;</div>
-<div class="line"> </div>
-<div class="line">  <span class="comment">// Direct test</span></div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(spy::gnu_) std::cout &lt;&lt; <span class="stringliteral">&quot;This code is compiled with the GNU libc.\n&quot;</span>;</div>
-<div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(spy::zos_) std::cout &lt;&lt; <span class="stringliteral">&quot;This code is compiled with the zOS libc.\n&quot;</span>;</div>
-<div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(spy::vms_) std::cout &lt;&lt; <span class="stringliteral">&quot;This code is compiled with the VMS libc.\n&quot;</span>;</div>
-<div class="line">}</div>
-<div class="ttc" id="agroup__spy__standards_html_ga03dc3f2a9b02b025902f9df3b2db53ab"><div class="ttname"><a href="#ga03dc3f2a9b02b025902f9df3b2db53ab">spy::libc</a></div><div class="ttdeci">constexpr auto libc</div><div class="ttdoc">LIBC version reporting value.</div><div class="ttdef"><b>Definition</b> libc.hpp:127</div></div>
-</div><!-- fragment --> 
-</div>
-</div>
-<a id="gafe99b815db524eacf659ba8348ca2e0d" name="gafe99b815db524eacf659ba8348ca2e0d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#gafe99b815db524eacf659ba8348ca2e0d">&#9670;&#160;</a></span>stdlib</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">auto spy::stdlib = stdlib_type {}</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>C++ Standard Library version reporting value. </p>
-<p>The <span class="tt"><a class="el" href="#gafe99b815db524eacf659ba8348ca2e0d" title="C++ Standard Library version reporting value.">spy::stdlib</a></span> object can be compared to any other stdlib related value to verify if the code being compiled with a specific version of the C++ standard library.</p>
-<p>Any stdlib related value can be checked for equality or ordering for a given version. The targeted version is then specified using a stdlib-dependent literal.</p>
-<p>Additionally, any stdlib related value is convertible to <span class="tt">bool</span>. It evaluates to <span class="tt">true</span> if it matches the standard library currently used.</p>
-<h2 class="groupheader">Supported Value </h2>
-<table class="markdownTable">
-<tr class="markdownTableHead">
-<th class="markdownTableHeadNone">Name  </th><th class="markdownTableHeadNone">Vendor  </th><th class="markdownTableHeadNone">Macro  </th></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">spy::libcpp_</span>  </td><td class="markdownTableBodyNone">Clang libcpp  </td><td class="markdownTableBodyNone"><span class="tt">SPY_STDLIB_IS_LIBCPP</span>  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">spy::gnucpp_</span>  </td><td class="markdownTableBodyNone">GNU C++ standard library  </td><td class="markdownTableBodyNone"><span class="tt">SPY_STDLIB_IS_GLIBCXX</span>  </td></tr>
-</table>
-<h2 class="groupheader">Example </h2>
-<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
-<div class="line"><span class="preprocessor">#include &lt;spy/spy.hpp&gt;</span></div>
-<div class="line"> </div>
-<div class="line"><span class="keywordtype">int</span> main()</div>
-<div class="line">{</div>
-<div class="line">  <span class="comment">// Comparisons</span></div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gafe99b815db524eacf659ba8348ca2e0d">spy::stdlib</a> == spy::gnucpp_)</div>
-<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code is compiled with the GNU stdlib.\n&quot;</span>;</div>
-<div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gafe99b815db524eacf659ba8348ca2e0d">spy::stdlib</a> == spy::libcpp_)</div>
-<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code is compiled with the Clang stdlib.\n&quot;</span>;</div>
-<div class="line"> </div>
-<div class="line">  <span class="comment">// Direct test</span></div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(spy::gnucpp_) std::cout &lt;&lt; <span class="stringliteral">&quot;This code is compiled with the GNU stdlib.\n&quot;</span>;</div>
-<div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(spy::libcpp_) std::cout &lt;&lt; <span class="stringliteral">&quot;This code is compiled with the Clang stdlib.\n&quot;</span>;</div>
-<div class="line">}</div>
-<div class="ttc" id="agroup__spy__standards_html_gafe99b815db524eacf659ba8348ca2e0d"><div class="ttname"><a href="#gafe99b815db524eacf659ba8348ca2e0d">spy::stdlib</a></div><div class="ttdeci">constexpr auto stdlib</div><div class="ttdoc">C++ Standard Library version reporting value.</div><div class="ttdef"><b>Definition</b> stdlib.hpp:102</div></div>
-</div><!-- fragment --> 
-</div>
-</div>
-<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
-<a id="ga177242c184a25fccfb29f5f9106c7bdd" name="ga177242c184a25fccfb29f5f9106c7bdd"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga177242c184a25fccfb29f5f9106c7bdd">&#9670;&#160;</a></span>operator&quot;&quot;_cloud()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;char... c&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">auto spy::literal::operator&quot;&quot;_cloud </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel consteval">consteval</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>User-defined suffix for the CloudABI libc version definition. </p>
-<p><span class="tt">0'1_cloud</span> is <span class="tt">spy::cloudabi_</span> at version 0.1.0, compared to <span class="tt"><a class="el" href="#ga03dc3f2a9b02b025902f9df3b2db53ab" title="LIBC version reporting value.">spy::libc</a></span>. </p>
-
-</div>
-</div>
-<a id="ga6cbf736e8502fd81aee7022421d0d9d6" name="ga6cbf736e8502fd81aee7022421d0d9d6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga6cbf736e8502fd81aee7022421d0d9d6">&#9670;&#160;</a></span>operator&quot;&quot;_cpp()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;char... c&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">auto spy::literal::operator&quot;&quot;_cpp </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel consteval">consteval</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>User-defined suffix for C++ standard definition. </p>
-<p><span class="tt">20_cpp</span> is C++20, compared to <span class="tt"><a class="el" href="#ga2c2e1cf01b09e160c5aff3a529f47c15" title="C++ standard version reporting value.">spy::cpp_standard</a></span>. The literal takes two digits. </p>
-
-</div>
-</div>
-<a id="ga61b6c2a2a168e93c0957667c8365bd70" name="ga61b6c2a2a168e93c0957667c8365bd70"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga61b6c2a2a168e93c0957667c8365bd70">&#9670;&#160;</a></span>operator&quot;&quot;_gnu()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;char... c&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">auto spy::literal::operator&quot;&quot;_gnu </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel consteval">consteval</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>User-defined suffix for the GNU libc version definition. </p>
-<p><span class="tt">2'35_gnu</span> is <span class="tt">spy::gnu_</span> at version 2.35.0, compared to <span class="tt"><a class="el" href="#ga03dc3f2a9b02b025902f9df3b2db53ab" title="LIBC version reporting value.">spy::libc</a></span>. </p>
-
-</div>
-</div>
-<a id="gaa439e0cb8457f4be72884818c4182312" name="gaa439e0cb8457f4be72884818c4182312"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#gaa439e0cb8457f4be72884818c4182312">&#9670;&#160;</a></span>operator&quot;&quot;_gnucpp()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;char... c&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">auto spy::literal::operator&quot;&quot;_gnucpp </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel consteval">consteval</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>User-defined suffix for the libstdc++ version definition. </p>
-<p><span class="tt">2024'9'4_gnucpp</span> is <span class="tt">spy::gnucpp_</span> at version 2024.9.4, the release date that <span class="tt">__GLIBCXX__</span> gives, compared to <span class="tt"><a class="el" href="#gafe99b815db524eacf659ba8348ca2e0d" title="C++ Standard Library version reporting value.">spy::stdlib</a></span>. </p>
-
-</div>
-</div>
-<a id="ga35678f3838c548a933029fc031de24ca" name="ga35678f3838c548a933029fc031de24ca"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga35678f3838c548a933029fc031de24ca">&#9670;&#160;</a></span>operator&quot;&quot;_libcpp()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;char... c&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">auto spy::literal::operator&quot;&quot;_libcpp </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel consteval">consteval</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>User-defined suffix for the libc++ version definition. </p>
-<p><span class="tt">17'0_libcpp</span> is <span class="tt">spy::libcpp_</span> at version 17.0.0, compared to <span class="tt"><a class="el" href="#gafe99b815db524eacf659ba8348ca2e0d" title="C++ Standard Library version reporting value.">spy::stdlib</a></span>. </p>
-
-</div>
-</div>
-<a id="ga141ca35abeaa849f24024f4be7f7f4ad" name="ga141ca35abeaa849f24024f4be7f7f4ad"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga141ca35abeaa849f24024f4be7f7f4ad">&#9670;&#160;</a></span>operator&quot;&quot;_uc()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;char... c&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">auto spy::literal::operator&quot;&quot;_uc </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel consteval">consteval</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>User-defined suffix for the uClibc version definition. </p>
-<p><span class="tt">1'0'45_uc</span> is <span class="tt">spy::uc_</span> at version 1.0.45, compared to <span class="tt"><a class="el" href="#ga03dc3f2a9b02b025902f9df3b2db53ab" title="LIBC version reporting value.">spy::libc</a></span>. </p>
-
-</div>
-</div>
-<a id="ga0185af5f34808d630b5bb5ae3298ebd4" name="ga0185af5f34808d630b5bb5ae3298ebd4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga0185af5f34808d630b5bb5ae3298ebd4">&#9670;&#160;</a></span>operator&quot;&quot;_vms()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;char... c&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">auto spy::literal::operator&quot;&quot;_vms </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel consteval">consteval</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>User-defined suffix for the VMS libc version definition. </p>
-<p><span class="tt">8'4_vms</span> is <span class="tt">spy::vms_</span> at version 8.4.0, compared to <span class="tt"><a class="el" href="#ga03dc3f2a9b02b025902f9df3b2db53ab" title="LIBC version reporting value.">spy::libc</a></span>. </p>
-
-</div>
-</div>
-<a id="gad3128246b59ebf104d95e6ad1656e6a6" name="gad3128246b59ebf104d95e6ad1656e6a6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#gad3128246b59ebf104d95e6ad1656e6a6">&#9670;&#160;</a></span>operator&quot;&quot;_zos()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;char... c&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">auto spy::literal::operator&quot;&quot;_zos </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel consteval">consteval</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>User-defined suffix for the zOS libc version definition. </p>
-<p><span class="tt">2'5_zos</span> is <span class="tt">spy::zos_</span> at version 2.5.0, compared to <span class="tt"><a class="el" href="#ga03dc3f2a9b02b025902f9df3b2db53ab" title="LIBC version reporting value.">spy::libc</a></span>. </p>
-
-</div>
-</div>
 </div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

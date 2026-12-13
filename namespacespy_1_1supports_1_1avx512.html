@@ -29,6 +29,8 @@
 <script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
 <script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
 <script type="text/javascript" src="doxygen-awesome-tabs.js"></script>
+<script type="text/javascript" src="highlight.min.js"></script>
+<script type="text/javascript" src="cmake.min.js"></script>
 <script type="text/javascript" src="copacabana.js"></script>
 <script type="text/javascript">
   DoxygenAwesomeParagraphLink.init()
@@ -36,6 +38,7 @@
   DoxygenAwesomeFragmentCopyButton.init()
   SendToGodbolt.init(GODBOLT_LIBRARIES, GODBOLT_COMPILER, GODBOLT_OPTIONS)
   Copacabana.hideImplementationDefined()
+  Copacabana.highlight()
 </script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -67,7 +70,7 @@ MathJax.Hub.Config({
 <table cellspacing="0" cellpadding="0">
  <tbody>
  <tr id="projectrow">
-  <td id="projectlogo"><img alt="Logo" src="logo.svg"/></td>
+  <td id="projectlogo"><a href="index.html"><img alt="Logo" src="logo.svg"/></a></td>
   <td id="projectalign">
    <div id="projectname">spy<span id="projectnumber">&#160;v3.0.0</span>
    </div>
@@ -137,46 +140,27 @@ $(function(){initNavTree('namespacespy_1_1supports_1_1avx512.html','',''); });
   <div class="headertitle"><div class="title">spy::supports::avx512 Namespace Reference</div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>Indicators of the AVX-512 subsets enabled by the compiler flags.  
-<a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Indicators of the AVX-512 subsets enabled by the compiler flags. </p>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
-<tr class="memitem:ga4d7a6ebf565e6f398494ea4d467f966b" id="r_ga4d7a6ebf565e6f398494ea4d467f966b"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group__spy__isa__supplemental.html#ga4d7a6ebf565e6f398494ea4d467f966b">_4fmaps_</a> = spy_implementation_defined {}</td></tr>
-<tr class="memdesc:ga4d7a6ebf565e6f398494ea4d467f966b"><td class="mdescLeft">&#160;</td><td class="mdescRight">AVX-512 4FMAPS availability indicator.  <br /></td></tr>
-<tr class="memitem:gaad74194b830d14e7de25a91dca120e72" id="r_gaad74194b830d14e7de25a91dca120e72"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group__spy__isa__supplemental.html#gaad74194b830d14e7de25a91dca120e72">bf16_</a> = spy_implementation_defined {}</td></tr>
-<tr class="memdesc:gaad74194b830d14e7de25a91dca120e72"><td class="mdescLeft">&#160;</td><td class="mdescRight">AVX-512 bfloat16 availability indicator.  <br /></td></tr>
-<tr class="memitem:gac326653ca2f5ddfe568e1f67297ee750" id="r_gac326653ca2f5ddfe568e1f67297ee750"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group__spy__isa__supplemental.html#gac326653ca2f5ddfe568e1f67297ee750">bitalg_</a> = spy_implementation_defined {}</td></tr>
-<tr class="memdesc:gac326653ca2f5ddfe568e1f67297ee750"><td class="mdescLeft">&#160;</td><td class="mdescRight">AVX-512 Bit Algorithms availability indicator.  <br /></td></tr>
-<tr class="memitem:ga8b99db5de4cf8742a9291ca384e6acbd" id="r_ga8b99db5de4cf8742a9291ca384e6acbd"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group__spy__isa__supplemental.html#ga8b99db5de4cf8742a9291ca384e6acbd">bw_</a> = spy_implementation_defined {}</td></tr>
-<tr class="memdesc:ga8b99db5de4cf8742a9291ca384e6acbd"><td class="mdescLeft">&#160;</td><td class="mdescRight">AVX-512 Byte and Word availability indicator.  <br /></td></tr>
-<tr class="memitem:gabf31c12f588b3734de504c27ddbc9d93" id="r_gabf31c12f588b3734de504c27ddbc9d93"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group__spy__isa__supplemental.html#gabf31c12f588b3734de504c27ddbc9d93">cd_</a> = spy_implementation_defined {}</td></tr>
-<tr class="memdesc:gabf31c12f588b3734de504c27ddbc9d93"><td class="mdescLeft">&#160;</td><td class="mdescRight">AVX-512 Conflict Detection availability indicator.  <br /></td></tr>
-<tr class="memitem:gaeb0dadd49626bc55f8942b3dba363d93" id="r_gaeb0dadd49626bc55f8942b3dba363d93"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group__spy__isa__supplemental.html#gaeb0dadd49626bc55f8942b3dba363d93">dq_</a> = spy_implementation_defined {}</td></tr>
-<tr class="memdesc:gaeb0dadd49626bc55f8942b3dba363d93"><td class="mdescLeft">&#160;</td><td class="mdescRight">AVX-512 Doubleword and Quadword availability indicator.  <br /></td></tr>
-<tr class="memitem:ga2af7a619473903840c09de8ea05978c0" id="r_ga2af7a619473903840c09de8ea05978c0"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group__spy__isa__supplemental.html#ga2af7a619473903840c09de8ea05978c0">er_</a> = spy_implementation_defined {}</td></tr>
-<tr class="memdesc:ga2af7a619473903840c09de8ea05978c0"><td class="mdescLeft">&#160;</td><td class="mdescRight">AVX-512 Exponential and Reciprocal availability indicator.  <br /></td></tr>
-<tr class="memitem:ga8be411c1c71014efb4e349e2743002e1" id="r_ga8be411c1c71014efb4e349e2743002e1"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group__spy__isa__supplemental.html#ga8be411c1c71014efb4e349e2743002e1">ifma_</a> = spy_implementation_defined {}</td></tr>
-<tr class="memdesc:ga8be411c1c71014efb4e349e2743002e1"><td class="mdescLeft">&#160;</td><td class="mdescRight">AVX-512 Integer Fused Multiply-Add availability indicator.  <br /></td></tr>
-<tr class="memitem:gae3bf2afc9dd574fa58ce5ffad209a72f" id="r_gae3bf2afc9dd574fa58ce5ffad209a72f"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group__spy__isa__supplemental.html#gae3bf2afc9dd574fa58ce5ffad209a72f">pf_</a> = spy_implementation_defined {}</td></tr>
-<tr class="memdesc:gae3bf2afc9dd574fa58ce5ffad209a72f"><td class="mdescLeft">&#160;</td><td class="mdescRight">AVX-512 Prefetch availability indicator.  <br /></td></tr>
-<tr class="memitem:ga2711360fdeec2d6a0e3055596333053d" id="r_ga2711360fdeec2d6a0e3055596333053d"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group__spy__isa__supplemental.html#ga2711360fdeec2d6a0e3055596333053d">popcntdq_</a> = spy_implementation_defined {}</td></tr>
-<tr class="memdesc:ga2711360fdeec2d6a0e3055596333053d"><td class="mdescLeft">&#160;</td><td class="mdescRight">AVX-512 population count availability indicator.  <br /></td></tr>
-<tr class="memitem:ga16c633b77a552a2f7a8b34fa43a204fa" id="r_ga16c633b77a552a2f7a8b34fa43a204fa"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group__spy__isa__supplemental.html#ga16c633b77a552a2f7a8b34fa43a204fa">vbmi2_</a> = spy_implementation_defined {}</td></tr>
-<tr class="memdesc:ga16c633b77a552a2f7a8b34fa43a204fa"><td class="mdescLeft">&#160;</td><td class="mdescRight">AVX-512 Vector Byte Manipulation 2 availability indicator.  <br /></td></tr>
-<tr class="memitem:gaac2ded2d1baadb3952fdcef4a22a4c59" id="r_gaac2ded2d1baadb3952fdcef4a22a4c59"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group__spy__isa__supplemental.html#gaac2ded2d1baadb3952fdcef4a22a4c59">vbmi_</a> = spy_implementation_defined {}</td></tr>
-<tr class="memdesc:gaac2ded2d1baadb3952fdcef4a22a4c59"><td class="mdescLeft">&#160;</td><td class="mdescRight">AVX-512 Vector Byte Manipulation availability indicator.  <br /></td></tr>
-<tr class="memitem:ga8ef38479e925ae87773717fdefbdf27c" id="r_ga8ef38479e925ae87773717fdefbdf27c"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group__spy__isa__supplemental.html#ga8ef38479e925ae87773717fdefbdf27c">vl_</a> = spy_implementation_defined {}</td></tr>
-<tr class="memdesc:ga8ef38479e925ae87773717fdefbdf27c"><td class="mdescLeft">&#160;</td><td class="mdescRight">AVX-512 Vector Length availability indicator.  <br /></td></tr>
-<tr class="memitem:ga2cfbfe03b917cfa2a8121bc3e72ac32b" id="r_ga2cfbfe03b917cfa2a8121bc3e72ac32b"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group__spy__isa__supplemental.html#ga2cfbfe03b917cfa2a8121bc3e72ac32b">vnni_</a> = spy_implementation_defined {}</td></tr>
-<tr class="memdesc:ga2cfbfe03b917cfa2a8121bc3e72ac32b"><td class="mdescLeft">&#160;</td><td class="mdescRight">AVX-512 Vector Neural Network availability indicator.  <br /></td></tr>
-<tr class="memitem:ga762cc8d0ac7ad267e3c2b02ed7326b3c" id="r_ga762cc8d0ac7ad267e3c2b02ed7326b3c"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group__spy__isa__supplemental.html#ga762cc8d0ac7ad267e3c2b02ed7326b3c">vnniw_</a> = spy_implementation_defined {}</td></tr>
-<tr class="memdesc:ga762cc8d0ac7ad267e3c2b02ed7326b3c"><td class="mdescLeft">&#160;</td><td class="mdescRight">AVX-512 4VNNIW availability indicator.  <br /></td></tr>
-<tr class="memitem:ga0a88f489fab5a96c28fea4030645c6e2" id="r_ga0a88f489fab5a96c28fea4030645c6e2"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group__spy__isa__supplemental.html#ga0a88f489fab5a96c28fea4030645c6e2">vp2intersect_</a> = spy_implementation_defined {}</td></tr>
-<tr class="memdesc:ga0a88f489fab5a96c28fea4030645c6e2"><td class="mdescLeft">&#160;</td><td class="mdescRight">AVX-512 vector pair intersection availability indicator.  <br /></td></tr>
+<tr class="memitem:ga4d7a6ebf565e6f398494ea4d467f966b" id="r_ga4d7a6ebf565e6f398494ea4d467f966b"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group__spy__supports__avx512__4fmaps.html#ga4d7a6ebf565e6f398494ea4d467f966b">_4fmaps_</a> = spy_implementation_defined {}</td></tr>
+<tr class="memitem:gaad74194b830d14e7de25a91dca120e72" id="r_gaad74194b830d14e7de25a91dca120e72"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group__spy__supports__avx512__bf16.html#gaad74194b830d14e7de25a91dca120e72">bf16_</a> = spy_implementation_defined {}</td></tr>
+<tr class="memitem:gac326653ca2f5ddfe568e1f67297ee750" id="r_gac326653ca2f5ddfe568e1f67297ee750"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group__spy__supports__avx512__bitalg.html#gac326653ca2f5ddfe568e1f67297ee750">bitalg_</a> = spy_implementation_defined {}</td></tr>
+<tr class="memitem:ga8b99db5de4cf8742a9291ca384e6acbd" id="r_ga8b99db5de4cf8742a9291ca384e6acbd"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group__spy__supports__avx512__bw.html#ga8b99db5de4cf8742a9291ca384e6acbd">bw_</a> = spy_implementation_defined {}</td></tr>
+<tr class="memitem:gabf31c12f588b3734de504c27ddbc9d93" id="r_gabf31c12f588b3734de504c27ddbc9d93"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group__spy__supports__avx512__cd.html#gabf31c12f588b3734de504c27ddbc9d93">cd_</a> = spy_implementation_defined {}</td></tr>
+<tr class="memitem:gaeb0dadd49626bc55f8942b3dba363d93" id="r_gaeb0dadd49626bc55f8942b3dba363d93"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group__spy__supports__avx512__dq.html#gaeb0dadd49626bc55f8942b3dba363d93">dq_</a> = spy_implementation_defined {}</td></tr>
+<tr class="memitem:ga2af7a619473903840c09de8ea05978c0" id="r_ga2af7a619473903840c09de8ea05978c0"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group__spy__supports__avx512__er.html#ga2af7a619473903840c09de8ea05978c0">er_</a> = spy_implementation_defined {}</td></tr>
+<tr class="memitem:ga8be411c1c71014efb4e349e2743002e1" id="r_ga8be411c1c71014efb4e349e2743002e1"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group__spy__supports__avx512__ifma.html#ga8be411c1c71014efb4e349e2743002e1">ifma_</a> = spy_implementation_defined {}</td></tr>
+<tr class="memitem:gae3bf2afc9dd574fa58ce5ffad209a72f" id="r_gae3bf2afc9dd574fa58ce5ffad209a72f"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group__spy__supports__avx512__pf.html#gae3bf2afc9dd574fa58ce5ffad209a72f">pf_</a> = spy_implementation_defined {}</td></tr>
+<tr class="memitem:ga2711360fdeec2d6a0e3055596333053d" id="r_ga2711360fdeec2d6a0e3055596333053d"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group__spy__supports__avx512__popcntdq.html#ga2711360fdeec2d6a0e3055596333053d">popcntdq_</a> = spy_implementation_defined {}</td></tr>
+<tr class="memitem:ga16c633b77a552a2f7a8b34fa43a204fa" id="r_ga16c633b77a552a2f7a8b34fa43a204fa"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group__spy__supports__avx512__vbmi2.html#ga16c633b77a552a2f7a8b34fa43a204fa">vbmi2_</a> = spy_implementation_defined {}</td></tr>
+<tr class="memitem:gaac2ded2d1baadb3952fdcef4a22a4c59" id="r_gaac2ded2d1baadb3952fdcef4a22a4c59"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group__spy__supports__avx512__vbmi.html#gaac2ded2d1baadb3952fdcef4a22a4c59">vbmi_</a> = spy_implementation_defined {}</td></tr>
+<tr class="memitem:ga8ef38479e925ae87773717fdefbdf27c" id="r_ga8ef38479e925ae87773717fdefbdf27c"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group__spy__supports__avx512__vl.html#ga8ef38479e925ae87773717fdefbdf27c">vl_</a> = spy_implementation_defined {}</td></tr>
+<tr class="memitem:ga2cfbfe03b917cfa2a8121bc3e72ac32b" id="r_ga2cfbfe03b917cfa2a8121bc3e72ac32b"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group__spy__supports__avx512__vnni.html#ga2cfbfe03b917cfa2a8121bc3e72ac32b">vnni_</a> = spy_implementation_defined {}</td></tr>
+<tr class="memitem:ga762cc8d0ac7ad267e3c2b02ed7326b3c" id="r_ga762cc8d0ac7ad267e3c2b02ed7326b3c"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group__spy__supports__avx512__vnniw.html#ga762cc8d0ac7ad267e3c2b02ed7326b3c">vnniw_</a> = spy_implementation_defined {}</td></tr>
+<tr class="memitem:ga0a88f489fab5a96c28fea4030645c6e2" id="r_ga0a88f489fab5a96c28fea4030645c6e2"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group__spy__supports__avx512__vp2intersect.html#ga0a88f489fab5a96c28fea4030645c6e2">vp2intersect_</a> = spy_implementation_defined {}</td></tr>
 </table>
 </div><!-- contents -->
 </div><!-- doc-content -->
