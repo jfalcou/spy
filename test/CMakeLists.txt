@@ -7,6 +7,7 @@ copa_setup_test_targets()
 set(TEST_ROOT "${CMAKE_SOURCE_DIR}/test")
 copa_glob_unit(QUIET PATTERN "unit/*.cpp" INTERFACE spy_tests)
 copa_glob_unit(QUIET PATTERN "samples/*.cpp" INTERFACE spy_tests)
+copa_glob_failure_unit(QUIET PATTERN "failure/*.cpp" INTERFACE spy_tests)
 
 ##======================================================================================================================
 ## The standalone header compiled alone, without the sources on its include path

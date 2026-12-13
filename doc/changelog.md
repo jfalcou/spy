@@ -44,6 +44,7 @@ Change Log {#changelog}
     length as `(scalable)`. FMA3, FMA4, and XOP are printed after an x86 set only.
   - Fix SVE and SVE2 detection for 2048-bit vectors.
   - Fix Power ISA level detection when the compiler flags disable vector instructions.
+  - Reject literals with a character other than a digit or `'`, such as `14.2_gcc`.
 
 # Version 3.0.0 - Andrée Borrel
 
