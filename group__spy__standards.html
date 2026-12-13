@@ -202,8 +202,6 @@ Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p><code>#include &lt;spy/standard.hpp&gt;</code></p>
-
 <p>C++ standard version reporting value. </p>
 <p>The <span class="tt"><a class="el" href="#ga2c2e1cf01b09e160c5aff3a529f47c15" title="C++ standard version reporting value.">spy::cpp_standard</a></span> object can be compared to any other C++ standard related value to verify if the code being compiled with a specific version of the C++ standard. It reports <span class="tt">20</span>, <span class="tt">23</span> or <span class="tt">26</span>, and <span class="tt">0</span> when the standard version is unknown.</p>
 <p>The targeted version is specified either as an integer or with the <span class="tt">_cpp</span> literal.</p>
@@ -249,8 +247,6 @@ Functions</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p><code>#include &lt;spy/libc.hpp&gt;</code></p>
 
 <p>LIBC version reporting value. </p>
 <p>The <span class="tt"><a class="el" href="#ga03dc3f2a9b02b025902f9df3b2db53ab" title="LIBC version reporting value.">spy::libc</a></span> object can be compared to any other libc related value to verify if the code being compiled with a specific version of the libc.</p>
@@ -313,8 +309,6 @@ Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p><code>#include &lt;spy/stdlib.hpp&gt;</code></p>
-
 <p>C++ Standard Library version reporting value. </p>
 <p>The <span class="tt"><a class="el" href="#gafe99b815db524eacf659ba8348ca2e0d" title="C++ Standard Library version reporting value.">spy::stdlib</a></span> object can be compared to any other stdlib related value to verify if the code being compiled with a specific version of the C++ standard library.</p>
 <p>Any stdlib related value can be checked for equality or ordering for a given version. The targeted version is then specified using a stdlib-dependent literal.</p>
@@ -374,8 +368,6 @@ template&lt;char... c&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p><code>#include &lt;spy/libc.hpp&gt;</code></p>
-
 <p>User-defined suffix for the CloudABI libc version definition. </p>
 <p><span class="tt">0'1_cloud</span> is <span class="tt">spy::cloudabi_</span> at version 0.1.0, compared to <span class="tt"><a class="el" href="#ga03dc3f2a9b02b025902f9df3b2db53ab" title="LIBC version reporting value.">spy::libc</a></span>. </p>
 
@@ -405,8 +397,6 @@ template&lt;char... c&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p><code>#include &lt;spy/standard.hpp&gt;</code></p>
 
 <p>User-defined suffix for C++ standard definition. </p>
 <p><span class="tt">20_cpp</span> is C++20, compared to <span class="tt"><a class="el" href="#ga2c2e1cf01b09e160c5aff3a529f47c15" title="C++ standard version reporting value.">spy::cpp_standard</a></span>. The literal takes two digits. </p>
@@ -438,8 +428,6 @@ template&lt;char... c&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p><code>#include &lt;spy/libc.hpp&gt;</code></p>
-
 <p>User-defined suffix for the GNU libc version definition. </p>
 <p><span class="tt">2'35_gnu</span> is <span class="tt">spy::gnu_</span> at version 2.35.0, compared to <span class="tt"><a class="el" href="#ga03dc3f2a9b02b025902f9df3b2db53ab" title="LIBC version reporting value.">spy::libc</a></span>. </p>
 
@@ -469,8 +457,6 @@ template&lt;char... c&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p><code>#include &lt;spy/stdlib.hpp&gt;</code></p>
 
 <p>User-defined suffix for the libstdc++ version definition. </p>
 <p><span class="tt">2024'9'4_gnucpp</span> is <span class="tt">spy::gnucpp_</span> at version 2024.9.4, the release date that <span class="tt">__GLIBCXX__</span> gives, compared to <span class="tt"><a class="el" href="#gafe99b815db524eacf659ba8348ca2e0d" title="C++ Standard Library version reporting value.">spy::stdlib</a></span>. </p>
@@ -502,8 +488,6 @@ template&lt;char... c&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p><code>#include &lt;spy/stdlib.hpp&gt;</code></p>
-
 <p>User-defined suffix for the libc++ version definition. </p>
 <p><span class="tt">17'0_libcpp</span> is <span class="tt">spy::libcpp_</span> at version 17.0.0, compared to <span class="tt"><a class="el" href="#gafe99b815db524eacf659ba8348ca2e0d" title="C++ Standard Library version reporting value.">spy::stdlib</a></span>. </p>
 
@@ -533,8 +517,6 @@ template&lt;char... c&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p><code>#include &lt;spy/libc.hpp&gt;</code></p>
 
 <p>User-defined suffix for the uClibc version definition. </p>
 <p><span class="tt">1'0'45_uc</span> is <span class="tt">spy::uc_</span> at version 1.0.45, compared to <span class="tt"><a class="el" href="#ga03dc3f2a9b02b025902f9df3b2db53ab" title="LIBC version reporting value.">spy::libc</a></span>. </p>
@@ -566,8 +548,6 @@ template&lt;char... c&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p><code>#include &lt;spy/libc.hpp&gt;</code></p>
-
 <p>User-defined suffix for the VMS libc version definition. </p>
 <p><span class="tt">8'4_vms</span> is <span class="tt">spy::vms_</span> at version 8.4.0, compared to <span class="tt"><a class="el" href="#ga03dc3f2a9b02b025902f9df3b2db53ab" title="LIBC version reporting value.">spy::libc</a></span>. </p>
 
@@ -597,8 +577,6 @@ template&lt;char... c&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p><code>#include &lt;spy/libc.hpp&gt;</code></p>
 
 <p>User-defined suffix for the zOS libc version definition. </p>
 <p><span class="tt">2'5_zos</span> is <span class="tt">spy::zos_</span> at version 2.5.0, compared to <span class="tt"><a class="el" href="#ga03dc3f2a9b02b025902f9df3b2db53ab" title="LIBC version reporting value.">spy::libc</a></span>. </p>

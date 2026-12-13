@@ -184,8 +184,6 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p><code>#include &lt;spy/types.hpp&gt;</code></p>
-
 <p>Half-precision scalar arithmetic indicator. </p>
 <p>Evaluates to <span class="tt">true</span> when the compiler flags of the build enable scalar operations on IEEE-754 half-precision floating-point numbers, through one of these extensions:</p><ul>
 <li>x86: AVX512-FP16 (<span class="tt">__AVX512FP16__</span>).</li>
@@ -243,8 +241,6 @@ Variables</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p><code>#include &lt;spy/simd.hpp&gt;</code></p>
 
 <p>SIMD extensions set reporting value. </p>
 <h2 class="groupheader">SIMD Instructions Sets </h2>
@@ -521,8 +517,6 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p><code>#include &lt;spy/types.hpp&gt;</code></p>
-
 <p>Half-precision type availability indicator. </p>
 <p>Evaluates to <span class="tt">true</span> when the compiler provides the <span class="tt">_Float16</span> type under the flags of the build:</p><ul>
 <li>x86: SSE2 (<span class="tt">__SSE2__</span>) and a compiler that defines <span class="tt">__FLT16_MANT_DIG__</span>.</li>
@@ -576,8 +570,6 @@ Variables</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p><code>#include &lt;spy/types.hpp&gt;</code></p>
 
 <p>Half-precision packed conversion indicator. </p>
 <p>Evaluates to <span class="tt">true</span> when the compiler flags of the build enable packed conversion operations between IEEE-754 half-precision floating-point numbers and at least one other IEEE-754 floating-point type, through one of these extensions:</p><ul>
@@ -633,8 +625,6 @@ Variables</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p><code>#include &lt;spy/types.hpp&gt;</code></p>
 
 <p>Half-precision vector arithmetic indicator. </p>
 <p>Evaluates to <span class="tt">true</span> when the compiler flags of the build enable vector operations on IEEE-754 half-precision floating-point numbers, through one of these extensions:</p><ul>

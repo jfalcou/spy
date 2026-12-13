@@ -188,8 +188,6 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p><code>#include &lt;spy/accelerator.hpp&gt;</code></p>
-
 <p>Defined during each <a href="https://docs.nvidia.com/cuda/cuda-compiler-driver-nvcc/index.html#the-cuda-compilation-trajectory">device pass</a> of a CUDA or a HIP compilation. </p>
 <h2 class="groupheader">Example </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
@@ -231,8 +229,6 @@ Functions</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p><code>#include &lt;spy/accelerator.hpp&gt;</code></p>
 
 <p>Accelerator programming model reporting value. </p>
 <p><span class="tt"><a class="el" href="#ga74f9256a3c764807e60aa05c26bb57c9" title="Accelerator programming model reporting value.">spy::accelerator</a></span> names the accelerator programming model the current file is compiled with, and its version. It compares to a model, <span class="tt"><a class="el" href="#ga74f9256a3c764807e60aa05c26bb57c9" title="Accelerator programming model reporting value.">spy::accelerator</a> == spy::cuda_</span>, and to a version of a model written with a literal, <span class="tt"><a class="el" href="#ga74f9256a3c764807e60aa05c26bb57c9" title="Accelerator programming model reporting value.">spy::accelerator</a> &gt;= 12'0_cuda</span>. It prints the model and its version, <span class="tt">NVCC CUDA v12.4</span>, and <span class="tt">Undefined Accelerator</span> without a model.</p>
@@ -290,8 +286,6 @@ Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p><code>#include &lt;spy/accelerator.hpp&gt;</code></p>
-
 <p>CUDA usage indicator. </p>
 <p>Evaluates to <span class="tt">true</span> when the current file is compiled as CUDA, by NVCC, by clang, or by <span class="tt">nvc++ -cuda</span>, and prints the CUDA Toolkit version. The version compares with a <a class="el" href="group__api.html" title="Main API"><span class="tt">_cuda</span> literal</a>.</p>
 <p><span class="tt">SPY_ACCELERATOR_SUPPORTS_CUDA</span> is defined when the indicator is <span class="tt">true</span>.</p>
@@ -331,8 +325,6 @@ Functions</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p><code>#include &lt;spy/accelerator.hpp&gt;</code></p>
 
 <p>HIP usage indicator. </p>
 <p>Evaluates to <span class="tt">true</span> when the current file is compiled as HIP by clang, and prints the HIP version that <span class="tt">&lt;hip/hip_version.h&gt;</span> defines. Its version is 0.0 under <span class="tt">-nogpuinc</span> or <span class="tt">-nohipwrapperinc</span>, unless the file includes <span class="tt">&lt;hip/hip_version.h&gt;</span> before SPY. The version compares with a <a class="el" href="group__api.html" title="Main API"><span class="tt">_hip</span> literal</a>.</p>
@@ -374,8 +366,6 @@ Functions</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p><code>#include &lt;spy/accelerator.hpp&gt;</code></p>
 
 <p>SYCL usage indicator. </p>
 <p>Evaluates to <span class="tt">true</span> when the current file is compiled as SYCL by the Intel oneAPI DPC++/C++ compiler, and prints the SYCL version. The version compares with a <a class="el" href="group__api.html" title="Main API"><span class="tt">_sycl</span> literal</a>.</p>
@@ -423,8 +413,6 @@ template&lt;char... c&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p><code>#include &lt;spy/accelerator.hpp&gt;</code></p>
-
 <p>User-defined suffix for CUDA version definition. </p>
 <p><span class="tt">12'4_cuda</span> is <span class="tt">spy::cuda_</span> at version 12.4.0, compared to <span class="tt"><a class="el" href="#ga74f9256a3c764807e60aa05c26bb57c9" title="Accelerator programming model reporting value.">spy::accelerator</a></span> and <span class="tt"><a class="el" href="#gaad706954aedb6aaf6ff1a9858a971e00" title="CUDA usage indicator.">spy::supports::cuda</a></span>. </p>
 
@@ -455,8 +443,6 @@ template&lt;char... c&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p><code>#include &lt;spy/accelerator.hpp&gt;</code></p>
-
 <p>User-defined suffix for HIP version definition. </p>
 <p><span class="tt">6'2_hip</span> is <span class="tt">spy::hip_</span> at version 6.2.0, compared to <span class="tt"><a class="el" href="#ga74f9256a3c764807e60aa05c26bb57c9" title="Accelerator programming model reporting value.">spy::accelerator</a></span> and <span class="tt"><a class="el" href="#ga3c11ea2993e55a58c1bc465fafca358c" title="HIP usage indicator.">spy::supports::hip</a></span>. </p>
 
@@ -486,8 +472,6 @@ template&lt;char... c&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p><code>#include &lt;spy/accelerator.hpp&gt;</code></p>
 
 <p>User-defined suffix for SYCL version definition. </p>
 <p><span class="tt">2020'12_sycl</span> is <span class="tt">spy::sycl_</span> at version 2020.12.0, compared to <span class="tt"><a class="el" href="#ga74f9256a3c764807e60aa05c26bb57c9" title="Accelerator programming model reporting value.">spy::accelerator</a></span> and <span class="tt"><a class="el" href="#ga03e4a3ae6533a43cdf9bcbf1317707cd" title="SYCL usage indicator.">spy::supports::sycl</a></span>. </p>
