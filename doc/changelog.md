@@ -54,6 +54,8 @@ Change Log {#changelog}
   - Report `spy::supports::fp16::type` on x86 only where the compiler accepts `_Float16`, the
     half-precision conversions of AVX-512F, of 32-bit x86, and of 32-bit NEON, and no conversion on
     an AArch64 build without Advanced SIMD.
+  - Print the Power ISA level of a SIMD set as `v2.07` or `v3.1`, a set without a fixed vector
+    length as `(scalable)`, and the FMA3, FMA4, and XOP support after an x86 set alone.
 
 # Version 3.0.0 - Andrée Borrel
 

@@ -105,6 +105,15 @@ namespace spy::_
     else return static_cast<int>(Version) % 1000; // NOSONAR - std::to_underlying needs C++23
   }
 
+  template<simd_version Version, _::stream OS> void print_power_isa_level(OS& os)
+  {
+    if constexpr(Version != simd_version::vmx_ && Version != simd_version::vsx_)
+    {
+      constexpr int level = power_isa_level<Version>();
+      os << " with ISA v" << level / 100 << (level < 300 ? ".0" : ".") << level % 100;
+    }
+  }
+
   template<_::stream OS> void print_supplemental_sets(OS& os)
   {
     if constexpr(spy::supports::fma_) os << " (with FMA3 support)";
@@ -167,27 +176,27 @@ namespace spy::_
       else if constexpr(Version == avx_) os << "X86 AVX";
       else if constexpr(Version == avx2_) os << "X86 AVX2";
       else if constexpr(Version == avx512_) os << "X86 AVX512";
-      else if constexpr(Version >= vmx_2_03_ && Version <= vmx_3_01_)
+      else if constexpr(Version >= vmx_ && Version <= vmx_3_01_)
       {
-        constexpr auto v = static_cast<int>(Version); // NOSONAR - std::to_underlying needs C++23
-        os << "PPC VMX with ISA v" << ((v - 2000) / 100.);
+        os << "PPC VMX";
+        _::print_power_isa_level<Version>(os);
       }
-      else if constexpr(Version >= vsx_2_06_ && Version <= vsx_3_01_)
+      else if constexpr(is_vsx<Version>())
       {
-        constexpr auto v = static_cast<int>(Version); // NOSONAR - std::to_underlying needs C++23
-        os << "PPC VSX with ISA v" << ((v - 3000) / 100.);
+        os << "PPC VSX";
+        _::print_power_isa_level<Version>(os);
       }
       else if constexpr(Version == neon_) os << "ARM NEON";
       else if constexpr(Version == asimd_) os << "ARM ASIMD";
-      else if constexpr(Version == sve_) os << "ARM SVE (dyn.)";
+      else if constexpr(Version == sve_) os << "ARM SVE (scalable)";
       else if constexpr(Version == fixed_sve_) os << "ARM SVE (" << simd_info::width << " bits)";
-      else if constexpr(Version == sve2_) os << "ARM SVE2 (dyn.)";
+      else if constexpr(Version == sve2_) os << "ARM SVE2 (scalable)";
       else if constexpr(Version == fixed_sve2_) os << "ARM SVE2 (" << simd_info::width << " bits)";
-      else if constexpr(Version == rvv_) os << "RISC-V RVV (dyn.)";
+      else if constexpr(Version == rvv_) os << "RISC-V RVV (scalable)";
       else if constexpr(Version == fixed_rvv_) os << "RISC-V RVV (" << simd_info::width << " bits)";
-      else return os << "Undefined SIMD instructions set";
+      else os << "Undefined SIMD instructions set";
 
-      _::print_supplemental_sets(os);
+      if constexpr(Version >= sse1_ && Version <= avx512_) _::print_supplemental_sets(os);
       return os;
     }
   };
