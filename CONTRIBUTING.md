@@ -11,7 +11,7 @@ Bugs and feature requests go through the [issue templates](.github/ISSUE_TEMPLAT
 is about patches.
 
 If anything below is unclear, or you would rather talk an idea through before writing it, come and
-ask on [our Discord](https://discord.gg/a9qVaEMeXd8). No question is too small, and a five minute
+ask on [our Discord](https://discord.gg/8A4Q4HkhcW). No question is too small, and a five minute
 conversation there often saves a rewrite.
 
 ## Generative AI
@@ -54,7 +54,7 @@ whitespace fixes, README typos or reformatted headers costs more attention than 
 it buries the reports we actually need to read. Those get closed, and **it is the format's fault
 rather than yours**.
 
-So say so. In the issue, or on [Discord](https://discord.gg/a9qVaEMeXd8): "I have two weeks and I
+So say so. In the issue, or on [Discord](https://discord.gg/8A4Q4HkhcW): "I have two weeks and I
 would like to land something real" is a message we answer gladly, and we will point you at something
 that fits the time you have. The [good first
 issue](https://github.com/jfalcou/spy/labels/good%20first%20issue) label lists work that is
@@ -108,7 +108,7 @@ game, and help on any of them is welcome. Say on the issue that you are taking i
 people do not write the same patch.
 
 **Anything else.** Ideas outside this list are welcome too. Bring one up on
-[Discord](https://discord.gg/a9qVaEMeXd8) before you write it: a design that has been talked through
+[Discord](https://discord.gg/8A4Q4HkhcW) before you write it: a design that has been talked through
 lands, and one that has not tends to need rewriting once it arrives.
 
 ## Before you push
