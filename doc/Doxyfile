@@ -34,3 +34,5 @@ HTML_EXTRA_FILES      += card.png
 
 ## The API groups read in the order the axes are declared, the one the navigation panel shows, rather than alphabetically.
 SORT_GROUP_NAMES       = NO
+
+SHOW_GROUPED_MEMB_INC  = NO
