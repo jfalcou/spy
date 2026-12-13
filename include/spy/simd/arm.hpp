@@ -13,22 +13,9 @@
 #define SPY_SIMD_IS_ARM_FLEXIBLE_SVE2
 #define SPY_SIMD_DETECTED ::spy::_::simd_version::sve2_
 // Fixed-size SVE has SVE_BITS set at expected size via -msve-vector-bits
-#elif defined(__ARM_FEATURE_SVE_BITS)
-#if (__ARM_FEATURE_SVE_BITS == 128)
-#define SPY_SIMD_IS_ARM_FIXED_SVE2
-#define SPY_SIMD_DETECTED ::spy::_::simd_version::fixed_sve2_
-#elif (__ARM_FEATURE_SVE_BITS == 256)
-#define SPY_SIMD_IS_ARM_FIXED_SVE2
-#define SPY_SIMD_DETECTED ::spy::_::simd_version::fixed_sve2_
-#elif (__ARM_FEATURE_SVE_BITS == 512)
-#define SPY_SIMD_IS_ARM_FIXED_SVE2
-#define SPY_SIMD_DETECTED ::spy::_::simd_version::fixed_sve2_
-#elif (__ARM_FEATURE_SVE_BITS == 1024)
-#define SPY_SIMD_IS_ARM_FIXED_SVE2
-#define SPY_SIMD_DETECTED ::spy::_::simd_version::fixed_sve2_
 #else
-#error "[SPY] - No support for non-power of 2 SVE-2 cardinals"
-#endif
+#define SPY_SIMD_IS_ARM_FIXED_SVE2
+#define SPY_SIMD_DETECTED ::spy::_::simd_version::fixed_sve2_
 #endif
 #endif
 
@@ -38,22 +25,9 @@
 #define SPY_SIMD_IS_ARM_FLEXIBLE_SVE
 #define SPY_SIMD_DETECTED ::spy::_::simd_version::sve_
 // Fixed-size SVE has SVE_BITS set at expected size via -msve-vector-bits
-#elif defined(__ARM_FEATURE_SVE_BITS)
-#if (__ARM_FEATURE_SVE_BITS == 128)
-#define SPY_SIMD_IS_ARM_FIXED_SVE
-#define SPY_SIMD_DETECTED ::spy::_::simd_version::fixed_sve_
-#elif (__ARM_FEATURE_SVE_BITS == 256)
-#define SPY_SIMD_IS_ARM_FIXED_SVE
-#define SPY_SIMD_DETECTED ::spy::_::simd_version::fixed_sve_
-#elif (__ARM_FEATURE_SVE_BITS == 512)
-#define SPY_SIMD_IS_ARM_FIXED_SVE
-#define SPY_SIMD_DETECTED ::spy::_::simd_version::fixed_sve_
-#elif (__ARM_FEATURE_SVE_BITS == 1024)
-#define SPY_SIMD_IS_ARM_FIXED_SVE
-#define SPY_SIMD_DETECTED ::spy::_::simd_version::fixed_sve_
 #else
-#error "[SPY] - No support for non-power of 2 SVE cardinals"
-#endif
+#define SPY_SIMD_IS_ARM_FIXED_SVE
+#define SPY_SIMD_DETECTED ::spy::_::simd_version::fixed_sve_
 #endif
 #endif
 
