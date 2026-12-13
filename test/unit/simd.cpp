@@ -187,6 +187,15 @@ int main()
 #endif
   }
 
+  std::cout << "== spy::supports::arm::bf16_ follows the bfloat16 macros of ARM\n";
+  {
+#if defined(__ARM_FEATURE_BF16) || defined(__ARM_FEATURE_BF16_VECTOR_ARITHMETIC)
+    SPY_ASSERT("bf16_ is enabled", spy::supports::arm::bf16_);
+#else
+    SPY_ASSERT("bf16_ is not enabled", !spy::supports::arm::bf16_);
+#endif
+  }
+
   std::cout << "Supported SIMD instructions set: " << spy::simd_instruction_set << std::endl;
   std::cout << "Supported SIMD instructions set: " << typeid(spy::simd_instruction_set).name()
             << std::endl;
@@ -256,6 +265,8 @@ int main()
               << std::endl;
     std::cout << "ASIMD    status: " << std::boolalpha << (spy::simd_instruction_set >= spy::asimd_)
               << std::endl;
+
+    std::cout << "BF16    support: " << std::boolalpha << (spy::supports::arm::bf16_) << std::endl;
 
     std::cout << "SVE          status: " << std::boolalpha
               << (spy::simd_instruction_set == spy::sve_) << std::endl;

@@ -31,6 +31,8 @@ Change Log {#changelog}
     `spy::hip_`, and `spy::sycl_`, with `SPY_ACCELERATOR_IS_CUDA`, `SPY_ACCELERATOR_IS_HIP`, and
     `SPY_ACCELERATOR_IS_SYCL`.
   - Add `spy::sve_simd_`, the family marker of the SVE and SVE2 sets.
+  - Add `spy::supports::arm::bf16_`, the indicator of the ARM bfloat16 instructions, with
+    `SPY_SIMD_SUPPORTS_ARM_BF16`.
 
 - Bugs:
   - Compile `<spy/accelerator.hpp>` included alone, which missed the declarations of
