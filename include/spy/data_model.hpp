@@ -83,12 +83,70 @@ namespace spy::_
 namespace spy
 {
   //================================================================================================
-  // Data model detector stand-alone instances
+  //! @defgroup spy_data_model_values Data Model Values
+  //! @ingroup spy_platform
+  //! @brief Named values of `spy::data_model`
+  //!
+  //! The data models have no macro.
   //================================================================================================
+
+  //! @defgroup spy_ilp32 spy::ilp32_
+  //! @ingroup spy_data_model_values
+  //! @brief ILP32 data model
+
+  //! @ingroup spy_ilp32
+  //!
+  //! `spy::ilp32_` converts to `true`, and is equal to `spy::data_model`, when `int`, `long`, and
+  //! pointers have 32 bits.
   constexpr inline auto ilp32_  = _::data_model_info<2, 4, sizeof(long), 4> {};
+
+  //! @defgroup spy_lp32 spy::lp32_
+  //! @ingroup spy_data_model_values
+  //! @brief LP32 data model
+
+  //! @ingroup spy_lp32
+  //!
+  //! `spy::lp32_` converts to `true`, and is equal to `spy::data_model`, when `int` has 16 bits,
+  //! and `long` and pointers have 32 bits.
   constexpr inline auto lp32_   = _::data_model_info<2, 2, sizeof(long), 4> {};
+
+  //! @defgroup spy_silp64 spy::silp64_
+  //! @ingroup spy_data_model_values
+  //! @brief SILP64 data model
+
+  //! @ingroup spy_silp64
+  //!
+  //! `spy::silp64_` converts to `true`, and is equal to `spy::data_model`, when `short`, `int`,
+  //! `long`, and pointers have 64 bits.
   constexpr inline auto silp64_ = _::data_model_info<8, 8, 8, 8> {};
+
+  //! @defgroup spy_ilp64 spy::ilp64_
+  //! @ingroup spy_data_model_values
+  //! @brief ILP64 data model
+
+  //! @ingroup spy_ilp64
+  //!
+  //! `spy::ilp64_` converts to `true`, and is equal to `spy::data_model`, when `int`, `long`, and
+  //! pointers have 64 bits.
   constexpr inline auto ilp64_  = _::data_model_info<2, 8, 8, 8> {};
+
+  //! @defgroup spy_llp64 spy::llp64_
+  //! @ingroup spy_data_model_values
+  //! @brief LLP64 data model
+
+  //! @ingroup spy_llp64
+  //!
+  //! `spy::llp64_` converts to `true`, and is equal to `spy::data_model`, when `int` and `long`
+  //! have 32 bits, and pointers have 64 bits.
   constexpr inline auto llp64_  = _::data_model_info<2, 4, 4, 8> {};
+
+  //! @defgroup spy_lp64 spy::lp64_
+  //! @ingroup spy_data_model_values
+  //! @brief LP64 data model
+
+  //! @ingroup spy_lp64
+  //!
+  //! `spy::lp64_` converts to `true`, and is equal to `spy::data_model`, when `int` has 32 bits,
+  //! and `long` and pointers have 64 bits.
   constexpr inline auto lp64_   = _::data_model_info<2, 4, 8, 8> {};
 }

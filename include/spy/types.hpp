@@ -70,8 +70,6 @@ namespace spy::supports::fp16
   //!
   //! If it is `false`, the other indicators of `spy::supports::fp16` are `false` as well.
   //!
-  //! `SPY_SUPPORTS_FP16_TYPE` is defined when the indicator is `true`.
-  //!
   //! @groupheader{Example}
   //! @godbolt{samples/fp16.cpp}
   //================================================================================================
@@ -95,8 +93,6 @@ namespace spy::supports::fp16
   //! - x86: AVX512-FP16 (`__AVX512FP16__`).
   //! - ARM: the optional FP16 extension of Armv8.2-A (`__ARM_FEATURE_FP16_SCALAR_ARITHMETIC`).
   //! - RISC-V: Zfh (`__riscv_zfh`).
-  //!
-  //! `SPY_SUPPORTS_FP16_SCALAR_OPS` is defined when the indicator is `true`.
   //!
   //! @groupheader{Example}
   //! @godbolt{samples/fp16.cpp}
@@ -127,8 +123,6 @@ namespace spy::supports::fp16
   //!
   //! It is always `true` when `spy::supports::fp16::vector_ops` is `true`.
   //!
-  //! `SPY_SUPPORTS_FP16_VECTOR_CONVERSION` is defined when the indicator is `true`.
-  //!
   //! @groupheader{Example}
   //! @godbolt{samples/fp16.cpp}
   //================================================================================================
@@ -152,8 +146,6 @@ namespace spy::supports::fp16
   //! - x86: AVX512-FP16 (`__AVX512FP16__`).
   //! - ARM: the optional FP16 extension of Armv8.2-A (`__ARM_FEATURE_FP16_VECTOR_ARITHMETIC`).
   //! - RISC-V: Zvfh (`__riscv_zvfh`).
-  //!
-  //! `SPY_SUPPORTS_FP16_VECTOR_OPS` is defined when the indicator is `true`.
   //!
   //! @groupheader{Example}
   //! @godbolt{samples/fp16.cpp}

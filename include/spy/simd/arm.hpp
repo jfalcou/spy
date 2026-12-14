@@ -87,8 +87,6 @@ namespace spy::supports::arm
   //! Evaluates to `true` when the optional BF16 extension of Armv8.2-A is enabled
   //! (`__ARM_FEATURE_BF16` or `__ARM_FEATURE_BF16_VECTOR_ARITHMETIC`).
   //!
-  //! `SPY_SIMD_SUPPORTS_ARM_BF16` is defined when the indicator is `true`.
-  //!
   //! @groupheader{Example}
   //! @godbolt{samples/simd-additional.cpp}
   //================================================================================================

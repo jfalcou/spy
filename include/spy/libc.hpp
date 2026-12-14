@@ -139,12 +139,60 @@ namespace spy::_
 namespace spy
 {
   //================================================================================================
-  // LIBCs detector stand-alone instances
+  //! @defgroup spy_libc_values C Standard Library Values
+  //! @ingroup spy_standards
+  //! @brief Named values of `spy::libc` and their macros
   //================================================================================================
+
+  //! @defgroup spy_cloudabi spy::cloudabi_
+  //! @ingroup spy_libc_values
+  //! @brief CloudABI C library
+
+  //! @ingroup spy_cloudabi
+  //!
+  //! `spy::cloudabi_` converts to `true`, and is equal to `spy::libc`, when the C standard library
+  //! is the CloudABI libc. It is equivalent to every [version](@ref usage-versions) of the CloudABI
+  //! libc.
   constexpr inline auto cloudabi_ = _::cloudabi_t<-1, 0, 0> {};
+
+  //! @defgroup spy_uc spy::uc_
+  //! @ingroup spy_libc_values
+  //! @brief uClibc C library.
+
+  //! @ingroup spy_uc
+  //!
+  //! `spy::uc_` converts to `true`, and is equal to `spy::libc`, when the C standard library is
+  //! uClibc. It is equivalent to every [version](@ref usage-versions) of uClibc.
   constexpr inline auto uc_       = _::uc_t<-1, 0, 0> {};
+
+  //! @defgroup spy_vms spy::vms_
+  //! @ingroup spy_libc_values
+  //! @brief VMS C library
+
+  //! @ingroup spy_vms
+  //!
+  //! `spy::vms_` converts to `true`, and is equal to `spy::libc`, when the C standard library is
+  //! the VMS libc. It is equivalent to every [version](@ref usage-versions) of the VMS libc.
   constexpr inline auto vms_      = _::vms_t<-1, 0, 0> {};
+
+  //! @defgroup spy_zos spy::zos_
+  //! @ingroup spy_libc_values
+  //! @brief z/OS C library.
+
+  //! @ingroup spy_zos
+  //!
+  //! `spy::zos_` converts to `true`, and is equal to `spy::libc`, when the C standard library is
+  //! the z/OS libc. It is equivalent to every [version](@ref usage-versions) of the z/OS libc.
   constexpr inline auto zos_      = _::zos_t<-1, 0, 0> {};
+
+  //! @defgroup spy_gnu spy::gnu_
+  //! @ingroup spy_libc_values
+  //! @brief GNU C library
+
+  //! @ingroup spy_gnu
+  //!
+  //! `spy::gnu_` converts to `true`, and is equal to `spy::libc`, when the C standard library is
+  //! the GNU libc. It is equivalent to every [version](@ref usage-versions) of the GNU libc.
   constexpr inline auto gnu_      = _::gnu_t<-1, 0, 0> {};
 }
 

@@ -166,12 +166,12 @@
       <nestedgroups visible="yes" title=""/>
       <namespaces visible="yes" title=""/>
       <classes visible="yes" title=""/>
-      <defines title=""/>
       <concepts visible="yes" title=""/>
       <typedefs title=""/>
       <enums title=""/>
       <enumvalues title=""/>
       <variables title=""/>
+      <defines title=""/>
       <functions title=""/>
       <friends title=""/>
       <membergroups visible="yes"/>
@@ -179,11 +179,11 @@
     <memberdef>
       <pagedocs/>
       <inlineclasses title=""/>
-      <defines title=""/>
       <typedefs title=""/>
       <enums title=""/>
       <enumvalues title=""/>
       <variables title=""/>
+      <defines title=""/>
       <functions title=""/>
       <friends title=""/>
     </memberdef>

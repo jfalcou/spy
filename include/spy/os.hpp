@@ -128,13 +128,90 @@ namespace spy::_
 
 namespace spy
 {
+  //================================================================================================
+  //! @defgroup spy_operating_system_values Operating System Values
+  //! @ingroup spy_platform
+  //! @brief Named values of `spy::operating_system` and their macros
+  //================================================================================================
+
+  //! @defgroup spy_android spy::android_
+  //! @ingroup spy_operating_system_values
+  //! @brief Android operating system
+
+  //! @ingroup spy_android
+  //!
+  //! `spy::android_` converts to `true`, and is equal to `spy::operating_system`, when the
+  //! operating system is Android.
   constexpr inline auto android_ = _::os_info<_::systems::android_> {};
+
+  //! @defgroup spy_bsd spy::bsd_
+  //! @ingroup spy_operating_system_values
+  //! @brief BSD operating systems
+
+  //! @ingroup spy_bsd
+  //!
+  //! `spy::bsd_` converts to `true`, and is equal to `spy::operating_system`, when the operating
+  //! system is FreeBSD, NetBSD, OpenBSD, or DragonFly BSD.
   constexpr inline auto bsd_     = _::os_info<_::systems::bsd_> {};
+
+  //! @defgroup spy_cygwin spy::cygwin_
+  //! @ingroup spy_operating_system_values
+  //! @brief Cygwin environment
+
+  //! @ingroup spy_cygwin
+  //!
+  //! `spy::cygwin_` converts to `true`, and is equal to `spy::operating_system`, when the operating
+  //! system is Cygwin.
   constexpr inline auto cygwin_  = _::os_info<_::systems::cygwin_> {};
+
+  //! @defgroup spy_ios spy::ios_
+  //! @ingroup spy_operating_system_values
+  //! @brief iOS operating system.
+
+  //! @ingroup spy_ios
+  //!
+  //! `spy::ios_` converts to `true`, and is equal to `spy::operating_system`, when the operating
+  //! system is iOS.
   constexpr inline auto ios_     = _::os_info<_::systems::ios_> {};
+
+  //! @defgroup spy_linux spy::linux_
+  //! @ingroup spy_operating_system_values
+  //! @brief Linux operating system
+
+  //! @ingroup spy_linux
+  //!
+  //! `spy::linux_` converts to `true`, and is equal to `spy::operating_system`, when the operating
+  //! system is Linux.
   constexpr inline auto linux_   = _::os_info<_::systems::linux_> {};
+
+  //! @defgroup spy_macos spy::macos_
+  //! @ingroup spy_operating_system_values
+  //! @brief macOS operating system.
+
+  //! @ingroup spy_macos
+  //!
+  //! `spy::macos_` converts to `true`, and is equal to `spy::operating_system`, when the operating
+  //! system is macOS.
   constexpr inline auto macos_   = _::os_info<_::systems::macos_> {};
+
+  //! @defgroup spy_unix spy::unix_
+  //! @ingroup spy_operating_system_values
+  //! @brief Other UNIX operating systems
+
+  //! @ingroup spy_unix
+  //!
+  //! `spy::unix_` converts to `true`, and is equal to `spy::operating_system`, when the operating
+  //! system is a UNIX without a value of its own.
   constexpr inline auto unix_    = _::os_info<_::systems::unix_> {};
+
+  //! @defgroup spy_windows spy::windows_
+  //! @ingroup spy_operating_system_values
+  //! @brief Windows operating system
+
+  //! @ingroup spy_windows
+  //!
+  //! `spy::windows_` converts to `true`, and is equal to `spy::operating_system`, when the
+  //! operating system is Windows.
   constexpr inline auto windows_ = _::os_info<_::systems::windows_> {};
 }
 
@@ -151,8 +228,6 @@ namespace spy::supports
   //! Evaluates to `true` when `_POSIX_C_SOURCE` or `_XOPEN_SOURCE` selects POSIX.1-2001 or later,
   //! or when the target is macOS 10.9 or later. The GNU C library defines `_POSIX_C_SOURCE` by
   //! default.
-  //!
-  //! `SPY_SUPPORTS_POSIX` is defined when the indicator is `true`.
   //!
   //! @groupheader{Example}
   //! @godbolt{samples/posix.cpp}

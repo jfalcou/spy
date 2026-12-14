@@ -72,8 +72,6 @@ namespace spy
   //! `spy::cpp_standard` is C++20, C++23, or C++26. It can be compared to an integer, such as `20`,
   //! or to a literal, such as `20_cpp`, with `==`, `!=`, `<`, `<=`, `>`, and `>=`.
   //!
-  //! `SPY_CXX_VERSION` is defined as 20, 23, or 26, and as 0 for an unknown standard.
-  //!
   //! @groupheader{Example}
   //! @godbolt{samples/standard.cpp}
   //================================================================================================

@@ -116,9 +116,30 @@ namespace spy::_
 namespace spy
 {
   //================================================================================================
-  // STDLIBs detector stand-alone instances
+  //! @defgroup spy_stdlib_values C++ Standard Library Values
+  //! @ingroup spy_standards
+  //! @brief Named values of `spy::stdlib` and their macros
   //================================================================================================
+
+  //! @defgroup spy_libcpp spy::libcpp_
+  //! @ingroup spy_stdlib_values
+  //! @brief LLVM libc++ library
+
+  //! @ingroup spy_libcpp
+  //!
+  //! `spy::libcpp_` converts to `true`, and is equal to `spy::stdlib`, when the C++ standard
+  //! library is libc++. It is equivalent to every [version](@ref usage-versions) of libc++.
   constexpr inline auto libcpp_ = _::libcpp_t<-1, 0, 0> {};
+
+  //! @defgroup spy_gnucpp spy::gnucpp_
+  //! @ingroup spy_stdlib_values
+  //! @brief GNU libstdc++ library
+
+  //! @ingroup spy_gnucpp
+  //!
+  //! `spy::gnucpp_` converts to `true`, and is equal to `spy::stdlib`, when the C++ standard
+  //! library is libstdc++. It is equivalent to every [version](@ref usage-versions) of libstdc++.
+  //! Its versions are release dates, such as `2024'9'4_gnucpp`.
   constexpr inline auto gnucpp_ = _::gnucpp_t<-1, 0, 0> {};
 }
 
