@@ -1,0 +1,21 @@
+##======================================================================================================================
+##  SPY - C++ Information Broker
+##  Copyright : SPY Project Contributors
+##  SPDX-License-Identifier: BSL-1.0
+##======================================================================================================================
+## Read by .github/scripts/godbolt.py: one file of test/godbolt per row, compiled by Compiler Explorer for a target or
+## a compiler that no runner has. The compiler is an id of https://godbolt.org/api/compilers/c++, and empty lists the
+## system headers missing from its installation, which are sent as empty files.
+rows:
+  - { name: "g++ 11.1"        , compiler: "g111"                  , file: "oldest_compilers", options: "-std=c++20" }
+  - { name: "clang 13.0"      , compiler: "clang1300"             , file: "oldest_compilers", options: "-std=c++20" }
+  - { name: "icx 2021.4"      , compiler: "icx202140"             , file: "oldest_compilers", options: "-std=c++20" }
+  - { name: "msvc 19.29"      , compiler: "vcpp_v19_29_VS16_11_x64", file: "oldest_compilers", options: "-std:c++20" }
+  - { name: "msvc arm64"      , compiler: "vcpp_v19_latest_arm64" , file: "msvc_arm64"      , options: "-std:c++20" }
+  - { name: "g++ 12 arm fp16" , compiler: "armg1250"              , file: "fp16_none"       , options: "-std=c++20 -march=armv8.2-a+fp16+simd -mfloat-abi=hard -mfp16-format=ieee" }
+  - { name: "g++ 12 riscv"    , compiler: "rv64-gcc1250"          , file: "fp16_none"       , options: "-std=c++20 -march=rv64gc" }
+  - { name: "g++ 16 zhinx"    , compiler: "rv32-gcc1620"          , file: "fp16_scalar"     , options: "-std=c++20 -march=rv32imac_zfinx_zhinx -mabi=ilp32", empty: ["gnu/stubs-ilp32.h"] }
+  - { name: "g++ 16 mve"      , compiler: "armug1620"             , file: "fp16_type"       , options: "-std=c++20 -march=armv8.1-m.main+mve -mfloat-abi=hard -mfp16-format=ieee" }
+  - { name: "g++ 16 mve.fp"   , compiler: "armug1620"             , file: "fp16_vector"     , options: "-std=c++20 -march=armv8.1-m.main+mve.fp -mfloat-abi=hard -mfp16-format=ieee" }
+  - { name: "g++ 16 power9"   , compiler: "ppc64leg1620"          , file: "fp16_none"       , options: "-std=c++20 -mcpu=power9" }
+  - { name: "g++ trunk power9", compiler: "ppc64legtrunk"         , file: "fp16_conversion" , options: "-std=c++20 -mcpu=power9" }

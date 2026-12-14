@@ -1,0 +1,34 @@
+##======================================================================================================================
+##  SPY - C++ Information Broker
+##  Copyright : SPY Project Contributors
+##  SPDX-License-Identifier: BSL-1.0
+##======================================================================================================================
+## The targets and the compilers that no runner has, compiled by Compiler Explorer. It runs on no pull request, since
+## Compiler Explorer is a public service whose trunk compilers change every day.
+name: SPY Compiler Explorer
+on:
+  schedule:
+    - cron: '25 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: spy-godbolt-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  godbolt:
+    name: Compiler Explorer
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Fetch current branch
+        uses: actions/checkout@v7
+
+      - name: Compile the rows of the matrix
+        run: |
+          python3 -c "import yaml" 2>/dev/null || pip install --quiet pyyaml
+          python3 .github/scripts/godbolt.py
