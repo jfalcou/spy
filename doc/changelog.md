@@ -25,6 +25,7 @@ Change Log {#changelog}
     The macros are `SPY_ACCELERATOR_IS_CUDA`, `SPY_ACCELERATOR_IS_HIP`, `SPY_ACCELERATOR_IS_SYCL`.
   - Add `spy::sve_simd_` for the SVE and SVE2 sets.
   - Detect ARM bfloat16 instructions (`spy::supports::arm::bf16_`, `SPY_SIMD_SUPPORTS_ARM_BF16`).
+  - Add `SPY_SIMD_IS_UNKNOWN`, defined in a build without a SIMD set.
   - Detect AVX-VNNI, GFNI, VAES, and VPCLMULQDQ, such as `spy::supports::gfni_`.
 
 - Bugs:

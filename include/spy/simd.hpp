@@ -13,6 +13,10 @@
 #include <spy/simd/wasm.hpp>
 #include <spy/simd/x86.hpp>
 
+#if !defined(SPY_SIMD_DETECTED)
+#define SPY_SIMD_IS_UNKNOWN
+#endif
+
 namespace spy::_
 {
   enum class simd_isa
@@ -228,38 +232,39 @@ namespace spy
 //! such as `-mavx2`. It can be compared to the sets in the table with `==`, `!=`, `<`, `<=`, `>`,
 //! and `>=`.
 //!
-//! | Extension           | Instruction set    | Macro                            |
-//! | ------------------- | ------------------ | -------------------------------- |
-//! | **x86 SSE**         | `spy::sse1_`       | `SPY_SIMD_IS_X86_SSE`            |
-//! | **x86 SSE**         | `spy::sse2_`       | `SPY_SIMD_IS_X86_SSE2`           |
-//! | **x86 SSE**         | `spy::sse3_`       | `SPY_SIMD_IS_X86_SSE3`           |
-//! | **x86 SSE**         | `spy::ssse3_`      | `SPY_SIMD_IS_X86_SSSE3`          |
-//! | **x86 SSE**         | `spy::sse41_`      | `SPY_SIMD_IS_X86_SSE4_1`         |
-//! | **x86 SSE**         | `spy::sse42_`      | `SPY_SIMD_IS_X86_SSE4_2`         |
-//! | **x86 AVX**         | `spy::avx_`        | `SPY_SIMD_IS_X86_AVX`            |
-//! | **x86 AVX**         | `spy::avx2_`       | `SPY_SIMD_IS_X86_AVX2`           |
-//! | **x86 AVX-512F**    | `spy::avx512_`     | `SPY_SIMD_IS_X86_AVX512`         |
-//! | **PowerPC VMX**     | `spy::vmx_`        | `SPY_SIMD_IS_PPC_VMX`            |
-//! | **PowerPC VMX**     | `spy::vmx_2_03_`   | `SPY_SIMD_IS_PPC_VMX_2_03`       |
-//! | **PowerPC VMX**     | `spy::vmx_2_05_`   | `SPY_SIMD_IS_PPC_VMX_2_05`       |
-//! | **PowerPC VMX**     | `spy::vmx_2_06_`   | `SPY_SIMD_IS_PPC_VMX_2_06`       |
-//! | **PowerPC VMX**     | `spy::vmx_2_07_`   | `SPY_SIMD_IS_PPC_VMX_2_07`       |
-//! | **PowerPC VMX**     | `spy::vmx_3_00_`   | `SPY_SIMD_IS_PPC_VMX_3_00`       |
-//! | **PowerPC VMX**     | `spy::vmx_3_01_`   | `SPY_SIMD_IS_PPC_VMX_3_01`       |
-//! | **PowerPC VSX**     | `spy::vsx_`        | `SPY_SIMD_IS_PPC_VSX`            |
-//! | **PowerPC VSX**     | `spy::vsx_2_06_`   | `SPY_SIMD_IS_PPC_VSX_2_06`       |
-//! | **PowerPC VSX**     | `spy::vsx_2_07_`   | `SPY_SIMD_IS_PPC_VSX_2_07`       |
-//! | **PowerPC VSX**     | `spy::vsx_3_00_`   | `SPY_SIMD_IS_PPC_VSX_3_00`       |
-//! | **PowerPC VSX**     | `spy::vsx_3_01_`   | `SPY_SIMD_IS_PPC_VSX_3_01`       |
-//! | **ARM 32-bit NEON** | `spy::neon_`       | `SPY_SIMD_IS_ARM_NEON`           |
-//! | **AArch64 ASIMD**   | `spy::asimd_`      | `SPY_SIMD_IS_ARM_ASIMD`          |
-//! | **ARM SVE**         | `spy::sve_`        | `SPY_SIMD_IS_ARM_FLEXIBLE_SVE`   |
-//! | **ARM SVE**         | `spy::fixed_sve_`  | `SPY_SIMD_IS_ARM_FIXED_SVE`      |
-//! | **ARM SVE**         | `spy::sve2_`       | `SPY_SIMD_IS_ARM_FLEXIBLE_SVE2`  |
-//! | **ARM SVE**         | `spy::fixed_sve2_` | `SPY_SIMD_IS_ARM_FIXED_SVE2`     |
-//! | **WASM**            | `spy::simd128_`    | `SPY_SIMD_IS_WASM`               |
-//! | **RISC-V**          | `spy::rvv_`        | `SPY_SIMD_IS_RISCV_FLEXIBLE_RVV` |
-//! | **RISC-V**          | `spy::fixed_rvv_`  | `SPY_SIMD_IS_RISCV_FIXED_RVV`    |
+//! | Extension           | Instruction set        | Macro                            |
+//! | ------------------- | ---------------------- | -------------------------------- |
+//! | **x86 SSE**         | `spy::sse1_`           | `SPY_SIMD_IS_X86_SSE`            |
+//! | **x86 SSE**         | `spy::sse2_`           | `SPY_SIMD_IS_X86_SSE2`           |
+//! | **x86 SSE**         | `spy::sse3_`           | `SPY_SIMD_IS_X86_SSE3`           |
+//! | **x86 SSE**         | `spy::ssse3_`          | `SPY_SIMD_IS_X86_SSSE3`          |
+//! | **x86 SSE**         | `spy::sse41_`          | `SPY_SIMD_IS_X86_SSE4_1`         |
+//! | **x86 SSE**         | `spy::sse42_`          | `SPY_SIMD_IS_X86_SSE4_2`         |
+//! | **x86 AVX**         | `spy::avx_`            | `SPY_SIMD_IS_X86_AVX`            |
+//! | **x86 AVX**         | `spy::avx2_`           | `SPY_SIMD_IS_X86_AVX2`           |
+//! | **x86 AVX-512F**    | `spy::avx512_`         | `SPY_SIMD_IS_X86_AVX512`         |
+//! | **PowerPC VMX**     | `spy::vmx_`            | `SPY_SIMD_IS_PPC_VMX`            |
+//! | **PowerPC VMX**     | `spy::vmx_2_03_`       | `SPY_SIMD_IS_PPC_VMX_2_03`       |
+//! | **PowerPC VMX**     | `spy::vmx_2_05_`       | `SPY_SIMD_IS_PPC_VMX_2_05`       |
+//! | **PowerPC VMX**     | `spy::vmx_2_06_`       | `SPY_SIMD_IS_PPC_VMX_2_06`       |
+//! | **PowerPC VMX**     | `spy::vmx_2_07_`       | `SPY_SIMD_IS_PPC_VMX_2_07`       |
+//! | **PowerPC VMX**     | `spy::vmx_3_00_`       | `SPY_SIMD_IS_PPC_VMX_3_00`       |
+//! | **PowerPC VMX**     | `spy::vmx_3_01_`       | `SPY_SIMD_IS_PPC_VMX_3_01`       |
+//! | **PowerPC VSX**     | `spy::vsx_`            | `SPY_SIMD_IS_PPC_VSX`            |
+//! | **PowerPC VSX**     | `spy::vsx_2_06_`       | `SPY_SIMD_IS_PPC_VSX_2_06`       |
+//! | **PowerPC VSX**     | `spy::vsx_2_07_`       | `SPY_SIMD_IS_PPC_VSX_2_07`       |
+//! | **PowerPC VSX**     | `spy::vsx_3_00_`       | `SPY_SIMD_IS_PPC_VSX_3_00`       |
+//! | **PowerPC VSX**     | `spy::vsx_3_01_`       | `SPY_SIMD_IS_PPC_VSX_3_01`       |
+//! | **ARM 32-bit NEON** | `spy::neon_`           | `SPY_SIMD_IS_ARM_NEON`           |
+//! | **AArch64 ASIMD**   | `spy::asimd_`          | `SPY_SIMD_IS_ARM_ASIMD`          |
+//! | **ARM SVE**         | `spy::sve_`            | `SPY_SIMD_IS_ARM_FLEXIBLE_SVE`   |
+//! | **ARM SVE**         | `spy::fixed_sve_`      | `SPY_SIMD_IS_ARM_FIXED_SVE`      |
+//! | **ARM SVE**         | `spy::sve2_`           | `SPY_SIMD_IS_ARM_FLEXIBLE_SVE2`  |
+//! | **ARM SVE**         | `spy::fixed_sve2_`     | `SPY_SIMD_IS_ARM_FIXED_SVE2`     |
+//! | **WASM**            | `spy::simd128_`        | `SPY_SIMD_IS_WASM`               |
+//! | **RISC-V**          | `spy::rvv_`            | `SPY_SIMD_IS_RISCV_FLEXIBLE_RVV` |
+//! | **RISC-V**          | `spy::fixed_rvv_`      | `SPY_SIMD_IS_RISCV_FIXED_RVV`    |
+//! | **None**            | `spy::undefined_simd_` | `SPY_SIMD_IS_UNKNOWN`            |
 //!
 //! A macro in this table is defined only if its set is the detected one, with two exceptions:
 //! `SPY_SIMD_IS_PPC_VMX` is defined for every VMX set, and `SPY_SIMD_IS_PPC_VSX` for every VSX set.
@@ -285,8 +290,8 @@ namespace spy
 //! the SVE sets compare greater than `spy::neon_` and `spy::asimd_`. Within the ARM family,
 //! `spy::asimd_` compares greater than `spy::neon_`.
 //!
-//! In a build without a SIMD set, `spy::simd_instruction_set` compares unordered with every set in
-//! the table.
+//! If the compiler flags enable no SIMD instruction set, `spy::simd_instruction_set` is
+//! `spy::undefined_simd_`, which compares unordered with every other set and family.
 //!
 //! @subgroupheader{Macros of the Supported Sets}
 //!
