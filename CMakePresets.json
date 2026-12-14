@@ -2,7 +2,7 @@
   "version": 4,
   "cmakeMinimumRequired": { "major": 3, "minor": 22, "patch": 0 },
   "vendor": {
-    "copyright": "SPY - C++ Informations Broker: SPY Project Contributors",
+    "copyright": "SPY - C++ Information Broker: SPY Project Contributors",
     "license": "BSL-1.0",
     "url": "https://github.com/jfalcou/spy"
   },
