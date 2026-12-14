@@ -1,6 +1,6 @@
 //==================================================================================================
 /**
-  SPY - C++ Informations Broker
+  SPY - C++ Information Broker
   Copyright : SPY Project Contributors
   SPDX-License-Identifier: BSL-1.0
 **/
