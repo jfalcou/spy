@@ -293,6 +293,8 @@ namespace spy
 //! If the compiler flags enable no SIMD instruction set, `spy::simd_instruction_set` is
 //! `spy::undefined_simd_`, which compares unordered with every other set and family.
 //!
+//! Between unordered sets, `!=` returns `true` and the other comparison operators return `false`.
+//!
 //! @subgroupheader{Macros of the Supported Sets}
 //!
 //! `SPY_SIMD_SUPPORTS_<SET>` is defined if `spy::simd_instruction_set >= spy::<set>_` returns
@@ -300,13 +302,9 @@ namespace spy
 //! `SPY_SIMD_SUPPORTS_ASIMD`. The fixed SVE sets, the fixed RVV set, and the WASM set have no
 //! corresponding macro.
 //!
-//! @code
-//! #include <spy/spy.hpp>
+//! Functions calling intrinsics require the same guard as the corresponding header:
 //!
-//! #if defined(SPY_SIMD_SUPPORTS_AVX2)
-//! #include <immintrin.h>
-//! #endif
-//! @endcode
+//! @godbolt{samples/simd-macros.cpp}
 //!
 //! | Macro                        | Set              |
 //! | ---------------------------- | ---------------- |
@@ -343,7 +341,14 @@ namespace spy
 //!
 //! Its value is -1 for a build without a SIMD set, or for an SVE, SVE2, or RVV build without a
 //! fixed vector length. `spy::simd_instruction_set.has_fixed_cardinal()` returns `true` if `width`
-//! is known at compile time.
+//! is not -1.
+//!
+//! Compiler options specify the fixed vector length:
+//! - SVE and SVE2: `-msve-vector-bits=512`, which defines `__ARM_FEATURE_SVE_BITS`.
+//! - RVV: `-mrvv-vector-bits=zvl`, which defines `__riscv_v_fixed_vlen`.
+//!
+//! `width` is independent of the element types supported by the instruction set: VMX registers
+//! contain 128 bits, without any double-precision vector type.
 //!
 //! @subgroupheader{Example - SIMD Instruction Sets}
 //! @godbolt{samples/simd.cpp}

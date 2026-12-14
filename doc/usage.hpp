@@ -52,8 +52,8 @@
 //! A version can only be tested in `#if` with the macros of the compiler itself, such as
 //! `__clang_major__`.
 //!
-//! The macro of a SIMD instruction set, such as `SPY_SIMD_IS_X86_AVX2`, is not defined when a
-//! higher set is enabled, while `SPY_SIMD_SUPPORTS_AVX2` is defined for AVX2 and the higher sets.
+//! `SPY_SIMD_IS_X86_AVX2` is not defined when a higher set is enabled, while
+//! `SPY_SIMD_SUPPORTS_AVX2` is defined for AVX2 and the higher sets.
 //!
 //! @section usage-indicators Indicators
 //!
