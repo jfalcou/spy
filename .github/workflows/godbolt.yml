@@ -28,7 +28,10 @@ jobs:
       - name: Fetch current branch
         uses: actions/checkout@v7
 
-      - name: Compile the rows of the matrix
+      - name: Install PyYAML
         run: |
-          python3 -c "import yaml" 2>/dev/null || pip install --quiet pyyaml
-          python3 .github/scripts/godbolt.py
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends python3-yaml
+
+      - name: Compile the rows of the matrix
+        run: python3 .github/scripts/godbolt.py
