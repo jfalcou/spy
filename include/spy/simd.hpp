@@ -115,13 +115,12 @@ namespace spy::_
 
   template<simd_isa InsSetArch, _::stream OS> void print_family(OS& os)
   {
-    using enum simd_isa;
-    if constexpr(InsSetArch == x86_) os << "X86 SIMD";
-    else if constexpr(InsSetArch == ppc_) os << "PPC SIMD";
-    else if constexpr(InsSetArch == arm_) os << "ARM SIMD";
-    else if constexpr(InsSetArch == arm_sve_) os << "ARM SVE";
-    else if constexpr(InsSetArch == wasm_) os << "WASM SIMD";
-    else if constexpr(InsSetArch == riscv_) os << "RISC-V SIMD";
+    if constexpr(InsSetArch == simd_isa::x86_) os << "X86 SIMD";
+    else if constexpr(InsSetArch == simd_isa::ppc_) os << "PPC SIMD";
+    else if constexpr(InsSetArch == simd_isa::arm_) os << "ARM SIMD";
+    else if constexpr(InsSetArch == simd_isa::arm_sve_) os << "ARM SVE";
+    else if constexpr(InsSetArch == simd_isa::wasm_) os << "WASM SIMD";
+    else if constexpr(InsSetArch == simd_isa::riscv_) os << "RISC-V SIMD";
     else os << "Undefined SIMD instruction set";
   }
 
