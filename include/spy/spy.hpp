@@ -44,7 +44,7 @@
 //!
 //!     Each supplemental set has an indicator, which is `true` if the compiler flags enable it,
 //!     such as `-mfma` for FMA3:
-//!     - x86: FMA3, FMA4, XOP, and F16C, in `spy::supports`.
+//!     - x86: FMA3, FMA4, XOP, F16C, AVX-VNNI, GFNI, VAES, and VPCLMULQDQ, in `spy::supports`.
 //!     - AVX-512: its subsets, in `spy::supports::avx512`. The indicators of AVX512-FP16 are in
 //!       `spy::supports::fp16`.
 //!     - ARM: BF16, in `spy::supports::arm`.
