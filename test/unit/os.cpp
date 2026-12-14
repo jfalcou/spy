@@ -92,4 +92,10 @@ int main()
 #endif
   }
   std::cout << "Detected OS: " << spy::operating_system << std::endl;
+
+  std::cout << "== an Apple system prints its name\n";
+  {
+    spy::expect_name(spy::ios_, "iOS");
+    spy::expect_name(spy::macos_, "macOS");
+  }
 }

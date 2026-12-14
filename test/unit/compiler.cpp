@@ -296,6 +296,13 @@ int main()
     SPY_ASSERT("clang_ > 16'0_clang is false", !(spy::clang_ > 16'0_clang));
   }
 
+  std::cout << "== a compiler prints its name and its version\n";
+  {
+    using namespace spy::literal;
+
+    spy::expect_name(16'0_clangcl, "Clang with MSVC-like command-line v16.0.0");
+  }
+
   std::cout << "== detected constexpr selection on exact compiler is correct\n";
   {
     using namespace spy::literal;

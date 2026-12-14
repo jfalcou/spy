@@ -45,7 +45,8 @@ Change Log {#changelog}
   - Fix SVE and SVE2 detection for 2048-bit vectors.
   - Fix Power ISA level detection when the compiler flags disable vector instructions.
   - Disable unit tests by default when **SPY** is built from another project.
-  - Reject literals with a character other than a digit or `'`, such as `14.2_gcc`.
+  - Reject invalid version literals, such as `14.2_gcc` or `1'2'3'4_gcc`.
+  - Fix output of `spy::ios_`, `spy::macos_`, `spy::clangcl_`, and SIMD families.
 
 # Version 3.0.0 - Andrée Borrel
 

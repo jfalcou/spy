@@ -113,6 +113,18 @@ namespace spy::_
     }
   }
 
+  template<simd_isa InsSetArch, _::stream OS> void print_family(OS& os)
+  {
+    using enum simd_isa;
+    if constexpr(InsSetArch == x86_) os << "X86 SIMD";
+    else if constexpr(InsSetArch == ppc_) os << "PPC SIMD";
+    else if constexpr(InsSetArch == arm_) os << "ARM SIMD";
+    else if constexpr(InsSetArch == arm_sve_) os << "ARM SVE";
+    else if constexpr(InsSetArch == wasm_) os << "WASM SIMD";
+    else if constexpr(InsSetArch == riscv_) os << "RISC-V SIMD";
+    else os << "Undefined SIMD instruction set";
+  }
+
   template<_::stream OS> void print_supplemental_sets(OS& os)
   {
     if constexpr(spy::supports::fma_) os << " (with FMA3 support)";
@@ -193,7 +205,7 @@ namespace spy::_
       else if constexpr(Version == fixed_sve2_) os << "ARM SVE2 (" << simd_info::width << " bits)";
       else if constexpr(Version == rvv_) os << "RISC-V RVV (scalable)";
       else if constexpr(Version == fixed_rvv_) os << "RISC-V RVV (" << simd_info::width << " bits)";
-      else os << "Undefined SIMD instructions set";
+      else _::print_family<InsSetArch>(os);
 
       if constexpr(Version >= sse1_ && Version <= avx512_) _::print_supplemental_sets(os);
       return os;

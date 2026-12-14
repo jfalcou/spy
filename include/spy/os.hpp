@@ -43,9 +43,9 @@ namespace spy::_
       if(OpSys == android_) return os << "Android";
       if(OpSys == bsd_) return os << "BSD";
       if(OpSys == cygwin_) return os << "Cygwin";
-      if(OpSys == ios_) return os << "iOs";
+      if(OpSys == ios_) return os << "iOS";
       if(OpSys == linux_) return os << "Linux";
-      if(OpSys == macos_) return os << "MacOs";
+      if(OpSys == macos_) return os << "macOS";
       if(OpSys == unix_) return os << "UNIX";
       if(OpSys == windows_) return os << "Windows";
 
