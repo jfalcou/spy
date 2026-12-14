@@ -53,6 +53,14 @@
 #define SPY_SUPPORTS_FP16_VECTOR_CONVERSION
 #endif
 #endif
+#elif defined(SPY_ARCH_IS_PPC)
+#if defined(__FLT16_MANT_DIG__)
+#define SPY_SUPPORTS_FP16_TYPE
+
+#if defined(__POWER9_VECTOR__)
+#define SPY_SUPPORTS_FP16_VECTOR_CONVERSION
+#endif
+#endif
 #endif
 
 namespace spy::supports::fp16
@@ -71,7 +79,7 @@ namespace spy::supports::fp16
   //! - x86: SSE2 (`__SSE2__`) and a compiler that defines `__FLT16_MANT_DIG__`.
   //! - ARM: the IEEE-754 format of half-precision (`__ARM_FP16_FORMAT_IEEE`), with clang, or with
   //!   g++ 13 or later.
-  //! - RISC-V: a compiler that defines `__FLT16_MANT_DIG__`.
+  //! - PowerPC and RISC-V: a compiler that defines `__FLT16_MANT_DIG__`.
   //!
   //! If it is `false`, the other indicators of `spy::supports::fp16` are `false` as well.
   //!
@@ -125,6 +133,7 @@ namespace spy::supports::fp16
   //! - 32-bit ARM: the optional FP16 extension of Armv8.2-A
   //!   (`__ARM_FEATURE_FP16_VECTOR_ARITHMETIC`), the half-precision extension of NEON
   //!   (`__ARM_NEON_FP & 2`), or the floating-point instructions of MVE (`__ARM_FEATURE_MVE & 2`).
+  //! - PowerPC: VSX of Power ISA 3.0 (`__POWER9_VECTOR__`).
   //! - RISC-V: Zvfh (`__riscv_zvfh`) or Zvfhmin (`__riscv_zvfhmin`).
   //!
   //! It is always `true` when `spy::supports::fp16::vector_ops` is `true`.

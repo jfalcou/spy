@@ -64,6 +64,11 @@ int main()
     SPY_ASSERT("bit 1 of __ARM_FEATURE_MVE marks the arithmetic",
                fp16::vector_ops == (fp16::type && (__ARM_FEATURE_MVE & 2) != 0));
 #endif
+#if defined(__POWER9_VECTOR__)
+    SPY_ASSERT("Power ISA 3.0 has the conversions", fp16::vector_conversion == fp16::type);
+#elif defined(__powerpc__)
+    SPY_ASSERT("Power before ISA 3.0 has none", !fp16::vector_conversion);
+#endif
 #if defined(__SSE2__) && !defined(__F16C__) && !defined(__AVX512F__)
     SPY_ASSERT("SSE2 alone has no conversion", !fp16::vector_conversion);
 #endif

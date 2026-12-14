@@ -27,6 +27,7 @@ Change Log {#changelog}
   - Detect ARM bfloat16 instructions (`spy::supports::arm::bf16_`, `SPY_SIMD_SUPPORTS_ARM_BF16`).
   - Add `SPY_SIMD_IS_UNKNOWN`, defined in a build without a SIMD set.
   - Detect AVX-VNNI, GFNI, VAES, and VPCLMULQDQ, such as `spy::supports::gfni_`.
+  - Detect `_Float16` and the packed half-precision conversions on PowerPC.
 
 - Bugs:
   - Fix compilation when `<spy/accelerator.hpp>` is included alone.
