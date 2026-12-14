@@ -42,7 +42,7 @@ int main()
 #endif
 #if defined(__ARM_NEON_FP) && defined(__ARM_FP16_FORMAT_IEEE)
     SPY_ASSERT("bit 1 of __ARM_NEON_FP marks the conversions",
-               fp16::vector_conversion == ((__ARM_NEON_FP & 2) != 0));
+               fp16::vector_conversion == (fp16::type && (__ARM_NEON_FP & 2) != 0));
 #endif
 #if defined(__aarch64__) && defined(__ARM_NEON)
     SPY_ASSERT("Advanced SIMD has the conversions", fp16::vector_conversion == fp16::type);
