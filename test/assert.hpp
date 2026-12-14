@@ -9,6 +9,8 @@
 
 #include <cstdlib>
 #include <iostream>
+#include <sstream>
+#include <string>
 
 namespace spy
 {
@@ -34,6 +36,14 @@ namespace spy
       std::cout << "ERROR : " << expression << std::endl;
       std::abort();
     }
+  }
+
+  template<typename T> void expect_name(T value, std::string const& name)
+  {
+    std::ostringstream os;
+    os << value;
+    std::cout << name << " prints its name: " << (os.str() == name ? "OK" : "ERROR") << std::endl;
+    if(os.str() != name) std::abort();
   }
 }
 

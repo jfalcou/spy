@@ -39,6 +39,8 @@ namespace spy::_
 
   template<template<int, int, int> class Wrapper, char... c> constexpr auto literal_wrap()
   {
+    static_assert(((c == '\'' ? 1 : 0) + ... + 0) <= 2, "[SPY] - A version has at most 3 numbers");
+
     constexpr int b0 = 0;
     constexpr int e0 = find<c...>(0);
     constexpr int b1 = e0 + 1;

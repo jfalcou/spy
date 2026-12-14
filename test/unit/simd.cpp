@@ -5,21 +5,10 @@
   SPDX-License-Identifier: BSL-1.0
 **/
 //==================================================================================================
-#include <cstdlib>
 #include <iostream>
-#include <sstream>
-#include <string>
 #include <spy/spy.hpp>
 
 #include "assert.hpp"
-
-template<typename Set> void expect_name(Set set, std::string const& name)
-{
-  std::ostringstream os;
-  os << set;
-  std::cout << name << " prints its name: " << (os.str() == name ? "OK" : "ERROR") << std::endl;
-  if(os.str() != name) std::abort();
-}
 
 int main()
 {
@@ -200,20 +189,25 @@ int main()
 
   std::cout << "== a set prints its family, its name, and its level or its width\n";
   {
-    expect_name(spy::undefined_simd_, "Undefined SIMD instructions set");
-    expect_name(spy::x86_simd_, "Undefined SIMD instructions set");
-    expect_name(spy::neon_, "ARM NEON");
-    expect_name(spy::sve_, "ARM SVE (scalable)");
-    expect_name(spy::sve2_, "ARM SVE2 (scalable)");
-    expect_name(spy::rvv_, "RISC-V RVV (scalable)");
-    expect_name(spy::vmx_, "PPC VMX");
-    expect_name(spy::vmx_2_07_, "PPC VMX with ISA v2.07");
-    expect_name(spy::vsx_3_00_, "PPC VSX with ISA v3.0");
-    expect_name(spy::vsx_3_01_, "PPC VSX with ISA v3.1");
+    spy::expect_name(spy::undefined_simd_, "Undefined SIMD instruction set");
+    spy::expect_name(spy::x86_simd_, "X86 SIMD");
+    spy::expect_name(spy::ppc_simd_, "PPC SIMD");
+    spy::expect_name(spy::arm_simd_, "ARM SIMD");
+    spy::expect_name(spy::sve_simd_, "ARM SVE");
+    spy::expect_name(spy::wasm_simd_, "WASM SIMD");
+    spy::expect_name(spy::riscv_simd_, "RISC-V SIMD");
+    spy::expect_name(spy::neon_, "ARM NEON");
+    spy::expect_name(spy::sve_, "ARM SVE (scalable)");
+    spy::expect_name(spy::sve2_, "ARM SVE2 (scalable)");
+    spy::expect_name(spy::rvv_, "RISC-V RVV (scalable)");
+    spy::expect_name(spy::vmx_, "PPC VMX");
+    spy::expect_name(spy::vmx_2_07_, "PPC VMX with ISA v2.07");
+    spy::expect_name(spy::vsx_3_00_, "PPC VSX with ISA v3.0");
+    spy::expect_name(spy::vsx_3_01_, "PPC VSX with ISA v3.1");
 #if defined(SPY_SIMD_SUPPORTS_FMA)
-    expect_name(spy::avx2_, "X86 AVX2 (with FMA3 support)");
+    spy::expect_name(spy::avx2_, "X86 AVX2 (with FMA3 support)");
 #else
-    expect_name(spy::avx2_, "X86 AVX2");
+    spy::expect_name(spy::avx2_, "X86 AVX2");
 #endif
   }
 

@@ -68,7 +68,7 @@ namespace spy::_
       if(Compiler == clang_) return os << "clang " << version;
       if(Compiler == gcc_) return os << "g++ " << version;
       if(Compiler == emscripten_) return os << "Emscripten " << version;
-      if(Compiler == clangcl_) return os << "Clang with MSVC-like command-line" << version;
+      if(Compiler == clangcl_) return os << "Clang with MSVC-like command-line " << version;
       if(Compiler == mingw32_) return os << "MINGW32 g++ " << version;
       if(Compiler == mingw64_) return os << "MINGW64 g++ " << version;
 
