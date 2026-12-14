@@ -180,7 +180,9 @@ Changelog</h2>
 <li>Fix output of SIMD sets. Power ISA levels are printed as <span class="tt">v2.07</span>, sets without a fixed vector length as <span class="tt">(scalable)</span>. FMA3, FMA4, and XOP are printed after an x86 set only.</li>
 <li>Fix SVE and SVE2 detection for 2048-bit vectors.</li>
 <li>Fix Power ISA level detection when the compiler flags disable vector instructions.</li>
-<li>Reject literals with a character other than a digit or <span class="tt">'</span>, such as <span class="tt">14.2_gcc</span>.</li>
+<li>Disable unit tests by default when <b>SPY</b> is built from another project.</li>
+<li>Reject invalid version literals, such as <span class="tt">14.2_gcc</span> or <span class="tt">1'2'3'4_gcc</span>.</li>
+<li>Fix output of <span class="tt">spy::ios_</span>, <span class="tt">spy::macos_</span>, <span class="tt">spy::clangcl_</span>, and SIMD families.</li>
 </ul>
 </li>
 </ul>
