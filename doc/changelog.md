@@ -37,6 +37,8 @@ Change Log {#changelog}
   - Fix `spy::supports::fp16` for ARM and RISC-V builds with g++ 11 or 12, which have no `_Float16`:
     its indicators are `false`.
   - Fix `spy::supports::fp16::scalar_ops` for RISC-V builds with Zhinx.
+  - Fix `spy::supports::fp16::vector_ops` and `spy::supports::fp16::vector_conversion` for ARM builds
+    with the floating-point instructions of MVE.
   - Fix RVV detection for RISC-V builds with a Zve subset only.
   - Fix comparison of a value without a version, such as `spy::clang_`: `==` is symmetric, and `<=>`
     returns `equivalent` for every version of its vendor.

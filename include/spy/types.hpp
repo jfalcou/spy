@@ -17,7 +17,8 @@
 #define SPY_SUPPORTS_FP16_SCALAR_OPS
 #endif
 
-#if defined(__ARM_FEATURE_FP16_VECTOR_ARITHMETIC)
+#if defined(__ARM_FEATURE_FP16_VECTOR_ARITHMETIC) ||                                               \
+    (defined(__ARM_FEATURE_MVE) && (__ARM_FEATURE_MVE & 2) != 0)
 #define SPY_SUPPORTS_FP16_VECTOR_OPS
 #define SPY_SUPPORTS_FP16_VECTOR_CONVERSION
 #elif (defined(__aarch64__) && defined(__ARM_NEON)) ||                                             \
@@ -95,7 +96,8 @@ namespace spy::supports::fp16
   //! Evaluates to `true` when `spy::supports::fp16::type` is `true` and one of these extensions
   //! provides scalar arithmetic in IEEE-754 half precision:
   //! - x86: AVX512-FP16 (`__AVX512FP16__`).
-  //! - ARM: the optional FP16 extension of Armv8.2-A (`__ARM_FEATURE_FP16_SCALAR_ARITHMETIC`).
+  //! - ARM: the optional half-precision extension of Armv8.2-A and Armv8.1-M
+  //!   (`__ARM_FEATURE_FP16_SCALAR_ARITHMETIC`).
   //! - RISC-V: Zfh (`__riscv_zfh`) or Zhinx (`__riscv_zhinx`).
   //!
   //! @groupheader{Example}
@@ -121,8 +123,8 @@ namespace spy::supports::fp16
   //! - x86: AVX512-FP16 (`__AVX512FP16__`), AVX-512F (`__AVX512F__`), or F16C (`__F16C__`).
   //! - AArch64: Advanced SIMD (`__ARM_NEON`).
   //! - 32-bit ARM: the optional FP16 extension of Armv8.2-A
-  //!   (`__ARM_FEATURE_FP16_VECTOR_ARITHMETIC`) or the half-precision extension of NEON
-  //!   (`__ARM_NEON_FP & 2`).
+  //!   (`__ARM_FEATURE_FP16_VECTOR_ARITHMETIC`), the half-precision extension of NEON
+  //!   (`__ARM_NEON_FP & 2`), or the floating-point instructions of MVE (`__ARM_FEATURE_MVE & 2`).
   //! - RISC-V: Zvfh (`__riscv_zvfh`) or Zvfhmin (`__riscv_zvfhmin`).
   //!
   //! It is always `true` when `spy::supports::fp16::vector_ops` is `true`.
@@ -148,7 +150,8 @@ namespace spy::supports::fp16
   //! Evaluates to `true` when `spy::supports::fp16::type` is `true` and one of these extensions
   //! provides vector arithmetic in IEEE-754 half precision:
   //! - x86: AVX512-FP16 (`__AVX512FP16__`).
-  //! - ARM: the optional FP16 extension of Armv8.2-A (`__ARM_FEATURE_FP16_VECTOR_ARITHMETIC`).
+  //! - ARM: the optional FP16 extension of Armv8.2-A (`__ARM_FEATURE_FP16_VECTOR_ARITHMETIC`) or
+  //!   the floating-point instructions of MVE (`__ARM_FEATURE_MVE & 2`).
   //! - RISC-V: Zvfh (`__riscv_zvfh`).
   //!
   //! @groupheader{Example}
