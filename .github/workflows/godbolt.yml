@@ -7,6 +7,9 @@
 ## Compiler Explorer is a public service whose trunk compilers change every day.
 name: SPY Compiler Explorer
 on:
+  push:
+    branches:
+      - main
   schedule:
     - cron: '25 4 * * *'
   workflow_dispatch:
