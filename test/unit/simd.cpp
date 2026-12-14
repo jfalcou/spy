@@ -198,6 +198,18 @@ int main()
 #endif
   }
 
+  std::cout << "== undefined_simd_ is the set of a build without SIMD\n";
+  {
+#if defined(SPY_SIMD_IS_UNKNOWN)
+    SPY_ASSERT("no set is detected", spy::simd_instruction_set == spy::undefined_simd_);
+    SPY_ASSERT("no family is detected", spy::simd_instruction_set != spy::x86_simd_);
+#else
+    SPY_ASSERT("a set is detected", spy::simd_instruction_set != spy::undefined_simd_);
+    SPY_ASSERT("a set is unordered with undefined_simd_",
+               !(spy::simd_instruction_set >= spy::undefined_simd_));
+#endif
+  }
+
   std::cout << "== a set prints its family, its name, and its level or its width\n";
   {
     expect_name(spy::undefined_simd_, "Undefined SIMD instructions set");
