@@ -236,6 +236,30 @@ int main()
 #endif
   }
 
+  std::cout << "== the x86 indicators follow the macros of the compiler\n";
+  {
+#if defined(__AVXVNNI__)
+    SPY_ASSERT("avxvnni_ is enabled", spy::supports::avxvnni_);
+#else
+    SPY_ASSERT("avxvnni_ is not enabled", !spy::supports::avxvnni_);
+#endif
+#if defined(__GFNI__)
+    SPY_ASSERT("gfni_ is enabled", spy::supports::gfni_);
+#else
+    SPY_ASSERT("gfni_ is not enabled", !spy::supports::gfni_);
+#endif
+#if defined(__VAES__)
+    SPY_ASSERT("vaes_ is enabled", spy::supports::vaes_);
+#else
+    SPY_ASSERT("vaes_ is not enabled", !spy::supports::vaes_);
+#endif
+#if defined(__VPCLMULQDQ__)
+    SPY_ASSERT("vpclmulqdq_ is enabled", spy::supports::vpclmulqdq_);
+#else
+    SPY_ASSERT("vpclmulqdq_ is not enabled", !spy::supports::vpclmulqdq_);
+#endif
+  }
+
   std::cout << "== spy::supports::arm::bf16_ follows the bfloat16 macros of ARM\n";
   {
 #if defined(__ARM_FEATURE_BF16) || defined(__ARM_FEATURE_BF16_VECTOR_ARITHMETIC)

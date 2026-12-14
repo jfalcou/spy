@@ -256,6 +256,101 @@ namespace spy::supports
   constexpr inline bool f16c_ = false;
 #endif
 
+#if defined(__AVXVNNI__)
+#define SPY_SIMD_SUPPORTS_AVXVNNI
+  constexpr inline bool avxvnni_ = true;
+#elif defined(SPY_DOXYGEN_INVOKED)
+  //================================================================================================
+  //! @defgroup spy_supports_avxvnni spy::supports::avxvnni_
+  //! @ingroup spy_isa_supplemental
+  //! @brief AVX-VNNI indicator
+  //================================================================================================
+  //! @ingroup spy_supports_avxvnni
+  //!
+  //! Evaluates to `true` when the Vector Neural Network Instructions of AVX (AVX-VNNI) are enabled.
+  //! The AVX-512 version of these instructions has its own indicator,
+  //! `spy::supports::avx512::vnni_`.
+  //!
+  //! `SPY_SIMD_SUPPORTS_AVXVNNI` is defined when the indicator is `true`.
+  //!
+  //! @groupheader{Example}
+  //! @godbolt{samples/simd-additional.cpp}
+  //================================================================================================
+  constexpr inline bool avxvnni_ = _::implementation_defined {};
+#else
+  constexpr inline bool avxvnni_ = false;
+#endif
+
+#if defined(__GFNI__)
+#define SPY_SIMD_SUPPORTS_GFNI
+  constexpr inline bool gfni_ = true;
+#elif defined(SPY_DOXYGEN_INVOKED)
+  //================================================================================================
+  //! @defgroup spy_supports_gfni spy::supports::gfni_
+  //! @ingroup spy_isa_supplemental
+  //! @brief GFNI indicator
+  //================================================================================================
+  //! @ingroup spy_supports_gfni
+  //!
+  //! Evaluates to `true` when the Galois Field New Instructions (GFNI) are enabled.
+  //!
+  //! `SPY_SIMD_SUPPORTS_GFNI` is defined when the indicator is `true`.
+  //!
+  //! @groupheader{Example}
+  //! @godbolt{samples/simd-additional.cpp}
+  //================================================================================================
+  constexpr inline bool gfni_ = _::implementation_defined {};
+#else
+  constexpr inline bool gfni_ = false;
+#endif
+
+#if defined(__VAES__)
+#define SPY_SIMD_SUPPORTS_VAES
+  constexpr inline bool vaes_ = true;
+#elif defined(SPY_DOXYGEN_INVOKED)
+  //================================================================================================
+  //! @defgroup spy_supports_vaes spy::supports::vaes_
+  //! @ingroup spy_isa_supplemental
+  //! @brief VAES indicator
+  //================================================================================================
+  //! @ingroup spy_supports_vaes
+  //!
+  //! Evaluates to `true` when the vector AES instructions (VAES) are enabled.
+  //!
+  //! `SPY_SIMD_SUPPORTS_VAES` is defined when the indicator is `true`.
+  //!
+  //! @groupheader{Example}
+  //! @godbolt{samples/simd-additional.cpp}
+  //================================================================================================
+  constexpr inline bool vaes_ = _::implementation_defined {};
+#else
+  constexpr inline bool vaes_ = false;
+#endif
+
+#if defined(__VPCLMULQDQ__)
+#define SPY_SIMD_SUPPORTS_VPCLMULQDQ
+  constexpr inline bool vpclmulqdq_ = true;
+#elif defined(SPY_DOXYGEN_INVOKED)
+  //================================================================================================
+  //! @defgroup spy_supports_vpclmulqdq spy::supports::vpclmulqdq_
+  //! @ingroup spy_isa_supplemental
+  //! @brief VPCLMULQDQ indicator
+  //================================================================================================
+  //! @ingroup spy_supports_vpclmulqdq
+  //!
+  //! Evaluates to `true` when the vector carry-less multiplication instructions (VPCLMULQDQ) are
+  //! enabled.
+  //!
+  //! `SPY_SIMD_SUPPORTS_VPCLMULQDQ` is defined when the indicator is `true`.
+  //!
+  //! @groupheader{Example}
+  //! @godbolt{samples/simd-additional.cpp}
+  //================================================================================================
+  constexpr inline bool vpclmulqdq_ = _::implementation_defined {};
+#else
+  constexpr inline bool vpclmulqdq_ = false;
+#endif
+
   namespace avx512
   {
 #if defined(__AVX512BW__)
