@@ -196,19 +196,122 @@ namespace spy::_
 namespace spy
 {
   //================================================================================================
-  // Compilers detector stand-alone instances
+  //! @defgroup spy_compiler_values Compiler Values
+  //! @ingroup spy_compilers
+  //! @brief Named values of `spy::compiler` and their macros
   //================================================================================================
-  constexpr inline auto nvcc_       = _::nvcc_t<-1, 0, 0> {};
-  constexpr inline auto nvhpc_      = _::nvhpc_t<-1, 0, 0> {};
-  constexpr inline auto msvc_       = _::msvc_t<-1, 0, 0> {};
-  constexpr inline auto intel_      = _::intel_t<-1, 0, 0> {};
-  constexpr inline auto dpcpp_      = _::dpcpp_t<-1, 0, 0> {};
+
+  //! @defgroup spy_clang spy::clang_
+  //! @ingroup spy_compiler_values
+  //! @brief clang compiler.
+
+  //! @ingroup spy_clang
+  //!
+  //! `spy::clang_` converts to `true`, and is equal to `spy::compiler`, when the compiler is clang.
+  //! It is equivalent to every [version](@ref usage-versions) of clang.
   constexpr inline auto clang_      = _::clang_t<-1, 0, 0> {};
-  constexpr inline auto gcc_        = _::gcc_t<-1, 0, 0> {};
-  constexpr inline auto emscripten_ = _::emscripten_t<-1, 0, 0> {};
+
+  //! @defgroup spy_clangcl spy::clangcl_
+  //! @ingroup spy_compiler_values
+  //! @brief Clang-CL compiler
+
+  //! @ingroup spy_clangcl
+  //!
+  //! `spy::clangcl_` converts to `true`, and is equal to `spy::compiler`, when the compiler is
+  //! Clang-CL. It is equivalent to every [version](@ref usage-versions) of Clang-CL.
   constexpr inline auto clangcl_    = _::clangcl_t<-1, 0, 0> {};
+
+  //! @defgroup spy_dpcpp spy::dpcpp_
+  //! @ingroup spy_compiler_values
+  //! @brief Intel DPC++/ICPX compiler
+
+  //! @ingroup spy_dpcpp
+  //!
+  //! `spy::dpcpp_` converts to `true`, and is equal to `spy::compiler`, when the compiler is Intel
+  //! DPC++/ICPX. It is equivalent to every [version](@ref usage-versions) of Intel DPC++/ICPX.
+  constexpr inline auto dpcpp_      = _::dpcpp_t<-1, 0, 0> {};
+
+  //! @defgroup spy_emscripten spy::emscripten_
+  //! @ingroup spy_compiler_values
+  //! @brief Emscripten compiler
+
+  //! @ingroup spy_emscripten
+  //!
+  //! `spy::emscripten_` converts to `true`, and is equal to `spy::compiler`, when the compiler is
+  //! Emscripten. It is equivalent to every [version](@ref usage-versions) of Emscripten.
+  constexpr inline auto emscripten_ = _::emscripten_t<-1, 0, 0> {};
+
+  //! @defgroup spy_gcc spy::gcc_
+  //! @ingroup spy_compiler_values
+  //! @brief g++ compiler.
+
+  //! @ingroup spy_gcc
+  //!
+  //! `spy::gcc_` converts to `true`, and is equal to `spy::compiler`, when the compiler is g++. It
+  //! is equivalent to every [version](@ref usage-versions) of g++.
+  constexpr inline auto gcc_        = _::gcc_t<-1, 0, 0> {};
+
+  //! @defgroup spy_intel spy::intel_
+  //! @ingroup spy_compiler_values
+  //! @brief Intel ICC compiler
+
+  //! @ingroup spy_intel
+  //!
+  //! `spy::intel_` converts to `true`, and is equal to `spy::compiler`, when the compiler is Intel
+  //! ICC. It is equivalent to every [version](@ref usage-versions) of Intel ICC.
+  constexpr inline auto intel_      = _::intel_t<-1, 0, 0> {};
+
+  //! @defgroup spy_mingw32 spy::mingw32_
+  //! @ingroup spy_compiler_values
+  //! @brief MinGW compiler for 32-bit targets
+
+  //! @ingroup spy_mingw32
+  //!
+  //! `spy::mingw32_` converts to `true`, and is equal to `spy::compiler`, when the compiler is
+  //! MinGW for a 32-bit target. It is equivalent to every [version](@ref usage-versions) of MinGW
+  //! for a 32-bit target.
   constexpr inline auto mingw32_    = _::mingw32_t<-1, 0, 0> {};
+
+  //! @defgroup spy_mingw64 spy::mingw64_
+  //! @ingroup spy_compiler_values
+  //! @brief MinGW compiler for 64-bit targets
+
+  //! @ingroup spy_mingw64
+  //!
+  //! `spy::mingw64_` converts to `true`, and is equal to `spy::compiler`, when the compiler is
+  //! MinGW for a 64-bit target. It is equivalent to every [version](@ref usage-versions) of MinGW
+  //! for a 64-bit target.
   constexpr inline auto mingw64_    = _::mingw64_t<-1, 0, 0> {};
+
+  //! @defgroup spy_msvc spy::msvc_
+  //! @ingroup spy_compiler_values
+  //! @brief MSVC compiler
+
+  //! @ingroup spy_msvc
+  //!
+  //! `spy::msvc_` converts to `true`, and is equal to `spy::compiler`, when the compiler is MSVC.
+  //! It is equivalent to every [version](@ref usage-versions) of MSVC.
+  constexpr inline auto msvc_       = _::msvc_t<-1, 0, 0> {};
+
+  //! @defgroup spy_nvcc spy::nvcc_
+  //! @ingroup spy_compiler_values
+  //! @brief NVCC compiler
+
+  //! @ingroup spy_nvcc
+  //!
+  //! `spy::nvcc_` converts to `true`, and is equal to `spy::compiler`, when the compiler is NVCC.
+  //! It is equivalent to every [version](@ref usage-versions) of NVCC.
+  constexpr inline auto nvcc_       = _::nvcc_t<-1, 0, 0> {};
+
+  //! @defgroup spy_nvhpc spy::nvhpc_
+  //! @ingroup spy_compiler_values
+  //! @brief nvc++ compiler of the NVIDIA HPC SDK.
+
+  //! @ingroup spy_nvhpc
+  //!
+  //! `spy::nvhpc_` converts to `true`, and is equal to `spy::compiler`, when the compiler is nvc++.
+  //! It is equivalent to every [version](@ref usage-versions) of nvc++.
+  constexpr inline auto nvhpc_      = _::nvhpc_t<-1, 0, 0> {};
 }
 
 namespace spy::literal

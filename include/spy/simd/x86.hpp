@@ -176,8 +176,6 @@ namespace spy::supports
   //!
   //! Evaluates to `true` when the FMA3 fused multiply-add instructions are enabled.
   //!
-  //! `SPY_SIMD_SUPPORTS_FMA` is defined when the indicator is `true`.
-  //!
   //! @groupheader{Example}
   //! @godbolt{samples/simd-additional.cpp}
   //================================================================================================
@@ -198,8 +196,6 @@ namespace spy::supports
   //! @ingroup spy_supports_fma4
   //!
   //! Evaluates to `true` when the FMA4 fused multiply-add instructions of AMD are enabled.
-  //!
-  //! `SPY_SIMD_SUPPORTS_FMA4` is defined when the indicator is `true`.
   //!
   //! @groupheader{Example}
   //! @godbolt{samples/simd-additional.cpp}
@@ -222,8 +218,6 @@ namespace spy::supports
   //!
   //! Evaluates to `true` when the XOP instructions of AMD are enabled.
   //!
-  //! `SPY_SIMD_SUPPORTS_XOP` is defined when the indicator is `true`.
-  //!
   //! @groupheader{Example}
   //! @godbolt{samples/simd-additional.cpp}
   //================================================================================================
@@ -245,8 +239,6 @@ namespace spy::supports
   //!
   //! Evaluates to `true` when the F16C instructions converting between half and single
   //! precision are enabled.
-  //!
-  //! `SPY_SIMD_SUPPORTS_F16C` is defined when the indicator is `true`.
   //!
   //! @groupheader{Example}
   //! @godbolt{samples/simd-additional.cpp}
@@ -271,8 +263,6 @@ namespace spy::supports
   //! The AVX-512 version of these instructions has its own indicator,
   //! `spy::supports::avx512::vnni_`.
   //!
-  //! `SPY_SIMD_SUPPORTS_AVXVNNI` is defined when the indicator is `true`.
-  //!
   //! @groupheader{Example}
   //! @godbolt{samples/simd-additional.cpp}
   //================================================================================================
@@ -293,8 +283,6 @@ namespace spy::supports
   //! @ingroup spy_supports_gfni
   //!
   //! Evaluates to `true` when the Galois Field New Instructions (GFNI) are enabled.
-  //!
-  //! `SPY_SIMD_SUPPORTS_GFNI` is defined when the indicator is `true`.
   //!
   //! @groupheader{Example}
   //! @godbolt{samples/simd-additional.cpp}
@@ -317,8 +305,6 @@ namespace spy::supports
   //!
   //! Evaluates to `true` when the vector AES instructions (VAES) are enabled.
   //!
-  //! `SPY_SIMD_SUPPORTS_VAES` is defined when the indicator is `true`.
-  //!
   //! @groupheader{Example}
   //! @godbolt{samples/simd-additional.cpp}
   //================================================================================================
@@ -340,8 +326,6 @@ namespace spy::supports
   //!
   //! Evaluates to `true` when the vector carry-less multiplication instructions (VPCLMULQDQ) are
   //! enabled.
-  //!
-  //! `SPY_SIMD_SUPPORTS_VPCLMULQDQ` is defined when the indicator is `true`.
   //!
   //! @groupheader{Example}
   //! @godbolt{samples/simd-additional.cpp}
@@ -366,8 +350,6 @@ namespace spy::supports
     //!
     //! Evaluates to `true` when the AVX-512 Byte and Word subset is enabled.
     //!
-    //! `SPY_SIMD_IS_X86_AVX512_BW` is defined when the indicator is `true`.
-    //!
     //! @groupheader{Example}
     //! @godbolt{samples/simd-additional.cpp}
     //==============================================================================================
@@ -388,8 +370,6 @@ namespace spy::supports
     //! @ingroup spy_supports_avx512_cd
     //!
     //! Evaluates to `true` when the AVX-512 Conflict Detection subset is enabled.
-    //!
-    //! `SPY_SIMD_IS_X86_AVX512_CD` is defined when the indicator is `true`.
     //!
     //! @groupheader{Example}
     //! @godbolt{samples/simd-additional.cpp}
@@ -412,8 +392,6 @@ namespace spy::supports
     //!
     //! Evaluates to `true` when the AVX-512 Doubleword and Quadword subset is enabled.
     //!
-    //! `SPY_SIMD_IS_X86_AVX512_DQ` is defined when the indicator is `true`.
-    //!
     //! @groupheader{Example}
     //! @godbolt{samples/simd-additional.cpp}
     //==============================================================================================
@@ -434,8 +412,6 @@ namespace spy::supports
     //! @ingroup spy_supports_avx512_er
     //!
     //! Evaluates to `true` when the AVX-512 Exponential and Reciprocal subset is enabled.
-    //!
-    //! `SPY_SIMD_IS_X86_AVX512_ER` is defined when the indicator is `true`.
     //!
     //! @groupheader{Example}
     //! @godbolt{samples/simd-additional.cpp}
@@ -458,8 +434,6 @@ namespace spy::supports
     //!
     //! Evaluates to `true` when the AVX-512 Integer Fused Multiply-Add subset is enabled.
     //!
-    //! `SPY_SIMD_IS_X86_AVX512_IFMA` is defined when the indicator is `true`.
-    //!
     //! @groupheader{Example}
     //! @godbolt{samples/simd-additional.cpp}
     //==============================================================================================
@@ -481,8 +455,6 @@ namespace spy::supports
     //!
     //! Evaluates to `true` when the AVX-512 Prefetch subset is enabled.
     //!
-    //! `SPY_SIMD_IS_X86_AVX512_PF` is defined when the indicator is `true`.
-    //!
     //! @groupheader{Example}
     //! @godbolt{samples/simd-additional.cpp}
     //==============================================================================================
@@ -503,8 +475,6 @@ namespace spy::supports
     //! @ingroup spy_supports_avx512_vl
     //!
     //! Evaluates to `true` when the AVX-512 Vector Length subset is enabled.
-    //!
-    //! `SPY_SIMD_IS_X86_AVX512_VL` is defined when the indicator is `true`.
     //!
     //! @groupheader{Example}
     //! @godbolt{samples/simd-additional.cpp}
@@ -528,8 +498,6 @@ namespace spy::supports
     //! Evaluates to `true` when the AVX-512 population count subset for doubleword and quadword
     //! elements is enabled.
     //!
-    //! `SPY_SIMD_IS_X86_AVX512_POPCNTDQ` is defined when the indicator is `true`.
-    //!
     //! @groupheader{Example}
     //! @godbolt{samples/simd-additional.cpp}
     //==============================================================================================
@@ -550,8 +518,6 @@ namespace spy::supports
     //! @ingroup spy_supports_avx512_4fmaps
     //!
     //! Evaluates to `true` when the AVX-512 4FMAPS subset is enabled.
-    //!
-    //! `SPY_SIMD_IS_X86_AVX512_4FMAPS` is defined when the indicator is `true`.
     //!
     //! @groupheader{Example}
     //! @godbolt{samples/simd-additional.cpp}
@@ -574,8 +540,6 @@ namespace spy::supports
     //!
     //! Evaluates to `true` when the AVX-512 4VNNIW subset is enabled.
     //!
-    //! `SPY_SIMD_IS_X86_AVX512_VNNIW` is defined when the indicator is `true`.
-    //!
     //! @groupheader{Example}
     //! @godbolt{samples/simd-additional.cpp}
     //==============================================================================================
@@ -596,8 +560,6 @@ namespace spy::supports
     //! @ingroup spy_supports_avx512_vbmi
     //!
     //! Evaluates to `true` when the AVX-512 Vector Byte Manipulation subset is enabled.
-    //!
-    //! `SPY_SIMD_IS_X86_AVX512_VBMI` is defined when the indicator is `true`.
     //!
     //! @groupheader{Example}
     //! @godbolt{samples/simd-additional.cpp}
@@ -620,8 +582,6 @@ namespace spy::supports
     //!
     //! Evaluates to `true` when the AVX-512 bfloat16 subset is enabled.
     //!
-    //! `SPY_SIMD_IS_X86_AVX512_BF16` is defined when the indicator is `true`.
-    //!
     //! @groupheader{Example}
     //! @godbolt{samples/simd-additional.cpp}
     //==============================================================================================
@@ -642,8 +602,6 @@ namespace spy::supports
     //! @ingroup spy_supports_avx512_bitalg
     //!
     //! Evaluates to `true` when the AVX-512 Bit Algorithms subset is enabled.
-    //!
-    //! `SPY_SIMD_IS_X86_AVX512_BITALG` is defined when the indicator is `true`.
     //!
     //! @groupheader{Example}
     //! @godbolt{samples/simd-additional.cpp}
@@ -666,8 +624,6 @@ namespace spy::supports
     //!
     //! Evaluates to `true` when the AVX-512 Vector Byte Manipulation 2 subset is enabled.
     //!
-    //! `SPY_SIMD_IS_X86_AVX512_VBMI2` is defined when the indicator is `true`.
-    //!
     //! @groupheader{Example}
     //! @godbolt{samples/simd-additional.cpp}
     //==============================================================================================
@@ -689,8 +645,6 @@ namespace spy::supports
     //!
     //! Evaluates to `true` when the AVX-512 Vector Neural Network subset is enabled.
     //!
-    //! `SPY_SIMD_IS_X86_AVX512_VNNI` is defined when the indicator is `true`.
-    //!
     //! @groupheader{Example}
     //! @godbolt{samples/simd-additional.cpp}
     //==============================================================================================
@@ -711,8 +665,6 @@ namespace spy::supports
     //! @ingroup spy_supports_avx512_vp2intersect
     //!
     //! Evaluates to `true` when the AVX-512 vector pair intersection subset is enabled.
-    //!
-    //! `SPY_SIMD_IS_X86_AVX512_VP2INTERSECT` is defined when the indicator is `true`.
     //!
     //! @groupheader{Example}
     //! @godbolt{samples/simd-additional.cpp}

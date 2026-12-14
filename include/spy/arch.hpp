@@ -116,12 +116,68 @@ namespace spy::_
 namespace spy
 {
   //================================================================================================
-  // Architecture detector stand-alone instances
+  //! @defgroup spy_architecture_values Architecture Values
+  //! @ingroup spy_platform
+  //! @brief Named values of `spy::architecture` and their macros
   //================================================================================================
-  constexpr inline auto x86_   = _::arch_info<_::archs::x86_> {};
+
+  //! @defgroup spy_amd64 spy::amd64_
+  //! @ingroup spy_architecture_values
+  //! @brief 64-bit x86 architecture
+
+  //! @ingroup spy_amd64
+  //!
+  //! `spy::amd64_` converts to `true`, and is equal to `spy::architecture`, when the processor
+  //! architecture is AMD64, also named x86-64 or Intel 64.
   constexpr inline auto amd64_ = _::arch_info<_::archs::amd64_> {};
-  constexpr inline auto ppc_   = _::arch_info<_::archs::ppc_> {};
+
+  //! @defgroup spy_arm spy::arm_
+  //! @ingroup spy_architecture_values
+  //! @brief ARM architectures
+
+  //! @ingroup spy_arm
+  //!
+  //! `spy::arm_` converts to `true`, and is equal to `spy::architecture`, when the processor
+  //! architecture is ARM, 32-bit or 64-bit.
   constexpr inline auto arm_   = _::arch_info<_::archs::arm_> {};
-  constexpr inline auto wasm_  = _::arch_info<_::archs::wasm_> {};
+
+  //! @defgroup spy_ppc spy::ppc_
+  //! @ingroup spy_architecture_values
+  //! @brief PowerPC architectures
+
+  //! @ingroup spy_ppc
+  //!
+  //! `spy::ppc_` converts to `true`, and is equal to `spy::architecture`, when the processor
+  //! architecture is PowerPC, 32-bit or 64-bit.
+  constexpr inline auto ppc_   = _::arch_info<_::archs::ppc_> {};
+
+  //! @defgroup spy_riscv spy::riscv_
+  //! @ingroup spy_architecture_values
+  //! @brief RISC-V architectures
+
+  //! @ingroup spy_riscv
+  //!
+  //! `spy::riscv_` converts to `true`, and is equal to `spy::architecture`, when the processor
+  //! architecture is RISC-V, 32-bit or 64-bit.
   constexpr inline auto riscv_ = _::arch_info<_::archs::riscv_> {};
+
+  //! @defgroup spy_wasm spy::wasm_
+  //! @ingroup spy_architecture_values
+  //! @brief WebAssembly architecture
+
+  //! @ingroup spy_wasm
+  //!
+  //! `spy::wasm_` converts to `true`, and is equal to `spy::architecture`, when the processor
+  //! architecture is WebAssembly.
+  constexpr inline auto wasm_  = _::arch_info<_::archs::wasm_> {};
+
+  //! @defgroup spy_x86 spy::x86_
+  //! @ingroup spy_architecture_values
+  //! @brief 32-bit x86 architecture
+
+  //! @ingroup spy_x86
+  //!
+  //! `spy::x86_` converts to `true`, and is equal to `spy::architecture`, when the processor
+  //! architecture is IA-32, the 32-bit x86.
+  constexpr inline auto x86_   = _::arch_info<_::archs::x86_> {};
 }

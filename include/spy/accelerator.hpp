@@ -98,8 +98,6 @@ namespace spy::supports
   //! DPC++/C++ compiler. Its version is the SYCL version, and can be compared to a
   //! [`_sycl` literal](@ref spy_literal_sycl).
   //!
-  //! `SPY_ACCELERATOR_SUPPORTS_SYCL` is defined when the indicator is `true`.
-  //!
   //! @groupheader{Example}
   //! @godbolt{samples/sycl.cpp}
   //================================================================================================
@@ -129,8 +127,6 @@ namespace spy::supports
   //! Converts to `true` when the current translation unit is compiled as CUDA by NVCC, by clang, or
   //! by `nvc++ -%cuda`. Its version is the version of the CUDA Toolkit, and can be compared to a
   //! [`_cuda` literal](@ref spy_literal_cuda).
-  //!
-  //! `SPY_ACCELERATOR_SUPPORTS_CUDA` is defined when the indicator is `true`.
   //!
   //! @groupheader{Example}
   //! @godbolt{samples/cuda.cpp}
@@ -164,8 +160,6 @@ namespace spy::supports
   //!
   //! For an NVIDIA target, HIP code is compiled as CUDA by NVCC: `spy::supports::cuda` is `true`
   //! and `spy::supports::hip` is `false`.
-  //!
-  //! `SPY_ACCELERATOR_SUPPORTS_HIP` is defined when the indicator is `true`.
   //!
   //! @groupheader{Example}
   //! @godbolt{samples/hip.cpp}
@@ -222,8 +216,43 @@ namespace spy
       _::accelerator_info<_::accelerators::undefined_, -1, -1, -1> {};
 #endif
 
+  //================================================================================================
+  //! @defgroup spy_accelerator_values Accelerator Values
+  //! @ingroup spy_accelerators
+  //! @brief Named values of `spy::accelerator` and their macros
+  //================================================================================================
+
+  //! @defgroup spy_cuda spy::cuda_
+  //! @ingroup spy_accelerator_values
+  //! @brief CUDA programming model
+
+  //! @ingroup spy_cuda
+  //!
+  //! `spy::cuda_` converts to `true`, and is equal to `spy::accelerator`, when the current
+  //! translation unit is compiled as CUDA. It is equivalent to every [version](@ref usage-versions)
+  //! of CUDA.
   constexpr inline auto cuda_ = supports::cuda_t<-1, 0, 0> {};
+
+  //! @defgroup spy_hip spy::hip_
+  //! @ingroup spy_accelerator_values
+  //! @brief HIP programming model
+
+  //! @ingroup spy_hip
+  //!
+  //! `spy::hip_` converts to `true`, and is equal to `spy::accelerator`, when the current
+  //! translation unit is compiled as HIP. It is equivalent to every [version](@ref usage-versions)
+  //! of HIP. HIP code for an NVIDIA target is reported as `spy::cuda_`.
   constexpr inline auto hip_  = supports::hip_t<-1, 0, 0> {};
+
+  //! @defgroup spy_sycl spy::sycl_
+  //! @ingroup spy_accelerator_values
+  //! @brief SYCL programming model
+
+  //! @ingroup spy_sycl
+  //!
+  //! `spy::sycl_` converts to `true`, and is equal to `spy::accelerator`, when the current
+  //! translation unit is compiled as SYCL. It is equivalent to every [version](@ref usage-versions)
+  //! of SYCL.
   constexpr inline auto sycl_ = supports::sycl_t<-1, 0, 0> {};
 }
 
