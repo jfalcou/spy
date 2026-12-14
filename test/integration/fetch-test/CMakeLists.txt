@@ -15,9 +15,6 @@ include(FetchContent)
 # Retrieve SPY from relative git directory
 FetchContent_Declare(spy GIT_REPOSITORY "https://github.com/jfalcou/spy.git" GIT_TAG ${GIT_BRANCH})
 
-## FetchContent has no per-package OPTIONS: what spy reads is pinned here.
-set(SPY_BUILD_TEST OFF CACHE BOOL "" FORCE)
-
 # make available
 FetchContent_MakeAvailable(spy)
 

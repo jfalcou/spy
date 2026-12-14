@@ -21,7 +21,7 @@ include(${PROJECT_SOURCE_DIR}/cmake/dependencies.cmake)
 set(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} ${PROJECT_SOURCE_DIR}/cmake ${COPACABANA_SOURCE_DIR}/copacabana/cmake)
 include(${COPACABANA_SOURCE_DIR}/copacabana/cmake/copacabana.cmake)
 
-copa_add_option(SPY_BUILD_TEST "Build tests for SPY" ON LABEL "Unit tests")
+copa_add_option(SPY_BUILD_TEST "Build tests for SPY" ${PROJECT_IS_TOP_LEVEL} LABEL "Unit tests")
 copa_add_option(SPY_BUILD_DOCUMENTATION "Build Doxygen for SPY" OFF LABEL "Doxygen")
 copa_add_option(SPY_ENABLE_SANITIZERS "Build tests with AddressSanitizer + UndefinedBehaviorSanitizer" OFF
                 LABEL "Sanitizers")
