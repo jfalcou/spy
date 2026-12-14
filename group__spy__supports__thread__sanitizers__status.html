@@ -136,7 +136,8 @@ $(function(){initNavTree('group__spy__supports__thread__sanitizers__status.html'
 
 <div class="header">
   <div class="summary">
-<a href="#var-members">Variables</a>  </div>
+<a href="#var-members">Variables</a> &#124;
+<a href="#define-members">Macros</a>  </div>
   <div class="headertitle"><div class="title">spy::supports::thread_sanitizers_status <div class="ingroups"><a class="el" href="group__api.html">Main API</a> &raquo; <a class="el" href="group__spy__sanitizers.html">Sanitizers</a></div></div></div>
 </div><!--header-->
 <div class="contents">
@@ -146,6 +147,10 @@ $(function(){initNavTree('group__spy__supports__thread__sanitizers__status.html'
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
 <tr class="memitem:ga16591d3ea9aaa049682bfbedd519dc43" id="r_ga16591d3ea9aaa049682bfbedd519dc43"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="#ga16591d3ea9aaa049682bfbedd519dc43">spy::supports::thread_sanitizers_status</a> = spy_implementation_defined {}</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+Macros</h2></td></tr>
+<tr class="memitem:gab37d8a3a43219fe53285c0d1de949564" id="r_gab37d8a3a43219fe53285c0d1de949564"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#gab37d8a3a43219fe53285c0d1de949564">SPY_THREAD_SANITIZERS_ENABLED</a></td></tr>
 </table>
 <a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
 <a id="ga16591d3ea9aaa049682bfbedd519dc43" name="ga16591d3ea9aaa049682bfbedd519dc43"></a>
@@ -168,7 +173,6 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 <p>Evaluates to <span class="tt">true</span> when the current translation unit is compiled with <span class="tt">-fsanitize=thread</span>.</p>
-<p><span class="tt">SPY_THREAD_SANITIZERS_ENABLED</span> is defined when the indicator is <span class="tt">true</span>.</p>
 <h2 class="groupheader">Example </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;spy/spy.hpp&gt;</span></div>
@@ -183,10 +187,26 @@ Variables</h2></td></tr>
 <div class="line"> </div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;Any sanitizer: &quot;</span> &lt;&lt; (<a class="code hl_variable" href="group__spy__supports__sanitizers__status.html#ga28313e4f9673ea0f5d0ca44ffd1a967a">spy::supports::sanitizers_status</a> ? <span class="stringliteral">&quot;true&quot;</span> : <span class="stringliteral">&quot;false&quot;</span>) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__spy__supports__address__sanitizers__status_html_ga37e2c07363dadf1eb40e89a9a91f8121"><div class="ttname"><a href="group__spy__supports__address__sanitizers__status.html#ga37e2c07363dadf1eb40e89a9a91f8121">spy::supports::address_sanitizers_status</a></div><div class="ttdeci">constexpr bool address_sanitizers_status</div><div class="ttdef"><b>Definition</b> sanitizers.hpp:53</div></div>
-<div class="ttc" id="agroup__spy__supports__sanitizers__status_html_ga28313e4f9673ea0f5d0ca44ffd1a967a"><div class="ttname"><a href="group__spy__supports__sanitizers__status.html#ga28313e4f9673ea0f5d0ca44ffd1a967a">spy::supports::sanitizers_status</a></div><div class="ttdeci">constexpr bool sanitizers_status</div><div class="ttdef"><b>Definition</b> sanitizers.hpp:92</div></div>
-<div class="ttc" id="agroup__spy__supports__thread__sanitizers__status_html_ga16591d3ea9aaa049682bfbedd519dc43"><div class="ttname"><a href="#ga16591d3ea9aaa049682bfbedd519dc43">spy::supports::thread_sanitizers_status</a></div><div class="ttdeci">constexpr bool thread_sanitizers_status</div><div class="ttdef"><b>Definition</b> sanitizers.hpp:75</div></div>
+<div class="ttc" id="agroup__spy__supports__address__sanitizers__status_html_ga37e2c07363dadf1eb40e89a9a91f8121"><div class="ttname"><a href="group__spy__supports__address__sanitizers__status.html#ga37e2c07363dadf1eb40e89a9a91f8121">spy::supports::address_sanitizers_status</a></div><div class="ttdeci">constexpr bool address_sanitizers_status</div><div class="ttdef"><b>Definition</b> sanitizers.hpp:51</div></div>
+<div class="ttc" id="agroup__spy__supports__sanitizers__status_html_ga28313e4f9673ea0f5d0ca44ffd1a967a"><div class="ttname"><a href="group__spy__supports__sanitizers__status.html#ga28313e4f9673ea0f5d0ca44ffd1a967a">spy::supports::sanitizers_status</a></div><div class="ttdeci">constexpr bool sanitizers_status</div><div class="ttdef"><b>Definition</b> sanitizers.hpp:88</div></div>
+<div class="ttc" id="agroup__spy__supports__thread__sanitizers__status_html_ga16591d3ea9aaa049682bfbedd519dc43"><div class="ttname"><a href="#ga16591d3ea9aaa049682bfbedd519dc43">spy::supports::thread_sanitizers_status</a></div><div class="ttdeci">constexpr bool thread_sanitizers_status</div><div class="ttdef"><b>Definition</b> sanitizers.hpp:71</div></div>
 </div><!-- fragment --> 
+</div>
+</div>
+<a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
+<a id="gab37d8a3a43219fe53285c0d1de949564" name="gab37d8a3a43219fe53285c0d1de949564"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab37d8a3a43219fe53285c0d1de949564">&#9670;&#160;</a></span>SPY_THREAD_SANITIZERS_ENABLED</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define SPY_THREAD_SANITIZERS_ENABLED</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Defined when <span class="tt"><a class="el" href="#ga16591d3ea9aaa049682bfbedd519dc43">spy::supports::thread_sanitizers_status</a></span> is <span class="tt">true</span>. </p>
+
 </div>
 </div>
 </div><!-- contents -->

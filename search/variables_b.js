@@ -1,6 +1,7 @@
 var searchData=
 [
-  ['pf_5f_0',['pf_',['../group__spy__supports__avx512__pf.html#gae3bf2afc9dd574fa58ce5ffad209a72f',1,'spy::supports::avx512']]],
-  ['popcntdq_5f_1',['popcntdq_',['../group__spy__supports__avx512__popcntdq.html#ga2711360fdeec2d6a0e3055596333053d',1,'spy::supports::avx512']]],
-  ['posix_5f_2',['posix_',['../group__spy__supports__posix.html#ga63eef44bc05ea6f77f278ba5b394ada8',1,'spy::supports']]]
+  ['macos_5f_0',['macos_',['../group__spy__macos.html#ga77dc52001907c92265290959f9dadccd',1,'spy']]],
+  ['mingw32_5f_1',['mingw32_',['../group__spy__mingw32.html#ga6d64bf01072a09b6f81950b9a1d57363',1,'spy']]],
+  ['mingw64_5f_2',['mingw64_',['../group__spy__mingw64.html#ga2253269996270fc62424370336504031',1,'spy']]],
+  ['msvc_5f_3',['msvc_',['../group__spy__msvc.html#ga5e019ae08051435258286ecb444d26c9',1,'spy']]]
 ];

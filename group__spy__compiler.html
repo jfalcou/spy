@@ -169,33 +169,33 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <p><span class="tt"><a class="el" href="#ga2d96c18fea5b9a06ac37487ab570599d">spy::compiler</a></span> can be compared to the values in the table with <span class="tt">==</span> and <span class="tt">!=</span>. It can also be compared to a <a class="el" href="spy_usage.html#usage-versions" title="Versions">version</a>, such as <span class="tt">16'0_clang</span>, with <span class="tt">==</span>, <span class="tt">!=</span>, <span class="tt">&lt;</span>, <span class="tt">&lt;=</span>, <span class="tt">&gt;</span>, and <span class="tt">&gt;=</span>.</p>
 <p>A value in the table converts to <span class="tt">true</span> if it is the compiler of the current translation unit.</p>
-<p>Apple Clang is reported as <span class="tt">spy::clang_</span>, with the Apple version number.</p>
+<p>Apple Clang is reported as <span class="tt"><a class="el" href="group__spy__clang.html#ga44e11301c6d2cc631d09a9226f92eb9c">spy::clang_</a></span>, with the Apple version number.</p>
 <h2 class="groupheader">Supported Values </h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Name  </th><th class="markdownTableHeadNone">Compiler  </th><th class="markdownTableHeadNone">Macro  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">spy::clang_</span>  </td><td class="markdownTableBodyNone">clang  </td><td class="markdownTableBodyNone"><span class="tt">SPY_COMPILER_IS_CLANG</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group__spy__clang.html#ga44e11301c6d2cc631d09a9226f92eb9c">spy::clang_</a></span>  </td><td class="markdownTableBodyNone">clang  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group__spy__clang.html#ga8039e12b30c1055e08862d6a41dd3107">SPY_COMPILER_IS_CLANG</a></span>  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">spy::clangcl_</span>  </td><td class="markdownTableBodyNone">Clang-CL, clang on the MSVC toolchain  </td><td class="markdownTableBodyNone"><span class="tt">SPY_COMPILER_IS_CLANGCL</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group__spy__clangcl.html#ga71495056838ffd3261d8c29a62c0061b">spy::clangcl_</a></span>  </td><td class="markdownTableBodyNone">Clang-CL, clang on the MSVC toolchain  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group__spy__clangcl.html#ga6630b71d68c35a1b21d964289e6d1e71">SPY_COMPILER_IS_CLANGCL</a></span>  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">spy::dpcpp_</span>  </td><td class="markdownTableBodyNone">Intel DPC++/ICPX  </td><td class="markdownTableBodyNone"><span class="tt">SPY_COMPILER_IS_INTEL_DPCPP</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group__spy__dpcpp.html#ga362bdad39f1af605675ca0e52b436937">spy::dpcpp_</a></span>  </td><td class="markdownTableBodyNone">Intel DPC++/ICPX  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group__spy__dpcpp.html#ga42baac1e1b31ba03380786d6bfd277fa">SPY_COMPILER_IS_INTEL_DPCPP</a></span>  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">spy::emscripten_</span>  </td><td class="markdownTableBodyNone">Emscripten  </td><td class="markdownTableBodyNone"><span class="tt">SPY_COMPILER_IS_EMSCRIPTEN</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group__spy__emscripten.html#ga776c85e2f6da9ade3fef32d3a8288d13">spy::emscripten_</a></span>  </td><td class="markdownTableBodyNone">Emscripten  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group__spy__emscripten.html#ga86e0f6f69650458624a79163c743e5ca">SPY_COMPILER_IS_EMSCRIPTEN</a></span>  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">spy::gcc_</span>  </td><td class="markdownTableBodyNone">g++  </td><td class="markdownTableBodyNone"><span class="tt">SPY_COMPILER_IS_GCC</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group__spy__gcc.html#gacaf6f178a45c29b11342a31f86d68c23">spy::gcc_</a></span>  </td><td class="markdownTableBodyNone">g++  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group__spy__gcc.html#gaa17446ce30a0e2211be6c602a3b24b97">SPY_COMPILER_IS_GCC</a></span>  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">spy::intel_</span>  </td><td class="markdownTableBodyNone">Intel ICC  </td><td class="markdownTableBodyNone"><span class="tt">SPY_COMPILER_IS_INTEL</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group__spy__intel.html#ga89ba6cdd3915823b9e4c2a8f5f723d75">spy::intel_</a></span>  </td><td class="markdownTableBodyNone">Intel ICC  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group__spy__intel.html#gae48e5792cbf4a96fc5f1301b58bc23b4">SPY_COMPILER_IS_INTEL</a></span>  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">spy::mingw32_</span>  </td><td class="markdownTableBodyNone">MINGW32  </td><td class="markdownTableBodyNone"><span class="tt">SPY_COMPILER_IS_MINGW32</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group__spy__mingw32.html#ga6d64bf01072a09b6f81950b9a1d57363">spy::mingw32_</a></span>  </td><td class="markdownTableBodyNone">MINGW32  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group__spy__mingw32.html#ga3615ace1cf2f128edc0fe2f0c21a582e">SPY_COMPILER_IS_MINGW32</a></span>  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">spy::mingw64_</span>  </td><td class="markdownTableBodyNone">MINGW64  </td><td class="markdownTableBodyNone"><span class="tt">SPY_COMPILER_IS_MINGW64</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group__spy__mingw64.html#ga2253269996270fc62424370336504031">spy::mingw64_</a></span>  </td><td class="markdownTableBodyNone">MINGW64  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group__spy__mingw64.html#ga258f3a2f727a66288bf1f858e3297924">SPY_COMPILER_IS_MINGW64</a></span>  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">spy::msvc_</span>  </td><td class="markdownTableBodyNone">Microsoft Visual Studio  </td><td class="markdownTableBodyNone"><span class="tt">SPY_COMPILER_IS_MSVC</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group__spy__msvc.html#ga5e019ae08051435258286ecb444d26c9">spy::msvc_</a></span>  </td><td class="markdownTableBodyNone">Microsoft Visual Studio  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group__spy__msvc.html#ga45023762b32f45984ecbd64995462afe">SPY_COMPILER_IS_MSVC</a></span>  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">spy::nvcc_</span>  </td><td class="markdownTableBodyNone">NVIDIA NVCC  </td><td class="markdownTableBodyNone"><span class="tt">SPY_COMPILER_IS_NVCC</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group__spy__nvcc.html#gac02388a22f65a143de41e8cd2453d7a1">spy::nvcc_</a></span>  </td><td class="markdownTableBodyNone">NVIDIA NVCC  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group__spy__nvcc.html#ga3507624a17b3e426fb4a5e3573b01360">SPY_COMPILER_IS_NVCC</a></span>  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">spy::nvhpc_</span>  </td><td class="markdownTableBodyNone">NVIDIA HPC SDK nvc++  </td><td class="markdownTableBodyNone"><span class="tt">SPY_COMPILER_IS_NVHPC</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group__spy__nvhpc.html#ga19ca1b7d391627fb646604cf50863ce8">spy::nvhpc_</a></span>  </td><td class="markdownTableBodyNone">NVIDIA HPC SDK nvc++  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group__spy__nvhpc.html#ga4ffd8d651205261c91d587c68ed9b299">SPY_COMPILER_IS_NVHPC</a></span>  </td></tr>
 </table>
 <h2 class="groupheader">Example </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
@@ -206,15 +206,15 @@ Variables</h2></td></tr>
 <div class="line">  std::cout &lt;&lt; <a class="code hl_variable" href="#ga2d96c18fea5b9a06ac37487ab570599d">spy::compiler</a> &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// Comparison to a value</span></div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#ga2d96c18fea5b9a06ac37487ab570599d">spy::compiler</a> == spy::gcc_) std::cout &lt;&lt; <span class="stringliteral">&quot;This code is compiled with g++.\n&quot;</span>;</div>
-<div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#ga2d96c18fea5b9a06ac37487ab570599d">spy::compiler</a> == spy::clang_)</div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#ga2d96c18fea5b9a06ac37487ab570599d">spy::compiler</a> == <a class="code hl_variable" href="group__spy__gcc.html#gacaf6f178a45c29b11342a31f86d68c23">spy::gcc_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;This code is compiled with g++.\n&quot;</span>;</div>
+<div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#ga2d96c18fea5b9a06ac37487ab570599d">spy::compiler</a> == <a class="code hl_variable" href="group__spy__clang.html#ga44e11301c6d2cc631d09a9226f92eb9c">spy::clang_</a>)</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code is compiled with clang.\n&quot;</span>;</div>
-<div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#ga2d96c18fea5b9a06ac37487ab570599d">spy::compiler</a> == spy::dpcpp_) std::cout &lt;&lt; <span class="stringliteral">&quot;This code is compiled with ICPX.\n&quot;</span>;</div>
+<div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#ga2d96c18fea5b9a06ac37487ab570599d">spy::compiler</a> == <a class="code hl_variable" href="group__spy__dpcpp.html#ga362bdad39f1af605675ca0e52b436937">spy::dpcpp_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;This code is compiled with ICPX.\n&quot;</span>;</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// Conversion of a value to bool</span></div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(spy::gcc_) std::cout &lt;&lt; <span class="stringliteral">&quot;This code is compiled with g++.\n&quot;</span>;</div>
-<div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(spy::clang_) std::cout &lt;&lt; <span class="stringliteral">&quot;This code is compiled with clang.\n&quot;</span>;</div>
-<div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(spy::dpcpp_) std::cout &lt;&lt; <span class="stringliteral">&quot;This code is compiled with ICPX.\n&quot;</span>;</div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__gcc.html#gacaf6f178a45c29b11342a31f86d68c23">spy::gcc_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;This code is compiled with g++.\n&quot;</span>;</div>
+<div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__clang.html#ga44e11301c6d2cc631d09a9226f92eb9c">spy::clang_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;This code is compiled with clang.\n&quot;</span>;</div>
+<div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__dpcpp.html#ga362bdad39f1af605675ca0e52b436937">spy::dpcpp_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;This code is compiled with ICPX.\n&quot;</span>;</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// Comparison to a version</span></div>
 <div class="line">  <span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacespy_1_1literal.html">spy::literal</a>;</div>
@@ -223,8 +223,11 @@ Variables</h2></td></tr>
 <div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#ga2d96c18fea5b9a06ac37487ab570599d">spy::compiler</a> &gt;= 15&#39;0_clang)</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code is compiled with clang 15 or later.\n&quot;</span>;</div>
 <div class="line">}</div>
+<div class="ttc" id="agroup__spy__clang_html_ga44e11301c6d2cc631d09a9226f92eb9c"><div class="ttname"><a href="group__spy__clang.html#ga44e11301c6d2cc631d09a9226f92eb9c">spy::clang_</a></div><div class="ttdeci">constexpr auto clang_</div><div class="ttdef"><b>Definition</b> compiler.hpp:212</div></div>
 <div class="ttc" id="agroup__spy__compiler_html_ga2d96c18fea5b9a06ac37487ab570599d"><div class="ttname"><a href="#ga2d96c18fea5b9a06ac37487ab570599d">spy::compiler</a></div><div class="ttdeci">constexpr compiler_type compiler</div><div class="ttdef"><b>Definition</b> compiler.hpp:184</div></div>
-<div class="ttc" id="anamespacespy_1_1literal_html"><div class="ttname"><a href="namespacespy_1_1literal.html">spy::literal</a></div><div class="ttdoc">User-defined literals for C++ standards and for the versions of compilers, standard libraries,...</div><div class="ttdef"><b>Definition</b> accelerator.hpp:258</div></div>
+<div class="ttc" id="agroup__spy__dpcpp_html_ga362bdad39f1af605675ca0e52b436937"><div class="ttname"><a href="group__spy__dpcpp.html#ga362bdad39f1af605675ca0e52b436937">spy::dpcpp_</a></div><div class="ttdeci">constexpr auto dpcpp_</div><div class="ttdef"><b>Definition</b> compiler.hpp:232</div></div>
+<div class="ttc" id="agroup__spy__gcc_html_gacaf6f178a45c29b11342a31f86d68c23"><div class="ttname"><a href="group__spy__gcc.html#gacaf6f178a45c29b11342a31f86d68c23">spy::gcc_</a></div><div class="ttdeci">constexpr auto gcc_</div><div class="ttdef"><b>Definition</b> compiler.hpp:252</div></div>
+<div class="ttc" id="anamespacespy_1_1literal_html"><div class="ttname"><a href="namespacespy_1_1literal.html">spy::literal</a></div><div class="ttdoc">User-defined literals for C++ standards and for the versions of compilers, standard libraries,...</div><div class="ttdef"><b>Definition</b> accelerator.hpp:287</div></div>
 </div><!-- fragment --> 
 </div>
 </div>

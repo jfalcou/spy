@@ -157,7 +157,7 @@ $(function(){initNavTree('spy_usage.html','',''); });
 <div class="textblock"><p>Each property that <b>SPY</b> detects is a <span class="tt">constexpr</span> object of namespace <span class="tt"><a class="el" href="namespacespy.html" title="Main SPY namespace.">spy</a></span>, such as <span class="tt"><a class="el" href="group__spy__compiler.html#ga2d96c18fea5b9a06ac37487ab570599d">spy::compiler</a></span> or <span class="tt"><a class="el" href="group__spy__operating__system.html#gadb7c5be967e00cff21ae5b98cc12a7dc">spy::operating_system</a></span>.</p>
 <h1 class="doxsection"><a class="anchor" id="usage-comparison"></a>
 Comparison</h1>
-<p>A property can be printed to a <span class="tt">std::ostream</span>, and compared to the named values listed in <a class="el" href="group__api.html" title="Main API">its entry</a>. For example, <span class="tt"><a class="el" href="group__spy__compiler.html#ga2d96c18fea5b9a06ac37487ab570599d">spy::compiler</a></span> can be compared to <span class="tt">spy::gcc_</span>, and <span class="tt"><a class="el" href="group__spy__operating__system.html#gadb7c5be967e00cff21ae5b98cc12a7dc">spy::operating_system</a></span> to <span class="tt">spy::linux_</span>.</p>
+<p>A property can be printed to a <span class="tt">std::ostream</span>, and compared to the named values listed in <a class="el" href="group__api.html" title="Main API">its entry</a>. For example, <span class="tt"><a class="el" href="group__spy__compiler.html#ga2d96c18fea5b9a06ac37487ab570599d">spy::compiler</a></span> can be compared to <span class="tt"><a class="el" href="group__spy__gcc.html#gacaf6f178a45c29b11342a31f86d68c23">spy::gcc_</a></span>, and <span class="tt"><a class="el" href="group__spy__operating__system.html#gadb7c5be967e00cff21ae5b98cc12a7dc">spy::operating_system</a></span> to <span class="tt"><a class="el" href="group__spy__linux.html#ga5b0f9eef0e2d02da0b7bf96b543603d8">spy::linux_</a></span>.</p>
 <p>A named value converts to <span class="tt">bool</span>, except for the SIMD instruction sets. The result is <span class="tt">true</span> when this value is detected, <span class="tt">false</span> otherwise:</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;spy/spy.hpp&gt;</span></div>
@@ -165,17 +165,19 @@ Comparison</h1>
 <div class="line"><span class="keywordtype">int</span> main()</div>
 <div class="line">{</div>
 <div class="line">  <span class="comment">// Comparison to a named value</span></div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__compiler.html#ga2d96c18fea5b9a06ac37487ab570599d">spy::compiler</a> == spy::gcc_) std::cout &lt;&lt; <span class="stringliteral">&quot;g++\n&quot;</span>;</div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__compiler.html#ga2d96c18fea5b9a06ac37487ab570599d">spy::compiler</a> == <a class="code hl_variable" href="group__spy__gcc.html#gacaf6f178a45c29b11342a31f86d68c23">spy::gcc_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;g++\n&quot;</span>;</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// Conversion of a named value to bool</span></div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(spy::linux_) std::cout &lt;&lt; <span class="stringliteral">&quot;Linux\n&quot;</span>;</div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__linux.html#ga5b0f9eef0e2d02da0b7bf96b543603d8">spy::linux_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;Linux\n&quot;</span>;</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// Name of the detected architecture</span></div>
 <div class="line">  std::cout &lt;&lt; <a class="code hl_variable" href="group__spy__architecture.html#gaad5f2aa34188a02b894a0d8c7e402d6e">spy::architecture</a> &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
 <div class="line">}</div>
 <div class="ttc" id="agroup__spy__architecture_html_gaad5f2aa34188a02b894a0d8c7e402d6e"><div class="ttname"><a href="group__spy__architecture.html#gaad5f2aa34188a02b894a0d8c7e402d6e">spy::architecture</a></div><div class="ttdeci">constexpr arch_type architecture</div><div class="ttdef"><b>Definition</b> arch.hpp:105</div></div>
 <div class="ttc" id="agroup__spy__compiler_html_ga2d96c18fea5b9a06ac37487ab570599d"><div class="ttname"><a href="group__spy__compiler.html#ga2d96c18fea5b9a06ac37487ab570599d">spy::compiler</a></div><div class="ttdeci">constexpr compiler_type compiler</div><div class="ttdef"><b>Definition</b> compiler.hpp:184</div></div>
-</div><!-- fragment --><p>The SIMD instruction sets are ordered: <span class="tt"><a class="el" href="group__spy__simd__instruction__set.html#ga45f64b82d4939d55865b0e6a311b2dde">spy::simd_instruction_set</a> &gt;= spy::avx2_</span> is <span class="tt">true</span> when AVX2 or a higher set is enabled. The C++ standards are ordered as well, and have no named value: <span class="tt"><a class="el" href="group__spy__cpp__standard.html#ga2c2e1cf01b09e160c5aff3a529f47c15">spy::cpp_standard</a></span> is compared to a number, such as <span class="tt">20</span>.</p>
+<div class="ttc" id="agroup__spy__gcc_html_gacaf6f178a45c29b11342a31f86d68c23"><div class="ttname"><a href="group__spy__gcc.html#gacaf6f178a45c29b11342a31f86d68c23">spy::gcc_</a></div><div class="ttdeci">constexpr auto gcc_</div><div class="ttdef"><b>Definition</b> compiler.hpp:252</div></div>
+<div class="ttc" id="agroup__spy__linux_html_ga5b0f9eef0e2d02da0b7bf96b543603d8"><div class="ttname"><a href="group__spy__linux.html#ga5b0f9eef0e2d02da0b7bf96b543603d8">spy::linux_</a></div><div class="ttdeci">constexpr auto linux_</div><div class="ttdef"><b>Definition</b> os.hpp:185</div></div>
+</div><!-- fragment --><p>The SIMD instruction sets are ordered: <span class="tt"><a class="el" href="group__spy__simd__instruction__set.html#ga45f64b82d4939d55865b0e6a311b2dde">spy::simd_instruction_set</a> &gt;= <a class="el" href="group__spy__avx2.html#gaec02e7613e1f89e5e7376d7dafef7903">spy::avx2_</a></span> is <span class="tt">true</span> when AVX2 or a higher set is enabled. The C++ standards are ordered as well, and have no named value: <span class="tt"><a class="el" href="group__spy__cpp__standard.html#ga2c2e1cf01b09e160c5aff3a529f47c15">spy::cpp_standard</a></span> is compared to a number, such as <span class="tt">20</span>.</p>
 <h1 class="doxsection"><a class="anchor" id="usage-versions"></a>
 Versions</h1>
 <p>The version of a compiler, a standard library, or an accelerator programming model is written with a user-defined literal from <span class="tt"><a class="el" href="namespacespy_1_1literal.html" title="User-defined literals for C++ standards and for the versions of compilers, standard libraries,...">spy::literal</a></span>. Its major, minor, and patch numbers are separated by <span class="tt">'</span>, and omitted numbers are 0: <span class="tt">16'0_clang</span> and <span class="tt">16_clang</span> are both clang 16.0.0.</p>
@@ -191,12 +193,12 @@ Versions</h1>
 <div class="line"> </div>
 <div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__compiler.html#ga2d96c18fea5b9a06ac37487ab570599d">spy::compiler</a> &gt;= 13&#39;2_gcc) std::cout &lt;&lt; <span class="stringliteral">&quot;g++ 13.2 or later\n&quot;</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacespy_1_1literal_html"><div class="ttname"><a href="namespacespy_1_1literal.html">spy::literal</a></div><div class="ttdoc">User-defined literals for C++ standards and for the versions of compilers, standard libraries,...</div><div class="ttdef"><b>Definition</b> accelerator.hpp:258</div></div>
-</div><!-- fragment --><p>A value without a version, such as <span class="tt">spy::clang_</span>, is equivalent to every version of clang.</p>
+<div class="ttc" id="anamespacespy_1_1literal_html"><div class="ttname"><a href="namespacespy_1_1literal.html">spy::literal</a></div><div class="ttdoc">User-defined literals for C++ standards and for the versions of compilers, standard libraries,...</div><div class="ttdef"><b>Definition</b> accelerator.hpp:287</div></div>
+</div><!-- fragment --><p>A value without a version, such as <span class="tt"><a class="el" href="group__spy__clang.html#ga44e11301c6d2cc631d09a9226f92eb9c">spy::clang_</a></span>, is equivalent to every version of clang.</p>
 <h1 class="doxsection"><a class="anchor" id="usage-macros"></a>
 Macros</h1>
 <p>Names that do not depend on a template parameter are still looked up in the discarded branch of <span class="tt">if constexpr</span>. Code that only one toolchain can compile, such as a call to the <span class="tt">__builtin_assume</span> function of clang, must be guarded by a macro.</p>
-<p>Each named value has a macro, except for the data models. These macros are listed in the entry of the property and have no value, so they are tested with <span class="tt">#if defined</span>. For example, <span class="tt">SPY_COMPILER_IS_CLANG</span> is defined when the compiler is clang:</p>
+<p>Each named value has a macro, except for the data models. These macros are listed in the entry of the property and have no value, so they are tested with <span class="tt">#if defined</span>. For example, <span class="tt"><a class="el" href="group__spy__clang.html#ga8039e12b30c1055e08862d6a41dd3107">SPY_COMPILER_IS_CLANG</a></span> is defined when the compiler is clang:</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;spy/spy.hpp&gt;</span></div>
 <div class="line"> </div>
@@ -210,7 +212,7 @@ Macros</h1>
 <div class="line"> </div>
 <div class="line"><span class="keywordtype">int</span> main() { std::cout &lt;&lt; half(42) &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>; }</div>
 </div><!-- fragment --><p>A version can only be tested in <span class="tt">#if</span> with the macros of the compiler itself, such as <span class="tt">__clang_major__</span>.</p>
-<p>The macro of a SIMD instruction set, such as <span class="tt">SPY_SIMD_IS_X86_AVX2</span>, is not defined when a higher set is enabled, while <span class="tt">SPY_SIMD_SUPPORTS_AVX2</span> is defined for AVX2 and the higher sets.</p>
+<p>The macro of a SIMD instruction set, such as <span class="tt"><a class="el" href="group__spy__avx2.html#gae51b1ab0ead0905152fbeb2f8b09d401">SPY_SIMD_IS_X86_AVX2</a></span>, is not defined when a higher set is enabled, while <span class="tt"><a class="el" href="group__spy__avx2.html#ga40672e890a67f6b741aa319110679672">SPY_SIMD_SUPPORTS_AVX2</a></span> is defined for AVX2 and the higher sets.</p>
 <h1 class="doxsection"><a class="anchor" id="usage-indicators"></a>
 Indicators</h1>
 <p><a class="el" href="namespacespy_1_1supports.html" title="spy::supports"><span class="tt">spy::supports</span></a> contains indicators for POSIX, the sanitizers, the accelerators, half precision, and the <a class="el" href="group__spy__isa__supplemental.html" title="Supplemental Instruction Sets">supplemental instruction sets</a>. An indicator is <span class="tt">true</span> when its feature is enabled, and its entry gives the corresponding macro:</p>
@@ -223,8 +225,8 @@ Indicators</h1>
 <div class="line"> </div>
 <div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__supports__fma.html#ga0200f9494553c13698aeb5afbaa62c22">spy::supports::fma_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;FMA3\n&quot;</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__spy__supports__fma_html_ga0200f9494553c13698aeb5afbaa62c22"><div class="ttname"><a href="group__spy__supports__fma.html#ga0200f9494553c13698aeb5afbaa62c22">spy::supports::fma_</a></div><div class="ttdeci">constexpr bool fma_</div><div class="ttdef"><b>Definition</b> x86.hpp:184</div></div>
-<div class="ttc" id="agroup__spy__supports__posix_html_ga63eef44bc05ea6f77f278ba5b394ada8"><div class="ttname"><a href="group__spy__supports__posix.html#ga63eef44bc05ea6f77f278ba5b394ada8">spy::supports::posix_</a></div><div class="ttdeci">constexpr auto posix_</div><div class="ttdef"><b>Definition</b> os.hpp:160</div></div>
+<div class="ttc" id="agroup__spy__supports__fma_html_ga0200f9494553c13698aeb5afbaa62c22"><div class="ttname"><a href="group__spy__supports__fma.html#ga0200f9494553c13698aeb5afbaa62c22">spy::supports::fma_</a></div><div class="ttdeci">constexpr bool fma_</div><div class="ttdef"><b>Definition</b> x86.hpp:182</div></div>
+<div class="ttc" id="agroup__spy__supports__posix_html_ga63eef44bc05ea6f77f278ba5b394ada8"><div class="ttname"><a href="group__spy__supports__posix.html#ga63eef44bc05ea6f77f278ba5b394ada8">spy::supports::posix_</a></div><div class="ttdeci">constexpr auto posix_</div><div class="ttdef"><b>Definition</b> os.hpp:235</div></div>
 </div><!-- fragment --> </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->

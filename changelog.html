@@ -145,33 +145,36 @@ Upcoming version</h1>
 Changelog</h2>
 <ul>
 <li><b>Breaking Changes</b><ul>
-<li>Report nvc++ as <span class="tt">spy::nvhpc_</span> (<span class="tt">SPY_COMPILER_IS_NVHPC</span>) instead of <span class="tt">spy::gcc_</span>.</li>
-<li>Detect <span class="tt">spy::bsd_</span> and <span class="tt">spy::macos_</span> from compiler macros only.</li>
-<li>Order SVE sets above NEON and ASIMD sets: <span class="tt">spy::sve_ &gt;= spy::asimd_</span> is true.</li>
+<li>Report nvc++ as <span class="tt"><a class="el" href="group__spy__nvhpc.html#ga19ca1b7d391627fb646604cf50863ce8">spy::nvhpc_</a></span> (<span class="tt"><a class="el" href="group__spy__nvhpc.html#ga4ffd8d651205261c91d587c68ed9b299">SPY_COMPILER_IS_NVHPC</a></span>) instead of <span class="tt"><a class="el" href="group__spy__gcc.html#gacaf6f178a45c29b11342a31f86d68c23">spy::gcc_</a></span>.</li>
+<li>Detect <span class="tt"><a class="el" href="group__spy__bsd.html#gac4998674524cc62cc0518139e4193a24">spy::bsd_</a></span> and <span class="tt"><a class="el" href="group__spy__macos.html#ga77dc52001907c92265290959f9dadccd">spy::macos_</a></span> from compiler macros only.</li>
+<li>Order SVE sets above NEON and ASIMD sets: <span class="tt"><a class="el" href="group__spy__sve.html#ga102fac5bb197e7c192e0b710cfa2c810">spy::sve_</a> &gt;= <a class="el" href="group__spy__asimd.html#ga5bb3656b005258bbfe1f86194c75e894">spy::asimd_</a></span> is true.</li>
 <li>Rename <span class="tt">spy::supports::avx512::vpintersect_</span> to <span class="tt"><a class="el" href="group__spy__supports__avx512__vp2intersect.html#ga0a88f489fab5a96c28fea4030645c6e2">spy::supports::avx512::vp2intersect_</a></span>.</li>
-<li>Leave different C libraries unordered: <span class="tt">spy::cloudabi_ &lt; spy::gnu_</span> is false.</li>
-<li>Define <span class="tt">SPY_COMPILER_IS_EMSCRIPTEN</span> for Emscripten instead of <span class="tt">SPY_COMPILER_IS_CLANG</span>.</li>
-<li>Leave VSX sets unordered with VMX sets from a higher Power ISA level: <span class="tt">spy::vsx_2_06_ &gt;= spy::vmx_3_01_</span> is false.</li>
+<li>Leave different C libraries unordered: <span class="tt"><a class="el" href="group__spy__cloudabi.html#ga65c35e1adc514a3a62d68044126ea70c">spy::cloudabi_</a> &lt; <a class="el" href="group__spy__gnu.html#gaada5d61b468833da429b12952d53d58d">spy::gnu_</a></span> is false.</li>
+<li>Define <span class="tt"><a class="el" href="group__spy__emscripten.html#ga86e0f6f69650458624a79163c743e5ca">SPY_COMPILER_IS_EMSCRIPTEN</a></span> for Emscripten instead of <span class="tt"><a class="el" href="group__spy__clang.html#ga8039e12b30c1055e08862d6a41dd3107">SPY_COMPILER_IS_CLANG</a></span>.</li>
+<li>Leave VSX sets unordered with VMX sets from a higher Power ISA level: <span class="tt"><a class="el" href="group__spy__vsx__2__06.html#ga9b189838ee868d5a9e711145a70b0a3a">spy::vsx_2_06_</a> &gt;= <a class="el" href="group__spy__vmx__3__01.html#gae894d0f675c671d1f03ca498162ccb9d">spy::vmx_3_01_</a></span> is false.</li>
 </ul>
 </li>
 <li>Features:<ul>
-<li>Detect the NVIDIA HPC SDK (<span class="tt">spy::nvhpc_</span>, <span class="tt">_nvhpc</span>).</li>
-<li>Detect HIP (<span class="tt"><a class="el" href="group__spy__supports__hip.html#ga3c11ea2993e55a58c1bc465fafca358c">spy::supports::hip</a></span>, <span class="tt">SPY_ACCELERATOR_SUPPORTS_HIP</span>).</li>
+<li>Detect the NVIDIA HPC SDK (<span class="tt"><a class="el" href="group__spy__nvhpc.html#ga19ca1b7d391627fb646604cf50863ce8">spy::nvhpc_</a></span>, <span class="tt">_nvhpc</span>).</li>
+<li>Detect HIP (<span class="tt"><a class="el" href="group__spy__supports__hip.html#ga3c11ea2993e55a58c1bc465fafca358c">spy::supports::hip</a></span>, <span class="tt"><a class="el" href="group__spy__supports__hip.html#ga3822ac2a69cf8422c03f3ee2a433eda9">SPY_ACCELERATOR_SUPPORTS_HIP</a></span>).</li>
 <li>Define <span class="tt"><a class="el" href="group__spy__accelerator__device__pass.html#ga6421ef0d49424112b39260461ed4eef9">SPY_ACCELERATOR_DEVICE_PASS</a></span> during the device passes of CUDA and HIP.</li>
 <li>Add <span class="tt">SPY_SIMD_SUPPORTS_&lt;SET&gt;</span>, defined if a SIMD set or a higher one is enabled.</li>
 <li>Add literals for CUDA, HIP, and SYCL versions: <span class="tt"><a class="el" href="group__spy__supports__cuda.html#gaad706954aedb6aaf6ff1a9858a971e00">spy::supports::cuda</a> &gt;= 12'0_cuda</span>.</li>
-<li>Add <span class="tt"><a class="el" href="group__spy__accelerator.html#ga74f9256a3c764807e60aa05c26bb57c9">spy::accelerator</a></span>, which can be compared to <span class="tt">spy::cuda_</span>, <span class="tt">spy::hip_</span>, or <span class="tt">spy::sycl_</span>. The macros are <span class="tt">SPY_ACCELERATOR_IS_CUDA</span>, <span class="tt">SPY_ACCELERATOR_IS_HIP</span>, <span class="tt">SPY_ACCELERATOR_IS_SYCL</span>.</li>
-<li>Add <span class="tt">spy::sve_simd_</span> for the SVE and SVE2 sets.</li>
-<li>Detect ARM bfloat16 instructions (<span class="tt"><a class="el" href="group__spy__supports__arm__bf16.html#ga90a8f18b5f7cbf20213794cdd00ad161">spy::supports::arm::bf16_</a></span>, <span class="tt">SPY_SIMD_SUPPORTS_ARM_BF16</span>).</li>
+<li>Add <span class="tt"><a class="el" href="group__spy__accelerator.html#ga74f9256a3c764807e60aa05c26bb57c9">spy::accelerator</a></span>, which can be compared to <span class="tt"><a class="el" href="group__spy__cuda.html#ga673db495f484673dc89d57f883d887cb">spy::cuda_</a></span>, <span class="tt"><a class="el" href="group__spy__hip.html#ga12c75c88f3a60537cfd814a854555577">spy::hip_</a></span>, or <span class="tt"><a class="el" href="group__spy__sycl.html#ga2f45b55720a6e9134a0530747422388c">spy::sycl_</a></span>. The macros are <span class="tt"><a class="el" href="group__spy__cuda.html#gaf4b43a4bfa9b0c829b45d944b2f6a307">SPY_ACCELERATOR_IS_CUDA</a></span>, <span class="tt"><a class="el" href="group__spy__hip.html#ga7c886687fe27377a02cb6a6c91316680">SPY_ACCELERATOR_IS_HIP</a></span>, <span class="tt"><a class="el" href="group__spy__sycl.html#ga303e29c41f921f3b61c7b29a05d92c3f">SPY_ACCELERATOR_IS_SYCL</a></span>.</li>
+<li>Add <span class="tt"><a class="el" href="group__spy__sve__simd.html#ga8a1ce70dceb6a315e3432bf99db6bd37">spy::sve_simd_</a></span> for the SVE and SVE2 sets.</li>
+<li>Detect ARM bfloat16 instructions (<span class="tt"><a class="el" href="group__spy__supports__arm__bf16.html#ga90a8f18b5f7cbf20213794cdd00ad161">spy::supports::arm::bf16_</a></span>, <span class="tt"><a class="el" href="group__spy__supports__arm__bf16.html#gab3260705c215f5cf2a2b5cb9197b672b">SPY_SIMD_SUPPORTS_ARM_BF16</a></span>).</li>
+<li>Add <span class="tt"><a class="el" href="group__spy__undefined__simd.html#ga0440b5199ea82606359b2406bc0af647">SPY_SIMD_IS_UNKNOWN</a></span>, defined in a build without a SIMD set.</li>
+<li>Detect AVX-VNNI, GFNI, VAES, and VPCLMULQDQ, such as <span class="tt"><a class="el" href="group__spy__supports__gfni.html#ga3e8ac9c365ece2034afd59d143bcee7d">spy::supports::gfni_</a></span>.</li>
 </ul>
 </li>
 <li>Bugs:<ul>
 <li>Fix compilation when <span class="tt">&lt;spy/accelerator.hpp&gt;</span> is included alone.</li>
+<li>Fix compilation with a compiler that <b>SPY</b> does not detect.</li>
 <li>Fix <span class="tt"><a class="el" href="group__spy__supports__cuda.html#gaad706954aedb6aaf6ff1a9858a971e00">spy::supports::cuda</a></span> for CUDA versions with a minor number of 0.</li>
-<li>Fix ordering of a SIMD set and its family: <span class="tt">spy::avx2_ &lt;= spy::x86_simd_</span> is true.</li>
+<li>Fix ordering of a SIMD set and its family: <span class="tt"><a class="el" href="group__spy__avx2.html#gaec02e7613e1f89e5e7376d7dafef7903">spy::avx2_</a> &lt;= <a class="el" href="group__spy__x86__simd.html#gafe36e492cb1d242cde15161dbaf30a90">spy::x86_simd_</a></span> is true.</li>
 <li>Fix NEON detection for 32-bit ARMv8-A.</li>
 <li>Fix RVV detection for RISC-V builds with a Zve subset only.</li>
-<li>Fix comparison of a value without a version, such as <span class="tt">spy::clang_</span>: <span class="tt">==</span> is symmetric, and <span class="tt">&lt;=&gt;</span> returns <span class="tt">equivalent</span> for every version of its vendor.</li>
+<li>Fix comparison of a value without a version, such as <span class="tt"><a class="el" href="group__spy__clang.html#ga44e11301c6d2cc631d09a9226f92eb9c">spy::clang_</a></span>: <span class="tt">==</span> is symmetric, and <span class="tt">&lt;=&gt;</span> returns <span class="tt">equivalent</span> for every version of its vendor.</li>
 <li>Fix output of a disabled accelerator, which is now <span class="tt">Undefined CUDA version</span> for CUDA.</li>
 <li>Fix ASIMD detection for AArch64 builds with <span class="tt">+nosimd</span>.</li>
 <li>Fix the version reported for libc++ 10 and later.</li>
@@ -182,7 +185,7 @@ Changelog</h2>
 <li>Fix Power ISA level detection when the compiler flags disable vector instructions.</li>
 <li>Disable unit tests by default when <b>SPY</b> is built from another project.</li>
 <li>Reject invalid version literals, such as <span class="tt">14.2_gcc</span> or <span class="tt">1'2'3'4_gcc</span>.</li>
-<li>Fix output of <span class="tt">spy::ios_</span>, <span class="tt">spy::macos_</span>, <span class="tt">spy::clangcl_</span>, and SIMD families.</li>
+<li>Fix output of <span class="tt"><a class="el" href="group__spy__ios.html#ga5772675646a7f821491ac1e8caa5add2">spy::ios_</a></span>, <span class="tt"><a class="el" href="group__spy__macos.html#ga77dc52001907c92265290959f9dadccd">spy::macos_</a></span>, <span class="tt"><a class="el" href="group__spy__clangcl.html#ga71495056838ffd3261d8c29a62c0061b">spy::clangcl_</a></span>, and SIMD families.</li>
 </ul>
 </li>
 </ul>
@@ -192,8 +195,8 @@ Version 3.0.0 - Andrée Borrel</h1>
 Changelog</h2>
 <ul>
 <li><b>Breaking Changes</b><ul>
-<li>Report Clang-CL as <span class="tt">spy::clangcl_</span> (<span class="tt">SPY_COMPILER_IS_CLANGCL</span>) instead of <span class="tt">spy::msvc_</span>.</li>
-<li>Report MINGW32 as <span class="tt">spy::mingw32_</span> (<span class="tt">SPY_COMPILER_IS_MINGW32</span>) and MINGW64 as <span class="tt">spy::mingw64_</span> (<span class="tt">SPY_COMPILER_IS_MINGW64</span>) instead of <span class="tt">spy::gcc_</span>.</li>
+<li>Report Clang-CL as <span class="tt"><a class="el" href="group__spy__clangcl.html#ga71495056838ffd3261d8c29a62c0061b">spy::clangcl_</a></span> (<span class="tt"><a class="el" href="group__spy__clangcl.html#ga6630b71d68c35a1b21d964289e6d1e71">SPY_COMPILER_IS_CLANGCL</a></span>) instead of <span class="tt"><a class="el" href="group__spy__msvc.html#ga5e019ae08051435258286ecb444d26c9">spy::msvc_</a></span>.</li>
+<li>Report MINGW32 as <span class="tt"><a class="el" href="group__spy__mingw32.html#ga6d64bf01072a09b6f81950b9a1d57363">spy::mingw32_</a></span> (<span class="tt"><a class="el" href="group__spy__mingw32.html#ga3615ace1cf2f128edc0fe2f0c21a582e">SPY_COMPILER_IS_MINGW32</a></span>) and MINGW64 as <span class="tt"><a class="el" href="group__spy__mingw64.html#ga2253269996270fc62424370336504031">spy::mingw64_</a></span> (<span class="tt"><a class="el" href="group__spy__mingw64.html#ga258f3a2f727a66288bf1f858e3297924">SPY_COMPILER_IS_MINGW64</a></span>) instead of <span class="tt"><a class="el" href="group__spy__gcc.html#gacaf6f178a45c29b11342a31f86d68c23">spy::gcc_</a></span>.</li>
 </ul>
 </li>
 <li>Features:<ul>
@@ -290,7 +293,7 @@ Version 1.0.0 - Alix d'Unienville</h1>
 Changelog</h2>
 <ul>
 <li><b>Breaking Changes</b><ul>
-<li>ARM Neon and ASIMD discrimination are in line with SSE-like extensions. <span class="tt">spy::asimd_</span> is now a descendant of <span class="tt">spy::neon_</span>. This leads to the removal of <span class="tt">spy::supports_aarch64</span></li>
+<li>ARM Neon and ASIMD discrimination are in line with SSE-like extensions. <span class="tt"><a class="el" href="group__spy__asimd.html#ga5bb3656b005258bbfe1f86194c75e894">spy::asimd_</a></span> is now a descendant of <span class="tt"><a class="el" href="group__spy__neon.html#ga14ce81ed109f75bfc485795e68da7ef7">spy::neon_</a></span>. This leads to the removal of <span class="tt">spy::supports_aarch64</span></li>
 </ul>
 </li>
 <li>Bugs:<ul>

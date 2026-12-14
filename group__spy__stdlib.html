@@ -175,9 +175,9 @@ Variables</h2></td></tr>
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Name  </th><th class="markdownTableHeadNone">Library  </th><th class="markdownTableHeadNone">Macro  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">spy::libcpp_</span>  </td><td class="markdownTableBodyNone">LLVM libc++  </td><td class="markdownTableBodyNone"><span class="tt">SPY_STDLIB_IS_LIBCPP</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group__spy__libcpp.html#ga98bbaf1d61c86e0f44643eded5442b29">spy::libcpp_</a></span>  </td><td class="markdownTableBodyNone">LLVM libc++  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group__spy__libcpp.html#gab6280abd2f011ea505dc58969e934f80">SPY_STDLIB_IS_LIBCPP</a></span>  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">spy::gnucpp_</span>  </td><td class="markdownTableBodyNone">GNU libstdc++  </td><td class="markdownTableBodyNone"><span class="tt">SPY_STDLIB_IS_GLIBCXX</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group__spy__gnucpp.html#gaa9fe7965a727deebab5032fe65eabb94">spy::gnucpp_</a></span>  </td><td class="markdownTableBodyNone">GNU libstdc++  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group__spy__gnucpp.html#ga44a3dcc16f2ba4338b126af33a9b5e6b">SPY_STDLIB_IS_GLIBCXX</a></span>  </td></tr>
 </table>
 <h2 class="groupheader">Example </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
@@ -186,14 +186,16 @@ Variables</h2></td></tr>
 <div class="line"><span class="keywordtype">int</span> main()</div>
 <div class="line">{</div>
 <div class="line">  <span class="comment">// Comparison to a value</span></div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gafe99b815db524eacf659ba8348ca2e0d">spy::stdlib</a> == spy::gnucpp_) std::cout &lt;&lt; <span class="stringliteral">&quot;This code is compiled with libstdc++.\n&quot;</span>;</div>
-<div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gafe99b815db524eacf659ba8348ca2e0d">spy::stdlib</a> == spy::libcpp_)</div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gafe99b815db524eacf659ba8348ca2e0d">spy::stdlib</a> == <a class="code hl_variable" href="group__spy__gnucpp.html#gaa9fe7965a727deebab5032fe65eabb94">spy::gnucpp_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;This code is compiled with libstdc++.\n&quot;</span>;</div>
+<div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gafe99b815db524eacf659ba8348ca2e0d">spy::stdlib</a> == <a class="code hl_variable" href="group__spy__libcpp.html#ga98bbaf1d61c86e0f44643eded5442b29">spy::libcpp_</a>)</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code is compiled with libc++.\n&quot;</span>;</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// Conversion of a value to bool</span></div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(spy::gnucpp_) std::cout &lt;&lt; <span class="stringliteral">&quot;This code is compiled with libstdc++.\n&quot;</span>;</div>
-<div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(spy::libcpp_) std::cout &lt;&lt; <span class="stringliteral">&quot;This code is compiled with libc++.\n&quot;</span>;</div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__gnucpp.html#gaa9fe7965a727deebab5032fe65eabb94">spy::gnucpp_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;This code is compiled with libstdc++.\n&quot;</span>;</div>
+<div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__libcpp.html#ga98bbaf1d61c86e0f44643eded5442b29">spy::libcpp_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;This code is compiled with libc++.\n&quot;</span>;</div>
 <div class="line">}</div>
+<div class="ttc" id="agroup__spy__gnucpp_html_gaa9fe7965a727deebab5032fe65eabb94"><div class="ttname"><a href="group__spy__gnucpp.html#gaa9fe7965a727deebab5032fe65eabb94">spy::gnucpp_</a></div><div class="ttdeci">constexpr auto gnucpp_</div><div class="ttdef"><b>Definition</b> stdlib.hpp:143</div></div>
+<div class="ttc" id="agroup__spy__libcpp_html_ga98bbaf1d61c86e0f44643eded5442b29"><div class="ttname"><a href="group__spy__libcpp.html#ga98bbaf1d61c86e0f44643eded5442b29">spy::libcpp_</a></div><div class="ttdeci">constexpr auto libcpp_</div><div class="ttdef"><b>Definition</b> stdlib.hpp:132</div></div>
 <div class="ttc" id="agroup__spy__stdlib_html_gafe99b815db524eacf659ba8348ca2e0d"><div class="ttname"><a href="#gafe99b815db524eacf659ba8348ca2e0d">spy::stdlib</a></div><div class="ttdeci">constexpr auto stdlib</div><div class="ttdef"><b>Definition</b> stdlib.hpp:104</div></div>
 </div><!-- fragment --> 
 </div>

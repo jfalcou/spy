@@ -1,8 +1,6 @@
 var searchData=
 [
-  ['sanitizers_5fstatus_0',['sanitizers_status',['../group__spy__supports__sanitizers__status.html#ga28313e4f9673ea0f5d0ca44ffd1a967a',1,'spy::supports']]],
-  ['scalar_5fops_1',['scalar_ops',['../group__spy__supports__fp16__scalar__ops.html#gacb467de2dd95487df026f548109427c2',1,'spy::supports::fp16']]],
-  ['simd_5finstruction_5fset_2',['simd_instruction_set',['../group__spy__simd__instruction__set.html#ga45f64b82d4939d55865b0e6a311b2dde',1,'spy']]],
-  ['stdlib_3',['stdlib',['../group__spy__stdlib.html#gafe99b815db524eacf659ba8348ca2e0d',1,'spy']]],
-  ['sycl_4',['sycl',['../group__spy__supports__sycl.html#ga03e4a3ae6533a43cdf9bcbf1317707cd',1,'spy::supports']]]
+  ['neon_5f_0',['neon_',['../group__spy__neon.html#ga14ce81ed109f75bfc485795e68da7ef7',1,'spy']]],
+  ['nvcc_5f_1',['nvcc_',['../group__spy__nvcc.html#gac02388a22f65a143de41e8cd2453d7a1',1,'spy']]],
+  ['nvhpc_5f_2',['nvhpc_',['../group__spy__nvhpc.html#ga19ca1b7d391627fb646604cf50863ce8',1,'spy']]]
 ];

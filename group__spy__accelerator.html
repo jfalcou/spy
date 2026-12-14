@@ -175,11 +175,11 @@ Variables</h2></td></tr>
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Name  </th><th class="markdownTableHeadNone">Model  </th><th class="markdownTableHeadNone">Macro  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">spy::cuda_</span>  </td><td class="markdownTableBodyNone">CUDA  </td><td class="markdownTableBodyNone"><span class="tt">SPY_ACCELERATOR_IS_CUDA</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group__spy__cuda.html#ga673db495f484673dc89d57f883d887cb">spy::cuda_</a></span>  </td><td class="markdownTableBodyNone">CUDA  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group__spy__cuda.html#gaf4b43a4bfa9b0c829b45d944b2f6a307">SPY_ACCELERATOR_IS_CUDA</a></span>  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">spy::hip_</span>  </td><td class="markdownTableBodyNone">HIP  </td><td class="markdownTableBodyNone"><span class="tt">SPY_ACCELERATOR_IS_HIP</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group__spy__hip.html#ga12c75c88f3a60537cfd814a854555577">spy::hip_</a></span>  </td><td class="markdownTableBodyNone">HIP  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group__spy__hip.html#ga7c886687fe27377a02cb6a6c91316680">SPY_ACCELERATOR_IS_HIP</a></span>  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">spy::sycl_</span>  </td><td class="markdownTableBodyNone">SYCL  </td><td class="markdownTableBodyNone"><span class="tt">SPY_ACCELERATOR_IS_SYCL</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group__spy__sycl.html#ga2f45b55720a6e9134a0530747422388c">spy::sycl_</a></span>  </td><td class="markdownTableBodyNone">SYCL  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group__spy__sycl.html#ga303e29c41f921f3b61c7b29a05d92c3f">SPY_ACCELERATOR_IS_SYCL</a></span>  </td></tr>
 </table>
 <h2 class="groupheader">Example </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
@@ -187,9 +187,9 @@ Variables</h2></td></tr>
 <div class="line"> </div>
 <div class="line"><span class="keywordtype">int</span> main()</div>
 <div class="line">{</div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#ga74f9256a3c764807e60aa05c26bb57c9">spy::accelerator</a> == spy::cuda_) std::cout &lt;&lt; <span class="stringliteral">&quot;Compiled as CUDA\n&quot;</span>;</div>
-<div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#ga74f9256a3c764807e60aa05c26bb57c9">spy::accelerator</a> == spy::hip_) std::cout &lt;&lt; <span class="stringliteral">&quot;Compiled as HIP\n&quot;</span>;</div>
-<div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#ga74f9256a3c764807e60aa05c26bb57c9">spy::accelerator</a> == spy::sycl_) std::cout &lt;&lt; <span class="stringliteral">&quot;Compiled as SYCL\n&quot;</span>;</div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#ga74f9256a3c764807e60aa05c26bb57c9">spy::accelerator</a> == <a class="code hl_variable" href="group__spy__cuda.html#ga673db495f484673dc89d57f883d887cb">spy::cuda_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;Compiled as CUDA\n&quot;</span>;</div>
+<div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#ga74f9256a3c764807e60aa05c26bb57c9">spy::accelerator</a> == <a class="code hl_variable" href="group__spy__hip.html#ga12c75c88f3a60537cfd814a854555577">spy::hip_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;Compiled as HIP\n&quot;</span>;</div>
+<div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#ga74f9256a3c764807e60aa05c26bb57c9">spy::accelerator</a> == <a class="code hl_variable" href="group__spy__sycl.html#ga2f45b55720a6e9134a0530747422388c">spy::sycl_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;Compiled as SYCL\n&quot;</span>;</div>
 <div class="line">  <span class="keywordflow">else</span> std::cout &lt;&lt; <span class="stringliteral">&quot;Compiled without an accelerator model\n&quot;</span>;</div>
 <div class="line"> </div>
 <div class="line">  std::cout &lt;&lt; <a class="code hl_variable" href="#ga74f9256a3c764807e60aa05c26bb57c9">spy::accelerator</a> &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
@@ -197,8 +197,11 @@ Variables</h2></td></tr>
 <div class="line">  <span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacespy_1_1literal.html">spy::literal</a>;</div>
 <div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#ga74f9256a3c764807e60aa05c26bb57c9">spy::accelerator</a> &gt;= 12&#39;0_cuda) std::cout &lt;&lt; <span class="stringliteral">&quot;CUDA 12.0 or later\n&quot;</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__spy__accelerator_html_ga74f9256a3c764807e60aa05c26bb57c9"><div class="ttname"><a href="#ga74f9256a3c764807e60aa05c26bb57c9">spy::accelerator</a></div><div class="ttdeci">constexpr auto accelerator</div><div class="ttdef"><b>Definition</b> accelerator.hpp:219</div></div>
-<div class="ttc" id="anamespacespy_1_1literal_html"><div class="ttname"><a href="namespacespy_1_1literal.html">spy::literal</a></div><div class="ttdoc">User-defined literals for C++ standards and for the versions of compilers, standard libraries,...</div><div class="ttdef"><b>Definition</b> accelerator.hpp:258</div></div>
+<div class="ttc" id="agroup__spy__accelerator_html_ga74f9256a3c764807e60aa05c26bb57c9"><div class="ttname"><a href="#ga74f9256a3c764807e60aa05c26bb57c9">spy::accelerator</a></div><div class="ttdeci">constexpr auto accelerator</div><div class="ttdef"><b>Definition</b> accelerator.hpp:213</div></div>
+<div class="ttc" id="agroup__spy__cuda_html_ga673db495f484673dc89d57f883d887cb"><div class="ttname"><a href="group__spy__cuda.html#ga673db495f484673dc89d57f883d887cb">spy::cuda_</a></div><div class="ttdeci">constexpr auto cuda_</div><div class="ttdef"><b>Definition</b> accelerator.hpp:234</div></div>
+<div class="ttc" id="agroup__spy__hip_html_ga12c75c88f3a60537cfd814a854555577"><div class="ttname"><a href="group__spy__hip.html#ga12c75c88f3a60537cfd814a854555577">spy::hip_</a></div><div class="ttdeci">constexpr auto hip_</div><div class="ttdef"><b>Definition</b> accelerator.hpp:245</div></div>
+<div class="ttc" id="agroup__spy__sycl_html_ga2f45b55720a6e9134a0530747422388c"><div class="ttname"><a href="group__spy__sycl.html#ga2f45b55720a6e9134a0530747422388c">spy::sycl_</a></div><div class="ttdeci">constexpr auto sycl_</div><div class="ttdef"><b>Definition</b> accelerator.hpp:256</div></div>
+<div class="ttc" id="anamespacespy_1_1literal_html"><div class="ttname"><a href="namespacespy_1_1literal.html">spy::literal</a></div><div class="ttdoc">User-defined literals for C++ standards and for the versions of compilers, standard libraries,...</div><div class="ttdef"><b>Definition</b> accelerator.hpp:287</div></div>
 </div><!-- fragment --> 
 </div>
 </div>

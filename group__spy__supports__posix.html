@@ -136,7 +136,8 @@ $(function(){initNavTree('group__spy__supports__posix.html','',''); });
 
 <div class="header">
   <div class="summary">
-<a href="#var-members">Variables</a>  </div>
+<a href="#var-members">Variables</a> &#124;
+<a href="#define-members">Macros</a>  </div>
   <div class="headertitle"><div class="title">spy::supports::posix_ <div class="ingroups"><a class="el" href="group__api.html">Main API</a> &raquo; <a class="el" href="group__spy__platform.html">Target Platforms</a></div></div></div>
 </div><!--header-->
 <div class="contents">
@@ -146,6 +147,10 @@ $(function(){initNavTree('group__spy__supports__posix.html','',''); });
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
 <tr class="memitem:ga63eef44bc05ea6f77f278ba5b394ada8" id="r_ga63eef44bc05ea6f77f278ba5b394ada8"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ga63eef44bc05ea6f77f278ba5b394ada8">spy::supports::posix_</a> = spy_implementation_defined {}</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+Macros</h2></td></tr>
+<tr class="memitem:gab0e09a997bb0e97d9d49b6380c6e1cb0" id="r_gab0e09a997bb0e97d9d49b6380c6e1cb0"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#gab0e09a997bb0e97d9d49b6380c6e1cb0">SPY_SUPPORTS_POSIX</a></td></tr>
 </table>
 <a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
 <a id="ga63eef44bc05ea6f77f278ba5b394ada8" name="ga63eef44bc05ea6f77f278ba5b394ada8"></a>
@@ -168,7 +173,6 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 <p>Evaluates to <span class="tt">true</span> when <span class="tt">_POSIX_C_SOURCE</span> or <span class="tt">_XOPEN_SOURCE</span> selects POSIX.1-2001 or later, or when the target is macOS 10.9 or later. The GNU C library defines <span class="tt">_POSIX_C_SOURCE</span> by default.</p>
-<p><span class="tt">SPY_SUPPORTS_POSIX</span> is defined when the indicator is <span class="tt">true</span>.</p>
 <h2 class="groupheader">Example </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;spy/spy.hpp&gt;</span></div>
@@ -180,8 +184,24 @@ Variables</h2></td></tr>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code is compiled for a POSIX system.\n&quot;</span>;</div>
 <div class="line">  }</div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__spy__supports__posix_html_ga63eef44bc05ea6f77f278ba5b394ada8"><div class="ttname"><a href="#ga63eef44bc05ea6f77f278ba5b394ada8">spy::supports::posix_</a></div><div class="ttdeci">constexpr auto posix_</div><div class="ttdef"><b>Definition</b> os.hpp:160</div></div>
+<div class="ttc" id="agroup__spy__supports__posix_html_ga63eef44bc05ea6f77f278ba5b394ada8"><div class="ttname"><a href="#ga63eef44bc05ea6f77f278ba5b394ada8">spy::supports::posix_</a></div><div class="ttdeci">constexpr auto posix_</div><div class="ttdef"><b>Definition</b> os.hpp:235</div></div>
 </div><!-- fragment --> 
+</div>
+</div>
+<a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
+<a id="gab0e09a997bb0e97d9d49b6380c6e1cb0" name="gab0e09a997bb0e97d9d49b6380c6e1cb0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab0e09a997bb0e97d9d49b6380c6e1cb0">&#9670;&#160;</a></span>SPY_SUPPORTS_POSIX</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define SPY_SUPPORTS_POSIX</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Defined when <span class="tt"><a class="el" href="#ga63eef44bc05ea6f77f278ba5b394ada8">spy::supports::posix_</a></span> is <span class="tt">true</span>. </p>
+
 </div>
 </div>
 </div><!-- contents -->

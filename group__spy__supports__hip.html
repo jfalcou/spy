@@ -136,7 +136,8 @@ $(function(){initNavTree('group__spy__supports__hip.html','',''); });
 
 <div class="header">
   <div class="summary">
-<a href="#var-members">Variables</a>  </div>
+<a href="#var-members">Variables</a> &#124;
+<a href="#define-members">Macros</a>  </div>
   <div class="headertitle"><div class="title">spy::supports::hip <div class="ingroups"><a class="el" href="group__api.html">Main API</a> &raquo; <a class="el" href="group__spy__accelerators.html">Accelerators</a></div></div></div>
 </div><!--header-->
 <div class="contents">
@@ -146,6 +147,10 @@ $(function(){initNavTree('group__spy__supports__hip.html','',''); });
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
 <tr class="memitem:ga3c11ea2993e55a58c1bc465fafca358c" id="r_ga3c11ea2993e55a58c1bc465fafca358c"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ga3c11ea2993e55a58c1bc465fafca358c">spy::supports::hip</a> = spy_implementation_defined {}</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+Macros</h2></td></tr>
+<tr class="memitem:ga3822ac2a69cf8422c03f3ee2a433eda9" id="r_ga3822ac2a69cf8422c03f3ee2a433eda9"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ga3822ac2a69cf8422c03f3ee2a433eda9">SPY_ACCELERATOR_SUPPORTS_HIP</a></td></tr>
 </table>
 <a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
 <a id="ga3c11ea2993e55a58c1bc465fafca358c" name="ga3c11ea2993e55a58c1bc465fafca358c"></a>
@@ -170,7 +175,6 @@ Variables</h2></td></tr>
 <p>Converts to <span class="tt">true</span> when the current translation unit is compiled as HIP by clang. Its version is the HIP version defined by <span class="tt">&lt;hip/hip_version.h&gt;</span>, and can be compared to a <a class="el" href="group__spy__literal__hip.html" title="spy::literal::_hip"><span class="tt">_hip</span> literal</a>.</p>
 <p>With <span class="tt">-nogpuinc</span> or <span class="tt">-nohipwrapperinc</span>, the version is 0.0 unless <span class="tt">&lt;hip/hip_version.h&gt;</span> is included before <b>SPY</b>.</p>
 <p>For an NVIDIA target, HIP code is compiled as CUDA by NVCC: <span class="tt"><a class="el" href="group__spy__supports__cuda.html#gaad706954aedb6aaf6ff1a9858a971e00">spy::supports::cuda</a></span> is <span class="tt">true</span> and <span class="tt"><a class="el" href="#ga3c11ea2993e55a58c1bc465fafca358c">spy::supports::hip</a></span> is <span class="tt">false</span>.</p>
-<p><span class="tt">SPY_ACCELERATOR_SUPPORTS_HIP</span> is defined when the indicator is <span class="tt">true</span>.</p>
 <h2 class="groupheader">Example </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;spy/spy.hpp&gt;</span></div>
@@ -184,9 +188,25 @@ Variables</h2></td></tr>
 <div class="line"> </div>
 <div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#ga3c11ea2993e55a58c1bc465fafca358c">spy::supports::hip</a> &gt;= 6&#39;0_hip) std::cout &lt;&lt; <span class="stringliteral">&quot;HIP 6.0 or later\n&quot;</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__spy__supports__hip_html_ga3c11ea2993e55a58c1bc465fafca358c"><div class="ttname"><a href="#ga3c11ea2993e55a58c1bc465fafca358c">spy::supports::hip</a></div><div class="ttdeci">constexpr auto hip</div><div class="ttdef"><b>Definition</b> accelerator.hpp:173</div></div>
-<div class="ttc" id="anamespacespy_1_1literal_html"><div class="ttname"><a href="namespacespy_1_1literal.html">spy::literal</a></div><div class="ttdoc">User-defined literals for C++ standards and for the versions of compilers, standard libraries,...</div><div class="ttdef"><b>Definition</b> accelerator.hpp:258</div></div>
+<div class="ttc" id="agroup__spy__supports__hip_html_ga3c11ea2993e55a58c1bc465fafca358c"><div class="ttname"><a href="#ga3c11ea2993e55a58c1bc465fafca358c">spy::supports::hip</a></div><div class="ttdeci">constexpr auto hip</div><div class="ttdef"><b>Definition</b> accelerator.hpp:167</div></div>
+<div class="ttc" id="anamespacespy_1_1literal_html"><div class="ttname"><a href="namespacespy_1_1literal.html">spy::literal</a></div><div class="ttdoc">User-defined literals for C++ standards and for the versions of compilers, standard libraries,...</div><div class="ttdef"><b>Definition</b> accelerator.hpp:287</div></div>
 </div><!-- fragment --> 
+</div>
+</div>
+<a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
+<a id="ga3822ac2a69cf8422c03f3ee2a433eda9" name="ga3822ac2a69cf8422c03f3ee2a433eda9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga3822ac2a69cf8422c03f3ee2a433eda9">&#9670;&#160;</a></span>SPY_ACCELERATOR_SUPPORTS_HIP</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define SPY_ACCELERATOR_SUPPORTS_HIP</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Defined when <span class="tt"><a class="el" href="#ga3c11ea2993e55a58c1bc465fafca358c">spy::supports::hip</a></span> is <span class="tt">true</span>. </p>
+
 </div>
 </div>
 </div><!-- contents -->

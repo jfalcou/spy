@@ -174,17 +174,17 @@ Variables</h2></td></tr>
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Name  </th><th class="markdownTableHeadNone">Sizes  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">spy::ilp32_</span>  </td><td class="markdownTableBodyNone">32-bit <span class="tt">int</span>, <span class="tt">long</span>, and pointers  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group__spy__ilp32.html#ga6fc3d5c661d7da04dc6110102c6aa124">spy::ilp32_</a></span>  </td><td class="markdownTableBodyNone">32-bit <span class="tt">int</span>, <span class="tt">long</span>, and pointers  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">spy::lp32_</span>  </td><td class="markdownTableBodyNone">16-bit <span class="tt">int</span>, 32-bit <span class="tt">long</span> and pointers  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group__spy__lp32.html#ga5fe5ac4e9c25270fd49dd4622c5bcbde">spy::lp32_</a></span>  </td><td class="markdownTableBodyNone">16-bit <span class="tt">int</span>, 32-bit <span class="tt">long</span> and pointers  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">spy::silp64_</span>  </td><td class="markdownTableBodyNone">64-bit <span class="tt">short</span>, <span class="tt">int</span>, <span class="tt">long</span>, and pointers  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group__spy__silp64.html#gadee53acf984d42ca2e882a308fed46e6">spy::silp64_</a></span>  </td><td class="markdownTableBodyNone">64-bit <span class="tt">short</span>, <span class="tt">int</span>, <span class="tt">long</span>, and pointers  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">spy::ilp64_</span>  </td><td class="markdownTableBodyNone">64-bit <span class="tt">int</span>, <span class="tt">long</span>, and pointers  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group__spy__ilp64.html#ga3a797497e0bb5f89c86ded2550ef30cc">spy::ilp64_</a></span>  </td><td class="markdownTableBodyNone">64-bit <span class="tt">int</span>, <span class="tt">long</span>, and pointers  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">spy::llp64_</span>  </td><td class="markdownTableBodyNone">32-bit <span class="tt">int</span> and <span class="tt">long</span>, 64-bit pointers  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group__spy__llp64.html#ga69ff1931c97c54de7c91ea79797fbb38">spy::llp64_</a></span>  </td><td class="markdownTableBodyNone">32-bit <span class="tt">int</span> and <span class="tt">long</span>, 64-bit pointers  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">spy::lp64_</span>  </td><td class="markdownTableBodyNone">32-bit <span class="tt">int</span>, 64-bit <span class="tt">long</span> and pointers  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group__spy__lp64.html#ga1da6531aafb379f88bdf6c96242edbb5">spy::lp64_</a></span>  </td><td class="markdownTableBodyNone">32-bit <span class="tt">int</span>, 64-bit <span class="tt">long</span> and pointers  </td></tr>
 </table>
 <h2 class="groupheader">Example </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
@@ -193,19 +193,22 @@ Variables</h2></td></tr>
 <div class="line"><span class="keywordtype">int</span> main()</div>
 <div class="line">{</div>
 <div class="line">  <span class="comment">// Comparison to a value</span></div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gaa091fe192a7f9d0d164cf7546083200d">spy::data_model</a> == spy::ilp32_)</div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gaa091fe192a7f9d0d164cf7546083200d">spy::data_model</a> == <a class="code hl_variable" href="group__spy__ilp32.html#ga6fc3d5c661d7da04dc6110102c6aa124">spy::ilp32_</a>)</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code is compiled for the ILP32 data model.\n&quot;</span>;</div>
-<div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gaa091fe192a7f9d0d164cf7546083200d">spy::data_model</a> == spy::ilp64_)</div>
+<div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gaa091fe192a7f9d0d164cf7546083200d">spy::data_model</a> == <a class="code hl_variable" href="group__spy__ilp64.html#ga3a797497e0bb5f89c86ded2550ef30cc">spy::ilp64_</a>)</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code is compiled for the ILP64 data model.\n&quot;</span>;</div>
-<div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gaa091fe192a7f9d0d164cf7546083200d">spy::data_model</a> == spy::lp64_)</div>
+<div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gaa091fe192a7f9d0d164cf7546083200d">spy::data_model</a> == <a class="code hl_variable" href="group__spy__lp64.html#ga1da6531aafb379f88bdf6c96242edbb5">spy::lp64_</a>)</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code is compiled for the LP64 data model.\n&quot;</span>;</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// Conversion of a value to bool</span></div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(spy::ilp32_) std::cout &lt;&lt; <span class="stringliteral">&quot;This code is compiled for the ILP32 data model.\n&quot;</span>;</div>
-<div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(spy::ilp64_) std::cout &lt;&lt; <span class="stringliteral">&quot;This code is compiled for the ILP64 data model.\n&quot;</span>;</div>
-<div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(spy::lp64_) std::cout &lt;&lt; <span class="stringliteral">&quot;This code is compiled for the LP64 data model.\n&quot;</span>;</div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__ilp32.html#ga6fc3d5c661d7da04dc6110102c6aa124">spy::ilp32_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;This code is compiled for the ILP32 data model.\n&quot;</span>;</div>
+<div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__ilp64.html#ga3a797497e0bb5f89c86ded2550ef30cc">spy::ilp64_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;This code is compiled for the ILP64 data model.\n&quot;</span>;</div>
+<div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__lp64.html#ga1da6531aafb379f88bdf6c96242edbb5">spy::lp64_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;This code is compiled for the LP64 data model.\n&quot;</span>;</div>
 <div class="line">}</div>
 <div class="ttc" id="agroup__spy__data__model_html_gaa091fe192a7f9d0d164cf7546083200d"><div class="ttname"><a href="#gaa091fe192a7f9d0d164cf7546083200d">spy::data_model</a></div><div class="ttdeci">constexpr auto data_model</div><div class="ttdef"><b>Definition</b> data_model.hpp:71</div></div>
+<div class="ttc" id="agroup__spy__ilp32_html_ga6fc3d5c661d7da04dc6110102c6aa124"><div class="ttname"><a href="group__spy__ilp32.html#ga6fc3d5c661d7da04dc6110102c6aa124">spy::ilp32_</a></div><div class="ttdeci">constexpr auto ilp32_</div><div class="ttdef"><b>Definition</b> data_model.hpp:101</div></div>
+<div class="ttc" id="agroup__spy__ilp64_html_ga3a797497e0bb5f89c86ded2550ef30cc"><div class="ttname"><a href="group__spy__ilp64.html#ga3a797497e0bb5f89c86ded2550ef30cc">spy::ilp64_</a></div><div class="ttdeci">constexpr auto ilp64_</div><div class="ttdef"><b>Definition</b> data_model.hpp:131</div></div>
+<div class="ttc" id="agroup__spy__lp64_html_ga1da6531aafb379f88bdf6c96242edbb5"><div class="ttname"><a href="group__spy__lp64.html#ga1da6531aafb379f88bdf6c96242edbb5">spy::lp64_</a></div><div class="ttdeci">constexpr auto lp64_</div><div class="ttdef"><b>Definition</b> data_model.hpp:151</div></div>
 </div><!-- fragment --> 
 </div>
 </div>

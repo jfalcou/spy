@@ -136,7 +136,8 @@ $(function(){initNavTree('group__spy__cpp__standard.html','',''); });
 
 <div class="header">
   <div class="summary">
-<a href="#var-members">Variables</a>  </div>
+<a href="#var-members">Variables</a> &#124;
+<a href="#define-members">Macros</a>  </div>
   <div class="headertitle"><div class="title">spy::cpp_standard <div class="ingroups"><a class="el" href="group__api.html">Main API</a> &raquo; <a class="el" href="group__spy__standards.html">Language Standards</a></div></div></div>
 </div><!--header-->
 <div class="contents">
@@ -146,6 +147,10 @@ $(function(){initNavTree('group__spy__cpp__standard.html','',''); });
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
 <tr class="memitem:ga2c2e1cf01b09e160c5aff3a529f47c15" id="r_ga2c2e1cf01b09e160c5aff3a529f47c15"><td class="memItemLeft">constexpr spy_implementation_defined&#160;</td><td class="memItemRight"><a class="el" href="#ga2c2e1cf01b09e160c5aff3a529f47c15">spy::cpp_standard</a> {}</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+Macros</h2></td></tr>
+<tr class="memitem:ga1bf748537d2ff1e2e503334e119fadec" id="r_ga1bf748537d2ff1e2e503334e119fadec"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ga1bf748537d2ff1e2e503334e119fadec">SPY_CXX_VERSION</a></td></tr>
 </table>
 <a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
 <a id="ga2c2e1cf01b09e160c5aff3a529f47c15" name="ga2c2e1cf01b09e160c5aff3a529f47c15"></a>
@@ -168,7 +173,6 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 <p><span class="tt"><a class="el" href="#ga2c2e1cf01b09e160c5aff3a529f47c15">spy::cpp_standard</a></span> is C++20, C++23, or C++26. It can be compared to an integer, such as <span class="tt">20</span>, or to a literal, such as <span class="tt">20_cpp</span>, with <span class="tt">==</span>, <span class="tt">!=</span>, <span class="tt">&lt;</span>, <span class="tt">&lt;=</span>, <span class="tt">&gt;</span>, and <span class="tt">&gt;=</span>.</p>
-<p><span class="tt">SPY_CXX_VERSION</span> is defined as 20, 23, or 26, and as 0 for an unknown standard.</p>
 <h2 class="groupheader">Example </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;spy/spy.hpp&gt;</span></div>
 <div class="line"> </div>
@@ -186,9 +190,25 @@ Variables</h2></td></tr>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code is compiled with C++23 or later.\n&quot;</span>;</div>
 <div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#ga2c2e1cf01b09e160c5aff3a529f47c15">spy::cpp_standard</a> &gt;= 23) std::cout &lt;&lt; <span class="stringliteral">&quot;This code is compiled with C++23 or later.\n&quot;</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__spy__cpp__standard_html_ga2c2e1cf01b09e160c5aff3a529f47c15"><div class="ttname"><a href="#ga2c2e1cf01b09e160c5aff3a529f47c15">spy::cpp_standard</a></div><div class="ttdeci">constexpr spy_implementation_defined cpp_standard</div><div class="ttdef"><b>Definition</b> standard.hpp:80</div></div>
-<div class="ttc" id="anamespacespy_1_1literal_html"><div class="ttname"><a href="namespacespy_1_1literal.html">spy::literal</a></div><div class="ttdoc">User-defined literals for C++ standards and for the versions of compilers, standard libraries,...</div><div class="ttdef"><b>Definition</b> accelerator.hpp:258</div></div>
+<div class="ttc" id="agroup__spy__cpp__standard_html_ga2c2e1cf01b09e160c5aff3a529f47c15"><div class="ttname"><a href="#ga2c2e1cf01b09e160c5aff3a529f47c15">spy::cpp_standard</a></div><div class="ttdeci">constexpr spy_implementation_defined cpp_standard</div><div class="ttdef"><b>Definition</b> standard.hpp:78</div></div>
+<div class="ttc" id="anamespacespy_1_1literal_html"><div class="ttname"><a href="namespacespy_1_1literal.html">spy::literal</a></div><div class="ttdoc">User-defined literals for C++ standards and for the versions of compilers, standard libraries,...</div><div class="ttdef"><b>Definition</b> accelerator.hpp:287</div></div>
 </div><!-- fragment --> 
+</div>
+</div>
+<a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
+<a id="ga1bf748537d2ff1e2e503334e119fadec" name="ga1bf748537d2ff1e2e503334e119fadec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga1bf748537d2ff1e2e503334e119fadec">&#9670;&#160;</a></span>SPY_CXX_VERSION</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define SPY_CXX_VERSION</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Defined as 20, 23, or 26, and as 0 for an unknown standard. </p>
+
 </div>
 </div>
 </div><!-- contents -->

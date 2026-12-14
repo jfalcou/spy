@@ -6,5 +6,6 @@ var searchData=
   ['bloch_3',['Version 2.0.0 - Denise Bloch',['../changelog.html#autotoc_md5',1,'']]],
   ['borrel_4',['Version 3.0.0 - Andrée Borrel',['../changelog.html#autotoc_md2',1,'']]],
   ['broker_5',['C++ Information Broker',['../index.html',1,'']]],
-  ['bw_5f_6',['bw_',['../group__spy__supports__avx512__bw.html#ga8b99db5de4cf8742a9291ca384e6acbd',1,'spy::supports::avx512']]]
+  ['bsd_5f_6',['bsd_',['../group__spy__bsd.html#gac4998674524cc62cc0518139e4193a24',1,'spy']]],
+  ['bw_5f_7',['bw_',['../group__spy__supports__avx512__bw.html#ga8b99db5de4cf8742a9291ca384e6acbd',1,'spy::supports::avx512']]]
 ];

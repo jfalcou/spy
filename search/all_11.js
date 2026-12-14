@@ -1,5 +1,13 @@
 var searchData=
 [
-  ['macros_0',['Macros',['../spy_usage.html#usage-macros',1,'']]],
-  ['main_20api_1',['Main API',['../group__api.html',1,'']]]
+  ['language_20standards_0',['Language Standards',['../group__spy__standards.html',1,'']]],
+  ['libc_1',['libc',['../group__spy__libc.html#ga03dc3f2a9b02b025902f9df3b2db53ab',1,'spy']]],
+  ['libcpp_5f_2',['libcpp_',['../group__spy__libcpp.html#ga98bbaf1d61c86e0f44643eded5442b29',1,'spy']]],
+  ['library_20values_3',['Library Values',['../group__spy__libc__values.html',1,'C Standard Library Values'],['../group__spy__stdlib__values.html',1,'C++ Standard Library Values']]],
+  ['license_4',['License',['../licence.html',1,'License'],['../index.html#autotoc_md30',1,'License']]],
+  ['linux_5f_5',['linux_',['../group__spy__linux.html#ga5b0f9eef0e2d02da0b7bf96b543603d8',1,'spy']]],
+  ['llp64_5f_6',['llp64_',['../group__spy__llp64.html#ga69ff1931c97c54de7c91ea79797fbb38',1,'spy']]],
+  ['log_7',['Change Log',['../changelog.html',1,'']]],
+  ['lp32_5f_8',['lp32_',['../group__spy__lp32.html#ga5fe5ac4e9c25270fd49dd4622c5bcbde',1,'spy']]],
+  ['lp64_5f_9',['lp64_',['../group__spy__lp64.html#ga1da6531aafb379f88bdf6c96242edbb5',1,'spy']]]
 ];

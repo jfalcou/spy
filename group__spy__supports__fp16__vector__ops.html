@@ -136,7 +136,8 @@ $(function(){initNavTree('group__spy__supports__fp16__vector__ops.html','',''); 
 
 <div class="header">
   <div class="summary">
-<a href="#var-members">Variables</a>  </div>
+<a href="#var-members">Variables</a> &#124;
+<a href="#define-members">Macros</a>  </div>
   <div class="headertitle"><div class="title">spy::supports::fp16::vector_ops <div class="ingroups"><a class="el" href="group__api.html">Main API</a> &raquo; <a class="el" href="group__spy__isa.html">Instruction Sets</a></div></div></div>
 </div><!--header-->
 <div class="contents">
@@ -146,6 +147,10 @@ $(function(){initNavTree('group__spy__supports__fp16__vector__ops.html','',''); 
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
 <tr class="memitem:ga9e2d4e00eebeefba6c87ec8327cce1a8" id="r_ga9e2d4e00eebeefba6c87ec8327cce1a8"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="#ga9e2d4e00eebeefba6c87ec8327cce1a8">spy::supports::fp16::vector_ops</a> = spy_implementation_defined {}</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+Macros</h2></td></tr>
+<tr class="memitem:gae360825446f3e07eb894be7ca52542f3" id="r_gae360825446f3e07eb894be7ca52542f3"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#gae360825446f3e07eb894be7ca52542f3">SPY_SUPPORTS_FP16_VECTOR_OPS</a></td></tr>
 </table>
 <a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
 <a id="ga9e2d4e00eebeefba6c87ec8327cce1a8" name="ga9e2d4e00eebeefba6c87ec8327cce1a8"></a>
@@ -172,7 +177,6 @@ Variables</h2></td></tr>
 <li>ARM: the optional FP16 extension of Armv8.2-A (<span class="tt">__ARM_FEATURE_FP16_VECTOR_ARITHMETIC</span>).</li>
 <li>RISC-V: Zvfh (<span class="tt">__riscv_zvfh</span>).</li>
 </ul>
-<p><span class="tt">SPY_SUPPORTS_FP16_VECTOR_OPS</span> is defined when the indicator is <span class="tt">true</span>.</p>
 <h2 class="groupheader">Example </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;spy/spy.hpp&gt;</span></div>
@@ -196,11 +200,27 @@ Variables</h2></td></tr>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;_Float16 is not available.\n&quot;</span>;</div>
 <div class="line">  }</div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__spy__supports__fp16__scalar__ops_html_gacb467de2dd95487df026f548109427c2"><div class="ttname"><a href="group__spy__supports__fp16__scalar__ops.html#gacb467de2dd95487df026f548109427c2">spy::supports::fp16::scalar_ops</a></div><div class="ttdeci">constexpr bool scalar_ops</div><div class="ttdef"><b>Definition</b> types.hpp:104</div></div>
-<div class="ttc" id="agroup__spy__supports__fp16__type_html_ga878333415f4bd4faba6f926c40c06761"><div class="ttname"><a href="group__spy__supports__fp16__type.html#ga878333415f4bd4faba6f926c40c06761">spy::supports::fp16::type</a></div><div class="ttdeci">constexpr bool type</div><div class="ttdef"><b>Definition</b> types.hpp:78</div></div>
-<div class="ttc" id="agroup__spy__supports__fp16__vector__conversion_html_ga0c7ac286255786bb6af162c95f559368"><div class="ttname"><a href="group__spy__supports__fp16__vector__conversion.html#ga0c7ac286255786bb6af162c95f559368">spy::supports::fp16::vector_conversion</a></div><div class="ttdeci">constexpr bool vector_conversion</div><div class="ttdef"><b>Definition</b> types.hpp:135</div></div>
-<div class="ttc" id="agroup__spy__supports__fp16__vector__ops_html_ga9e2d4e00eebeefba6c87ec8327cce1a8"><div class="ttname"><a href="#ga9e2d4e00eebeefba6c87ec8327cce1a8">spy::supports::fp16::vector_ops</a></div><div class="ttdeci">constexpr bool vector_ops</div><div class="ttdef"><b>Definition</b> types.hpp:161</div></div>
+<div class="ttc" id="agroup__spy__supports__fp16__scalar__ops_html_gacb467de2dd95487df026f548109427c2"><div class="ttname"><a href="group__spy__supports__fp16__scalar__ops.html#gacb467de2dd95487df026f548109427c2">spy::supports::fp16::scalar_ops</a></div><div class="ttdeci">constexpr bool scalar_ops</div><div class="ttdef"><b>Definition</b> types.hpp:100</div></div>
+<div class="ttc" id="agroup__spy__supports__fp16__type_html_ga878333415f4bd4faba6f926c40c06761"><div class="ttname"><a href="group__spy__supports__fp16__type.html#ga878333415f4bd4faba6f926c40c06761">spy::supports::fp16::type</a></div><div class="ttdeci">constexpr bool type</div><div class="ttdef"><b>Definition</b> types.hpp:76</div></div>
+<div class="ttc" id="agroup__spy__supports__fp16__vector__conversion_html_ga0c7ac286255786bb6af162c95f559368"><div class="ttname"><a href="group__spy__supports__fp16__vector__conversion.html#ga0c7ac286255786bb6af162c95f559368">spy::supports::fp16::vector_conversion</a></div><div class="ttdeci">constexpr bool vector_conversion</div><div class="ttdef"><b>Definition</b> types.hpp:129</div></div>
+<div class="ttc" id="agroup__spy__supports__fp16__vector__ops_html_ga9e2d4e00eebeefba6c87ec8327cce1a8"><div class="ttname"><a href="#ga9e2d4e00eebeefba6c87ec8327cce1a8">spy::supports::fp16::vector_ops</a></div><div class="ttdeci">constexpr bool vector_ops</div><div class="ttdef"><b>Definition</b> types.hpp:153</div></div>
 </div><!-- fragment --> 
+</div>
+</div>
+<a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
+<a id="gae360825446f3e07eb894be7ca52542f3" name="gae360825446f3e07eb894be7ca52542f3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae360825446f3e07eb894be7ca52542f3">&#9670;&#160;</a></span>SPY_SUPPORTS_FP16_VECTOR_OPS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define SPY_SUPPORTS_FP16_VECTOR_OPS</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Defined when <span class="tt"><a class="el" href="#ga9e2d4e00eebeefba6c87ec8327cce1a8">spy::supports::fp16::vector_ops</a></span> is <span class="tt">true</span>. </p>
+
 </div>
 </div>
 </div><!-- contents -->

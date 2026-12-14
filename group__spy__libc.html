@@ -174,15 +174,15 @@ Variables</h2></td></tr>
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Name  </th><th class="markdownTableHeadNone">Library  </th><th class="markdownTableHeadNone">Macro  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">spy::cloudabi_</span>  </td><td class="markdownTableBodyNone">CloudABI  </td><td class="markdownTableBodyNone"><span class="tt">SPY_LIBC_IS_CLOUDABI</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group__spy__cloudabi.html#ga65c35e1adc514a3a62d68044126ea70c">spy::cloudabi_</a></span>  </td><td class="markdownTableBodyNone">CloudABI  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group__spy__cloudabi.html#ga3ed37fe9b4080e7f3f7912aa2585f3c1">SPY_LIBC_IS_CLOUDABI</a></span>  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">spy::uc_</span>  </td><td class="markdownTableBodyNone">uClibc  </td><td class="markdownTableBodyNone"><span class="tt">SPY_LIBC_IS_UCLIBC</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group__spy__uc.html#ga7794afd6cf749343620f31cdafaa0d19">spy::uc_</a></span>  </td><td class="markdownTableBodyNone">uClibc  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group__spy__uc.html#ga52875602398e97a85f461a3f2dab3113">SPY_LIBC_IS_UCLIBC</a></span>  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">spy::vms_</span>  </td><td class="markdownTableBodyNone">VMS  </td><td class="markdownTableBodyNone"><span class="tt">SPY_LIBC_IS_VMS</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group__spy__vms.html#ga14f6e144f9184f42482c5d98c49f0d2f">spy::vms_</a></span>  </td><td class="markdownTableBodyNone">VMS  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group__spy__vms.html#ga776e49e16947b96955d0231c15fbb3e8">SPY_LIBC_IS_VMS</a></span>  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">spy::zos_</span>  </td><td class="markdownTableBodyNone">z/OS  </td><td class="markdownTableBodyNone"><span class="tt">SPY_LIBC_IS_ZOS</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group__spy__zos.html#gaa21a92f16de49b5473c13b43942855cc">spy::zos_</a></span>  </td><td class="markdownTableBodyNone">z/OS  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group__spy__zos.html#ga612aabdd6c9ad5b09be795c8d4d97c00">SPY_LIBC_IS_ZOS</a></span>  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">spy::gnu_</span>  </td><td class="markdownTableBodyNone">GNU  </td><td class="markdownTableBodyNone"><span class="tt">SPY_LIBC_IS_GNU</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group__spy__gnu.html#gaada5d61b468833da429b12952d53d58d">spy::gnu_</a></span>  </td><td class="markdownTableBodyNone">GNU  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group__spy__gnu.html#ga24a907100a985c675e36174d7060d00c">SPY_LIBC_IS_GNU</a></span>  </td></tr>
 </table>
 <h2 class="groupheader">Example </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
@@ -191,18 +191,21 @@ Variables</h2></td></tr>
 <div class="line"><span class="keywordtype">int</span> main()</div>
 <div class="line">{</div>
 <div class="line">  <span class="comment">// Comparison to a value</span></div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#ga03dc3f2a9b02b025902f9df3b2db53ab">spy::libc</a> == spy::gnu_) std::cout &lt;&lt; <span class="stringliteral">&quot;This code is compiled with the GNU libc.\n&quot;</span>;</div>
-<div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#ga03dc3f2a9b02b025902f9df3b2db53ab">spy::libc</a> == spy::zos_)</div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#ga03dc3f2a9b02b025902f9df3b2db53ab">spy::libc</a> == <a class="code hl_variable" href="group__spy__gnu.html#gaada5d61b468833da429b12952d53d58d">spy::gnu_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;This code is compiled with the GNU libc.\n&quot;</span>;</div>
+<div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#ga03dc3f2a9b02b025902f9df3b2db53ab">spy::libc</a> == <a class="code hl_variable" href="group__spy__zos.html#gaa21a92f16de49b5473c13b43942855cc">spy::zos_</a>)</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code is compiled with the z/OS libc.\n&quot;</span>;</div>
-<div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#ga03dc3f2a9b02b025902f9df3b2db53ab">spy::libc</a> == spy::vms_)</div>
+<div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#ga03dc3f2a9b02b025902f9df3b2db53ab">spy::libc</a> == <a class="code hl_variable" href="group__spy__vms.html#ga14f6e144f9184f42482c5d98c49f0d2f">spy::vms_</a>)</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;This code is compiled with the VMS libc.\n&quot;</span>;</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// Conversion of a value to bool</span></div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(spy::gnu_) std::cout &lt;&lt; <span class="stringliteral">&quot;This code is compiled with the GNU libc.\n&quot;</span>;</div>
-<div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(spy::zos_) std::cout &lt;&lt; <span class="stringliteral">&quot;This code is compiled with the z/OS libc.\n&quot;</span>;</div>
-<div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(spy::vms_) std::cout &lt;&lt; <span class="stringliteral">&quot;This code is compiled with the VMS libc.\n&quot;</span>;</div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__gnu.html#gaada5d61b468833da429b12952d53d58d">spy::gnu_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;This code is compiled with the GNU libc.\n&quot;</span>;</div>
+<div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__zos.html#gaa21a92f16de49b5473c13b43942855cc">spy::zos_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;This code is compiled with the z/OS libc.\n&quot;</span>;</div>
+<div class="line">  <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__vms.html#ga14f6e144f9184f42482c5d98c49f0d2f">spy::vms_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;This code is compiled with the VMS libc.\n&quot;</span>;</div>
 <div class="line">}</div>
+<div class="ttc" id="agroup__spy__gnu_html_gaada5d61b468833da429b12952d53d58d"><div class="ttname"><a href="group__spy__gnu.html#gaada5d61b468833da429b12952d53d58d">spy::gnu_</a></div><div class="ttdeci">constexpr auto gnu_</div><div class="ttdef"><b>Definition</b> libc.hpp:196</div></div>
 <div class="ttc" id="agroup__spy__libc_html_ga03dc3f2a9b02b025902f9df3b2db53ab"><div class="ttname"><a href="#ga03dc3f2a9b02b025902f9df3b2db53ab">spy::libc</a></div><div class="ttdeci">constexpr auto libc</div><div class="ttdef"><b>Definition</b> libc.hpp:127</div></div>
+<div class="ttc" id="agroup__spy__vms_html_ga14f6e144f9184f42482c5d98c49f0d2f"><div class="ttname"><a href="group__spy__vms.html#ga14f6e144f9184f42482c5d98c49f0d2f">spy::vms_</a></div><div class="ttdeci">constexpr auto vms_</div><div class="ttdef"><b>Definition</b> libc.hpp:176</div></div>
+<div class="ttc" id="agroup__spy__zos_html_gaa21a92f16de49b5473c13b43942855cc"><div class="ttname"><a href="group__spy__zos.html#gaa21a92f16de49b5473c13b43942855cc">spy::zos_</a></div><div class="ttdeci">constexpr auto zos_</div><div class="ttdef"><b>Definition</b> libc.hpp:186</div></div>
 </div><!-- fragment --> 
 </div>
 </div>

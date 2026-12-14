@@ -143,7 +143,7 @@ $(function(){initNavTree('group__spy__isa__supplemental.html','',''); });
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Indicators of the instructions that extend a SIMD instruction set. </p>
 <p>Each supplemental set has an indicator, which is <span class="tt">true</span> if the compiler flags enable it, such as <span class="tt">-mfma</span> for FMA3:</p><ul>
-<li>x86: FMA3, FMA4, XOP, and F16C, in <span class="tt"><a class="el" href="namespacespy_1_1supports.html" title="Indicators of the optional features enabled in a build.">spy::supports</a></span>.</li>
+<li>x86: FMA3, FMA4, XOP, F16C, AVX-VNNI, GFNI, VAES, and VPCLMULQDQ, in <span class="tt"><a class="el" href="namespacespy_1_1supports.html" title="Indicators of the optional features enabled in a build.">spy::supports</a></span>.</li>
 <li>AVX-512: its subsets, in <span class="tt"><a class="el" href="namespacespy_1_1supports_1_1avx512.html" title="Indicators of the AVX-512 subsets enabled by the compiler flags.">spy::supports::avx512</a></span>. The indicators of AVX512-FP16 are in <span class="tt"><a class="el" href="namespacespy_1_1supports_1_1fp16.html" title="Indicators of the half-precision support of the target.">spy::supports::fp16</a></span>.</li>
 <li>ARM: BF16, in <span class="tt"><a class="el" href="namespacespy_1_1supports_1_1arm.html" title="Indicators of the ARM extensions enabled by the compiler flags.">spy::supports::arm</a></span>. </li>
 </ul>
@@ -160,6 +160,14 @@ Topics</h2></td></tr>
 <tr class="memdesc:group__spy__supports__xop"><td class="mdescLeft">&#160;</td><td class="mdescRight">XOP indicator. <br /></td></tr>
 <tr class="memitem:spy_5Fsupports_5Ff16c" id="r_spy_5Fsupports_5Ff16c"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__spy__supports__f16c.html">spy::supports::f16c_</a></td></tr>
 <tr class="memdesc:group__spy__supports__f16c"><td class="mdescLeft">&#160;</td><td class="mdescRight">F16C indicator. <br /></td></tr>
+<tr class="memitem:spy_5Fsupports_5Favxvnni" id="r_spy_5Fsupports_5Favxvnni"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__spy__supports__avxvnni.html">spy::supports::avxvnni_</a></td></tr>
+<tr class="memdesc:group__spy__supports__avxvnni"><td class="mdescLeft">&#160;</td><td class="mdescRight">AVX-VNNI indicator. <br /></td></tr>
+<tr class="memitem:spy_5Fsupports_5Fgfni" id="r_spy_5Fsupports_5Fgfni"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__spy__supports__gfni.html">spy::supports::gfni_</a></td></tr>
+<tr class="memdesc:group__spy__supports__gfni"><td class="mdescLeft">&#160;</td><td class="mdescRight">GFNI indicator. <br /></td></tr>
+<tr class="memitem:spy_5Fsupports_5Fvaes" id="r_spy_5Fsupports_5Fvaes"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__spy__supports__vaes.html">spy::supports::vaes_</a></td></tr>
+<tr class="memdesc:group__spy__supports__vaes"><td class="mdescLeft">&#160;</td><td class="mdescRight">VAES indicator. <br /></td></tr>
+<tr class="memitem:spy_5Fsupports_5Fvpclmulqdq" id="r_spy_5Fsupports_5Fvpclmulqdq"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__spy__supports__vpclmulqdq.html">spy::supports::vpclmulqdq_</a></td></tr>
+<tr class="memdesc:group__spy__supports__vpclmulqdq"><td class="mdescLeft">&#160;</td><td class="mdescRight">VPCLMULQDQ indicator. <br /></td></tr>
 <tr class="memitem:spy_5Fsupports_5Favx512_5Fbw" id="r_spy_5Fsupports_5Favx512_5Fbw"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__spy__supports__avx512__bw.html">spy::supports::avx512::bw_</a></td></tr>
 <tr class="memdesc:group__spy__supports__avx512__bw"><td class="mdescLeft">&#160;</td><td class="mdescRight">AVX-512 Byte and Word indicator. <br /></td></tr>
 <tr class="memitem:spy_5Fsupports_5Favx512_5Fcd" id="r_spy_5Fsupports_5Favx512_5Fcd"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__spy__supports__avx512__cd.html">spy::supports::avx512::cd_</a></td></tr>

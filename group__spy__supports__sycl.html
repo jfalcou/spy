@@ -136,7 +136,8 @@ $(function(){initNavTree('group__spy__supports__sycl.html','',''); });
 
 <div class="header">
   <div class="summary">
-<a href="#var-members">Variables</a>  </div>
+<a href="#var-members">Variables</a> &#124;
+<a href="#define-members">Macros</a>  </div>
   <div class="headertitle"><div class="title">spy::supports::sycl <div class="ingroups"><a class="el" href="group__api.html">Main API</a> &raquo; <a class="el" href="group__spy__accelerators.html">Accelerators</a></div></div></div>
 </div><!--header-->
 <div class="contents">
@@ -146,6 +147,10 @@ $(function(){initNavTree('group__spy__supports__sycl.html','',''); });
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
 <tr class="memitem:ga03e4a3ae6533a43cdf9bcbf1317707cd" id="r_ga03e4a3ae6533a43cdf9bcbf1317707cd"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ga03e4a3ae6533a43cdf9bcbf1317707cd">spy::supports::sycl</a> = spy_implementation_defined {}</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+Macros</h2></td></tr>
+<tr class="memitem:ga9f7cc4f76c91f7a046acccadd1064e05" id="r_ga9f7cc4f76c91f7a046acccadd1064e05"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ga9f7cc4f76c91f7a046acccadd1064e05">SPY_ACCELERATOR_SUPPORTS_SYCL</a></td></tr>
 </table>
 <a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
 <a id="ga03e4a3ae6533a43cdf9bcbf1317707cd" name="ga03e4a3ae6533a43cdf9bcbf1317707cd"></a>
@@ -168,7 +173,6 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 <p>Converts to <span class="tt">true</span> when the current translation unit is compiled as SYCL by the Intel oneAPI DPC++/C++ compiler. Its version is the SYCL version, and can be compared to a <a class="el" href="group__spy__literal__sycl.html" title="spy::literal::_sycl"><span class="tt">_sycl</span> literal</a>.</p>
-<p><span class="tt">SPY_ACCELERATOR_SUPPORTS_SYCL</span> is defined when the indicator is <span class="tt">true</span>.</p>
 <h2 class="groupheader">Example </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;spy/spy.hpp&gt;</span></div>
@@ -182,9 +186,25 @@ Variables</h2></td></tr>
 <div class="line"> </div>
 <div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#ga03e4a3ae6533a43cdf9bcbf1317707cd">spy::supports::sycl</a> &gt;= 2020_sycl) std::cout &lt;&lt; <span class="stringliteral">&quot;SYCL 2020 or later\n&quot;</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__spy__supports__sycl_html_ga03e4a3ae6533a43cdf9bcbf1317707cd"><div class="ttname"><a href="#ga03e4a3ae6533a43cdf9bcbf1317707cd">spy::supports::sycl</a></div><div class="ttdeci">constexpr auto sycl</div><div class="ttdef"><b>Definition</b> accelerator.hpp:106</div></div>
-<div class="ttc" id="anamespacespy_1_1literal_html"><div class="ttname"><a href="namespacespy_1_1literal.html">spy::literal</a></div><div class="ttdoc">User-defined literals for C++ standards and for the versions of compilers, standard libraries,...</div><div class="ttdef"><b>Definition</b> accelerator.hpp:258</div></div>
+<div class="ttc" id="agroup__spy__supports__sycl_html_ga03e4a3ae6533a43cdf9bcbf1317707cd"><div class="ttname"><a href="#ga03e4a3ae6533a43cdf9bcbf1317707cd">spy::supports::sycl</a></div><div class="ttdeci">constexpr auto sycl</div><div class="ttdef"><b>Definition</b> accelerator.hpp:104</div></div>
+<div class="ttc" id="anamespacespy_1_1literal_html"><div class="ttname"><a href="namespacespy_1_1literal.html">spy::literal</a></div><div class="ttdoc">User-defined literals for C++ standards and for the versions of compilers, standard libraries,...</div><div class="ttdef"><b>Definition</b> accelerator.hpp:287</div></div>
 </div><!-- fragment --> 
+</div>
+</div>
+<a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
+<a id="ga9f7cc4f76c91f7a046acccadd1064e05" name="ga9f7cc4f76c91f7a046acccadd1064e05"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga9f7cc4f76c91f7a046acccadd1064e05">&#9670;&#160;</a></span>SPY_ACCELERATOR_SUPPORTS_SYCL</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define SPY_ACCELERATOR_SUPPORTS_SYCL</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Defined when <span class="tt"><a class="el" href="#ga03e4a3ae6533a43cdf9bcbf1317707cd">spy::supports::sycl</a></span> is <span class="tt">true</span>. </p>
+
 </div>
 </div>
 </div><!-- contents -->

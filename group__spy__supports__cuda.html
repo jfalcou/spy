@@ -136,7 +136,8 @@ $(function(){initNavTree('group__spy__supports__cuda.html','',''); });
 
 <div class="header">
   <div class="summary">
-<a href="#var-members">Variables</a>  </div>
+<a href="#var-members">Variables</a> &#124;
+<a href="#define-members">Macros</a>  </div>
   <div class="headertitle"><div class="title">spy::supports::cuda <div class="ingroups"><a class="el" href="group__api.html">Main API</a> &raquo; <a class="el" href="group__spy__accelerators.html">Accelerators</a></div></div></div>
 </div><!--header-->
 <div class="contents">
@@ -146,6 +147,10 @@ $(function(){initNavTree('group__spy__supports__cuda.html','',''); });
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
 <tr class="memitem:gaad706954aedb6aaf6ff1a9858a971e00" id="r_gaad706954aedb6aaf6ff1a9858a971e00"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#gaad706954aedb6aaf6ff1a9858a971e00">spy::supports::cuda</a> = spy_implementation_defined {}</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+Macros</h2></td></tr>
+<tr class="memitem:gabbe0c062031984c5447903fae4f35f4d" id="r_gabbe0c062031984c5447903fae4f35f4d"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#gabbe0c062031984c5447903fae4f35f4d">SPY_ACCELERATOR_SUPPORTS_CUDA</a></td></tr>
 </table>
 <a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
 <a id="gaad706954aedb6aaf6ff1a9858a971e00" name="gaad706954aedb6aaf6ff1a9858a971e00"></a>
@@ -168,7 +173,6 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 <p>Converts to <span class="tt">true</span> when the current translation unit is compiled as CUDA by NVCC, by clang, or by <span class="tt">nvc++ -cuda</span>. Its version is the version of the CUDA Toolkit, and can be compared to a <a class="el" href="group__spy__literal__cuda.html" title="spy::literal::_cuda"><span class="tt">_cuda</span> literal</a>.</p>
-<p><span class="tt">SPY_ACCELERATOR_SUPPORTS_CUDA</span> is defined when the indicator is <span class="tt">true</span>.</p>
 <h2 class="groupheader">Example </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;spy/spy.hpp&gt;</span></div>
@@ -182,9 +186,25 @@ Variables</h2></td></tr>
 <div class="line"> </div>
 <div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#gaad706954aedb6aaf6ff1a9858a971e00">spy::supports::cuda</a> &gt;= 12&#39;0_cuda) std::cout &lt;&lt; <span class="stringliteral">&quot;CUDA 12.0 or later\n&quot;</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__spy__supports__cuda_html_gaad706954aedb6aaf6ff1a9858a971e00"><div class="ttname"><a href="#gaad706954aedb6aaf6ff1a9858a971e00">spy::supports::cuda</a></div><div class="ttdeci">constexpr auto cuda</div><div class="ttdef"><b>Definition</b> accelerator.hpp:138</div></div>
-<div class="ttc" id="anamespacespy_1_1literal_html"><div class="ttname"><a href="namespacespy_1_1literal.html">spy::literal</a></div><div class="ttdoc">User-defined literals for C++ standards and for the versions of compilers, standard libraries,...</div><div class="ttdef"><b>Definition</b> accelerator.hpp:258</div></div>
+<div class="ttc" id="agroup__spy__supports__cuda_html_gaad706954aedb6aaf6ff1a9858a971e00"><div class="ttname"><a href="#gaad706954aedb6aaf6ff1a9858a971e00">spy::supports::cuda</a></div><div class="ttdeci">constexpr auto cuda</div><div class="ttdef"><b>Definition</b> accelerator.hpp:134</div></div>
+<div class="ttc" id="anamespacespy_1_1literal_html"><div class="ttname"><a href="namespacespy_1_1literal.html">spy::literal</a></div><div class="ttdoc">User-defined literals for C++ standards and for the versions of compilers, standard libraries,...</div><div class="ttdef"><b>Definition</b> accelerator.hpp:287</div></div>
 </div><!-- fragment --> 
+</div>
+</div>
+<a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
+<a id="gabbe0c062031984c5447903fae4f35f4d" name="gabbe0c062031984c5447903fae4f35f4d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gabbe0c062031984c5447903fae4f35f4d">&#9670;&#160;</a></span>SPY_ACCELERATOR_SUPPORTS_CUDA</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define SPY_ACCELERATOR_SUPPORTS_CUDA</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Defined when <span class="tt"><a class="el" href="#gaad706954aedb6aaf6ff1a9858a971e00">spy::supports::cuda</a></span> is <span class="tt">true</span>. </p>
+
 </div>
 </div>
 </div><!-- contents -->
