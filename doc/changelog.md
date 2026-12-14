@@ -30,6 +30,7 @@ Change Log {#changelog}
 
 - Bugs:
   - Fix compilation when `<spy/accelerator.hpp>` is included alone.
+  - Fix compilation with a compiler that **SPY** does not detect.
   - Fix `spy::supports::cuda` for CUDA versions with a minor number of 0.
   - Fix ordering of a SIMD set and its family: `spy::avx2_ <= spy::x86_simd_` is true.
   - Fix NEON detection for 32-bit ARMv8-A.

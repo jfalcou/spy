@@ -144,7 +144,7 @@ namespace spy
   using compiler_type = _::gcc_t<__GNUC__, __GNUC_MINOR__, __GNUC_PATCHLEVEL__>;
 #else
 #define SPY_COMPILER_IS_UNKNOWN
-  using compiler_type = _::compilers_info<compilers::undefined_, -1, 0, 0>;
+  using compiler_type = _::compilers_info<_::compilers::undefined_, -1, 0, 0>;
 #endif
 
   //================================================================================================
