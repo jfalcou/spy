@@ -174,7 +174,7 @@ namespace spy::supports
   //================================================================================================
   //! @ingroup spy_supports_fma
   //!
-  //! Evaluates to `true` when the FMA3 fused multiply-add instructions are enabled.
+  //! Evaluates to `true` when the FMA3 fused multiply-add instructions are enabled (`__FMA__`).
   //!
   //! @groupheader{Example}
   //! @godbolt{samples/simd-additional.cpp}
@@ -195,7 +195,8 @@ namespace spy::supports
   //================================================================================================
   //! @ingroup spy_supports_fma4
   //!
-  //! Evaluates to `true` when the FMA4 fused multiply-add instructions of AMD are enabled.
+  //! Evaluates to `true` when the FMA4 fused multiply-add instructions of AMD are enabled
+  //! (`__FMA4__`).
   //!
   //! @groupheader{Example}
   //! @godbolt{samples/simd-additional.cpp}
@@ -216,7 +217,7 @@ namespace spy::supports
   //================================================================================================
   //! @ingroup spy_supports_xop
   //!
-  //! Evaluates to `true` when the XOP instructions of AMD are enabled.
+  //! Evaluates to `true` when the XOP instructions of AMD are enabled (`__XOP__`).
   //!
   //! @groupheader{Example}
   //! @godbolt{samples/simd-additional.cpp}
@@ -237,8 +238,8 @@ namespace spy::supports
   //================================================================================================
   //! @ingroup spy_supports_f16c
   //!
-  //! Evaluates to `true` when the F16C instructions converting between half and single
-  //! precision are enabled.
+  //! Evaluates to `true` when the F16C instructions converting between half and single precision
+  //! are enabled (`__F16C__`).
   //!
   //! @groupheader{Example}
   //! @godbolt{samples/simd-additional.cpp}
@@ -259,7 +260,8 @@ namespace spy::supports
   //================================================================================================
   //! @ingroup spy_supports_avxvnni
   //!
-  //! Evaluates to `true` when the Vector Neural Network Instructions of AVX (AVX-VNNI) are enabled.
+  //! Evaluates to `true` when the Vector Neural Network Instructions of AVX (AVX-VNNI) are enabled
+  //! (`__AVXVNNI__`).
   //! The AVX-512 version of these instructions has its own indicator,
   //! `spy::supports::avx512::vnni_`.
   //!
@@ -282,7 +284,7 @@ namespace spy::supports
   //================================================================================================
   //! @ingroup spy_supports_gfni
   //!
-  //! Evaluates to `true` when the Galois Field New Instructions (GFNI) are enabled.
+  //! Evaluates to `true` when the Galois Field New Instructions (GFNI) are enabled (`__GFNI__`).
   //!
   //! @groupheader{Example}
   //! @godbolt{samples/simd-additional.cpp}
@@ -303,7 +305,7 @@ namespace spy::supports
   //================================================================================================
   //! @ingroup spy_supports_vaes
   //!
-  //! Evaluates to `true` when the vector AES instructions (VAES) are enabled.
+  //! Evaluates to `true` when the vector AES instructions (VAES) are enabled (`__VAES__`).
   //!
   //! @groupheader{Example}
   //! @godbolt{samples/simd-additional.cpp}
@@ -325,7 +327,7 @@ namespace spy::supports
   //! @ingroup spy_supports_vpclmulqdq
   //!
   //! Evaluates to `true` when the vector carry-less multiplication instructions (VPCLMULQDQ) are
-  //! enabled.
+  //! enabled (`__VPCLMULQDQ__`).
   //!
   //! @groupheader{Example}
   //! @godbolt{samples/simd-additional.cpp}
@@ -348,7 +350,7 @@ namespace spy::supports
     //==============================================================================================
     //! @ingroup spy_supports_avx512_bw
     //!
-    //! Evaluates to `true` when the AVX-512 Byte and Word subset is enabled.
+    //! Evaluates to `true` when the AVX-512 Byte and Word subset is enabled (`__AVX512BW__`).
     //!
     //! @groupheader{Example}
     //! @godbolt{samples/simd-additional.cpp}
@@ -369,7 +371,7 @@ namespace spy::supports
     //==============================================================================================
     //! @ingroup spy_supports_avx512_cd
     //!
-    //! Evaluates to `true` when the AVX-512 Conflict Detection subset is enabled.
+    //! Evaluates to `true` when the AVX-512 Conflict Detection subset is enabled (`__AVX512CD__`).
     //!
     //! @groupheader{Example}
     //! @godbolt{samples/simd-additional.cpp}
@@ -390,7 +392,8 @@ namespace spy::supports
     //==============================================================================================
     //! @ingroup spy_supports_avx512_dq
     //!
-    //! Evaluates to `true` when the AVX-512 Doubleword and Quadword subset is enabled.
+    //! Evaluates to `true` when the AVX-512 Doubleword and Quadword subset is enabled
+    //! (`__AVX512DQ__`).
     //!
     //! @groupheader{Example}
     //! @godbolt{samples/simd-additional.cpp}
@@ -411,7 +414,8 @@ namespace spy::supports
     //==============================================================================================
     //! @ingroup spy_supports_avx512_er
     //!
-    //! Evaluates to `true` when the AVX-512 Exponential and Reciprocal subset is enabled.
+    //! Evaluates to `true` when the AVX-512 Exponential and Reciprocal subset is enabled
+    //! (`__AVX512ER__`).
     //!
     //! @groupheader{Example}
     //! @godbolt{samples/simd-additional.cpp}
@@ -432,7 +436,8 @@ namespace spy::supports
     //==============================================================================================
     //! @ingroup spy_supports_avx512_ifma
     //!
-    //! Evaluates to `true` when the AVX-512 Integer Fused Multiply-Add subset is enabled.
+    //! Evaluates to `true` when the AVX-512 Integer Fused Multiply-Add subset is enabled
+    //! (`__AVX512IFMA__`).
     //!
     //! @groupheader{Example}
     //! @godbolt{samples/simd-additional.cpp}
@@ -453,7 +458,7 @@ namespace spy::supports
     //==============================================================================================
     //! @ingroup spy_supports_avx512_pf
     //!
-    //! Evaluates to `true` when the AVX-512 Prefetch subset is enabled.
+    //! Evaluates to `true` when the AVX-512 Prefetch subset is enabled (`__AVX512PF__`).
     //!
     //! @groupheader{Example}
     //! @godbolt{samples/simd-additional.cpp}
@@ -474,7 +479,7 @@ namespace spy::supports
     //==============================================================================================
     //! @ingroup spy_supports_avx512_vl
     //!
-    //! Evaluates to `true` when the AVX-512 Vector Length subset is enabled.
+    //! Evaluates to `true` when the AVX-512 Vector Length subset is enabled (`__AVX512VL__`).
     //!
     //! @groupheader{Example}
     //! @godbolt{samples/simd-additional.cpp}
@@ -496,7 +501,7 @@ namespace spy::supports
     //! @ingroup spy_supports_avx512_popcntdq
     //!
     //! Evaluates to `true` when the AVX-512 population count subset for doubleword and quadword
-    //! elements is enabled.
+    //! elements is enabled (`__AVX512VPOPCNTDQ__`).
     //!
     //! @groupheader{Example}
     //! @godbolt{samples/simd-additional.cpp}
@@ -517,7 +522,7 @@ namespace spy::supports
     //==============================================================================================
     //! @ingroup spy_supports_avx512_4fmaps
     //!
-    //! Evaluates to `true` when the AVX-512 4FMAPS subset is enabled.
+    //! Evaluates to `true` when the AVX-512 4FMAPS subset is enabled (`__AVX5124FMAPS__`).
     //!
     //! @groupheader{Example}
     //! @godbolt{samples/simd-additional.cpp}
@@ -538,7 +543,7 @@ namespace spy::supports
     //==============================================================================================
     //! @ingroup spy_supports_avx512_vnniw
     //!
-    //! Evaluates to `true` when the AVX-512 4VNNIW subset is enabled.
+    //! Evaluates to `true` when the AVX-512 4VNNIW subset is enabled (`__AVX5124VNNIW__`).
     //!
     //! @groupheader{Example}
     //! @godbolt{samples/simd-additional.cpp}
@@ -559,7 +564,8 @@ namespace spy::supports
     //==============================================================================================
     //! @ingroup spy_supports_avx512_vbmi
     //!
-    //! Evaluates to `true` when the AVX-512 Vector Byte Manipulation subset is enabled.
+    //! Evaluates to `true` when the AVX-512 Vector Byte Manipulation subset is enabled
+    //! (`__AVX512VBMI__`).
     //!
     //! @groupheader{Example}
     //! @godbolt{samples/simd-additional.cpp}
@@ -580,7 +586,7 @@ namespace spy::supports
     //==============================================================================================
     //! @ingroup spy_supports_avx512_bf16
     //!
-    //! Evaluates to `true` when the AVX-512 bfloat16 subset is enabled.
+    //! Evaluates to `true` when the AVX-512 bfloat16 subset is enabled (`__AVX512BF16__`).
     //!
     //! @groupheader{Example}
     //! @godbolt{samples/simd-additional.cpp}
@@ -601,7 +607,7 @@ namespace spy::supports
     //==============================================================================================
     //! @ingroup spy_supports_avx512_bitalg
     //!
-    //! Evaluates to `true` when the AVX-512 Bit Algorithms subset is enabled.
+    //! Evaluates to `true` when the AVX-512 Bit Algorithms subset is enabled (`__AVX512BITALG__`).
     //!
     //! @groupheader{Example}
     //! @godbolt{samples/simd-additional.cpp}
@@ -622,7 +628,8 @@ namespace spy::supports
     //==============================================================================================
     //! @ingroup spy_supports_avx512_vbmi2
     //!
-    //! Evaluates to `true` when the AVX-512 Vector Byte Manipulation 2 subset is enabled.
+    //! Evaluates to `true` when the AVX-512 Vector Byte Manipulation 2 subset is enabled
+    //! (`__AVX512VBMI2__`).
     //!
     //! @groupheader{Example}
     //! @godbolt{samples/simd-additional.cpp}
@@ -643,7 +650,8 @@ namespace spy::supports
     //==============================================================================================
     //! @ingroup spy_supports_avx512_vnni
     //!
-    //! Evaluates to `true` when the AVX-512 Vector Neural Network subset is enabled.
+    //! Evaluates to `true` when the AVX-512 Vector Neural Network subset is enabled
+    //! (`__AVX512VNNI__`).
     //!
     //! @groupheader{Example}
     //! @godbolt{samples/simd-additional.cpp}
@@ -664,7 +672,8 @@ namespace spy::supports
     //==============================================================================================
     //! @ingroup spy_supports_avx512_vp2intersect
     //!
-    //! Evaluates to `true` when the AVX-512 vector pair intersection subset is enabled.
+    //! Evaluates to `true` when the AVX-512 vector pair intersection subset is enabled
+    //! (`__AVX512VP2INTERSECT__`).
     //!
     //! @groupheader{Example}
     //! @godbolt{samples/simd-additional.cpp}
