@@ -1688,12 +1688,14 @@ namespace spy::literal
 }
 #if defined(SPY_ARCH_IS_ARM)
 #if defined(__ARM_FP16_FORMAT_IEEE) && __ARM_FP16_FORMAT_IEEE == 1 &&                              \
-    (!defined(__ARM_FP16_FORMAT_ALTERNATIVE) || __ARM_FP16_FORMAT_ALTERNATIVE == 0)
+    (!defined(__ARM_FP16_FORMAT_ALTERNATIVE) || __ARM_FP16_FORMAT_ALTERNATIVE == 0) &&             \
+    (!defined(__GNUC__) || defined(__clang__) || __GNUC__ >= 13)
 #define SPY_SUPPORTS_FP16_TYPE
 #if defined(__ARM_FEATURE_FP16_SCALAR_ARITHMETIC)
 #define SPY_SUPPORTS_FP16_SCALAR_OPS
 #endif
-#if defined(__ARM_FEATURE_FP16_VECTOR_ARITHMETIC)
+#if defined(__ARM_FEATURE_FP16_VECTOR_ARITHMETIC) ||                                               \
+    (defined(__ARM_FEATURE_MVE) && (__ARM_FEATURE_MVE & 2) != 0)
 #define SPY_SUPPORTS_FP16_VECTOR_OPS
 #define SPY_SUPPORTS_FP16_VECTOR_CONVERSION
 #elif (defined(__aarch64__) && defined(__ARM_NEON)) ||                                             \
@@ -1713,8 +1715,9 @@ namespace spy::literal
 #endif
 #endif
 #elif defined(SPY_ARCH_IS_RISCV)
+#if defined(__FLT16_MANT_DIG__)
 #define SPY_SUPPORTS_FP16_TYPE
-#if defined(__riscv_zfh)
+#if defined(__riscv_zfh) || defined(__riscv_zhinx)
 #define SPY_SUPPORTS_FP16_SCALAR_OPS
 #endif
 #if defined(__riscv_zvfh)
@@ -1722,6 +1725,14 @@ namespace spy::literal
 #define SPY_SUPPORTS_FP16_VECTOR_CONVERSION
 #elif defined(__riscv_zvfhmin)
 #define SPY_SUPPORTS_FP16_VECTOR_CONVERSION
+#endif
+#endif
+#elif defined(SPY_ARCH_IS_PPC)
+#if defined(__FLT16_MANT_DIG__)
+#define SPY_SUPPORTS_FP16_TYPE
+#if defined(__POWER9_VECTOR__)
+#define SPY_SUPPORTS_FP16_VECTOR_CONVERSION
+#endif
 #endif
 #endif
 namespace spy::supports::fp16
