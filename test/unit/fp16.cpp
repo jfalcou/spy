@@ -58,6 +58,12 @@ int main()
 #elif defined(__aarch64__)
     SPY_ASSERT("AArch64 without Advanced SIMD has none", !fp16::vector_conversion);
 #endif
+#if defined(__ARM_FEATURE_MVE)
+    SPY_ASSERT("bit 1 of __ARM_FEATURE_MVE marks the conversions",
+               fp16::vector_conversion == (fp16::type && (__ARM_FEATURE_MVE & 2) != 0));
+    SPY_ASSERT("bit 1 of __ARM_FEATURE_MVE marks the arithmetic",
+               fp16::vector_ops == (fp16::type && (__ARM_FEATURE_MVE & 2) != 0));
+#endif
 #if defined(__SSE2__) && !defined(__F16C__) && !defined(__AVX512F__)
     SPY_ASSERT("SSE2 alone has no conversion", !fp16::vector_conversion);
 #endif
