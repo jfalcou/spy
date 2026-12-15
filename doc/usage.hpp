@@ -82,10 +82,15 @@
 //!
 //! @section usage-indicators Indicators
 //!
-//! [`spy::supports`](@ref spy::supports) contains indicators for POSIX, the sanitizers, the
-//! accelerators, half precision, and the
-//! [supplemental instruction sets](@ref spy_isa_supplemental). An indicator is `true` when its
-//! feature is enabled, and its entry gives the corresponding macro:
+//! [`spy::supports`](@ref spy::supports) contains indicators for:
+//!
+//! - POSIX.
+//! - the sanitizers.
+//! - the accelerators.
+//! - half precision.
+//! - the [supplemental instruction sets](@ref spy_isa_supplemental).
+//!
+//! An indicator is `true` when its feature is enabled, and its entry gives the corresponding macro:
 //!
 //! @godbolt{samples/usage-indicators.cpp}
 //==================================================================================================
