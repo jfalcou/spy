@@ -174,6 +174,7 @@ Changelog</h2>
 <li>Fix <span class="tt"><a class="el" href="group__spy__supports__cuda.html#gaad706954aedb6aaf6ff1a9858a971e00">spy::supports::cuda</a></span> for CUDA versions with a minor number of 0.</li>
 <li>Fix ordering of a SIMD set and its family: <span class="tt"><a class="el" href="group__spy__avx2.html#gaec02e7613e1f89e5e7376d7dafef7903">spy::avx2_</a> &lt;= <a class="el" href="group__spy__x86__simd.html#gafe36e492cb1d242cde15161dbaf30a90">spy::x86_simd_</a></span> is true.</li>
 <li>Fix NEON detection for 32-bit ARMv8-A.</li>
+<li>Fix ARM and ASIMD detection with MSVC for ARM64.</li>
 <li>Fix <span class="tt"><a class="el" href="namespacespy_1_1supports_1_1fp16.html" title="Indicators of the half-precision support of the target.">spy::supports::fp16</a></span> for ARM and RISC-V builds with g++ 11 or 12, which have no <span class="tt">_Float16</span>: its indicators are <span class="tt">false</span>.</li>
 <li>Fix <span class="tt"><a class="el" href="group__spy__supports__fp16__scalar__ops.html#gacb467de2dd95487df026f548109427c2">spy::supports::fp16::scalar_ops</a></span> for RISC-V builds with Zhinx.</li>
 <li>Fix <span class="tt"><a class="el" href="group__spy__supports__fp16__vector__ops.html#ga9e2d4e00eebeefba6c87ec8327cce1a8">spy::supports::fp16::vector_ops</a></span> and <span class="tt"><a class="el" href="group__spy__supports__fp16__vector__conversion.html#ga0c7ac286255786bb6af162c95f559368">spy::supports::fp16::vector_conversion</a></span> for ARM builds with the floating-point instructions of MVE.</li>
