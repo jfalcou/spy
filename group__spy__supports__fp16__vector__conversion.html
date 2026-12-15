@@ -172,10 +172,11 @@ Macros</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Evaluates to <span class="tt">true</span> when one of these extensions provides packed conversions between half precision and another IEEE-754 type:</p><ul>
+<p>Evaluates to <span class="tt">true</span> when <span class="tt"><a class="el" href="group__spy__supports__fp16__type.html#ga878333415f4bd4faba6f926c40c06761">spy::supports::fp16::type</a></span> is <span class="tt">true</span> and one of these extensions provides packed conversions between half and single precision, in both directions:</p><ul>
 <li>x86: AVX512-FP16 (<span class="tt">__AVX512FP16__</span>), AVX-512F (<span class="tt">__AVX512F__</span>), or F16C (<span class="tt">__F16C__</span>).</li>
 <li>AArch64: Advanced SIMD (<span class="tt">__ARM_NEON</span>).</li>
-<li>32-bit ARM: the optional FP16 extension of Armv8.2-A (<span class="tt">__ARM_FEATURE_FP16_VECTOR_ARITHMETIC</span>) or the half-precision extension of NEON (<span class="tt">__ARM_NEON_FP &amp; 2</span>).</li>
+<li>32-bit ARM: the optional FP16 extension of Armv8.2-A (<span class="tt">__ARM_FEATURE_FP16_VECTOR_ARITHMETIC</span>), the half-precision extension of NEON (<span class="tt">__ARM_NEON_FP &amp; 2</span>), or the floating-point instructions of MVE (<span class="tt">__ARM_FEATURE_MVE &amp; 2</span>).</li>
+<li>PowerPC: VSX of Power ISA 3.0 (<span class="tt">__POWER9_VECTOR__</span>).</li>
 <li>RISC-V: Zvfh (<span class="tt">__riscv_zvfh</span>) or Zvfhmin (<span class="tt">__riscv_zvfhmin</span>).</li>
 </ul>
 <p>It is always <span class="tt">true</span> when <span class="tt"><a class="el" href="group__spy__supports__fp16__vector__ops.html#ga9e2d4e00eebeefba6c87ec8327cce1a8">spy::supports::fp16::vector_ops</a></span> is <span class="tt">true</span>.</p>
@@ -202,10 +203,10 @@ Macros</h2></td></tr>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;_Float16 is not available.\n&quot;</span>;</div>
 <div class="line">  }</div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__spy__supports__fp16__scalar__ops_html_gacb467de2dd95487df026f548109427c2"><div class="ttname"><a href="group__spy__supports__fp16__scalar__ops.html#gacb467de2dd95487df026f548109427c2">spy::supports::fp16::scalar_ops</a></div><div class="ttdeci">constexpr bool scalar_ops</div><div class="ttdef"><b>Definition</b> types.hpp:103</div></div>
-<div class="ttc" id="agroup__spy__supports__fp16__type_html_ga878333415f4bd4faba6f926c40c06761"><div class="ttname"><a href="group__spy__supports__fp16__type.html#ga878333415f4bd4faba6f926c40c06761">spy::supports::fp16::type</a></div><div class="ttdeci">constexpr bool type</div><div class="ttdef"><b>Definition</b> types.hpp:79</div></div>
-<div class="ttc" id="agroup__spy__supports__fp16__vector__conversion_html_ga0c7ac286255786bb6af162c95f559368"><div class="ttname"><a href="#ga0c7ac286255786bb6af162c95f559368">spy::supports::fp16::vector_conversion</a></div><div class="ttdeci">constexpr bool vector_conversion</div><div class="ttdef"><b>Definition</b> types.hpp:132</div></div>
-<div class="ttc" id="agroup__spy__supports__fp16__vector__ops_html_ga9e2d4e00eebeefba6c87ec8327cce1a8"><div class="ttname"><a href="group__spy__supports__fp16__vector__ops.html#ga9e2d4e00eebeefba6c87ec8327cce1a8">spy::supports::fp16::vector_ops</a></div><div class="ttdeci">constexpr bool vector_ops</div><div class="ttdef"><b>Definition</b> types.hpp:156</div></div>
+<div class="ttc" id="agroup__spy__supports__fp16__scalar__ops_html_gacb467de2dd95487df026f548109427c2"><div class="ttname"><a href="group__spy__supports__fp16__scalar__ops.html#gacb467de2dd95487df026f548109427c2">spy::supports::fp16::scalar_ops</a></div><div class="ttdeci">constexpr bool scalar_ops</div><div class="ttdef"><b>Definition</b> types.hpp:117</div></div>
+<div class="ttc" id="agroup__spy__supports__fp16__type_html_ga878333415f4bd4faba6f926c40c06761"><div class="ttname"><a href="group__spy__supports__fp16__type.html#ga878333415f4bd4faba6f926c40c06761">spy::supports::fp16::type</a></div><div class="ttdeci">constexpr bool type</div><div class="ttdef"><b>Definition</b> types.hpp:92</div></div>
+<div class="ttc" id="agroup__spy__supports__fp16__vector__conversion_html_ga0c7ac286255786bb6af162c95f559368"><div class="ttname"><a href="#ga0c7ac286255786bb6af162c95f559368">spy::supports::fp16::vector_conversion</a></div><div class="ttdeci">constexpr bool vector_conversion</div><div class="ttdef"><b>Definition</b> types.hpp:147</div></div>
+<div class="ttc" id="agroup__spy__supports__fp16__vector__ops_html_ga9e2d4e00eebeefba6c87ec8327cce1a8"><div class="ttname"><a href="group__spy__supports__fp16__vector__ops.html#ga9e2d4e00eebeefba6c87ec8327cce1a8">spy::supports::fp16::vector_ops</a></div><div class="ttdeci">constexpr bool vector_ops</div><div class="ttdef"><b>Definition</b> types.hpp:172</div></div>
 </div><!-- fragment --> 
 </div>
 </div>

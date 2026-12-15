@@ -165,6 +165,7 @@ Changelog</h2>
 <li>Detect ARM bfloat16 instructions (<span class="tt"><a class="el" href="group__spy__supports__arm__bf16.html#ga90a8f18b5f7cbf20213794cdd00ad161">spy::supports::arm::bf16_</a></span>, <span class="tt"><a class="el" href="group__spy__supports__arm__bf16.html#gab3260705c215f5cf2a2b5cb9197b672b">SPY_SIMD_SUPPORTS_ARM_BF16</a></span>).</li>
 <li>Add <span class="tt"><a class="el" href="group__spy__undefined__simd.html#ga0440b5199ea82606359b2406bc0af647">SPY_SIMD_IS_UNKNOWN</a></span>, defined in a build without a SIMD set.</li>
 <li>Detect AVX-VNNI, GFNI, VAES, and VPCLMULQDQ, such as <span class="tt"><a class="el" href="group__spy__supports__gfni.html#ga3e8ac9c365ece2034afd59d143bcee7d">spy::supports::gfni_</a></span>.</li>
+<li>Detect <span class="tt">_Float16</span> and the packed half-precision conversions on PowerPC.</li>
 </ul>
 </li>
 <li>Bugs:<ul>
@@ -173,6 +174,9 @@ Changelog</h2>
 <li>Fix <span class="tt"><a class="el" href="group__spy__supports__cuda.html#gaad706954aedb6aaf6ff1a9858a971e00">spy::supports::cuda</a></span> for CUDA versions with a minor number of 0.</li>
 <li>Fix ordering of a SIMD set and its family: <span class="tt"><a class="el" href="group__spy__avx2.html#gaec02e7613e1f89e5e7376d7dafef7903">spy::avx2_</a> &lt;= <a class="el" href="group__spy__x86__simd.html#gafe36e492cb1d242cde15161dbaf30a90">spy::x86_simd_</a></span> is true.</li>
 <li>Fix NEON detection for 32-bit ARMv8-A.</li>
+<li>Fix <span class="tt"><a class="el" href="namespacespy_1_1supports_1_1fp16.html" title="Indicators of the half-precision support of the target.">spy::supports::fp16</a></span> for ARM and RISC-V builds with g++ 11 or 12, which have no <span class="tt">_Float16</span>: its indicators are <span class="tt">false</span>.</li>
+<li>Fix <span class="tt"><a class="el" href="group__spy__supports__fp16__scalar__ops.html#gacb467de2dd95487df026f548109427c2">spy::supports::fp16::scalar_ops</a></span> for RISC-V builds with Zhinx.</li>
+<li>Fix <span class="tt"><a class="el" href="group__spy__supports__fp16__vector__ops.html#ga9e2d4e00eebeefba6c87ec8327cce1a8">spy::supports::fp16::vector_ops</a></span> and <span class="tt"><a class="el" href="group__spy__supports__fp16__vector__conversion.html#ga0c7ac286255786bb6af162c95f559368">spy::supports::fp16::vector_conversion</a></span> for ARM builds with the floating-point instructions of MVE.</li>
 <li>Fix RVV detection for RISC-V builds with a Zve subset only.</li>
 <li>Fix comparison of a value without a version, such as <span class="tt"><a class="el" href="group__spy__clang.html#ga44e11301c6d2cc631d09a9226f92eb9c">spy::clang_</a></span>: <span class="tt">==</span> is symmetric, and <span class="tt">&lt;=&gt;</span> returns <span class="tt">equivalent</span> for every version of its vendor.</li>
 <li>Fix output of a disabled accelerator, which is now <span class="tt">Undefined CUDA version</span> for CUDA.</li>

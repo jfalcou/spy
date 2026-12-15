@@ -172,9 +172,9 @@ Macros</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Evaluates to <span class="tt">true</span> when one of these extensions provides vector arithmetic in IEEE-754 half precision:</p><ul>
+<p>Evaluates to <span class="tt">true</span> when <span class="tt"><a class="el" href="group__spy__supports__fp16__type.html#ga878333415f4bd4faba6f926c40c06761">spy::supports::fp16::type</a></span> is <span class="tt">true</span> and one of these extensions provides vector arithmetic in IEEE-754 half precision:</p><ul>
 <li>x86: AVX512-FP16 (<span class="tt">__AVX512FP16__</span>).</li>
-<li>ARM: the optional FP16 extension of Armv8.2-A (<span class="tt">__ARM_FEATURE_FP16_VECTOR_ARITHMETIC</span>).</li>
+<li>ARM: the optional FP16 extension of Armv8.2-A (<span class="tt">__ARM_FEATURE_FP16_VECTOR_ARITHMETIC</span>) or the floating-point instructions of MVE (<span class="tt">__ARM_FEATURE_MVE &amp; 2</span>).</li>
 <li>RISC-V: Zvfh (<span class="tt">__riscv_zvfh</span>).</li>
 </ul>
 <h2 class="groupheader">Example </h2>
@@ -200,10 +200,10 @@ Macros</h2></td></tr>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;_Float16 is not available.\n&quot;</span>;</div>
 <div class="line">  }</div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__spy__supports__fp16__scalar__ops_html_gacb467de2dd95487df026f548109427c2"><div class="ttname"><a href="group__spy__supports__fp16__scalar__ops.html#gacb467de2dd95487df026f548109427c2">spy::supports::fp16::scalar_ops</a></div><div class="ttdeci">constexpr bool scalar_ops</div><div class="ttdef"><b>Definition</b> types.hpp:103</div></div>
-<div class="ttc" id="agroup__spy__supports__fp16__type_html_ga878333415f4bd4faba6f926c40c06761"><div class="ttname"><a href="group__spy__supports__fp16__type.html#ga878333415f4bd4faba6f926c40c06761">spy::supports::fp16::type</a></div><div class="ttdeci">constexpr bool type</div><div class="ttdef"><b>Definition</b> types.hpp:79</div></div>
-<div class="ttc" id="agroup__spy__supports__fp16__vector__conversion_html_ga0c7ac286255786bb6af162c95f559368"><div class="ttname"><a href="group__spy__supports__fp16__vector__conversion.html#ga0c7ac286255786bb6af162c95f559368">spy::supports::fp16::vector_conversion</a></div><div class="ttdeci">constexpr bool vector_conversion</div><div class="ttdef"><b>Definition</b> types.hpp:132</div></div>
-<div class="ttc" id="agroup__spy__supports__fp16__vector__ops_html_ga9e2d4e00eebeefba6c87ec8327cce1a8"><div class="ttname"><a href="#ga9e2d4e00eebeefba6c87ec8327cce1a8">spy::supports::fp16::vector_ops</a></div><div class="ttdeci">constexpr bool vector_ops</div><div class="ttdef"><b>Definition</b> types.hpp:156</div></div>
+<div class="ttc" id="agroup__spy__supports__fp16__scalar__ops_html_gacb467de2dd95487df026f548109427c2"><div class="ttname"><a href="group__spy__supports__fp16__scalar__ops.html#gacb467de2dd95487df026f548109427c2">spy::supports::fp16::scalar_ops</a></div><div class="ttdeci">constexpr bool scalar_ops</div><div class="ttdef"><b>Definition</b> types.hpp:117</div></div>
+<div class="ttc" id="agroup__spy__supports__fp16__type_html_ga878333415f4bd4faba6f926c40c06761"><div class="ttname"><a href="group__spy__supports__fp16__type.html#ga878333415f4bd4faba6f926c40c06761">spy::supports::fp16::type</a></div><div class="ttdeci">constexpr bool type</div><div class="ttdef"><b>Definition</b> types.hpp:92</div></div>
+<div class="ttc" id="agroup__spy__supports__fp16__vector__conversion_html_ga0c7ac286255786bb6af162c95f559368"><div class="ttname"><a href="group__spy__supports__fp16__vector__conversion.html#ga0c7ac286255786bb6af162c95f559368">spy::supports::fp16::vector_conversion</a></div><div class="ttdeci">constexpr bool vector_conversion</div><div class="ttdef"><b>Definition</b> types.hpp:147</div></div>
+<div class="ttc" id="agroup__spy__supports__fp16__vector__ops_html_ga9e2d4e00eebeefba6c87ec8327cce1a8"><div class="ttname"><a href="#ga9e2d4e00eebeefba6c87ec8327cce1a8">spy::supports::fp16::vector_ops</a></div><div class="ttdeci">constexpr bool vector_ops</div><div class="ttdef"><b>Definition</b> types.hpp:172</div></div>
 </div><!-- fragment --> 
 </div>
 </div>

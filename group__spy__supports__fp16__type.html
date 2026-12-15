@@ -174,8 +174,8 @@ Macros</h2></td></tr>
 </div><div class="memdoc">
 <p>Evaluates to <span class="tt">true</span> when the compiler provides the <span class="tt">_Float16</span> type:</p><ul>
 <li>x86: SSE2 (<span class="tt">__SSE2__</span>) and a compiler that defines <span class="tt">__FLT16_MANT_DIG__</span>.</li>
-<li>ARM: the IEEE-754 format of half-precision (<span class="tt">__ARM_FP16_FORMAT_IEEE</span>).</li>
-<li>RISC-V: always.</li>
+<li>ARM: the IEEE-754 format of half-precision (<span class="tt">__ARM_FP16_FORMAT_IEEE</span>), with clang, or with g++ 13 or later.</li>
+<li>PowerPC and RISC-V: a compiler that defines <span class="tt">__FLT16_MANT_DIG__</span>.</li>
 </ul>
 <p>If it is <span class="tt">false</span>, the other indicators of <span class="tt"><a class="el" href="namespacespy_1_1supports_1_1fp16.html" title="Indicators of the half-precision support of the target.">spy::supports::fp16</a></span> are <span class="tt">false</span> as well.</p>
 <p>Code that names <span class="tt">_Float16</span> is guarded by the macro <span class="tt"><a class="el" href="#ga60cce8058f45f8f025a82603cb0bd8c5">SPY_SUPPORTS_FP16_TYPE</a></span>, since the discarded branch of <span class="tt">if constexpr</span> is <a class="el" href="spy_usage.html#usage-macros" title="Macros">still checked</a>.</p>
@@ -202,10 +202,10 @@ Macros</h2></td></tr>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;_Float16 is not available.\n&quot;</span>;</div>
 <div class="line">  }</div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__spy__supports__fp16__scalar__ops_html_gacb467de2dd95487df026f548109427c2"><div class="ttname"><a href="group__spy__supports__fp16__scalar__ops.html#gacb467de2dd95487df026f548109427c2">spy::supports::fp16::scalar_ops</a></div><div class="ttdeci">constexpr bool scalar_ops</div><div class="ttdef"><b>Definition</b> types.hpp:103</div></div>
-<div class="ttc" id="agroup__spy__supports__fp16__type_html_ga878333415f4bd4faba6f926c40c06761"><div class="ttname"><a href="#ga878333415f4bd4faba6f926c40c06761">spy::supports::fp16::type</a></div><div class="ttdeci">constexpr bool type</div><div class="ttdef"><b>Definition</b> types.hpp:79</div></div>
-<div class="ttc" id="agroup__spy__supports__fp16__vector__conversion_html_ga0c7ac286255786bb6af162c95f559368"><div class="ttname"><a href="group__spy__supports__fp16__vector__conversion.html#ga0c7ac286255786bb6af162c95f559368">spy::supports::fp16::vector_conversion</a></div><div class="ttdeci">constexpr bool vector_conversion</div><div class="ttdef"><b>Definition</b> types.hpp:132</div></div>
-<div class="ttc" id="agroup__spy__supports__fp16__vector__ops_html_ga9e2d4e00eebeefba6c87ec8327cce1a8"><div class="ttname"><a href="group__spy__supports__fp16__vector__ops.html#ga9e2d4e00eebeefba6c87ec8327cce1a8">spy::supports::fp16::vector_ops</a></div><div class="ttdeci">constexpr bool vector_ops</div><div class="ttdef"><b>Definition</b> types.hpp:156</div></div>
+<div class="ttc" id="agroup__spy__supports__fp16__scalar__ops_html_gacb467de2dd95487df026f548109427c2"><div class="ttname"><a href="group__spy__supports__fp16__scalar__ops.html#gacb467de2dd95487df026f548109427c2">spy::supports::fp16::scalar_ops</a></div><div class="ttdeci">constexpr bool scalar_ops</div><div class="ttdef"><b>Definition</b> types.hpp:117</div></div>
+<div class="ttc" id="agroup__spy__supports__fp16__type_html_ga878333415f4bd4faba6f926c40c06761"><div class="ttname"><a href="#ga878333415f4bd4faba6f926c40c06761">spy::supports::fp16::type</a></div><div class="ttdeci">constexpr bool type</div><div class="ttdef"><b>Definition</b> types.hpp:92</div></div>
+<div class="ttc" id="agroup__spy__supports__fp16__vector__conversion_html_ga0c7ac286255786bb6af162c95f559368"><div class="ttname"><a href="group__spy__supports__fp16__vector__conversion.html#ga0c7ac286255786bb6af162c95f559368">spy::supports::fp16::vector_conversion</a></div><div class="ttdeci">constexpr bool vector_conversion</div><div class="ttdef"><b>Definition</b> types.hpp:147</div></div>
+<div class="ttc" id="agroup__spy__supports__fp16__vector__ops_html_ga9e2d4e00eebeefba6c87ec8327cce1a8"><div class="ttname"><a href="group__spy__supports__fp16__vector__ops.html#ga9e2d4e00eebeefba6c87ec8327cce1a8">spy::supports::fp16::vector_ops</a></div><div class="ttdeci">constexpr bool vector_ops</div><div class="ttdef"><b>Definition</b> types.hpp:172</div></div>
 </div><!-- fragment --> 
 </div>
 </div>
