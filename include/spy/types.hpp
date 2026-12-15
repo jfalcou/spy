@@ -41,7 +41,7 @@
 #if defined(__FLT16_MANT_DIG__)
 #define SPY_SUPPORTS_FP16_TYPE
 
-#if defined(__riscv_zfh)
+#if defined(__riscv_zfh) || defined(__riscv_zhinx)
 #define SPY_SUPPORTS_FP16_SCALAR_OPS
 #endif
 
@@ -99,7 +99,7 @@ namespace spy::supports::fp16
   //! provides scalar arithmetic in IEEE-754 half precision:
   //! - x86: AVX512-FP16 (`__AVX512FP16__`).
   //! - ARM: the optional FP16 extension of Armv8.2-A (`__ARM_FEATURE_FP16_SCALAR_ARITHMETIC`).
-  //! - RISC-V: Zfh (`__riscv_zfh`).
+  //! - RISC-V: Zfh (`__riscv_zfh`) or Zhinx (`__riscv_zhinx`).
   //!
   //! @groupheader{Example}
   //! @godbolt{samples/fp16.cpp}

@@ -32,6 +32,15 @@ int main()
                fp16::vector_conversion || !fp16::vector_ops);
   }
 
+  std::cout << "== the scalar arithmetic follows the extensions of the build\n";
+  {
+#if defined(__riscv) && (defined(__riscv_zfh) || defined(__riscv_zhinx))
+    SPY_ASSERT("Zfh and Zhinx have the scalar arithmetic", fp16::scalar_ops == fp16::type);
+#elif defined(__riscv)
+    SPY_ASSERT("RISC-V without Zfh and Zhinx has none", !fp16::scalar_ops);
+#endif
+  }
+
   std::cout << "== the packed conversions follow the extensions of the build\n";
   {
 #if defined(__AVX512F__) && defined(__FLT16_MANT_DIG__)
