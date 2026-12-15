@@ -53,18 +53,13 @@ jobs:
       files: |
         .github/matrices/linux.yml
         .github/matrices/nvidia.yml
+        .github/matrices/macos.yml
 
   arm-tests:
     name: Linux
     uses: jfalcou/copacabana/.github/workflows/matrix.yml@38a5956c623fd607fad31ee0e8ea79ff823edec3
     with:
       file: .github/matrices/arm.yml
-
-  macos-tests:
-    name: MacOS
-    uses: jfalcou/copacabana/.github/workflows/matrix.yml@38a5956c623fd607fad31ee0e8ea79ff823edec3
-    with:
-      file: .github/matrices/macos.yml
 
   windows-tests:
     name: Windows

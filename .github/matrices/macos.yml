@@ -3,7 +3,7 @@
 ##  Copyright : SPY Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
-## Read by copacabana's matrix.yml: the macos jobs, one per row and configuration.
+## Read by copacabana's architectures.yml: the macos rows, one job on one runner.
 runs-on: macos-15
 rows:
   - { name: "clang", preset: "clang-macos" }
