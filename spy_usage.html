@@ -249,7 +249,15 @@ Macros</h1>
 <p><span class="tt"><a class="el" href="group__spy__avx2.html#gae51b1ab0ead0905152fbeb2f8b09d401">SPY_SIMD_IS_X86_AVX2</a></span> is not defined when a higher set is enabled, while <span class="tt"><a class="el" href="group__spy__avx2.html#ga40672e890a67f6b741aa319110679672">SPY_SIMD_SUPPORTS_AVX2</a></span> is defined for AVX2 and the higher sets.</p>
 <h1 class="doxsection"><a class="anchor" id="usage-indicators"></a>
 Indicators</h1>
-<p><a class="el" href="namespacespy_1_1supports.html" title="spy::supports"><span class="tt">spy::supports</span></a> contains indicators for POSIX, the sanitizers, the accelerators, half precision, and the <a class="el" href="group__spy__isa__supplemental.html" title="Supplemental Instruction Sets">supplemental instruction sets</a>. An indicator is <span class="tt">true</span> when its feature is enabled, and its entry gives the corresponding macro:</p>
+<p><a class="el" href="namespacespy_1_1supports.html" title="spy::supports"><span class="tt">spy::supports</span></a> contains indicators for:</p>
+<ul>
+<li>POSIX.</li>
+<li>the sanitizers.</li>
+<li>the accelerators.</li>
+<li>half precision.</li>
+<li>the <a class="el" href="group__spy__isa__supplemental.html" title="Supplemental Instruction Sets">supplemental instruction sets</a>.</li>
+</ul>
+<p>An indicator is <span class="tt">true</span> when its feature is enabled, and its entry gives the corresponding macro:</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;spy/spy.hpp&gt;</span></div>
 <div class="line"> </div>

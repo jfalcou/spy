@@ -142,7 +142,12 @@ $(function(){initNavTree('group__spy__compilers.html','',''); });
 <div class="contents">
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Compiler of the current translation unit, and literals for compiler versions. </p>
-<p>Clang-CL is reported as <span class="tt"><a class="el" href="group__spy__clangcl.html#ga71495056838ffd3261d8c29a62c0061b">spy::clangcl_</a></span>. <span class="tt"><a class="el" href="group__spy__clang.html#ga44e11301c6d2cc631d09a9226f92eb9c">spy::clang_</a></span> and <span class="tt"><a class="el" href="group__spy__msvc.html#ga5e019ae08051435258286ecb444d26c9">spy::msvc_</a></span> are then <span class="tt">false</span>. MinGW, ICPX, and Emscripten also have their own values. </p>
+<p>Each of these compilers has a value of its own:</p><ul>
+<li>Clang-CL: <span class="tt"><a class="el" href="group__spy__clangcl.html#ga71495056838ffd3261d8c29a62c0061b">spy::clangcl_</a></span>, with <span class="tt"><a class="el" href="group__spy__clang.html#ga44e11301c6d2cc631d09a9226f92eb9c">spy::clang_</a></span> and <span class="tt"><a class="el" href="group__spy__msvc.html#ga5e019ae08051435258286ecb444d26c9">spy::msvc_</a></span> <span class="tt">false</span>.</li>
+<li>MinGW: <span class="tt"><a class="el" href="group__spy__mingw32.html#ga6d64bf01072a09b6f81950b9a1d57363">spy::mingw32_</a></span> or <span class="tt"><a class="el" href="group__spy__mingw64.html#ga2253269996270fc62424370336504031">spy::mingw64_</a></span>, with <span class="tt"><a class="el" href="group__spy__gcc.html#gacaf6f178a45c29b11342a31f86d68c23">spy::gcc_</a></span> <span class="tt">false</span>.</li>
+<li>ICPX: <span class="tt"><a class="el" href="group__spy__dpcpp.html#ga362bdad39f1af605675ca0e52b436937">spy::dpcpp_</a></span>, with <span class="tt"><a class="el" href="group__spy__clang.html#ga44e11301c6d2cc631d09a9226f92eb9c">spy::clang_</a></span> <span class="tt">false</span>.</li>
+<li>Emscripten: <span class="tt"><a class="el" href="group__spy__emscripten.html#ga776c85e2f6da9ade3fef32d3a8288d13">spy::emscripten_</a></span>, with <span class="tt"><a class="el" href="group__spy__clang.html#ga44e11301c6d2cc631d09a9226f92eb9c">spy::clang_</a></span> <span class="tt">false</span>. </li>
+</ul>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-groups" class="groupheader"><a id="groups" name="groups"></a>
 Topics</h2></td></tr>
