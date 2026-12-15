@@ -21,7 +21,7 @@ namespace spy::_
   template<char... c> constexpr int find(int i0)
   {
     int  sz    = sizeof...(c);
-    char arr[] = {c...}; // NOSONAR - <array> is outside the two standard headers spy includes
+    char arr[] = {c...};
     while(i0 < sz && arr[ i0 ] != '\'') ++i0;
     return i0;
   }
@@ -31,7 +31,7 @@ namespace spy::_
     static_assert(((c == '\'' || (c >= '0' && c <= '9')) && ...),
                   "[SPY] - A version is written with digits separated by '");
 
-    char arr[] = {c...}; // NOSONAR - <array> is outside the two standard headers spy includes
+    char arr[] = {c...};
     int  value = 0;
     while(i0 < i1 && arr[ i0 ] != '\'') value = value * 10 + (arr[ i0++ ] - 48);
     return value;

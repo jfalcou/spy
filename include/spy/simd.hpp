@@ -22,12 +22,12 @@ namespace spy::_
   enum class simd_isa
   {
     undefined_ = -1,
-    x86_       = 1000, // NOSONAR - scoped enumerator, always named through simd_isa::
-    ppc_       = 2000, // NOSONAR - scoped enumerator, always named through simd_isa::
-    arm_       = 3000, // NOSONAR - scoped enumerator, always named through simd_isa::
+    x86_       = 1000,
+    ppc_       = 2000,
+    arm_       = 3000,
     arm_sve_   = 3500,
-    wasm_      = 4000, // NOSONAR - scoped enumerator, always named through simd_isa::
-    riscv_     = 5000  // NOSONAR - scoped enumerator, always named through simd_isa::
+    wasm_      = 4000,
+    riscv_     = 5000
   };
 
   enum class simd_version
@@ -105,7 +105,7 @@ namespace spy::_
   template<simd_version Version> constexpr int power_isa_level()
   {
     if constexpr(Version == simd_version::vsx_) return 206;
-    else return static_cast<int>(Version) % 1000; // NOSONAR - std::to_underlying needs C++23
+    else return static_cast<int>(Version) % 1000;
   }
 
   template<simd_version Version, _::stream OS> void print_power_isa_level(OS& os)
