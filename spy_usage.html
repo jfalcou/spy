@@ -147,6 +147,9 @@ $(function(){initNavTree('spy_usage.html','',''); });
     <a href="#usage-versions">Versions </a>
   </li>
   <li class="level1">
+    <a href="#usage-printing">Printed form </a>
+  </li>
+  <li class="level1">
     <a href="#usage-macros">Macros </a>
   </li>
   <li class="level1">
@@ -195,6 +198,37 @@ Versions</h1>
 <div class="line">}</div>
 <div class="ttc" id="anamespacespy_1_1literal_html"><div class="ttname"><a href="namespacespy_1_1literal.html">spy::literal</a></div><div class="ttdoc">User-defined literals for C++ standards and for the versions of compilers, standard libraries,...</div><div class="ttdef"><b>Definition</b> accelerator.hpp:287</div></div>
 </div><!-- fragment --><p>A value without a version, such as <span class="tt"><a class="el" href="group__spy__clang.html#ga44e11301c6d2cc631d09a9226f92eb9c">spy::clang_</a></span>, is equivalent to every version of clang.</p>
+<h1 class="doxsection"><a class="anchor" id="usage-printing"></a>
+Printed form</h1>
+<p>The printed form of a property has its name, then its version if it has one. For example, with g++ 14.2 on Ubuntu 24.04 and the options <span class="tt">-std=c++20 -mavx2 -mfma</span>:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Property  </th><th class="markdownTableHeadNone">Printed form  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group__spy__operating__system.html#gadb7c5be967e00cff21ae5b98cc12a7dc">spy::operating_system</a></span>  </td><td class="markdownTableBodyNone"><span class="tt">Linux</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group__spy__architecture.html#gaad5f2aa34188a02b894a0d8c7e402d6e">spy::architecture</a></span>  </td><td class="markdownTableBodyNone"><span class="tt">AMD64</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group__spy__data__model.html#gaa091fe192a7f9d0d164cf7546083200d">spy::data_model</a></span>  </td><td class="markdownTableBodyNone"><span class="tt">LP64</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group__spy__compiler.html#ga2d96c18fea5b9a06ac37487ab570599d">spy::compiler</a></span>  </td><td class="markdownTableBodyNone"><span class="tt">g++ v14.2.0</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group__spy__cpp__standard.html#ga2c2e1cf01b09e160c5aff3a529f47c15">spy::cpp_standard</a></span>  </td><td class="markdownTableBodyNone"><span class="tt">C++20</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group__spy__libc.html#ga03dc3f2a9b02b025902f9df3b2db53ab">spy::libc</a></span>  </td><td class="markdownTableBodyNone"><span class="tt">GNU Standard C Library v2.39.0</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group__spy__stdlib.html#gafe99b815db524eacf659ba8348ca2e0d">spy::stdlib</a></span>  </td><td class="markdownTableBodyNone"><span class="tt">GNU Standard C++ Library v2024.9.8</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group__spy__simd__instruction__set.html#ga45f64b82d4939d55865b0e6a311b2dde">spy::simd_instruction_set</a></span>  </td><td class="markdownTableBodyNone"><span class="tt">X86 AVX2 (with FMA3 support)</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group__spy__accelerator.html#ga74f9256a3c764807e60aa05c26bb57c9">spy::accelerator</a></span>  </td><td class="markdownTableBodyNone"><span class="tt">Undefined Accelerator</span>  </td></tr>
+</table>
+<p>The printed form of a SIMD set also includes:</p><ul>
+<li>the Power ISA level of a PowerPC set: <span class="tt">PPC VSX with ISA v3.0</span>.</li>
+<li>the register width of an SVE, SVE2, or RVV set: <span class="tt">ARM SVE (512 bits)</span>, or <span class="tt">ARM SVE (scalable)</span> without a fixed vector length.</li>
+<li>FMA3, FMA4, and XOP for an x86 set, each between parentheses, and no other supplemental set.</li>
+</ul>
+<p>A build without a SIMD set prints <span class="tt">Undefined SIMD instruction set</span>.</p>
 <h1 class="doxsection"><a class="anchor" id="usage-macros"></a>
 Macros</h1>
 <p>Names that do not depend on a template parameter are still looked up in the discarded branch of <span class="tt">if constexpr</span>. Code that only one toolchain can compile, such as a call to the <span class="tt">__builtin_assume</span> function of clang, must be guarded by a macro.</p>
@@ -212,7 +246,7 @@ Macros</h1>
 <div class="line"> </div>
 <div class="line"><span class="keywordtype">int</span> main() { std::cout &lt;&lt; half(42) &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>; }</div>
 </div><!-- fragment --><p>A version can only be tested in <span class="tt">#if</span> with the macros of the compiler itself, such as <span class="tt">__clang_major__</span>.</p>
-<p>The macro of a SIMD instruction set, such as <span class="tt"><a class="el" href="group__spy__avx2.html#gae51b1ab0ead0905152fbeb2f8b09d401">SPY_SIMD_IS_X86_AVX2</a></span>, is not defined when a higher set is enabled, while <span class="tt"><a class="el" href="group__spy__avx2.html#ga40672e890a67f6b741aa319110679672">SPY_SIMD_SUPPORTS_AVX2</a></span> is defined for AVX2 and the higher sets.</p>
+<p><span class="tt"><a class="el" href="group__spy__avx2.html#gae51b1ab0ead0905152fbeb2f8b09d401">SPY_SIMD_IS_X86_AVX2</a></span> is not defined when a higher set is enabled, while <span class="tt"><a class="el" href="group__spy__avx2.html#ga40672e890a67f6b741aa319110679672">SPY_SIMD_SUPPORTS_AVX2</a></span> is defined for AVX2 and the higher sets.</p>
 <h1 class="doxsection"><a class="anchor" id="usage-indicators"></a>
 Indicators</h1>
 <p><a class="el" href="namespacespy_1_1supports.html" title="spy::supports"><span class="tt">spy::supports</span></a> contains indicators for POSIX, the sanitizers, the accelerators, half precision, and the <a class="el" href="group__spy__isa__supplemental.html" title="Supplemental Instruction Sets">supplemental instruction sets</a>. An indicator is <span class="tt">true</span> when its feature is enabled, and its entry gives the corresponding macro:</p>

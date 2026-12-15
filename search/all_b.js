@@ -8,5 +8,6 @@ var searchData=
   ['fixed_5fsve_5f_5',['fixed_sve_',['../group__spy__fixed__sve.html#ga87a622f8c67c73f4fe59f001b18f5fea',1,'spy']]],
   ['fma4_5f_6',['fma4_',['../group__spy__supports__fma4.html#gab9f3868171c0d7fb154d4b1977a74291',1,'spy::supports']]],
   ['fma_5f_7',['fma_',['../group__spy__supports__fma.html#ga0200f9494553c13698aeb5afbaa62c22',1,'spy::supports']]],
-  ['from_20source_8',['Installation from source',['../setup.html#setup-source',1,'']]]
+  ['form_8',['Printed form',['../spy_usage.html#usage-printing',1,'']]],
+  ['from_20source_9',['Installation from source',['../setup.html#setup-source',1,'']]]
 ];

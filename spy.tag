@@ -4136,6 +4136,7 @@
     <filename>spy_usage.html</filename>
     <docanchor file="spy_usage.html" title="Comparison">usage-comparison</docanchor>
     <docanchor file="spy_usage.html" title="Versions">usage-versions</docanchor>
+    <docanchor file="spy_usage.html" title="Printed form">usage-printing</docanchor>
     <docanchor file="spy_usage.html" title="Macros">usage-macros</docanchor>
     <docanchor file="spy_usage.html" title="Indicators">usage-indicators</docanchor>
   </compound>

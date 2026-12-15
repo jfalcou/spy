@@ -8,5 +8,6 @@ var searchData=
   ['powerpc_20sets_5',['PowerPC Sets',['../group__spy__simd__ppc.html',1,'']]],
   ['ppc_5f_6',['ppc_',['../group__spy__ppc.html#ga8c2002bb781295ec1ee7f804b286819d',1,'spy']]],
   ['ppc_5fsimd_5f_7',['ppc_simd_',['../group__spy__ppc__simd.html#gab2ffd97aa24f01dd0d7fc3978b5f3757',1,'spy']]],
-  ['public_20release_8',['First public release.',['../changelog.html#autotoc_md25',1,'']]]
+  ['printed_20form_8',['Printed form',['../spy_usage.html#usage-printing',1,'']]],
+  ['public_20release_9',['First public release.',['../changelog.html#autotoc_md25',1,'']]]
 ];
