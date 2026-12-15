@@ -27,6 +27,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 API = "https://godbolt.org/api/compiler"
 TIMEOUT = 120
 DELAYS = (5, 30, 60)
+ANNOTATED_LINES = 20
 ANSI = re.compile(r"\x1b\[[0-9;]*[mK]")
 
 
@@ -77,17 +78,30 @@ def check(row, files):
     return ("failed" if answer["code"] else "passed"), text
 
 
+def escape(text, separators=""):
+    """Escape a value of a workflow command as @actions/core does, with ':' and ',' for a property."""
+    for character in "%\r\n" + separators:
+        text = text.replace(character, f"%{ord(character):02X}")
+    return text
+
+
 def report(results):
-    """Write the annotations and the summary of the job on GitHub."""
+    """Write the annotations and the summary of the job on GitHub, with the diagnostics of each row not passed."""
     if "GITHUB_STEP_SUMMARY" not in os.environ:
         return
     with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
         summary.write("| Row | File | Result |\n|---|---|---|\n")
-        for row, status in results:
+        for row, status, _ in results:
             summary.write(f"| {row['name']} | {row['file']} | {status} |\n")
-            if status != "passed":
-                level = "error" if status == "failed" else "warning"
-                print(f"::{level} title=Compiler Explorer::{row['name']}: {status}")
+        for row, status, diagnostics in results:
+            if status == "passed":
+                continue
+            level = "error" if status == "failed" else "warning"
+            title = escape(f"Compiler Explorer, {row['name']}: {status}", ":,")
+            message = escape("\n".join(diagnostics.splitlines()[:ANNOTATED_LINES]))
+            print(f"::{level} title={title}::{message}")
+            summary.write(f"\n<details><summary>{row['name']}: {status}</summary>\n\n")
+            summary.write(f"````\n{diagnostics}\n````\n\n</details>\n")
 
 
 def main():
@@ -105,12 +119,12 @@ def main():
                 status, diagnostics = check(row, files)
             except NoAnswer as error:
                 diagnostics = reason = str(error)
-        results.append((row, status))
+        results.append((row, status, diagnostics))
         print(f"{status:<12} {row['name']:<18} {row['file']}", flush=True)
         if status != "passed":
             print(diagnostics, flush=True)
     report(results)
-    return int(any(status == "failed" for _, status in results))
+    return int(any(status == "failed" for _, status, _ in results))
 
 
 if __name__ == "__main__":
