@@ -27,8 +27,11 @@
 //!   @defgroup spy_compilers Compilers
 //!   @brief Compiler of the current translation unit, and literals for compiler versions
 //!
-//!   Clang-CL is reported as `spy::clangcl_`. `spy::clang_` and `spy::msvc_` are then `false`.
-//!   MinGW, ICPX, and Emscripten also have their own values.
+//!   Each of these compilers has a value of its own:
+//!   - Clang-CL: `spy::clangcl_`, with `spy::clang_` and `spy::msvc_` `false`.
+//!   - MinGW: `spy::mingw32_` or `spy::mingw64_`, with `spy::gcc_` `false`.
+//!   - ICPX: `spy::dpcpp_`, with `spy::clang_` `false`.
+//!   - Emscripten: `spy::emscripten_`, with `spy::clang_` `false`.
 //!
 //!   @defgroup spy_standards Language Standards
 //!   @brief C++ standard, C standard library, and C++ standard library of the build
@@ -36,8 +39,11 @@
 //!   @defgroup spy_isa Instruction Sets
 //!   @brief SIMD instruction set and half-precision support enabled by the compiler flags
 //!
-//!   `spy::supports::fp16` contains the indicators for the `_Float16` type and for scalar
-//!   arithmetic, vector arithmetic, and packed conversions in half precision.
+//!   `spy::supports::fp16` contains the indicators of half precision:
+//!   - the `_Float16` type.
+//!   - scalar arithmetic.
+//!   - vector arithmetic.
+//!   - packed conversions.
 //!   @{
 //!     @defgroup spy_isa_supplemental Supplemental Instruction Sets
 //!     @brief Indicators of the instructions that extend a SIMD instruction set
