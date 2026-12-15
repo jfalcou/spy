@@ -432,6 +432,7 @@ int main()
   std::cout << std::endl;
 }
 
-#if defined(__aarch64__) && defined(__ARM_NEON) && !defined(SPY_SIMD_SUPPORTS_ASIMD)
+#if ((defined(__aarch64__) && defined(__ARM_NEON)) || defined(_M_ARM64)) &&                        \
+    !defined(SPY_SIMD_SUPPORTS_ASIMD)
 #error "SPY_SIMD_SUPPORTS_ASIMD is missing on an AArch64 build with Advanced SIMD"
 #endif

@@ -63,7 +63,8 @@ namespace spy
   using arch_type = _::arch_info<_::archs::ppc_>;
 #define SPY_ARCH_IS_PPC
 #elif defined(__arm__) || defined(__arm64) || defined(__thumb__) || defined(__TARGET_ARCH_ARM) ||  \
-    defined(__TARGET_ARCH_THUMB) || defined(_M_ARM) || defined(__ARM_ARCH_ISA_A64)
+    defined(__TARGET_ARCH_THUMB) || defined(_M_ARM) || defined(_M_ARM64) ||                        \
+    defined(__ARM_ARCH_ISA_A64)
   using arch_type = _::arch_info<_::archs::arm_>;
 #define SPY_ARCH_IS_ARM
 #elif defined(__wasm__)
