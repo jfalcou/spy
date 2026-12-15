@@ -39,7 +39,8 @@
 #define SPY_SIMD_VENDOR ::spy::_::simd_isa::arm_sve_
 #endif
 
-#if !defined(SPY_SIMD_DETECTED) && defined(__aarch64__) && defined(__ARM_NEON)
+#if !defined(SPY_SIMD_DETECTED) &&                                                                 \
+    ((defined(__aarch64__) && defined(__ARM_NEON)) || defined(_M_ARM64))
 #define SPY_SIMD_IS_ARM_ASIMD
 #define SPY_SIMD_DETECTED ::spy::_::simd_version::asimd_
 #endif
@@ -62,7 +63,7 @@
 #define SPY_SIMD_SUPPORTS_SVE
 #endif
 
-#if defined(__aarch64__) && defined(__ARM_NEON)
+#if (defined(__aarch64__) && defined(__ARM_NEON)) || defined(_M_ARM64)
 #define SPY_SIMD_SUPPORTS_ASIMD
 #endif
 

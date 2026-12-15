@@ -11,6 +11,7 @@ rows:
   - { name: "clang 13.0"      , compiler: "clang1300"             , file: "oldest_compilers", options: "-std=c++20" }
   - { name: "icx 2021.4"      , compiler: "icx202140"             , file: "oldest_compilers", options: "-std=c++20" }
   - { name: "msvc 19.29"      , compiler: "vcpp_v19_29_VS16_11_x64", file: "oldest_compilers", options: "-std:c++20" }
+  - { name: "msvc 19.29 arm64", compiler: "vcpp_v19_29_VS16_11_arm64", file: "msvc_arm64"   , options: "-std:c++20" }
   - { name: "msvc arm64"      , compiler: "vcpp_v19_latest_arm64" , file: "msvc_arm64"      , options: "-std:c++20" }
   - { name: "g++ 12 arm fp16" , compiler: "armg1250"              , file: "fp16_none"       , options: "-std=c++20 -march=armv8.2-a+fp16+simd -mfloat-abi=hard -mfp16-format=ieee" }
   - { name: "g++ 12 riscv"    , compiler: "rv64-gcc1250"          , file: "fp16_none"       , options: "-std=c++20 -march=rv64gc" }

@@ -41,7 +41,8 @@ int main()
     SPY_ASSERT("the architecture is not wasm", !(spy::architecture == spy::wasm_));
     SPY_ASSERT("the architecture is not riscv", !(spy::architecture == spy::riscv_));
 #elif defined(__arm__) || defined(__arm64) || defined(__thumb__) || defined(__TARGET_ARCH_ARM) ||  \
-    defined(__TARGET_ARCH_THUMB) || defined(_M_ARM) || defined(__ARM_ARCH_ISA_A64)
+    defined(__TARGET_ARCH_THUMB) || defined(_M_ARM) || defined(_M_ARM64) ||                        \
+    defined(__ARM_ARCH_ISA_A64)
     SPY_ASSERT("the architecture is not x86", !(spy::architecture == spy::x86_));
     SPY_ASSERT("the architecture is not amd64", !(spy::architecture == spy::amd64_));
     SPY_ASSERT("the architecture is not ppc", !(spy::architecture == spy::ppc_));
