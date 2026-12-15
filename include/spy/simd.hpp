@@ -274,21 +274,24 @@ namespace spy
 //!
 //! @subgroupheader{Comparison}
 //!
-//! A set compares greater than the sets it includes: `spy::avx_ > spy::sse41_` returns `true`. The
-//! SVE sets are ordered by their instructions, then by the presence of a fixed vector length:
-//! `spy::sve_ < spy::fixed_sve_ < spy::sve2_ < spy::fixed_sve2_`.
-//!
 //! The suffix of a PowerPC set is its Power ISA level. The VMX intrinsics of ISA 2.07 and later
 //! require VSX. Without VSX, the highest detected set is `spy::vmx_2_06_`. The higher VMX sets and
 //! `spy::vsx_` are only used in comparisons.
 //!
-//! A VSX set compares greater than the VMX sets of the same or a lower Power ISA level, and
-//! unordered with those of a higher level. `spy::vsx_` compares with the VMX sets as a set of
-//! ISA 2.06, and less than the other VSX sets.
+//! Within a family, the sets compare as follows:
+//!
+//! - A set compares greater than the sets it includes: `spy::avx_ > spy::sse41_` returns `true`.
+//! - `spy::asimd_` compares greater than `spy::neon_`.
+//! - The SVE sets are ordered by their instructions, then by the presence of a fixed vector length:
+//!   `spy::sve_ < spy::fixed_sve_ < spy::sve2_ < spy::fixed_sve2_`.
+//! - The RVV sets are ordered by the presence of a fixed vector length:
+//!   `spy::rvv_ < spy::fixed_rvv_`.
+//! - A VSX set compares greater than the VMX sets of the same or a lower Power ISA level, and
+//!   unordered with those of a higher level. `spy::vsx_` compares with the VMX sets as a set of
+//!   ISA 2.06, and less than the other VSX sets.
 //!
 //! Sets of different families (x86, PowerPC, ARM, SVE, WASM, RISC-V) compare unordered, except that
-//! the SVE sets compare greater than `spy::neon_` and `spy::asimd_`. Within the ARM family,
-//! `spy::asimd_` compares greater than `spy::neon_`.
+//! the SVE sets compare greater than `spy::neon_` and `spy::asimd_`.
 //!
 //! If the compiler flags enable no SIMD instruction set, `spy::simd_instruction_set` is
 //! `spy::undefined_simd_`, which compares unordered with every other set and family.

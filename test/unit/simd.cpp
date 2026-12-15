@@ -21,6 +21,12 @@ int main()
     SPY_ASSERT("sve_ is not avx2_", !(spy::sve_ >= spy::avx2_));
   }
 
+  std::cout << "== a fixed-length RVV set compares above the scalable one\n";
+  {
+    SPY_ASSERT("rvv_ < fixed_rvv_", spy::rvv_ < spy::fixed_rvv_);
+    SPY_ASSERT("fixed_rvv_ <= rvv_ is false", !(spy::fixed_rvv_ <= spy::rvv_));
+  }
+
   std::cout << "== a VSX set compares above the VMX of its level and below\n";
   {
     SPY_ASSERT("vsx_2_06_ >= vmx_2_06_", spy::vsx_2_06_ >= spy::vmx_2_06_);
