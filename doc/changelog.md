@@ -34,6 +34,8 @@ Change Log {#changelog}
   - Fix `spy::supports::cuda` for CUDA versions with a minor number of 0.
   - Fix ordering of a SIMD set and its family: `spy::avx2_ <= spy::x86_simd_` is true.
   - Fix NEON detection for 32-bit ARMv8-A.
+  - Fix `spy::supports::fp16` for ARM and RISC-V builds with g++ 11 or 12, which have no `_Float16`:
+    its indicators are `false`.
   - Fix RVV detection for RISC-V builds with a Zve subset only.
   - Fix comparison of a value without a version, such as `spy::clang_`: `==` is symmetric, and `<=>`
     returns `equivalent` for every version of its vendor.

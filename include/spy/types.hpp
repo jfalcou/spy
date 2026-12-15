@@ -9,7 +9,8 @@
 
 #if defined(SPY_ARCH_IS_ARM)
 #if defined(__ARM_FP16_FORMAT_IEEE) && __ARM_FP16_FORMAT_IEEE == 1 &&                              \
-    (!defined(__ARM_FP16_FORMAT_ALTERNATIVE) || __ARM_FP16_FORMAT_ALTERNATIVE == 0)
+    (!defined(__ARM_FP16_FORMAT_ALTERNATIVE) || __ARM_FP16_FORMAT_ALTERNATIVE == 0) &&             \
+    (!defined(__GNUC__) || defined(__clang__) || __GNUC__ >= 13)
 #define SPY_SUPPORTS_FP16_TYPE
 
 #if defined(__ARM_FEATURE_FP16_SCALAR_ARITHMETIC)
@@ -37,6 +38,7 @@
 #endif
 #endif
 #elif defined(SPY_ARCH_IS_RISCV)
+#if defined(__FLT16_MANT_DIG__)
 #define SPY_SUPPORTS_FP16_TYPE
 
 #if defined(__riscv_zfh)
@@ -48,6 +50,7 @@
 #define SPY_SUPPORTS_FP16_VECTOR_CONVERSION
 #elif defined(__riscv_zvfhmin)
 #define SPY_SUPPORTS_FP16_VECTOR_CONVERSION
+#endif
 #endif
 #endif
 
@@ -65,8 +68,9 @@ namespace spy::supports::fp16
   //!
   //! Evaluates to `true` when the compiler provides the `_Float16` type:
   //! - x86: SSE2 (`__SSE2__`) and a compiler that defines `__FLT16_MANT_DIG__`.
-  //! - ARM: the IEEE-754 format of half-precision (`__ARM_FP16_FORMAT_IEEE`).
-  //! - RISC-V: always.
+  //! - ARM: the IEEE-754 format of half-precision (`__ARM_FP16_FORMAT_IEEE`), with clang, or with
+  //!   g++ 13 or later.
+  //! - RISC-V: a compiler that defines `__FLT16_MANT_DIG__`.
   //!
   //! If it is `false`, the other indicators of `spy::supports::fp16` are `false` as well.
   //!
@@ -91,8 +95,8 @@ namespace spy::supports::fp16
   //================================================================================================
   //! @ingroup spy_supports_fp16_scalar_ops
   //!
-  //! Evaluates to `true` when one of these extensions provides scalar arithmetic in IEEE-754 half
-  //! precision:
+  //! Evaluates to `true` when `spy::supports::fp16::type` is `true` and one of these extensions
+  //! provides scalar arithmetic in IEEE-754 half precision:
   //! - x86: AVX512-FP16 (`__AVX512FP16__`).
   //! - ARM: the optional FP16 extension of Armv8.2-A (`__ARM_FEATURE_FP16_SCALAR_ARITHMETIC`).
   //! - RISC-V: Zfh (`__riscv_zfh`).
@@ -115,8 +119,8 @@ namespace spy::supports::fp16
   //================================================================================================
   //! @ingroup spy_supports_fp16_vector_conversion
   //!
-  //! Evaluates to `true` when one of these extensions provides packed conversions between half
-  //! precision and another IEEE-754 type:
+  //! Evaluates to `true` when `spy::supports::fp16::type` is `true` and one of these extensions
+  //! provides packed conversions between half and single precision, in both directions:
   //! - x86: AVX512-FP16 (`__AVX512FP16__`), AVX-512F (`__AVX512F__`), or F16C (`__F16C__`).
   //! - AArch64: Advanced SIMD (`__ARM_NEON`).
   //! - 32-bit ARM: the optional FP16 extension of Armv8.2-A
@@ -144,8 +148,8 @@ namespace spy::supports::fp16
   //================================================================================================
   //! @ingroup spy_supports_fp16_vector_ops
   //!
-  //! Evaluates to `true` when one of these extensions provides vector arithmetic in IEEE-754 half
-  //! precision:
+  //! Evaluates to `true` when `spy::supports::fp16::type` is `true` and one of these extensions
+  //! provides vector arithmetic in IEEE-754 half precision:
   //! - x86: AVX512-FP16 (`__AVX512FP16__`).
   //! - ARM: the optional FP16 extension of Armv8.2-A (`__ARM_FEATURE_FP16_VECTOR_ARITHMETIC`).
   //! - RISC-V: Zvfh (`__riscv_zvfh`).
