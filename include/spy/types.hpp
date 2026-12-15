@@ -70,6 +70,9 @@ namespace spy::supports::fp16
   //!
   //! If it is `false`, the other indicators of `spy::supports::fp16` are `false` as well.
   //!
+  //! Code that names `_Float16` is guarded by the macro `SPY_SUPPORTS_FP16_TYPE`, since the
+  //! discarded branch of `if constexpr` is [still checked](@ref usage-macros).
+  //!
   //! @groupheader{Example}
   //! @godbolt{samples/fp16.cpp}
   //================================================================================================
