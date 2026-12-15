@@ -280,7 +280,8 @@ namespace spy
   using arch_type = _::arch_info<_::archs::ppc_>;
 #define SPY_ARCH_IS_PPC
 #elif defined(__arm__) || defined(__arm64) || defined(__thumb__) || defined(__TARGET_ARCH_ARM) ||  \
-    defined(__TARGET_ARCH_THUMB) || defined(_M_ARM) || defined(__ARM_ARCH_ISA_A64)
+    defined(__TARGET_ARCH_THUMB) || defined(_M_ARM) || defined(_M_ARM64) ||                        \
+    defined(__ARM_ARCH_ISA_A64)
   using arch_type = _::arch_info<_::archs::arm_>;
 #define SPY_ARCH_IS_ARM
 #elif defined(__wasm__)
@@ -853,7 +854,8 @@ namespace spy::supports
 #define SPY_SIMD_IS_ARM_SVE
 #define SPY_SIMD_VENDOR ::spy::_::simd_isa::arm_sve_
 #endif
-#if !defined(SPY_SIMD_DETECTED) && defined(__aarch64__) && defined(__ARM_NEON)
+#if !defined(SPY_SIMD_DETECTED) &&                                                                 \
+    ((defined(__aarch64__) && defined(__ARM_NEON)) || defined(_M_ARM64))
 #define SPY_SIMD_IS_ARM_ASIMD
 #define SPY_SIMD_DETECTED ::spy::_::simd_version::asimd_
 #endif
@@ -871,7 +873,7 @@ namespace spy::supports
 #if defined(SPY_SIMD_SUPPORTS_SVE2) || defined(SPY_SIMD_IS_ARM_SVE)
 #define SPY_SIMD_SUPPORTS_SVE
 #endif
-#if defined(__aarch64__) && defined(__ARM_NEON)
+#if (defined(__aarch64__) && defined(__ARM_NEON)) || defined(_M_ARM64)
 #define SPY_SIMD_SUPPORTS_ASIMD
 #endif
 #if defined(SPY_SIMD_SUPPORTS_ASIMD) || defined(SPY_SIMD_SUPPORTS_SVE) ||                          \
