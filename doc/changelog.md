@@ -1,7 +1,7 @@
 Change Log {#changelog}
 ==========
 
-# Upcoming version
+# Version 4.0.0 - Cecily Lefort
 
 ## Changelog
 

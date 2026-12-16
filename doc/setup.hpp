@@ -23,8 +23,7 @@
 //!
 //! The CMake target of the library is `spy::spy`. It enables C++20 in the targets linked to it.
 //!
-//! The unit tests are enabled by default, and cannot be built from another project. Set
-//! `SPY_BUILD_TEST` to `OFF`:
+//! `FetchContent_MakeAvailable` fetches the library at the tag of `FetchContent_Declare`:
 //!
 //! @code{.cmake}
 //! cmake_minimum_required(VERSION 3.22)
@@ -34,8 +33,7 @@
 //! FetchContent_Declare(
 //!   spy
 //!   GIT_REPOSITORY https://github.com/jfalcou/spy.git
-//!   GIT_TAG v3.0.0)
-//! set(SPY_BUILD_TEST OFF CACHE BOOL "" FORCE)
+//!   GIT_TAG v4.0.0)
 //! FetchContent_MakeAvailable(spy)
 //!
 //! add_executable(test_spy main.cpp)
@@ -44,8 +42,7 @@
 //!
 //! @section setup-cpm CPM
 //!
-//! With [CPM](https://github.com/cpm-cmake/CPM.cmake#adding-cpm), `SPY_BUILD_TEST` is set in the
-//! `OPTIONS` of `CPMAddPackage`:
+//! With [CPM](https://github.com/cpm-cmake/CPM.cmake#adding-cpm), `CPMAddPackage` adds the library:
 //!
 //! @code{.cmake}
 //! cmake_minimum_required(VERSION 3.22)
@@ -55,8 +52,7 @@
 //! CPMAddPackage(
 //!   NAME spy
 //!   GITHUB_REPOSITORY jfalcou/spy
-//!   GIT_TAG v3.0.0
-//!   OPTIONS "SPY_BUILD_TEST OFF")
+//!   GIT_TAG v4.0.0)
 //!
 //! add_executable(test_spy main.cpp)
 //! target_link_libraries(test_spy PRIVATE spy::spy)
