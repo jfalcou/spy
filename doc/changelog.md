@@ -58,6 +58,10 @@ Change Log {#changelog}
   - Reject invalid version literals, such as `14.2_gcc` or `1'2'3'4_gcc`.
   - Fix output of `spy::ios_`, `spy::macos_`, `spy::clangcl_`, and SIMD families.
 
+## Our SPY:
+
+[Cecily Lefort](https://en.wikipedia.org/wiki/Cecily_Lefort)
+
 # Version 3.0.0 - Andrée Borrel
 
 ## Changelog
