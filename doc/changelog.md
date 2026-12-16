@@ -28,6 +28,7 @@ Change Log {#changelog}
   - Add `SPY_SIMD_IS_UNKNOWN`, defined in a build without a SIMD set.
   - Detect AVX-VNNI, GFNI, VAES, and VPCLMULQDQ, such as `spy::supports::gfni_`.
   - Detect `_Float16` and the packed half-precision conversions on PowerPC.
+  - Add the CMake option `SPY_EXTERNAL_DEPENDENCIES`, for taking copacabana from `COPACABANA_SOURCE_DIR`.
 
 - Bugs:
   - Fix compilation when `<spy/accelerator.hpp>` is included alone.
@@ -47,6 +48,9 @@ Change Log {#changelog}
   - Fix output of a disabled accelerator, which is now `Undefined CUDA version` for CUDA.
   - Fix ASIMD detection for AArch64 builds with `+nosimd`.
   - Fix the version reported for libc++ 10 and later.
+  - Fix `spy::llp64_` for 64-bit Windows, and the printed names of ILP64 and SILP64.
+  - Fix `SPY_DISABLE_SANITIZERS` under clang, and define the sanitizer macros for every compiler with
+    their attributes.
   - Fix `spy::supports::fp16::type` for x86 compilers without `_Float16`.
   - Fix half-precision conversion detection for AVX-512F, 32-bit x86, 32-bit NEON, and AArch64
     without Advanced SIMD.
