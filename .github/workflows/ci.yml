@@ -27,14 +27,14 @@ jobs:
   ##################################################################################################
   precommit:
     name: Meta Checks
-    uses: jfalcou/copacabana/.github/workflows/precommit.yml@38a5956c623fd607fad31ee0e8ea79ff823edec3
+    uses: jfalcou/copacabana/.github/workflows/precommit.yml@b008ece7487f0fad697b08ed5d586df9cc22b587
 
   ##################################################################################################
   ## Coverage report - informational
   ##################################################################################################
   coverage-report:
     name: Coverage
-    uses: jfalcou/copacabana/.github/workflows/coverage.yml@38a5956c623fd607fad31ee0e8ea79ff823edec3
+    uses: jfalcou/copacabana/.github/workflows/coverage.yml@b008ece7487f0fad697b08ed5d586df9cc22b587
     with:
       project: spy
       image: ghcr.io/jfalcou/compilers:doc-v1
@@ -47,7 +47,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: write
-    uses: jfalcou/copacabana/.github/workflows/architectures.yml@38a5956c623fd607fad31ee0e8ea79ff823edec3
+    uses: jfalcou/copacabana/.github/workflows/architectures.yml@b008ece7487f0fad697b08ed5d586df9cc22b587
     with:
       runs-on: avx512
       files: |
@@ -58,6 +58,6 @@ jobs:
 
   windows-tests:
     name: Windows
-    uses: jfalcou/copacabana/.github/workflows/matrix.yml@38a5956c623fd607fad31ee0e8ea79ff823edec3
+    uses: jfalcou/copacabana/.github/workflows/matrix.yml@b008ece7487f0fad697b08ed5d586df9cc22b587
     with:
       file: .github/matrices/windows.yml
