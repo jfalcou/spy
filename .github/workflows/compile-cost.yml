@@ -24,7 +24,7 @@ jobs:
     permissions:
       actions: read
       contents: write
-    uses: jfalcou/copacabana/.github/workflows/compile-cost.yml@38a5956c623fd607fad31ee0e8ea79ff823edec3
+    uses: jfalcou/copacabana/.github/workflows/compile-cost.yml@b008ece7487f0fad697b08ed5d586df9cc22b587 # v10.1.0
     with:
       project: spy
       series: true

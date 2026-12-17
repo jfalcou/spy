@@ -39,7 +39,7 @@ jobs:
 
       - name: Report the cycle
         if: steps.gate.outputs.run == 'true'
-        uses: jfalcou/copacabana/.github/actions/ci-cycle@38a5956c623fd607fad31ee0e8ea79ff823edec3
+        uses: jfalcou/copacabana/.github/actions/ci-cycle@b008ece7487f0fad697b08ed5d586df9cc22b587 # v10.1.0
         with:
           sha: ${{ github.event.workflow_run.head_sha }}
           pr: ${{ env.PR }}
