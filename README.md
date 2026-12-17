@@ -73,9 +73,8 @@ include(FetchContent)
 FetchContent_Declare(
   spy
   GIT_REPOSITORY https://github.com/jfalcou/spy.git
-  GIT_TAG        v3.0.0
+  GIT_TAG        v4.0.0
 )
-set(SPY_BUILD_TEST OFF CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(spy)
 
 target_link_libraries(your_target PRIVATE spy::spy)
@@ -87,8 +86,7 @@ target_link_libraries(your_target PRIVATE spy::spy)
 CPMAddPackage(
   NAME spy
   GITHUB_REPOSITORY jfalcou/spy
-  GIT_TAG v3.0.0
-  OPTIONS "SPY_BUILD_TEST OFF"
+  GIT_TAG v4.0.0
 )
 
 target_link_libraries(your_target PRIVATE spy::spy)

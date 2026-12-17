@@ -34,7 +34,7 @@ if(SPY_BUILD_TEST)
   include(${PROJECT_SOURCE_DIR}/cmake/compiler.cmake)
 endif()
 copa_project_version(
-  MAJOR 3
+  MAJOR 4
   MINOR 0
   PATCH 0
   REPOSITORY https://github.com/jfalcou/spy)
