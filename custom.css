@@ -86,6 +86,10 @@ div.code-output, pre.code-output {
     font-size: var(--code-font-size) !important;
 }
 
+a > code, a > span.tt {
+    color: var(--link-color);
+}
+
 code, div.code-output, pre.code-output {
     border-radius: var(--border-radius-small);
     border: 1px solid var(--separator-color);

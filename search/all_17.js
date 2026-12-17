@@ -12,7 +12,7 @@ var searchData=
   ['simd_5finstruction_5fset_9',['simd_instruction_set',['../group__spy__simd__instruction__set.html#ga45f64b82d4939d55865b0e6a311b2dde',1,'spy']]],
   ['source_10',['Installation from source',['../setup.html#setup-source',1,'']]],
   ['spy_11',['spy',['../namespacespy.html',1,'']]],
-  ['spy_3a_12',['SPY:',['../changelog.html#autotoc_md4',1,'Our SPY:'],['../changelog.html#autotoc_md7',1,'Our SPY:'],['../changelog.html#autotoc_md11',1,'Our SPY:'],['../changelog.html#autotoc_md14',1,'Our SPY:'],['../changelog.html#autotoc_md17',1,'Our SPY:'],['../changelog.html#autotoc_md20',1,'Our SPY:'],['../changelog.html#autotoc_md23',1,'Our SPY:'],['../changelog.html#autotoc_md26',1,'Our SPY:']]],
+  ['spy_3a_12',['SPY:',['../changelog.html#autotoc_md2',1,'Our SPY:'],['../changelog.html#autotoc_md5',1,'Our SPY:'],['../changelog.html#autotoc_md8',1,'Our SPY:'],['../changelog.html#autotoc_md12',1,'Our SPY:'],['../changelog.html#autotoc_md15',1,'Our SPY:'],['../changelog.html#autotoc_md18',1,'Our SPY:'],['../changelog.html#autotoc_md21',1,'Our SPY:'],['../changelog.html#autotoc_md24',1,'Our SPY:'],['../changelog.html#autotoc_md27',1,'Our SPY:']]],
   ['spy_3a_3aaccelerator_13',['spy::accelerator',['../group__spy__accelerator.html',1,'']]],
   ['spy_3a_3aamd64_5f_14',['spy::amd64_',['../group__spy__amd64.html',1,'']]],
   ['spy_3a_3aandroid_5f_15',['spy::android_',['../group__spy__android.html',1,'']]],

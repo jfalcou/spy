@@ -72,9 +72,9 @@ MathJax.Hub.Config({
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Logo" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname">spy<span id="projectnumber">&#160;v3.0.0</span>
+   <div id="projectname">spy<span id="projectnumber">&#160;v4.0.0</span>
    </div>
-   <div id="projectbrief">Andrée Borrel</div>
+   <div id="projectbrief">Cecily Lefort</div>
   </td>
  </tr>
  </tbody>
@@ -163,7 +163,7 @@ Standalone header</h1>
 </div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="setup-fetchcontent"></a>
 CMake FetchContent</h1>
 <p>The CMake target of the library is <span class="tt">spy::spy</span>. It enables C++20 in the targets linked to it.</p>
-<p>The unit tests are enabled by default, and cannot be built from another project. Set <span class="tt">SPY_BUILD_TEST</span> to <span class="tt">OFF</span>:</p>
+<p><span class="tt">FetchContent_MakeAvailable</span> fetches the library at the tag of <span class="tt">FetchContent_Declare</span>:</p>
 <div data-language="cmake"></div><div class="fragment"><div class="line">cmake_minimum_required(VERSION 3.22)</div>
 <div class="line">project(spy-fetch LANGUAGES CXX)</div>
 <div class="line"> </div>
@@ -171,15 +171,14 @@ CMake FetchContent</h1>
 <div class="line">FetchContent_Declare(</div>
 <div class="line">  spy</div>
 <div class="line">  GIT_REPOSITORY https://github.com/jfalcou/spy.git</div>
-<div class="line">  GIT_TAG v3.0.0)</div>
-<div class="line">set(SPY_BUILD_TEST OFF CACHE BOOL &quot;&quot; FORCE)</div>
+<div class="line">  GIT_TAG v4.0.0)</div>
 <div class="line">FetchContent_MakeAvailable(spy)</div>
 <div class="line"> </div>
 <div class="line">add_executable(test_spy main.cpp)</div>
 <div class="line">target_link_libraries(test_spy PRIVATE spy::spy)</div>
 </div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="setup-cpm"></a>
 CPM</h1>
-<p>With <a href="https://github.com/cpm-cmake/CPM.cmake#adding-cpm">CPM</a>, <span class="tt">SPY_BUILD_TEST</span> is set in the <span class="tt">OPTIONS</span> of <span class="tt">CPMAddPackage</span>:</p>
+<p>With <a href="https://github.com/cpm-cmake/CPM.cmake#adding-cpm">CPM</a>, <span class="tt">CPMAddPackage</span> adds the library:</p>
 <div data-language="cmake"></div><div class="fragment"><div class="line">cmake_minimum_required(VERSION 3.22)</div>
 <div class="line">project(spy-cpm LANGUAGES CXX)</div>
 <div class="line"> </div>
@@ -187,8 +186,7 @@ CPM</h1>
 <div class="line">CPMAddPackage(</div>
 <div class="line">  NAME spy</div>
 <div class="line">  GITHUB_REPOSITORY jfalcou/spy</div>
-<div class="line">  GIT_TAG v3.0.0</div>
-<div class="line">  OPTIONS &quot;SPY_BUILD_TEST OFF&quot;)</div>
+<div class="line">  GIT_TAG v4.0.0)</div>
 <div class="line"> </div>
 <div class="line">add_executable(test_spy main.cpp)</div>
 <div class="line">target_link_libraries(test_spy PRIVATE spy::spy)</div>

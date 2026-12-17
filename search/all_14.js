@@ -24,5 +24,5 @@ var searchData=
   ['operator_22_22_5fuc_21',['operator&quot;&quot;_uc',['../group__spy__literal__uc.html#ga141ca35abeaa849f24024f4be7f7f4ad',1,'spy::literal']]],
   ['operator_22_22_5fvms_22',['operator&quot;&quot;_vms',['../group__spy__literal__vms.html#ga0185af5f34808d630b5bb5ae3298ebd4',1,'spy::literal']]],
   ['operator_22_22_5fzos_23',['operator&quot;&quot;_zos',['../group__spy__literal__zos.html#gad3128246b59ebf104d95e6ad1656e6a6',1,'spy::literal']]],
-  ['our_20spy_3a_24',['Our SPY:',['../changelog.html#autotoc_md4',1,'Our SPY:'],['../changelog.html#autotoc_md7',1,'Our SPY:'],['../changelog.html#autotoc_md11',1,'Our SPY:'],['../changelog.html#autotoc_md14',1,'Our SPY:'],['../changelog.html#autotoc_md17',1,'Our SPY:'],['../changelog.html#autotoc_md20',1,'Our SPY:'],['../changelog.html#autotoc_md23',1,'Our SPY:'],['../changelog.html#autotoc_md26',1,'Our SPY:']]]
+  ['our_20spy_3a_24',['Our SPY:',['../changelog.html#autotoc_md2',1,'Our SPY:'],['../changelog.html#autotoc_md5',1,'Our SPY:'],['../changelog.html#autotoc_md8',1,'Our SPY:'],['../changelog.html#autotoc_md12',1,'Our SPY:'],['../changelog.html#autotoc_md15',1,'Our SPY:'],['../changelog.html#autotoc_md18',1,'Our SPY:'],['../changelog.html#autotoc_md21',1,'Our SPY:'],['../changelog.html#autotoc_md24',1,'Our SPY:'],['../changelog.html#autotoc_md27',1,'Our SPY:']]]
 ];

@@ -72,9 +72,9 @@ MathJax.Hub.Config({
  <tr id="projectrow">
   <td id="projectlogo"><a href="index.html"><img alt="Logo" src="logo.svg"/></a></td>
   <td id="projectalign">
-   <div id="projectname">spy<span id="projectnumber">&#160;v3.0.0</span>
+   <div id="projectname">spy<span id="projectnumber">&#160;v4.0.0</span>
    </div>
-   <div id="projectbrief">Andrée Borrel</div>
+   <div id="projectbrief">Cecily Lefort</div>
   </td>
  </tr>
  </tbody>
@@ -140,7 +140,7 @@ $(function(){initNavTree('changelog.html','',''); });
 <div class="contents">
 <div class="textblock"><p><a class="anchor" id="md__2____w_2spy_2spy_2doc_2changelog"></a></p>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md0"></a>
-Upcoming version</h1>
+Version 4.0.0 - Cecily Lefort</h1>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md1"></a>
 Changelog</h2>
 <ul>
@@ -166,6 +166,7 @@ Changelog</h2>
 <li>Add <span class="tt"><a class="el" href="group__spy__undefined__simd.html#ga0440b5199ea82606359b2406bc0af647">SPY_SIMD_IS_UNKNOWN</a></span>, defined in a build without a SIMD set.</li>
 <li>Detect AVX-VNNI, GFNI, VAES, and VPCLMULQDQ, such as <span class="tt"><a class="el" href="group__spy__supports__gfni.html#ga3e8ac9c365ece2034afd59d143bcee7d">spy::supports::gfni_</a></span>.</li>
 <li>Detect <span class="tt">_Float16</span> and the packed half-precision conversions on PowerPC.</li>
+<li>Add the CMake option <span class="tt">SPY_EXTERNAL_DEPENDENCIES</span>, for taking copacabana from <span class="tt">COPACABANA_SOURCE_DIR</span>.</li>
 </ul>
 </li>
 <li>Bugs:<ul>
@@ -183,6 +184,8 @@ Changelog</h2>
 <li>Fix output of a disabled accelerator, which is now <span class="tt">Undefined CUDA version</span> for CUDA.</li>
 <li>Fix ASIMD detection for AArch64 builds with <span class="tt">+nosimd</span>.</li>
 <li>Fix the version reported for libc++ 10 and later.</li>
+<li>Fix <span class="tt"><a class="el" href="group__spy__llp64.html#ga69ff1931c97c54de7c91ea79797fbb38">spy::llp64_</a></span> for 64-bit Windows, and the printed names of ILP64 and SILP64.</li>
+<li>Fix <span class="tt"><a class="el" href="group__spy__disable__sanitizers.html#ga066daa8dccdb3b7d026c43bf2bf4ea4d">SPY_DISABLE_SANITIZERS</a></span> under clang, and define the sanitizer macros for every compiler with their attributes.</li>
 <li>Fix <span class="tt"><a class="el" href="group__spy__supports__fp16__type.html#ga878333415f4bd4faba6f926c40c06761">spy::supports::fp16::type</a></span> for x86 compilers without <span class="tt">_Float16</span>.</li>
 <li>Fix half-precision conversion detection for AVX-512F, 32-bit x86, 32-bit NEON, and AArch64 without Advanced SIMD.</li>
 <li>Fix output of SIMD sets. Power ISA levels are printed as <span class="tt">v2.07</span>, sets without a fixed vector length as <span class="tt">(scalable)</span>. FMA3, FMA4, and XOP are printed after an x86 set only.</li>
@@ -194,9 +197,12 @@ Changelog</h2>
 </ul>
 </li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
+Our SPY:</h2>
+<p><a href="https://en.wikipedia.org/wiki/Cecily_Lefort">Cecily Lefort</a></p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
 Version 3.0.0 - Andrée Borrel</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
 Changelog</h2>
 <ul>
 <li><b>Breaking Changes</b><ul>
@@ -227,12 +233,12 @@ Changelog</h2>
 </ul>
 </li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
 Our SPY:</h2>
 <p><a href="https://en.wikipedia.org/wiki/Andr%C3%A9e_Borrel">Andrée Borrel</a></p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md6"></a>
 Version 2.0.0 - Denise Bloch</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md6"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md7"></a>
 Changelog</h2>
 <ul>
 <li>Features:<ul>
@@ -254,12 +260,12 @@ Changelog</h2>
 </ul>
 </li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md7"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md8"></a>
 Our SPY:</h2>
 <p><a href="https://en.wikipedia.org/wiki/Denise_Bloch">Denise Bloch</a></p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md8"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md9"></a>
 Version 1.1.0 - Julienne Aisner</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md9"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md10"></a>
 Changelog</h2>
 <ul>
 <li>Features:<ul>
@@ -283,18 +289,18 @@ Changelog</h2>
 </ul>
 </li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md10"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md11"></a>
 New Contributors</h2>
 <ul>
 <li><a href="https://github.com/ahoarau">@ahoarau</a> made their first contribution in <a href="https://github.com/jfalcou/spy/pull/40">https://github.com/jfalcou/spy/pull/40</a></li>
 <li><a href="https://github.com/jmgorius">@jmgorius</a> made their first contribution in <a href="https://github.com/jfalcou/spy/pull/44">https://github.com/jfalcou/spy/pull/44</a></li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md11"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md12"></a>
 Our SPY:</h2>
 <p><a href="https://en.wikipedia.org/wiki/Julienne_Aisner">Julienne Aisner</a></p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md12"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md13"></a>
 Version 1.0.0 - Alix d'Unienville</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md13"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md14"></a>
 Changelog</h2>
 <ul>
 <li><b>Breaking Changes</b><ul>
@@ -310,12 +316,12 @@ Changelog</h2>
 </ul>
 </li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md14"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md15"></a>
 Our SPY:</h2>
 <p><a href="https://en.wikipedia.org/wiki/Alix_d%27Unienville">Alix d'Unienville</a></p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md15"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md16"></a>
 Version 0.0.4 - Eileen Nearne</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md16"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md17"></a>
 Changelog</h2>
 <ul>
 <li>Infrastructure:<ul>
@@ -329,12 +335,12 @@ Changelog</h2>
 </ul>
 </li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md17"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md18"></a>
 Our SPY:</h2>
 <p><a href="https://en.wikipedia.org/wiki/Eileen_Nearne">Eileen Nearne</a></p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md18"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md19"></a>
 Version 0.0.3 - Virginia Hall</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md19"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md20"></a>
 Changelog</h2>
 <ul>
 <li>Infrastructure:<ul>
@@ -350,12 +356,12 @@ Changelog</h2>
 </ul>
 </li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md20"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md21"></a>
 Our SPY:</h2>
 <p><a href="https://en.wikipedia.org/wiki/Virginia_Hall">Virginia Hall</a></p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md21"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md22"></a>
 Version 0.0.2 - Blanche Charlet</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md22"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md23"></a>
 Changelog</h2>
 <ul>
 <li>Support for Continuous Integration</li>
@@ -363,12 +369,12 @@ Changelog</h2>
 <li>Added detectors for data model (LP64, LP32, and all that jazz)</li>
 <li>Added detectors for architecture brand</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md23"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md24"></a>
 Our SPY:</h2>
 <p><a href="https://en.wikipedia.org/wiki/Blanche_Charlet">Blanche Charlet</a></p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md24"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md25"></a>
 Version 0.0.1 - Peggy Knight</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md25"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md26"></a>
 First public release.</h2>
 <p>Support for:</p><ul>
 <li>OS vendor</li>
@@ -376,7 +382,7 @@ First public release.</h2>
 <li>libc version &amp; vendor</li>
 <li>stdlib version &amp; vendor</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md26"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md27"></a>
 Our SPY:</h2>
 <p><a href="https://en.wikipedia.org/wiki/Peggy_Knight">Peggy Knight</a> </p>
 </div></div><!-- contents -->
