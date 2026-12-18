@@ -55,3 +55,13 @@ jobs:
         run: |
           cmake --build --preset clang --config Release
           ctest --preset clang --build-config Release -j 2 --output-on-failure --no-tests=error --timeout 300
+
+      ## A package manager installs spy from this configure, and the install test finds it there.
+      - name: Install and build the install test
+        shell: bash
+        run: |
+          cmake --install build/clang --config Release --prefix "$PWD/deps/spy"
+          cmake -S test/integration/install-test -B build/install-test -G Ninja -DCMAKE_CXX_COMPILER=clang++ \
+                -DCMAKE_PREFIX_PATH="$PWD/deps/spy"
+          cmake --build build/install-test
+          ctest --test-dir build/install-test --output-on-failure --no-tests=error
