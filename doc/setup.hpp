@@ -10,6 +10,8 @@
 //!
 //! All of them provide the library as the header `<spy/spy.hpp>`.
 //!
+//! The CMake target of the library is `spy::spy`. It enables C++20 in the targets linked to it.
+//!
 //! @section setup-standalone Standalone header
 //!
 //! The `standalone` branch of the repository contains the whole library as a single header.
@@ -20,8 +22,6 @@
 //! @endcode
 //!
 //! @section setup-fetchcontent CMake FetchContent
-//!
-//! The CMake target of the library is `spy::spy`. It enables C++20 in the targets linked to it.
 //!
 //! `FetchContent_MakeAvailable` fetches the library at the tag of `FetchContent_Declare`:
 //!
@@ -56,6 +56,35 @@
 //!
 //! add_executable(test_spy main.cpp)
 //! target_link_libraries(test_spy PRIVATE spy::spy)
+//! @endcode
+//!
+//! @section setup-vcpkg vcpkg
+//!
+//! The [vcpkg](https://learn.microsoft.com/vcpkg/) port of the library is `jfalcou-spy`. A project
+//! lists it in its `vcpkg.json` manifest:
+//!
+//! @code{.json}
+//! {
+//!   "dependencies": [ "jfalcou-spy" ]
+//! }
+//! @endcode
+//!
+//! `find_package` finds the library that vcpkg installs:
+//!
+//! @code{.cmake}
+//! cmake_minimum_required(VERSION 3.22)
+//! project(spy-vcpkg LANGUAGES CXX)
+//!
+//! find_package(spy CONFIG REQUIRED)
+//!
+//! add_executable(test_spy main.cpp)
+//! target_link_libraries(test_spy PRIVATE spy::spy)
+//! @endcode
+//!
+//! The toolchain file of vcpkg installs the port when CMake generates the build tree:
+//!
+//! @code{.sh}
+//! cmake -S . -B build -DCMAKE_TOOLCHAIN_FILE=$VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake
 //! @endcode
 //!
 //! @section setup-source Installation from source
