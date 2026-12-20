@@ -4128,6 +4128,7 @@
     <docanchor file="setup.html" title="Standalone header">setup-standalone</docanchor>
     <docanchor file="setup.html" title="CMake FetchContent">setup-fetchcontent</docanchor>
     <docanchor file="setup.html" title="CPM">setup-cpm</docanchor>
+    <docanchor file="setup.html" title="vcpkg">setup-vcpkg</docanchor>
     <docanchor file="setup.html" title="Installation from source">setup-source</docanchor>
   </compound>
   <compound kind="page">

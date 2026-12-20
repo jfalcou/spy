@@ -150,19 +150,22 @@ $(function(){initNavTree('setup.html','',''); });
     <a href="#setup-cpm">CPM </a>
   </li>
   <li class="level1">
+    <a href="#setup-vcpkg">vcpkg </a>
+  </li>
+  <li class="level1">
     <a href="#setup-source">Installation from source </a>
   </li>
 </ul>
 </div>
 <div class="textblock"><p><b>SPY</b> is a header-only library for C++20 and later. The standalone header only requires a compiler, while the other installation methods also require CMake 3.22 or later.</p>
 <p>All of them provide the library as the header <span class="tt">&lt;spy/spy.hpp&gt;</span>.</p>
+<p>The CMake target of the library is <span class="tt">spy::spy</span>. It enables C++20 in the targets linked to it.</p>
 <h1 class="doxsection"><a class="anchor" id="setup-standalone"></a>
 Standalone header</h1>
 <p>The <span class="tt">standalone</span> branch of the repository contains the whole library as a single header. Download it into <span class="tt">include/spy</span>, where <span class="tt">include</span> is in the include path of the project:</p>
 <div data-language="sh"></div><div class="fragment"><div class="line">wget -P include/spy https://raw.githubusercontent.com/jfalcou/spy/refs/heads/standalone/spy.hpp</div>
 </div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="setup-fetchcontent"></a>
 CMake FetchContent</h1>
-<p>The CMake target of the library is <span class="tt">spy::spy</span>. It enables C++20 in the targets linked to it.</p>
 <p><span class="tt">FetchContent_MakeAvailable</span> fetches the library at the tag of <span class="tt">FetchContent_Declare</span>:</p>
 <div data-language="cmake"></div><div class="fragment"><div class="line">cmake_minimum_required(VERSION 3.22)</div>
 <div class="line">project(spy-fetch LANGUAGES CXX)</div>
@@ -190,6 +193,22 @@ CPM</h1>
 <div class="line"> </div>
 <div class="line">add_executable(test_spy main.cpp)</div>
 <div class="line">target_link_libraries(test_spy PRIVATE spy::spy)</div>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="setup-vcpkg"></a>
+vcpkg</h1>
+<p>The <a href="https://learn.microsoft.com/vcpkg/">vcpkg</a> port of the library is <span class="tt">jfalcou-spy</span>. A project lists it in its <span class="tt">vcpkg.json</span> manifest:</p>
+<div data-language="json"></div><div class="fragment"><div class="line">{</div>
+<div class="line">  &quot;dependencies&quot;: [ &quot;jfalcou-spy&quot; ]</div>
+<div class="line">}</div>
+</div><!-- fragment --><p><span class="tt">find_package</span> finds the library that vcpkg installs:</p>
+<div data-language="cmake"></div><div class="fragment"><div class="line">cmake_minimum_required(VERSION 3.22)</div>
+<div class="line">project(spy-vcpkg LANGUAGES CXX)</div>
+<div class="line"> </div>
+<div class="line">find_package(spy CONFIG REQUIRED)</div>
+<div class="line"> </div>
+<div class="line">add_executable(test_spy main.cpp)</div>
+<div class="line">target_link_libraries(test_spy PRIVATE spy::spy)</div>
+</div><!-- fragment --><p>The toolchain file of vcpkg installs the port when CMake generates the build tree:</p>
+<div data-language="sh"></div><div class="fragment"><div class="line">cmake -S . -B build -DCMAKE_TOOLCHAIN_FILE=$VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake</div>
 </div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="setup-source"></a>
 Installation from source</h1>
 <p>Clone the repository, then generate a build tree with CMake. Any generator can replace Ninja:</p>
