@@ -36,7 +36,9 @@ jobs:
       - name: Fetch copacabana at its pin, and install the declared packages
         shell: bash
         run: |
-          copa=$(sed -n 's/.*NAME COPACABANA.*GIT_TAG \([^ )]*\).*/\1/p' cmake/dependencies.cmake)
+          copa=$(awk '/NAME COPACABANA/ { found = 1 }
+                      found && /GIT_TAG/ { sub(/.*GIT_TAG[ \t]+/, ""); sub(/[ \t)].*/, ""); print; exit }' \
+                 cmake/dependencies.cmake)
           test -n "$copa"
           git clone --quiet https://github.com/jfalcou/copacabana deps/copacabana
           git -C deps/copacabana checkout --quiet "$copa"
