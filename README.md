@@ -54,7 +54,7 @@ int main()
 }
 ```
 
-Run this program on [Compiler Explorer](https://godbolt.org/).
+Run this program on [Compiler Explorer](https://godbolt.org/z/vd8ezeoY8).
 
 ## Installation
 
