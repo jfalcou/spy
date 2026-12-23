@@ -1,10 +1,9 @@
-//==================================================================================================
+//======================================================================================================================
 /*
-  SPY - C++ Information Broker
-  Copyright : SPY Project Contributors
+  SPDX-FileCopyrightText: SPY Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
-//==================================================================================================
+//======================================================================================================================
 #pragma once
 #include <spy/compiler.hpp>
 
@@ -46,7 +45,7 @@ namespace spy::supports
   //! Evaluates to `true` when the current translation unit is compiled with `-fsanitize=address`.
   //!
   //! @groupheader{Example}
-  //! @godbolt{samples/sanitizers.cpp}
+  //! @godbolt{doc/sanitizers.cpp,snippet}
   //==================================================================================================
   constexpr inline bool address_sanitizers_status = _::implementation_defined {};
 #else
@@ -66,7 +65,7 @@ namespace spy::supports
   //! Evaluates to `true` when the current translation unit is compiled with `-fsanitize=thread`.
   //!
   //! @groupheader{Example}
-  //! @godbolt{samples/sanitizers.cpp}
+  //! @godbolt{doc/sanitizers.cpp,snippet}
   //==================================================================================================
   constexpr inline bool thread_sanitizers_status = _::implementation_defined {};
 #else
@@ -83,7 +82,7 @@ namespace spy::supports
   //! Evaluates to `true` when the address or the thread sanitizer is enabled.
   //!
   //! @groupheader{Example}
-  //! @godbolt{samples/sanitizers.cpp}
+  //! @godbolt{doc/sanitizers.cpp,snippet}
   //==================================================================================================
   constexpr inline bool sanitizers_status = address_sanitizers_status || thread_sanitizers_status;
 }
@@ -101,7 +100,7 @@ namespace spy::supports
 //! @ingroup spy_disable_address_sanitizers
 //!
 //! @groupheader{Example}
-//! @godbolt{samples/disable-sanitizers.cpp}
+//! @godbolt{doc/disable-sanitizers.cpp,snippet}
 //==================================================================================================
 #define SPY_DISABLE_ADDRESS_SANITIZERS _::implementation_defined
 
@@ -113,7 +112,7 @@ namespace spy::supports
 //! @ingroup spy_disable_thread_sanitizers
 //!
 //! @groupheader{Example}
-//! @godbolt{samples/disable-sanitizers.cpp}
+//! @godbolt{doc/disable-sanitizers.cpp,snippet}
 //==================================================================================================
 #define SPY_DISABLE_THREAD_SANITIZERS  _::implementation_defined
 
@@ -126,7 +125,7 @@ namespace spy::supports
 //! @ingroup spy_disable_sanitizers
 //!
 //! @groupheader{Example}
-//! @godbolt{samples/disable-sanitizers.cpp}
+//! @godbolt{doc/disable-sanitizers.cpp,snippet}
 //==================================================================================================
 #define SPY_DISABLE_SANITIZERS         _::implementation_defined
 #else

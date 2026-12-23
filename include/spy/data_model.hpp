@@ -1,10 +1,9 @@
-//==================================================================================================
+//======================================================================================================================
 /*
-  SPY - C++ Information Broker
-  Copyright : SPY Project Contributors
+  SPDX-FileCopyrightText: SPY Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
-//==================================================================================================
+//======================================================================================================================
 #pragma once
 
 namespace spy::_
@@ -66,7 +65,7 @@ namespace spy
   //! `spy::lp64_`   | 32-bit `int`, 64-bit `long` and pointers
   //!
   //! @groupheader{Example}
-  //! @godbolt{samples/data_model.cpp}
+  //! @godbolt{doc/data_model.cpp,snippet}
   //================================================================================================
   constexpr inline auto data_model = data_model_type {};
 }

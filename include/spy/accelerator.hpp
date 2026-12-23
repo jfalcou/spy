@@ -1,10 +1,9 @@
-//==================================================================================================
+//======================================================================================================================
 /*
-  SPY - C++ Information Broker
-  Copyright : SPY Project Contributors
+  SPDX-FileCopyrightText: SPY Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
-//==================================================================================================
+//======================================================================================================================
 #pragma once
 
 #include <spy/detail.hpp>
@@ -99,7 +98,7 @@ namespace spy::supports
   //! [`_sycl` literal](@ref spy_literal_sycl).
   //!
   //! @groupheader{Example}
-  //! @godbolt{samples/sycl.cpp}
+  //! @godbolt{doc/sycl.cpp,snippet}
   //================================================================================================
   constexpr inline auto sycl = _::implementation_defined {};
 
@@ -129,7 +128,7 @@ namespace spy::supports
   //! [`_cuda` literal](@ref spy_literal_cuda).
   //!
   //! @groupheader{Example}
-  //! @godbolt{samples/cuda.cpp}
+  //! @godbolt{doc/cuda.cpp,snippet}
   //================================================================================================
   constexpr inline auto cuda = _::implementation_defined {};
 #else
@@ -162,7 +161,7 @@ namespace spy::supports
   //! and `spy::supports::hip` is `false`.
   //!
   //! @groupheader{Example}
-  //! @godbolt{samples/hip.cpp}
+  //! @godbolt{doc/hip.cpp,snippet}
   //================================================================================================
   constexpr inline auto hip = _::implementation_defined {};
 #else
@@ -190,7 +189,7 @@ namespace spy
   //! @ingroup spy_accelerator
   //!
   //! `spy::accelerator` can be compared to the values in the table with `==` and `!=`. It can also
-  //! be compared to a [version](@ref usage-versions), such as `12'0_cuda`, with `==`, `!=`, `<`,
+  //! be compared to a [version](@ref tutorial-versions), such as `12'0_cuda`, with `==`, `!=`, `<`,
   //! `<=`, `>`, and `>=`.
   //!
   //! A value in the table converts to `true` if it is the model of the current translation unit.
@@ -208,7 +207,7 @@ namespace spy
   //! `spy::sycl_` | SYCL  | `SPY_ACCELERATOR_IS_SYCL`
   //!
   //! @groupheader{Example}
-  //! @godbolt{samples/accelerator.cpp}
+  //! @godbolt{doc/accelerator.cpp,snippet}
   //================================================================================================
   constexpr inline auto accelerator = _::implementation_defined {};
 #else
@@ -229,8 +228,8 @@ namespace spy
   //! @ingroup spy_cuda
   //!
   //! `spy::cuda_` converts to `true`, and is equal to `spy::accelerator`, when the current
-  //! translation unit is compiled as CUDA. It is equivalent to every [version](@ref usage-versions)
-  //! of CUDA.
+  //! translation unit is compiled as CUDA. It is equivalent to every [version](@ref
+  //! tutorial-versions) of CUDA.
   constexpr inline auto cuda_ = supports::cuda_t<-1, 0, 0> {};
 
   //! @defgroup spy_hip spy::hip_
@@ -240,8 +239,8 @@ namespace spy
   //! @ingroup spy_hip
   //!
   //! `spy::hip_` converts to `true`, and is equal to `spy::accelerator`, when the current
-  //! translation unit is compiled as HIP. It is equivalent to every [version](@ref usage-versions)
-  //! of HIP. HIP code for an NVIDIA target is reported as `spy::cuda_`.
+  //! translation unit is compiled as HIP. It is equivalent to every [version](@ref
+  //! tutorial-versions) of HIP. HIP code for an NVIDIA target is reported as `spy::cuda_`.
   constexpr inline auto hip_  = supports::hip_t<-1, 0, 0> {};
 
   //! @defgroup spy_sycl spy::sycl_
@@ -251,8 +250,8 @@ namespace spy
   //! @ingroup spy_sycl
   //!
   //! `spy::sycl_` converts to `true`, and is equal to `spy::accelerator`, when the current
-  //! translation unit is compiled as SYCL. It is equivalent to every [version](@ref usage-versions)
-  //! of SYCL.
+  //! translation unit is compiled as SYCL. It is equivalent to every [version](@ref
+  //! tutorial-versions) of SYCL.
   constexpr inline auto sycl_ = supports::sycl_t<-1, 0, 0> {};
 }
 
@@ -278,7 +277,7 @@ namespace spy::_
 //! @ingroup spy_accelerator_device_pass
 //!
 //! @groupheader{Example}
-//! @godbolt{samples/device-pass.cpp}
+//! @godbolt{doc/device-pass.cpp,snippet}
 //==================================================================================================
 #define SPY_ACCELERATOR_DEVICE_PASS
 #endif
@@ -291,7 +290,7 @@ namespace spy::literal
 
   //! @ingroup spy_literal_cuda
   //!
-  //! `12'4_cuda` is [version](@ref usage-versions) 12.4.0 of CUDA. It can be compared to
+  //! `12'4_cuda` is [version](@ref tutorial-versions) 12.4.0 of CUDA. It can be compared to
   //! `spy::accelerator` and to `spy::supports::cuda`.
   template<char... c> consteval auto operator""_cuda()
   {
@@ -304,7 +303,7 @@ namespace spy::literal
 
   //! @ingroup spy_literal_hip
   //!
-  //! `6'2_hip` is [version](@ref usage-versions) 6.2.0 of HIP. It can be compared to
+  //! `6'2_hip` is [version](@ref tutorial-versions) 6.2.0 of HIP. It can be compared to
   //! `spy::accelerator` and to `spy::supports::hip`.
   template<char... c> consteval auto operator""_hip()
   {
@@ -317,7 +316,7 @@ namespace spy::literal
 
   //! @ingroup spy_literal_sycl
   //!
-  //! `2020'12_sycl` is [version](@ref usage-versions) 2020.12.0 of SYCL. It can be compared to
+  //! `2020'12_sycl` is [version](@ref tutorial-versions) 2020.12.0 of SYCL. It can be compared to
   //! `spy::accelerator` and to `spy::supports::sycl`.
   template<char... c> consteval auto operator""_sycl()
   {

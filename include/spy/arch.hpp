@@ -1,10 +1,9 @@
-//==================================================================================================
+//======================================================================================================================
 /*
-  SPY - C++ Information Broker
-  Copyright : SPY Project Contributors
+  SPDX-FileCopyrightText: SPY Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
-//==================================================================================================
+//======================================================================================================================
 #pragma once
 
 namespace spy::_
@@ -101,7 +100,7 @@ namespace spy
   //! `spy::x86_`     | IA-32, the 32-bit x86                   | `SPY_ARCH_IS_X86`
   //!
   //! @groupheader{Example}
-  //! @godbolt{samples/architecture.cpp}
+  //! @godbolt{doc/architecture.cpp,snippet}
   //================================================================================================
   constexpr inline arch_type architecture;
 }

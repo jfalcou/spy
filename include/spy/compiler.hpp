@@ -1,10 +1,9 @@
-//==================================================================================================
+//======================================================================================================================
 /*
-  SPY - C++ Information Broker
-  Copyright : SPY Project Contributors
+  SPDX-FileCopyrightText: SPY Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
-//==================================================================================================
+//======================================================================================================================
 #pragma once
 
 #include <spy/detail.hpp>
@@ -155,7 +154,7 @@ namespace spy
   //! @ingroup spy_compiler
   //!
   //! `spy::compiler` can be compared to the values in the table with `==` and `!=`. It can also be
-  //! compared to a [version](@ref usage-versions), such as `16'0_clang`, with `==`, `!=`, `<`,
+  //! compared to a [version](@ref tutorial-versions), such as `16'0_clang`, with `==`, `!=`, `<`,
   //! `<=`, `>`, and `>=`.
   //!
   //! A value in the table converts to `true` if it is the compiler of the current translation unit.
@@ -179,7 +178,7 @@ namespace spy
   //! `spy::nvhpc_`      | NVIDIA HPC SDK nvc++                  | `SPY_COMPILER_IS_NVHPC`
   //!
   //! @groupheader{Example}
-  //! @godbolt{samples/compiler.cpp}
+  //! @godbolt{doc/compiler.cpp,snippet}
   //================================================================================================
   constexpr inline compiler_type compiler;
 }
@@ -208,7 +207,7 @@ namespace spy
   //! @ingroup spy_clang
   //!
   //! `spy::clang_` converts to `true`, and is equal to `spy::compiler`, when the compiler is clang.
-  //! It is equivalent to every [version](@ref usage-versions) of clang.
+  //! It is equivalent to every [version](@ref tutorial-versions) of clang.
   constexpr inline auto clang_      = _::clang_t<-1, 0, 0> {};
 
   //! @defgroup spy_clangcl spy::clangcl_
@@ -218,7 +217,7 @@ namespace spy
   //! @ingroup spy_clangcl
   //!
   //! `spy::clangcl_` converts to `true`, and is equal to `spy::compiler`, when the compiler is
-  //! Clang-CL. It is equivalent to every [version](@ref usage-versions) of Clang-CL.
+  //! Clang-CL. It is equivalent to every [version](@ref tutorial-versions) of Clang-CL.
   constexpr inline auto clangcl_    = _::clangcl_t<-1, 0, 0> {};
 
   //! @defgroup spy_dpcpp spy::dpcpp_
@@ -228,7 +227,7 @@ namespace spy
   //! @ingroup spy_dpcpp
   //!
   //! `spy::dpcpp_` converts to `true`, and is equal to `spy::compiler`, when the compiler is Intel
-  //! DPC++/ICPX. It is equivalent to every [version](@ref usage-versions) of Intel DPC++/ICPX.
+  //! DPC++/ICPX. It is equivalent to every [version](@ref tutorial-versions) of Intel DPC++/ICPX.
   constexpr inline auto dpcpp_      = _::dpcpp_t<-1, 0, 0> {};
 
   //! @defgroup spy_emscripten spy::emscripten_
@@ -238,7 +237,7 @@ namespace spy
   //! @ingroup spy_emscripten
   //!
   //! `spy::emscripten_` converts to `true`, and is equal to `spy::compiler`, when the compiler is
-  //! Emscripten. It is equivalent to every [version](@ref usage-versions) of Emscripten.
+  //! Emscripten. It is equivalent to every [version](@ref tutorial-versions) of Emscripten.
   constexpr inline auto emscripten_ = _::emscripten_t<-1, 0, 0> {};
 
   //! @defgroup spy_gcc spy::gcc_
@@ -248,7 +247,7 @@ namespace spy
   //! @ingroup spy_gcc
   //!
   //! `spy::gcc_` converts to `true`, and is equal to `spy::compiler`, when the compiler is g++. It
-  //! is equivalent to every [version](@ref usage-versions) of g++.
+  //! is equivalent to every [version](@ref tutorial-versions) of g++.
   constexpr inline auto gcc_        = _::gcc_t<-1, 0, 0> {};
 
   //! @defgroup spy_intel spy::intel_
@@ -258,7 +257,7 @@ namespace spy
   //! @ingroup spy_intel
   //!
   //! `spy::intel_` converts to `true`, and is equal to `spy::compiler`, when the compiler is Intel
-  //! ICC. It is equivalent to every [version](@ref usage-versions) of Intel ICC.
+  //! ICC. It is equivalent to every [version](@ref tutorial-versions) of Intel ICC.
   constexpr inline auto intel_      = _::intel_t<-1, 0, 0> {};
 
   //! @defgroup spy_mingw32 spy::mingw32_
@@ -268,8 +267,8 @@ namespace spy
   //! @ingroup spy_mingw32
   //!
   //! `spy::mingw32_` converts to `true`, and is equal to `spy::compiler`, when the compiler is
-  //! MinGW for a 32-bit target. It is equivalent to every [version](@ref usage-versions) of MinGW
-  //! for a 32-bit target.
+  //! MinGW for a 32-bit target. It is equivalent to every [version](@ref tutorial-versions) of
+  //! MinGW for a 32-bit target.
   constexpr inline auto mingw32_    = _::mingw32_t<-1, 0, 0> {};
 
   //! @defgroup spy_mingw64 spy::mingw64_
@@ -279,8 +278,8 @@ namespace spy
   //! @ingroup spy_mingw64
   //!
   //! `spy::mingw64_` converts to `true`, and is equal to `spy::compiler`, when the compiler is
-  //! MinGW for a 64-bit target. It is equivalent to every [version](@ref usage-versions) of MinGW
-  //! for a 64-bit target.
+  //! MinGW for a 64-bit target. It is equivalent to every [version](@ref tutorial-versions) of
+  //! MinGW for a 64-bit target.
   constexpr inline auto mingw64_    = _::mingw64_t<-1, 0, 0> {};
 
   //! @defgroup spy_msvc spy::msvc_
@@ -290,7 +289,7 @@ namespace spy
   //! @ingroup spy_msvc
   //!
   //! `spy::msvc_` converts to `true`, and is equal to `spy::compiler`, when the compiler is MSVC.
-  //! It is equivalent to every [version](@ref usage-versions) of MSVC.
+  //! It is equivalent to every [version](@ref tutorial-versions) of MSVC.
   constexpr inline auto msvc_       = _::msvc_t<-1, 0, 0> {};
 
   //! @defgroup spy_nvcc spy::nvcc_
@@ -300,7 +299,7 @@ namespace spy
   //! @ingroup spy_nvcc
   //!
   //! `spy::nvcc_` converts to `true`, and is equal to `spy::compiler`, when the compiler is NVCC.
-  //! It is equivalent to every [version](@ref usage-versions) of NVCC.
+  //! It is equivalent to every [version](@ref tutorial-versions) of NVCC.
   constexpr inline auto nvcc_       = _::nvcc_t<-1, 0, 0> {};
 
   //! @defgroup spy_nvhpc spy::nvhpc_
@@ -310,7 +309,7 @@ namespace spy
   //! @ingroup spy_nvhpc
   //!
   //! `spy::nvhpc_` converts to `true`, and is equal to `spy::compiler`, when the compiler is nvc++.
-  //! It is equivalent to every [version](@ref usage-versions) of nvc++.
+  //! It is equivalent to every [version](@ref tutorial-versions) of nvc++.
   constexpr inline auto nvhpc_      = _::nvhpc_t<-1, 0, 0> {};
 }
 
@@ -322,7 +321,7 @@ namespace spy::literal
 
   //! @ingroup spy_literal_nvcc
   //!
-  //! `12'4_nvcc` is [version](@ref usage-versions) 12.4.0 of NVCC. It can be compared to
+  //! `12'4_nvcc` is [version](@ref tutorial-versions) 12.4.0 of NVCC. It can be compared to
   //! `spy::compiler`.
   template<char... c> consteval auto operator""_nvcc()
   {
@@ -335,7 +334,7 @@ namespace spy::literal
 
   //! @ingroup spy_literal_nvhpc
   //!
-  //! `24'5_nvhpc` is [version](@ref usage-versions) 24.5.0 of the NVIDIA HPC SDK. It can be
+  //! `24'5_nvhpc` is [version](@ref tutorial-versions) 24.5.0 of the NVIDIA HPC SDK. It can be
   //! compared to `spy::compiler`.
   template<char... c> consteval auto operator""_nvhpc()
   {
@@ -348,7 +347,7 @@ namespace spy::literal
 
   //! @ingroup spy_literal_msvc
   //!
-  //! `19'38_msvc` is [version](@ref usage-versions) 19.38.0 of MSVC. It can be compared to
+  //! `19'38_msvc` is [version](@ref tutorial-versions) 19.38.0 of MSVC. It can be compared to
   //! `spy::compiler`.
   template<char... c> consteval auto operator""_msvc()
   {
@@ -361,7 +360,7 @@ namespace spy::literal
 
   //! @ingroup spy_literal_mingw32
   //!
-  //! `13'2_mingw32` is [version](@ref usage-versions) 13.2.0 of MINGW32. It can be compared to
+  //! `13'2_mingw32` is [version](@ref tutorial-versions) 13.2.0 of MINGW32. It can be compared to
   //! `spy::compiler`.
   template<char... c> consteval auto operator""_mingw32()
   {
@@ -374,7 +373,7 @@ namespace spy::literal
 
   //! @ingroup spy_literal_mingw64
   //!
-  //! `13'2_mingw64` is [version](@ref usage-versions) 13.2.0 of MINGW64. It can be compared to
+  //! `13'2_mingw64` is [version](@ref tutorial-versions) 13.2.0 of MINGW64. It can be compared to
   //! `spy::compiler`.
   template<char... c> consteval auto operator""_mingw64()
   {
@@ -387,7 +386,7 @@ namespace spy::literal
 
   //! @ingroup spy_literal_intel
   //!
-  //! `19'10_intel` is [version](@ref usage-versions) 19.1 of Intel ICC, for which
+  //! `19'10_intel` is [version](@ref tutorial-versions) 19.1 of Intel ICC, for which
   //! `__INTEL_COMPILER` is 1910. It can be compared to `spy::compiler`.
   template<char... c> consteval auto operator""_intel()
   {
@@ -400,7 +399,7 @@ namespace spy::literal
 
   //! @ingroup spy_literal_dpcpp
   //!
-  //! `2024'2_dpcpp` is [version](@ref usage-versions) 2024.2.0 of Intel DPC++/ICPX. It can be
+  //! `2024'2_dpcpp` is [version](@ref tutorial-versions) 2024.2.0 of Intel DPC++/ICPX. It can be
   //! compared to `spy::compiler`.
   template<char... c> consteval auto operator""_dpcpp()
   {
@@ -413,7 +412,7 @@ namespace spy::literal
 
   //! @ingroup spy_literal_clang
   //!
-  //! `16'0_clang` is [version](@ref usage-versions) 16.0.0 of clang. It can be compared to
+  //! `16'0_clang` is [version](@ref tutorial-versions) 16.0.0 of clang. It can be compared to
   //! `spy::compiler`.
   template<char... c> consteval auto operator""_clang()
   {
@@ -426,7 +425,7 @@ namespace spy::literal
 
   //! @ingroup spy_literal_gcc
   //!
-  //! `13'2_gcc` is [version](@ref usage-versions) 13.2.0 of g++. It can be compared to
+  //! `13'2_gcc` is [version](@ref tutorial-versions) 13.2.0 of g++. It can be compared to
   //! `spy::compiler`.
   template<char... c> consteval auto operator""_gcc() { return _::literal_wrap<_::gcc_t, c...>(); }
 
@@ -436,7 +435,7 @@ namespace spy::literal
 
   //! @ingroup spy_literal_em
   //!
-  //! `3'1'50_em` is [version](@ref usage-versions) 3.1.50 of Emscripten. It can be compared to
+  //! `3'1'50_em` is [version](@ref tutorial-versions) 3.1.50 of Emscripten. It can be compared to
   //! `spy::compiler`.
   template<char... c> consteval auto operator""_em()
   {
@@ -449,7 +448,7 @@ namespace spy::literal
 
   //! @ingroup spy_literal_clangcl
   //!
-  //! `17'0_clangcl` is [version](@ref usage-versions) 17.0.0 of Clang-CL. It can be compared to
+  //! `17'0_clangcl` is [version](@ref tutorial-versions) 17.0.0 of Clang-CL. It can be compared to
   //! `spy::compiler`.
   template<char... c> consteval auto operator""_clangcl()
   {

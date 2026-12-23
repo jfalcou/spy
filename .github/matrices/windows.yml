@@ -1,9 +1,7 @@
 ##======================================================================================================================
-##  SPY - C++ Information Broker
-##  Copyright : SPY Project Contributors
+##  SPDX-FileCopyrightText: SPY Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
-## Read by copacabana's matrix.yml: the windows jobs, one per row and configuration.
 runs-on: windows-2022
 rows:
   - { name: "msvc"    , preset: "msvc"    }

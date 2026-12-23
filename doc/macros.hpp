@@ -1,3 +1,9 @@
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: SPY Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+*/
+//======================================================================================================================
 #error DO NOT INCLUDE - DOCUMENTATION PURPOSE ONLY
 
 //! @ingroup spy_android

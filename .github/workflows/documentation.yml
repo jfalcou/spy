@@ -1,6 +1,5 @@
 ##======================================================================================================================
-##  SPY - C++ Information Broker
-##  Copyright : SPY Project Contributors
+##  SPDX-FileCopyrightText: SPY Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
 name: SPY Documentation Generation
@@ -8,19 +7,18 @@ on:
   push:
     branches:
       - main
-  ## Builds nothing to deploy here: it reports what Doxygen said while generating the pages.
   pull_request:
     branches:
       - main
-  ## Rebuilds and redeploys the published site without a commit, for when a push skipped this workflow.
   workflow_dispatch:
 
 jobs:
   documentation:
     permissions:
       contents: write
-    uses: jfalcou/copacabana/.github/workflows/documentation.yml@b008ece7487f0fad697b08ed5d586df9cc22b587 # v10.1.0
+    uses: jfalcou/copacabana/.github/workflows/documentation.yml@a3fded3b1bc0e872b2878b675b4208232f278cb2
     with:
       project: spy
       coverage: true
+      min-parsed-files: 2
       image: ghcr.io/jfalcou/compilers:doc-v1

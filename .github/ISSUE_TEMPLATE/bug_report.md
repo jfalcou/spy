@@ -11,7 +11,7 @@ assignees: ''
 A clear and concise description of what the bug is.
 
 **To Reproduce**
-A code sample exhibiting the incorrect behavior, as small as possible while still exhibiting the bug. A Compiler Explorer link is the preferred way to share it.
+A code example exhibiting the incorrect behavior, as small as possible while still exhibiting the bug. A Compiler Explorer link is the preferred way to share it.
 
 **Expected behavior**
 A clear and concise description of what you expected to happen.

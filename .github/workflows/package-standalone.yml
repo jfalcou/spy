@@ -1,8 +1,8 @@
 ##======================================================================================================================
-##  SPY - C++ Information Broker
-##  Copyright : SPY Project Contributors
+##  SPDX-FileCopyrightText: SPY Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
+## Republishes the single header on the standalone branch, which has to exist before the first run.
 name: SPY Standalone Generation
 on:
   push:
@@ -15,7 +15,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
-    uses: jfalcou/copacabana/.github/workflows/package-standalone.yml@b008ece7487f0fad697b08ed5d586df9cc22b587 # v10.1.0
+    uses: jfalcou/copacabana/.github/workflows/package-standalone.yml@a3fded3b1bc0e872b2878b675b4208232f278cb2
     with:
       project: spy
       image: ghcr.io/jfalcou/compilers:minimal-v1

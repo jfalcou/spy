@@ -1,10 +1,9 @@
-##==================================================================================================
-##  SPY - C++ Information Broker
-##  Copyright : SPY Project Contributors
+##======================================================================================================================
+##  SPDX-FileCopyrightText: SPY Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
-##==================================================================================================
+##======================================================================================================================
 set(CMAKE_SYSTEM_NAME Linux)
-set(CMAKE_SYSTEM_PROCESSOR powerpc)
+set(CMAKE_SYSTEM_PROCESSOR ppc64)
 
 set(CMAKE_C_COMPILER powerpc64-linux-gnu-gcc-16)
 set(CMAKE_CXX_COMPILER powerpc64-linux-gnu-g++-16)

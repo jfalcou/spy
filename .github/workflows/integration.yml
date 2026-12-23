@@ -1,6 +1,5 @@
 ##======================================================================================================================
-##  SPY - C++ Information Broker
-##  Copyright : SPY Project Contributors
+##  SPDX-FileCopyrightText: SPY Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
 name: SPY Integration Tests
@@ -15,14 +14,14 @@ concurrency:
 
 jobs:
   integration:
-    uses: jfalcou/copacabana/.github/workflows/integration.yml@b008ece7487f0fad697b08ed5d586df9cc22b587 # v10.1.0
+    uses: jfalcou/copacabana/.github/workflows/integration.yml@a3fded3b1bc0e872b2878b675b4208232f278cb2
     with:
       project: spy
       cxx-compiler: clang++
       cxx-flags: -std=c++20
       image: ghcr.io/jfalcou/compilers:minimal-v1
 
-  ## The configure of a package manager: copacabana taken from the environment, CPM never called.
+  ## The configure of a package manager: the dependencies taken from the environment, CPM never called.
   external-dependencies:
     name: Dependencies from the environment
     runs-on: ubuntu-latest
@@ -34,33 +33,34 @@ jobs:
       - name: Fetch current branch
         uses: actions/checkout@v7
 
-      ## The pin of cmake/dependencies.cmake, so that this job and CPM read the same copacabana.
-      - name: Fetch copacabana at its pin
+      - name: Fetch copacabana at its pin, and install the declared packages
         shell: bash
         run: |
           copa=$(sed -n 's/.*NAME COPACABANA.*GIT_TAG \([^ )]*\).*/\1/p' cmake/dependencies.cmake)
           test -n "$copa"
           git clone --quiet https://github.com/jfalcou/copacabana deps/copacabana
           git -C deps/copacabana checkout --quiet "$copa"
+          cmake -DDEPENDENCIES=cmake/dependencies.cmake -DSOURCE="$PWD/deps" -DPREFIX="$PWD/deps/prefix" \
+                -DGENERATOR=Ninja -P deps/copacabana/copacabana/cmake/asset/install_dependencies.cmake
 
-      ## No _deps directory afterwards: CPM ran nothing.
       - name: Configure with the dependencies from the environment
         shell: bash
         run: |
-          cmake --preset clang -DSPY_EXTERNAL_DEPENDENCIES=ON -DCOPACABANA_SOURCE_DIR="$PWD/deps/copacabana"
-          test ! -d build/clang/_deps
+          cmake -S . -B build/external -G Ninja -DCMAKE_CXX_COMPILER=clang++ -DSPY_EXTERNAL_DEPENDENCIES=ON \
+                -DCOPACABANA_SOURCE_DIR="$PWD/deps/copacabana" -DCMAKE_PREFIX_PATH="$PWD/deps/prefix"
+          test ! -d build/external/_deps
 
       - name: Build and run the unit tests
         shell: bash
         run: |
-          cmake --build --preset clang --config Release
-          ctest --preset clang --build-config Release -j 2 --output-on-failure --no-tests=error --timeout 300
+          cmake --build build/external --target spy-test
+          ctest --test-dir build/external -j 2 --output-on-failure --no-tests=error --timeout 300
 
       ## A package manager installs spy from this configure, and the install test finds it there.
       - name: Install and build the install test
         shell: bash
         run: |
-          cmake --install build/clang --config Release --prefix "$PWD/deps/spy"
+          cmake --install build/external --prefix "$PWD/deps/spy"
           cmake -S test/integration/install-test -B build/install-test -G Ninja -DCMAKE_CXX_COMPILER=clang++ \
                 -DCMAKE_PREFIX_PATH="$PWD/deps/spy"
           cmake --build build/install-test

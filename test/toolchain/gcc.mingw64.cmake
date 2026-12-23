@@ -1,8 +1,7 @@
-##==================================================================================================
-##  SPY - C++ Information Broker
-##  Copyright : SPY Project Contributors
+##======================================================================================================================
+##  SPDX-FileCopyrightText: SPY Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
-##==================================================================================================
+##======================================================================================================================
 ## MINGW64_BIN is set by test/toolchain/setup_mingw64.sh, which the CI row sources before configuring.
 # cmake-lint: disable=W0106
 # DEFINED names the variable as ENV{MINGW64_BIN}, without the dollar cmake-lint asks for.

@@ -1,10 +1,9 @@
-//==================================================================================================
+//======================================================================================================================
 /*
-  SPY - C++ Information Broker
-  Copyright : SPY Project Contributors
+  SPDX-FileCopyrightText: SPY Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
-//==================================================================================================
+//======================================================================================================================
 #pragma once
 
 #if defined(__ARM_FEATURE_SVE2)
@@ -89,7 +88,7 @@ namespace spy::supports::arm
   //! (`__ARM_FEATURE_BF16` or `__ARM_FEATURE_BF16_VECTOR_ARITHMETIC`).
   //!
   //! @groupheader{Example}
-  //! @godbolt{samples/simd-additional.cpp}
+  //! @godbolt{doc/simd-additional.cpp,snippet}
   //================================================================================================
   constexpr inline bool bf16_ = _::implementation_defined {};
 #else

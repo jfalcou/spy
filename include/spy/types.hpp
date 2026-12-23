@@ -1,10 +1,9 @@
-//==================================================================================================
+//======================================================================================================================
 /*
-  SPY - C++ Information Broker
-  Copyright : SPY Project Contributors
+  SPDX-FileCopyrightText: SPY Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
-//==================================================================================================
+//======================================================================================================================
 #pragma once
 
 #if defined(SPY_ARCH_IS_ARM)
@@ -84,10 +83,10 @@ namespace spy::supports::fp16
   //! If it is `false`, the other indicators of `spy::supports::fp16` are `false` as well.
   //!
   //! Code that names `_Float16` is guarded by the macro `SPY_SUPPORTS_FP16_TYPE`, since the
-  //! discarded branch of `if constexpr` is [still checked](@ref usage-macros).
+  //! discarded branch of `if constexpr` is [still checked](@ref tutorial-macros).
   //!
   //! @groupheader{Example}
-  //! @godbolt{samples/fp16.cpp}
+  //! @godbolt{doc/fp16.cpp,snippet}
   //================================================================================================
   constexpr inline bool type = _::implementation_defined {};
 #else
@@ -112,7 +111,7 @@ namespace spy::supports::fp16
   //! - RISC-V: Zfh (`__riscv_zfh`) or Zhinx (`__riscv_zhinx`).
   //!
   //! @groupheader{Example}
-  //! @godbolt{samples/fp16.cpp}
+  //! @godbolt{doc/fp16.cpp,snippet}
   //================================================================================================
   constexpr inline bool scalar_ops = _::implementation_defined {};
 #else
@@ -142,7 +141,7 @@ namespace spy::supports::fp16
   //! It is always `true` when `spy::supports::fp16::vector_ops` is `true`.
   //!
   //! @groupheader{Example}
-  //! @godbolt{samples/fp16.cpp}
+  //! @godbolt{doc/fp16.cpp,snippet}
   //================================================================================================
   constexpr inline bool vector_conversion = _::implementation_defined {};
 #else
@@ -167,7 +166,7 @@ namespace spy::supports::fp16
   //! - RISC-V: Zvfh (`__riscv_zvfh`).
   //!
   //! @groupheader{Example}
-  //! @godbolt{samples/fp16.cpp}
+  //! @godbolt{doc/fp16.cpp,snippet}
   //================================================================================================
   constexpr inline bool vector_ops = _::implementation_defined {};
 #else

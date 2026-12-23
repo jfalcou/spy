@@ -1,6 +1,5 @@
 ##======================================================================================================================
-##  SPY - C++ Information Broker
-##  Copyright : SPY Project Contributors
+##  SPDX-FileCopyrightText: SPY Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
 ## What every test unit costs to compile: a push to main leaves the reference, a pull request reports the delta.
@@ -19,14 +18,13 @@ concurrency:
 
 jobs:
   compile-cost:
-    ## Reading the reference off another run asks more than the contents scope the token defaults to, and keeping the
-    ## series asks for a write: the job that publishes it is the only one that uses it.
     permissions:
       actions: read
       contents: write
-    uses: jfalcou/copacabana/.github/workflows/compile-cost.yml@b008ece7487f0fad697b08ed5d586df9cc22b587 # v10.1.0
+    uses: jfalcou/copacabana/.github/workflows/compile-cost.yml@a3fded3b1bc0e872b2878b675b4208232f278cb2
     with:
       project: spy
-      series: true
-      exclude: '^samples\.'
+      preset: clang-compile-cost
       image: ghcr.io/jfalcou/compilers:minimal-v1
+      series: true
+      exclude: '^doc\.'

@@ -1,10 +1,9 @@
-//==================================================================================================
+//======================================================================================================================
 /*
-  SPY - C++ Information Broker
-  Copyright : SPY Project Contributors
+  SPDX-FileCopyrightText: SPY Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
-//==================================================================================================
+//======================================================================================================================
 #pragma once
 
 #if defined(__APPLE__) || defined(__APPLE_CC__) || defined(macintosh)
@@ -113,7 +112,7 @@ namespace spy
   //! `spy::windows_` | Windows          | `SPY_OS_IS_WINDOWS`
   //!
   //! @groupheader{Example}
-  //! @godbolt{samples/os.cpp}
+  //! @godbolt{doc/os.cpp,snippet}
   //================================================================================================
   constexpr inline os_type operating_system;
 }
@@ -230,7 +229,7 @@ namespace spy::supports
   //! default.
   //!
   //! @groupheader{Example}
-  //! @godbolt{samples/posix.cpp}
+  //! @godbolt{doc/posix.cpp,snippet}
   //================================================================================================
   constexpr inline auto posix_ = _::implementation_defined {};
 #else

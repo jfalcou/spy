@@ -1,18 +1,14 @@
 ##======================================================================================================================
-##  SPY - C++ Information Broker
-##  Copyright : SPY Project Contributors
+##  SPDX-FileCopyrightText: SPY Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
-## Keeps the action references in .github/workflows current. Everything lands in one grouped pull
-## request a week rather than one per action, and a SHA pin is rewritten along with the version
-## comment that documents it - which is what makes pinning by commit sustainable by hand.
+## Keeps the action references in .github/workflows current, in one grouped pull request a week.
 version: 2
 updates:
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
       interval: "weekly"
-    ## The jfalcou references move through minato, which opens its own pull requests.
     ignore:
       - dependency-name: "jfalcou/*"
     groups:

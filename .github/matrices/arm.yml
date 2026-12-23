@@ -1,9 +1,7 @@
 ##======================================================================================================================
-##  SPY - C++ Information Broker
-##  Copyright : SPY Project Contributors
+##  SPDX-FileCopyrightText: SPY Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
-## Read by copacabana's architectures.yml: the ARM rows, one job on one runner.
 runs-on: ubuntu-26.04-arm
 build-targets: spy-test
 rows:

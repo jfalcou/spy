@@ -1,38 +1,39 @@
 ##======================================================================================================================
-##  SPY - C++ Information Broker
-##  Copyright : SPY Project Contributors
+##  SPDX-FileCopyrightText: SPY Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
-##======================================================================================================================
-## Only what belongs to this project. What the fleet shares comes from the @INCLUDE at the bottom, what can be worked
-## out from the project's name is worked out there too, and anything named nowhere is a doxygen default we have no
-## reason to restate.
 ##======================================================================================================================
 
 PROJECT_BRIEF          = "Cecily Lefort"
 PROJECT_LOGO           = logo.svg
+PROJECT_ICON           = logo.svg
 LAYOUT_FILE            = layout.xml
 
-## What to read, and where the @include of a snippet looks for its file
-INPUT                  = ../include .
+## What to read, and where @godbolt looks for an example file. A folder of further pages, such as a
+## tutorial, is added to INPUT. The tree lists the groups in the order Doxygen reads them, so reference.hpp comes
+## before the other files of doc/.
+INPUT                  = ../include reference.hpp .
 INCLUDE_PATH           = ../include
 EXAMPLE_PATH           = ../test .
-FILE_PATTERNS          = *.hpp *.md
+## The contribution guide, which doc/contributing.md shows between its two [contributing] markers.
+EXAMPLE_PATH          += ../CONTRIBUTING.md
+FILE_PATTERNS          = *.h *.hpp *.md
+## The namespaces of HIDDEN_NAMESPACES, _ by default, that copa_setup_doxygen finds in ../include. Further symbols
+## to hide go after it.
+EXCLUDE_SYMBOLS        = $(DOXYGEN_EXCLUDED)
 
-## The implementation namespace is not part of the interface
-EXCLUDE_SYMBOLS        = spy::_*
-
+## How much of a page to unfold
+SEPARATE_MEMBER_PAGES  = NO
+## YES shows on each class page the header that declares the class.
+SHOW_HEADERFILE        = NO
+## YES titles a class page and its line in the tree by the class name, without its namespace.
+HIDE_SCOPE_NAMES       = YES
 TOC_INCLUDE_HEADINGS   = 5
-GENERATE_LATEX         = NO
 
-##======================================================================================================================
-## What the fleet shares, last so that it wins over anything above
-##======================================================================================================================
 @INCLUDE               = $(DOXYGEN_ASSETS)/base.doxyfile
-
+GENERATE_LATEX         = NO
 ## The image the social card metadata in head.html points at, published beside the pages.
 HTML_EXTRA_FILES      += card.png
-
-## The API groups read in the order the axes are declared, the one the navigation panel shows, rather than alphabetically.
-SORT_GROUP_NAMES       = NO
-
+## YES adds to each member of a group the header that declares it.
 SHOW_GROUPED_MEMB_INC  = NO
+## NO lists the groups in the order the pages define them, YES in alphabetical order.
+SORT_GROUP_NAMES       = NO

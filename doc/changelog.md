@@ -1,9 +1,21 @@
-Change Log {#changelog}
-==========
+Changelog {#changelog}
+=========
+
+# Upcoming version
+
+## Breaking Changes
+
+  * Require CMake 3.24 to configure the project
+
+## Features
+
+  * Add spy::version and spy::codename, the release number and name
+
+## Documentation
+
+  * Reorganize the documentation into the Installation, Tutorial, Testing, and Contributing pages
 
 # Version 4.0.0 - Cecily Lefort
-
-## Changelog
 
 - **Breaking Changes**
   - Report nvc++ as `spy::nvhpc_` (`SPY_COMPILER_IS_NVHPC`) instead of `spy::gcc_`.
@@ -68,8 +80,6 @@ Change Log {#changelog}
 
 # Version 3.0.0 - Andrée Borrel
 
-## Changelog
-
 - **Breaking Changes**
   - Report Clang-CL as `spy::clangcl_` (`SPY_COMPILER_IS_CLANGCL`) instead of `spy::msvc_`.
   - Report MINGW32 as `spy::mingw32_` (`SPY_COMPILER_IS_MINGW32`) and MINGW64 as `spy::mingw64_`
@@ -102,8 +112,6 @@ Change Log {#changelog}
 
 # Version 2.0.0 - Denise Bloch
 
-## Changelog
-
 - Features:
   - **[BREAKING CHANGE]** Move to C++20 to improve compile times.
   - Detect RISC-V and RISC-V SIMD instructions sets.
@@ -124,8 +132,6 @@ Change Log {#changelog}
 [Denise Bloch](https://en.wikipedia.org/wiki/Denise_Bloch)
 
 # Version 1.1.0 - Julienne Aisner
-
-## Changelog
 
 - Features:
   - Split PPC VMX/VSX detection to take PPC ISA into account.
@@ -154,7 +160,6 @@ Change Log {#changelog}
 
 # Version 1.0.0 - Alix d'Unienville
 
-## Changelog
 - **Breaking Changes**
   - ARM Neon and ASIMD discrimination are in line with SSE-like extensions. `spy::asimd_` is now a descendant of `spy::neon_`. This leads to the removal of `spy::supports_aarch64`
 
@@ -170,7 +175,6 @@ Change Log {#changelog}
 
 # Version 0.0.4 - Eileen Nearne
 
-## Changelog
 - Infrastructure:
   - Fix Circle CI use of compilers and proper dockers
   - More strict warnings handling in test
@@ -184,7 +188,6 @@ Change Log {#changelog}
 
 # Version 0.0.3 - Virginia Hall
 
-## Changelog
 - Infrastructure:
   - Fixed #5 - SPY now provide a Conan package recipe
   - Documentation now uses [Markdeep](https://casual-effects.com/markdeep/)
@@ -200,7 +203,6 @@ Change Log {#changelog}
 
 # Version 0.0.2 - Blanche Charlet
 
-## Changelog
  - Support for Continuous Integration
  - Fixed #2 - detecting compile-time support for SIMD instructions sets
  - Added detectors for data model (LP64, LP32, and all that jazz)

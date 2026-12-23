@@ -1,3 +1,7 @@
+##======================================================================================================================
+##  SPDX-FileCopyrightText: SPY Project Contributors
+##  SPDX-License-Identifier: BSL-1.0
+##======================================================================================================================
 # Compiled Object files
 *.slo
 *.lo
@@ -43,5 +47,4 @@ Testing/
 .cache
 compile_commands.json
 
-## Doxygen writes the tagfile into the build output; a copy in the source tree only goes stale.
 doc/*.tag

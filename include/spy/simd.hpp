@@ -1,10 +1,9 @@
-//==================================================================================================
+//======================================================================================================================
 /*
-  SPY - C++ Information Broker
-  Copyright : SPY Project Contributors
+  SPDX-FileCopyrightText: SPY Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
-//==================================================================================================
+//======================================================================================================================
 #pragma once
 
 #include <spy/simd/arm.hpp>
@@ -307,7 +306,7 @@ namespace spy
 //!
 //! Functions calling intrinsics require the same guard as the corresponding header:
 //!
-//! @godbolt{samples/simd-macros.cpp}
+//! @godbolt{doc/simd-macros.cpp,snippet}
 //!
 //! | Macro                        | Set              |
 //! | ---------------------------- | ---------------- |
@@ -354,7 +353,7 @@ namespace spy
 //! contain 128 bits, without any double-precision vector type.
 //!
 //! @subgroupheader{Example - SIMD Instruction Sets}
-//! @godbolt{samples/simd.cpp}
+//! @godbolt{doc/simd.cpp,snippet}
 //!
 //! @groupheader{SIMD Architectures}
 //!
@@ -381,7 +380,7 @@ namespace spy
 //!   them.
 //!
 //! @subgroupheader{Example - SIMD Architectures}
-//! @godbolt{samples/simd-arch.cpp}
+//! @godbolt{doc/simd-arch.cpp,snippet}
 //!
 //! @groupheader{Supplemental Instruction Sets}
 //!
@@ -391,7 +390,7 @@ namespace spy
 //! `spy::avx512_` only requires AVX-512F. The other AVX-512 subsets are supplemental sets.
 //!
 //! @subgroupheader{Example - Supplemental Instruction Sets}
-//! @godbolt{samples/simd-additional.cpp}
+//! @godbolt{doc/simd-additional.cpp,snippet}
 //!
 //================================================================================================
 // clang-format off

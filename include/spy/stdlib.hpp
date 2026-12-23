@@ -1,10 +1,9 @@
-//==================================================================================================
+//======================================================================================================================
 /*
-  SPY - C++ Information Broker
-  Copyright : SPY Project Contributors
+  SPDX-FileCopyrightText: SPY Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
-//==================================================================================================
+//======================================================================================================================
 #pragma once
 
 // Make sure the proper header is included to detect libstd
@@ -84,7 +83,7 @@ namespace spy
   //! @ingroup spy_stdlib
   //!
   //! `spy::stdlib` can be compared to the values in the table with `==` and `!=`. It can also be
-  //! compared to a [version](@ref usage-versions), such as `17'0_libcpp`, with `==`, `!=`, `<`,
+  //! compared to a [version](@ref tutorial-versions), such as `17'0_libcpp`, with `==`, `!=`, `<`,
   //! `<=`, `>`, and `>=`.
   //!
   //! The version of libstdc++ is its release date, given by `__GLIBCXX__`.
@@ -99,7 +98,7 @@ namespace spy
   //! `spy::gnucpp_`    | GNU libstdc++            | `SPY_STDLIB_IS_GLIBCXX`
   //!
   //! @groupheader{Example}
-  //! @godbolt{samples/stdlib.cpp}
+  //! @godbolt{doc/stdlib.cpp,snippet}
   //================================================================================================
   constexpr inline auto stdlib = stdlib_type {};
 }
@@ -128,7 +127,7 @@ namespace spy
   //! @ingroup spy_libcpp
   //!
   //! `spy::libcpp_` converts to `true`, and is equal to `spy::stdlib`, when the C++ standard
-  //! library is libc++. It is equivalent to every [version](@ref usage-versions) of libc++.
+  //! library is libc++. It is equivalent to every [version](@ref tutorial-versions) of libc++.
   constexpr inline auto libcpp_ = _::libcpp_t<-1, 0, 0> {};
 
   //! @defgroup spy_gnucpp spy::gnucpp_
@@ -138,8 +137,8 @@ namespace spy
   //! @ingroup spy_gnucpp
   //!
   //! `spy::gnucpp_` converts to `true`, and is equal to `spy::stdlib`, when the C++ standard
-  //! library is libstdc++. It is equivalent to every [version](@ref usage-versions) of libstdc++.
-  //! Its versions are release dates, such as `2024'9'4_gnucpp`.
+  //! library is libstdc++. It is equivalent to every [version](@ref tutorial-versions) of
+  //! libstdc++. Its versions are release dates, such as `2024'9'4_gnucpp`.
   constexpr inline auto gnucpp_ = _::gnucpp_t<-1, 0, 0> {};
 }
 
@@ -151,7 +150,7 @@ namespace spy::literal
 
   //! @ingroup spy_literal_libcpp
   //!
-  //! `17'0_libcpp` is [version](@ref usage-versions) 17.0.0 of libc++. It can be compared to
+  //! `17'0_libcpp` is [version](@ref tutorial-versions) 17.0.0 of libc++. It can be compared to
   //! `spy::stdlib`.
   template<char... c> consteval auto operator""_libcpp()
   {
@@ -164,7 +163,7 @@ namespace spy::literal
 
   //! @ingroup spy_literal_gnucpp
   //!
-  //! `2024'9'4_gnucpp` is the libstdc++ [release](@ref usage-versions) of 2024-09-04. It can be
+  //! `2024'9'4_gnucpp` is the libstdc++ [release](@ref tutorial-versions) of 2024-09-04. It can be
   //! compared to `spy::stdlib`.
   template<char... c> consteval auto operator""_gnucpp()
   {

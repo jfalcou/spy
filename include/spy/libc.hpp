@@ -1,10 +1,9 @@
-//==================================================================================================
+//======================================================================================================================
 /*
-  SPY - C++ Information Broker
-  Copyright : SPY Project Contributors
+  SPDX-FileCopyrightText: SPY Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
-//==================================================================================================
+//======================================================================================================================
 #pragma once
 
 // Make sure the proper header is included to detect GNU libc
@@ -106,7 +105,8 @@ namespace spy
   //! @ingroup spy_libc
   //!
   //! `spy::libc` can be compared to the values in the table with `==` and `!=`. It can also be
-  //! compared to a [version](@ref usage-versions), such as `2'35_gnu`, with `==`, `!=`, `<`, `<=`,
+  //! compared to a [version](@ref tutorial-versions), such as `2'35_gnu`, with `==`, `!=`, `<`,
+  //! `<=`,
   //! `>`, and `>=`.
   //!
   //! A value in the table converts to `true` if it is the C standard library of the build.
@@ -122,7 +122,7 @@ namespace spy
   //! `spy::gnu_`       | GNU      | `SPY_LIBC_IS_GNU`
   //!
   //! @groupheader{Example}
-  //! @godbolt{samples/libc.cpp}
+  //! @godbolt{doc/libc.cpp,snippet}
   //================================================================================================
   constexpr inline auto libc = libc_type {};
 }
@@ -151,8 +151,8 @@ namespace spy
   //! @ingroup spy_cloudabi
   //!
   //! `spy::cloudabi_` converts to `true`, and is equal to `spy::libc`, when the C standard library
-  //! is the CloudABI libc. It is equivalent to every [version](@ref usage-versions) of the CloudABI
-  //! libc.
+  //! is the CloudABI libc. It is equivalent to every [version](@ref tutorial-versions) of the
+  //! CloudABI libc.
   constexpr inline auto cloudabi_ = _::cloudabi_t<-1, 0, 0> {};
 
   //! @defgroup spy_uc spy::uc_
@@ -162,7 +162,7 @@ namespace spy
   //! @ingroup spy_uc
   //!
   //! `spy::uc_` converts to `true`, and is equal to `spy::libc`, when the C standard library is
-  //! uClibc. It is equivalent to every [version](@ref usage-versions) of uClibc.
+  //! uClibc. It is equivalent to every [version](@ref tutorial-versions) of uClibc.
   constexpr inline auto uc_       = _::uc_t<-1, 0, 0> {};
 
   //! @defgroup spy_vms spy::vms_
@@ -172,7 +172,7 @@ namespace spy
   //! @ingroup spy_vms
   //!
   //! `spy::vms_` converts to `true`, and is equal to `spy::libc`, when the C standard library is
-  //! the VMS libc. It is equivalent to every [version](@ref usage-versions) of the VMS libc.
+  //! the VMS libc. It is equivalent to every [version](@ref tutorial-versions) of the VMS libc.
   constexpr inline auto vms_      = _::vms_t<-1, 0, 0> {};
 
   //! @defgroup spy_zos spy::zos_
@@ -182,7 +182,7 @@ namespace spy
   //! @ingroup spy_zos
   //!
   //! `spy::zos_` converts to `true`, and is equal to `spy::libc`, when the C standard library is
-  //! the z/OS libc. It is equivalent to every [version](@ref usage-versions) of the z/OS libc.
+  //! the z/OS libc. It is equivalent to every [version](@ref tutorial-versions) of the z/OS libc.
   constexpr inline auto zos_      = _::zos_t<-1, 0, 0> {};
 
   //! @defgroup spy_gnu spy::gnu_
@@ -192,7 +192,7 @@ namespace spy
   //! @ingroup spy_gnu
   //!
   //! `spy::gnu_` converts to `true`, and is equal to `spy::libc`, when the C standard library is
-  //! the GNU libc. It is equivalent to every [version](@ref usage-versions) of the GNU libc.
+  //! the GNU libc. It is equivalent to every [version](@ref tutorial-versions) of the GNU libc.
   constexpr inline auto gnu_      = _::gnu_t<-1, 0, 0> {};
 }
 
@@ -204,8 +204,8 @@ namespace spy::literal
 
   //! @ingroup spy_literal_cloud
   //!
-  //! `0'1_cloud` is [version](@ref usage-versions) 0.1.0 of the CloudABI libc. It can be compared
-  //! to `spy::libc`.
+  //! `0'1_cloud` is [version](@ref tutorial-versions) 0.1.0 of the CloudABI libc. It can be
+  //! compared to `spy::libc`.
   template<char... c> consteval auto operator""_cloud()
   {
     return _::literal_wrap<_::cloudabi_t, c...>();
@@ -217,7 +217,7 @@ namespace spy::literal
 
   //! @ingroup spy_literal_uc
   //!
-  //! `1'0'45_uc` is [version](@ref usage-versions) 1.0.45 of uClibc. It can be compared to
+  //! `1'0'45_uc` is [version](@ref tutorial-versions) 1.0.45 of uClibc. It can be compared to
   //! `spy::libc`.
   template<char... c> consteval auto operator""_uc() { return _::literal_wrap<_::uc_t, c...>(); }
 
@@ -227,7 +227,7 @@ namespace spy::literal
 
   //! @ingroup spy_literal_vms
   //!
-  //! `8'4_vms` is [version](@ref usage-versions) 8.4.0 of the VMS libc. It can be compared to
+  //! `8'4_vms` is [version](@ref tutorial-versions) 8.4.0 of the VMS libc. It can be compared to
   //! `spy::libc`.
   template<char... c> consteval auto operator""_vms() { return _::literal_wrap<_::vms_t, c...>(); }
 
@@ -237,7 +237,7 @@ namespace spy::literal
 
   //! @ingroup spy_literal_zos
   //!
-  //! `2'5_zos` is [version](@ref usage-versions) 2.5.0 of the z/OS libc. It can be compared to
+  //! `2'5_zos` is [version](@ref tutorial-versions) 2.5.0 of the z/OS libc. It can be compared to
   //! `spy::libc`.
   template<char... c> consteval auto operator""_zos() { return _::literal_wrap<_::zos_t, c...>(); }
 
@@ -247,7 +247,7 @@ namespace spy::literal
 
   //! @ingroup spy_literal_gnu
   //!
-  //! `2'35_gnu` is [version](@ref usage-versions) 2.35.0 of the GNU libc. It can be compared to
+  //! `2'35_gnu` is [version](@ref tutorial-versions) 2.35.0 of the GNU libc. It can be compared to
   //! `spy::libc`.
   template<char... c> consteval auto operator""_gnu() { return _::literal_wrap<_::gnu_t, c...>(); }
 }
