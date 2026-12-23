@@ -25,29 +25,29 @@
 var NAVTREE =
 [
   [ "spy", "index.html", [
-    [ "C++ Information Broker", "index.html", "index" ],
-    [ "Main API", "group__api.html", [
-      [ "Target Platforms", "group__spy__platform.html", null ],
-      [ "Compilers", "group__spy__compilers.html", null ],
-      [ "Language Standards", "group__spy__standards.html", null ],
-      [ "Instruction Sets", "group__spy__isa.html", [
-        [ "Supplemental Instruction Sets", "group__spy__isa__supplemental.html", null ]
-      ] ],
-      [ "Accelerators", "group__spy__accelerators.html", null ],
-      [ "Sanitizers", "group__spy__sanitizers.html", null ]
+    [ "Introduction", "index.html", "index" ],
+    [ "Getting Started", "setup.html", [
+      [ "Installation", "setup.html", null ],
+      [ "Tutorial", "tutorial.html", null ]
     ] ],
-    [ "About The Library", "setup.html", [
-      [ "Setup", "setup.html", null ],
-      [ "Usage", "spy_usage.html", null ],
+    [ "Reference API", "group__spy__platform.html", [
+      [ "User Documentation", "topics.html", "topics" ]
+    ] ],
+    [ "Developer Documentation", "testing.html", [
+      [ "Testing SPY", "testing.html", null ],
+      [ "Contributing", "contributing.html", null ]
+    ] ],
+    [ "Informations", "changelog.html", [
       [ "Changelog", "changelog.html", null ],
-      [ "License", "licence.html", null ]
+      [ "License", "license.html", null ]
     ] ]
   ] ]
 ];
 
 var NAVTREEINDEX =
 [
-"changelog.html"
+"changelog.html",
+"group__spy__sse3.html#gacc9d50c664f41f30aa7ef121c8b86cec"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

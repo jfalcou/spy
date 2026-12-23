@@ -1,3 +1,7 @@
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <!-- HTML header for doxygen 1.16.1-->
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
@@ -6,9 +10,12 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.16.1"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
+<!--
+  SPDX-FileCopyrightText: SPY Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <meta name="description" content="Compile-time detection of compiler, OS, architecture and SIMD extensions for C++20" />
 <link rel="canonical" href="https://jfalcou.github.io/spy/" />
-<link rel="icon" type="image/svg+xml" href="/logo.svg" />
 <meta property="og:title" content="SPY - C++ Information Broker" />
 <meta property="og:description" content="SPY gathers compiler, operating system, architecture and SIMD information behind a constexpr interface, replacing preprocessor conditionals with plain control flow." />
 <meta property="og:type" content="website" />
@@ -21,6 +28,7 @@
 <meta name="twitter:description" content="SPY gathers compiler, operating system, architecture and SIMD information behind a constexpr interface, replacing preprocessor conditionals with plain control flow." />
 <meta name="twitter:image" content="https://jfalcou.github.io/spy/card.png" />
 <title>spy: spy::supports::avx512::vl_</title>
+<link rel="icon" href="logo.svg" type="image/x-icon" />
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -29,12 +37,14 @@
 <script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
 <script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
 <script type="text/javascript" src="doxygen-awesome-tabs.js"></script>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
 <script type="text/javascript" src="highlight.min.js"></script>
 <script type="text/javascript" src="cmake.min.js"></script>
 <script type="text/javascript" src="copacabana.js"></script>
 <script type="text/javascript">
   DoxygenAwesomeParagraphLink.init()
   DoxygenAwesomeTabs.init()
+  DoxygenAwesomeDarkModeToggle.init()
   DoxygenAwesomeFragmentCopyButton.init()
   SendToGodbolt.init(GODBOLT_LIBRARIES, GODBOLT_COMPILER, GODBOLT_OPTIONS)
   Copacabana.hideImplementationDefined()
@@ -47,13 +57,15 @@
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
-<script type="text/x-mathjax-config">
-MathJax.Hub.Config({
-  extensions: ["tex2jax.js"],
-  jax: ["input/TeX","output/HTML-CSS"],
-});
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  }
+};
 </script>
-<script type="text/javascript" async="async" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js"></script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
@@ -61,6 +73,10 @@ MathJax.Hub.Config({
 <link href="color.css" rel="stylesheet" type="text/css"/>
 </head>
 <body>
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <a href="https://github.com/jfalcou/spy" class="github-corner" title="View source on GitHub" target="_blank">
     <svg viewBox="0 0 250 250" width="40" height="40" style="position: absolute; top: 0; border: 0; right: 0; z-index: 99;" aria-hidden="true">
     <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></a>
@@ -136,25 +152,41 @@ $(function(){initNavTree('group__spy__supports__avx512__vl.html','',''); });
 
 <div class="header">
   <div class="summary">
-<a href="#var-members">Variables</a> &#124;
-<a href="#define-members">Macros</a>  </div>
-  <div class="headertitle"><div class="title">spy::supports::avx512::vl_ <div class="ingroups"><a class="el" href="group__api.html">Main API</a> &raquo; <a class="el" href="group__spy__isa.html">Instruction Sets</a> &raquo; <a class="el" href="group__spy__isa__supplemental.html">Supplemental Instruction Sets</a></div></div></div>
+<a href="#define-members">Macros</a> &#124;
+<a href="#var-members">Variables</a>  </div>
+  <div class="headertitle"><div class="title">spy::supports::avx512::vl_ <div class="ingroups"><a class="el" href="group__spy__isa.html">Instruction Sets</a> &raquo; <a class="el" href="group__spy__isa__supplemental.html">Supplemental Instruction Sets</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>AVX-512 Vector Length indicator. </p>
 </div><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
-Variables</h2></td></tr>
-<tr class="memitem:ga8ef38479e925ae87773717fdefbdf27c" id="r_ga8ef38479e925ae87773717fdefbdf27c"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="#ga8ef38479e925ae87773717fdefbdf27c">spy::supports::avx512::vl_</a> = spy_implementation_defined {}</td></tr>
-</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
 <tr class="memitem:ga49589da887029d3eeba906dae661ef95" id="r_ga49589da887029d3eeba906dae661ef95"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ga49589da887029d3eeba906dae661ef95">SPY_SIMD_IS_X86_AVX512_VL</a></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:ga2b0c142dfa887fc9ec2027e324bea174" id="r_ga2b0c142dfa887fc9ec2027e324bea174"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="#ga2b0c142dfa887fc9ec2027e324bea174">vl_</a> = spy_implementation_defined {}</td></tr>
 </table>
+<a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
+<a id="ga49589da887029d3eeba906dae661ef95" name="ga49589da887029d3eeba906dae661ef95"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga49589da887029d3eeba906dae661ef95">&#9670;&#160;</a></span>SPY_SIMD_IS_X86_AVX512_VL</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define SPY_SIMD_IS_X86_AVX512_VL</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Defined when <span class="tt"><a class="el" href="#ga2b0c142dfa887fc9ec2027e324bea174">spy::supports::avx512::vl_</a></span> is <span class="tt">true</span>. </p>
+
+</div>
+</div>
 <a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
-<a id="ga8ef38479e925ae87773717fdefbdf27c" name="ga8ef38479e925ae87773717fdefbdf27c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga8ef38479e925ae87773717fdefbdf27c">&#9670;&#160;</a></span>vl_</h2>
+<a id="ga2b0c142dfa887fc9ec2027e324bea174" name="ga2b0c142dfa887fc9ec2027e324bea174"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2b0c142dfa887fc9ec2027e324bea174">&#9670;&#160;</a></span>vl_</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -163,7 +195,7 @@ Macros</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">bool spy::supports::avx512::vl_ = spy_implementation_defined {}</td>
+          <td class="memname">bool vl_ = spy_implementation_defined {}</td>
         </tr>
       </table>
   </td>
@@ -180,84 +212,47 @@ Macros</h2></td></tr>
 <div class="line"><span class="keywordtype">int</span> main()</div>
 <div class="line">{</div>
 <div class="line">  <span class="comment">// x86</span></div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__supports__f16c.html#ga41d35d12c0c667cd4bff56e34f63db0e">spy::supports::f16c_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;F16C is enabled.\n&quot;</span>;</div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__supports__fma.html#ga0200f9494553c13698aeb5afbaa62c22">spy::supports::fma_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;FMA3 is enabled.\n&quot;</span>;</div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__supports__fma4.html#gab9f3868171c0d7fb154d4b1977a74291">spy::supports::fma4_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;FMA4 is enabled.\n&quot;</span>;</div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__supports__xop.html#gab4eea9623f65aa8bdf398321323a6256">spy::supports::xop_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;XOP is enabled.\n&quot;</span>;</div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__supports__avxvnni.html#gaa4cf0032d0c06c90194ee998e6fb5b47">spy::supports::avxvnni_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;AVX-VNNI is enabled.\n&quot;</span>;</div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__supports__gfni.html#ga3e8ac9c365ece2034afd59d143bcee7d">spy::supports::gfni_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;GFNI is enabled.\n&quot;</span>;</div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__supports__vaes.html#ga76c9970c9928050f1eea989862c0a1e8">spy::supports::vaes_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;VAES is enabled.\n&quot;</span>;</div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__supports__vpclmulqdq.html#ga9b313ea080c0e76b9d872b71040ff091">spy::supports::vpclmulqdq_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;VPCLMULQDQ is enabled.\n&quot;</span>;</div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__supports__f16c.html#ga7e6a2677135405f4f9e2d700532c1076">spy::supports::f16c_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;F16C is enabled.\n&quot;</span>;</div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__supports__fma.html#ga09f55fcc6527f70f555716220c115872">spy::supports::fma_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;FMA3 is enabled.\n&quot;</span>;</div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__supports__fma4.html#ga4f79bebdb064cc62ca5f38d566815d8e">spy::supports::fma4_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;FMA4 is enabled.\n&quot;</span>;</div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__supports__xop.html#ga577e39926fc79fb7362b6fb129e2ea4f">spy::supports::xop_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;XOP is enabled.\n&quot;</span>;</div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__supports__avxvnni.html#ga10ac84ba1348e0fb3b88c59a6a796c56">spy::supports::avxvnni_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;AVX-VNNI is enabled.\n&quot;</span>;</div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__supports__gfni.html#ga7a40653f30e87e7058925b84b8a1941d">spy::supports::gfni_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;GFNI is enabled.\n&quot;</span>;</div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__supports__vaes.html#ga931ca0a707fc8e8f0b9c9d53160b117a">spy::supports::vaes_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;VAES is enabled.\n&quot;</span>;</div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__supports__vpclmulqdq.html#ga6019a8e374616b5abf4702f42ec11885">spy::supports::vpclmulqdq_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;VPCLMULQDQ is enabled.\n&quot;</span>;</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// AVX-512 subsets</span></div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__supports__avx512__bf16.html#gaad74194b830d14e7de25a91dca120e72">spy::supports::avx512::bf16_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;AVX-512 BF16 is enabled.\n&quot;</span>;</div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__supports__avx512__bitalg.html#gac326653ca2f5ddfe568e1f67297ee750">spy::supports::avx512::bitalg_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;AVX-512 BITALG is enabled.\n&quot;</span>;</div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__supports__avx512__bw.html#ga8b99db5de4cf8742a9291ca384e6acbd">spy::supports::avx512::bw_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;AVX-512 BW is enabled.\n&quot;</span>;</div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__supports__avx512__cd.html#gabf31c12f588b3734de504c27ddbc9d93">spy::supports::avx512::cd_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;AVX-512 CD is enabled.\n&quot;</span>;</div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__supports__avx512__dq.html#gaeb0dadd49626bc55f8942b3dba363d93">spy::supports::avx512::dq_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;AVX-512 DQ is enabled.\n&quot;</span>;</div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__supports__avx512__er.html#ga2af7a619473903840c09de8ea05978c0">spy::supports::avx512::er_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;AVX-512 ER is enabled.\n&quot;</span>;</div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__supports__avx512__4fmaps.html#ga4d7a6ebf565e6f398494ea4d467f966b">spy::supports::avx512::_4fmaps_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;AVX-512 4FMAPS is enabled.\n&quot;</span>;</div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__supports__avx512__ifma.html#ga8be411c1c71014efb4e349e2743002e1">spy::supports::avx512::ifma_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;AVX-512 IFMA is enabled.\n&quot;</span>;</div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__supports__avx512__pf.html#gae3bf2afc9dd574fa58ce5ffad209a72f">spy::supports::avx512::pf_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;AVX-512 PF is enabled.\n&quot;</span>;</div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__supports__avx512__popcntdq.html#ga2711360fdeec2d6a0e3055596333053d">spy::supports::avx512::popcntdq_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;AVX-512 VPOPCNTDQ is enabled.\n&quot;</span>;</div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__supports__avx512__vbmi.html#gaac2ded2d1baadb3952fdcef4a22a4c59">spy::supports::avx512::vbmi_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;AVX-512 VBMI is enabled.\n&quot;</span>;</div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__supports__avx512__vbmi2.html#ga16c633b77a552a2f7a8b34fa43a204fa">spy::supports::avx512::vbmi2_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;AVX-512 VBMI2 is enabled.\n&quot;</span>;</div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#ga8ef38479e925ae87773717fdefbdf27c">spy::supports::avx512::vl_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;AVX-512 VL is enabled.\n&quot;</span>;</div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__supports__avx512__vnni.html#ga2cfbfe03b917cfa2a8121bc3e72ac32b">spy::supports::avx512::vnni_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;AVX-512 VNNI is enabled.\n&quot;</span>;</div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__supports__avx512__vnniw.html#ga762cc8d0ac7ad267e3c2b02ed7326b3c">spy::supports::avx512::vnniw_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;AVX-512 4VNNIW is enabled.\n&quot;</span>;</div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__supports__avx512__vp2intersect.html#ga0a88f489fab5a96c28fea4030645c6e2">spy::supports::avx512::vp2intersect_</a>)</div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__supports__avx512__bf16.html#gaabb84c2224fdf506df16bdabd2c97f4e">spy::supports::avx512::bf16_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;AVX-512 BF16 is enabled.\n&quot;</span>;</div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__supports__avx512__bitalg.html#ga689d456a889c111af7d8ccdd2e8c525e">spy::supports::avx512::bitalg_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;AVX-512 BITALG is enabled.\n&quot;</span>;</div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__supports__avx512__bw.html#ga53997cc18da51274e67db5731ba3a517">spy::supports::avx512::bw_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;AVX-512 BW is enabled.\n&quot;</span>;</div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__supports__avx512__cd.html#ga1b716b741f0563fcc7c3705be3a0fc61">spy::supports::avx512::cd_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;AVX-512 CD is enabled.\n&quot;</span>;</div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__supports__avx512__dq.html#gae0a18238bb27de5b6a03490045fbee94">spy::supports::avx512::dq_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;AVX-512 DQ is enabled.\n&quot;</span>;</div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__supports__avx512__er.html#gafdcfdbf566434b296b89cea0e90ce0b7">spy::supports::avx512::er_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;AVX-512 ER is enabled.\n&quot;</span>;</div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__supports__avx512__4fmaps.html#ga4608add559e1c60fcff7acd5b47fdc2c">spy::supports::avx512::_4fmaps_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;AVX-512 4FMAPS is enabled.\n&quot;</span>;</div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__supports__avx512__ifma.html#gaa61157fa8d0c8f910a45a7c2121665f3">spy::supports::avx512::ifma_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;AVX-512 IFMA is enabled.\n&quot;</span>;</div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__supports__avx512__pf.html#ga508a17c8613a201f2ef00baed12cb290">spy::supports::avx512::pf_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;AVX-512 PF is enabled.\n&quot;</span>;</div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__supports__avx512__popcntdq.html#ga70acc35dcd07b7942e9785d9a866bba7">spy::supports::avx512::popcntdq_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;AVX-512 VPOPCNTDQ is enabled.\n&quot;</span>;</div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__supports__avx512__vbmi.html#ga982de559a0e47eeecc647d948831ce47">spy::supports::avx512::vbmi_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;AVX-512 VBMI is enabled.\n&quot;</span>;</div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__supports__avx512__vbmi2.html#gaa757e0b53d8005906d9568b013d1c08b">spy::supports::avx512::vbmi2_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;AVX-512 VBMI2 is enabled.\n&quot;</span>;</div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="#ga2b0c142dfa887fc9ec2027e324bea174">spy::supports::avx512::vl_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;AVX-512 VL is enabled.\n&quot;</span>;</div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__supports__avx512__vnni.html#gac79518a4388b3aced334653c099c20f4">spy::supports::avx512::vnni_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;AVX-512 VNNI is enabled.\n&quot;</span>;</div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__supports__avx512__vnniw.html#ga58519690cace905cce5c57ba8ee6e91e">spy::supports::avx512::vnniw_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;AVX-512 4VNNIW is enabled.\n&quot;</span>;</div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__supports__avx512__vp2intersect.html#ga92affd7521316dceefbf3ca3eb42cb51">spy::supports::avx512::vp2intersect_</a>)</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;AVX-512 VP2INTERSECT is enabled.\n&quot;</span>;</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// ARM</span></div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__supports__arm__bf16.html#ga90a8f18b5f7cbf20213794cdd00ad161">spy::supports::arm::bf16_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;ARM BF16 is enabled.\n&quot;</span>;</div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<a class="code hl_variable" href="group__spy__supports__arm__bf16.html#gaabb84c2224fdf506df16bdabd2c97f4e">spy::supports::arm::bf16_</a>) std::cout &lt;&lt; <span class="stringliteral">&quot;ARM BF16 is enabled.\n&quot;</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__spy__supports__arm__bf16_html_ga90a8f18b5f7cbf20213794cdd00ad161"><div class="ttname"><a href="group__spy__supports__arm__bf16.html#ga90a8f18b5f7cbf20213794cdd00ad161">spy::supports::arm::bf16_</a></div><div class="ttdeci">constexpr bool bf16_</div><div class="ttdef"><b>Definition</b> arm.hpp:94</div></div>
-<div class="ttc" id="agroup__spy__supports__avx512__4fmaps_html_ga4d7a6ebf565e6f398494ea4d467f966b"><div class="ttname"><a href="group__spy__supports__avx512__4fmaps.html#ga4d7a6ebf565e6f398494ea4d467f966b">spy::supports::avx512::_4fmaps_</a></div><div class="ttdeci">constexpr bool _4fmaps_</div><div class="ttdef"><b>Definition</b> x86.hpp:530</div></div>
-<div class="ttc" id="agroup__spy__supports__avx512__bf16_html_gaad74194b830d14e7de25a91dca120e72"><div class="ttname"><a href="group__spy__supports__avx512__bf16.html#gaad74194b830d14e7de25a91dca120e72">spy::supports::avx512::bf16_</a></div><div class="ttdeci">constexpr bool bf16_</div><div class="ttdef"><b>Definition</b> x86.hpp:594</div></div>
-<div class="ttc" id="agroup__spy__supports__avx512__bitalg_html_gac326653ca2f5ddfe568e1f67297ee750"><div class="ttname"><a href="group__spy__supports__avx512__bitalg.html#gac326653ca2f5ddfe568e1f67297ee750">spy::supports::avx512::bitalg_</a></div><div class="ttdeci">constexpr bool bitalg_</div><div class="ttdef"><b>Definition</b> x86.hpp:615</div></div>
-<div class="ttc" id="agroup__spy__supports__avx512__bw_html_ga8b99db5de4cf8742a9291ca384e6acbd"><div class="ttname"><a href="group__spy__supports__avx512__bw.html#ga8b99db5de4cf8742a9291ca384e6acbd">spy::supports::avx512::bw_</a></div><div class="ttdeci">constexpr bool bw_</div><div class="ttdef"><b>Definition</b> x86.hpp:358</div></div>
-<div class="ttc" id="agroup__spy__supports__avx512__cd_html_gabf31c12f588b3734de504c27ddbc9d93"><div class="ttname"><a href="group__spy__supports__avx512__cd.html#gabf31c12f588b3734de504c27ddbc9d93">spy::supports::avx512::cd_</a></div><div class="ttdeci">constexpr bool cd_</div><div class="ttdef"><b>Definition</b> x86.hpp:379</div></div>
-<div class="ttc" id="agroup__spy__supports__avx512__dq_html_gaeb0dadd49626bc55f8942b3dba363d93"><div class="ttname"><a href="group__spy__supports__avx512__dq.html#gaeb0dadd49626bc55f8942b3dba363d93">spy::supports::avx512::dq_</a></div><div class="ttdeci">constexpr bool dq_</div><div class="ttdef"><b>Definition</b> x86.hpp:401</div></div>
-<div class="ttc" id="agroup__spy__supports__avx512__er_html_ga2af7a619473903840c09de8ea05978c0"><div class="ttname"><a href="group__spy__supports__avx512__er.html#ga2af7a619473903840c09de8ea05978c0">spy::supports::avx512::er_</a></div><div class="ttdeci">constexpr bool er_</div><div class="ttdef"><b>Definition</b> x86.hpp:423</div></div>
-<div class="ttc" id="agroup__spy__supports__avx512__ifma_html_ga8be411c1c71014efb4e349e2743002e1"><div class="ttname"><a href="group__spy__supports__avx512__ifma.html#ga8be411c1c71014efb4e349e2743002e1">spy::supports::avx512::ifma_</a></div><div class="ttdeci">constexpr bool ifma_</div><div class="ttdef"><b>Definition</b> x86.hpp:445</div></div>
-<div class="ttc" id="agroup__spy__supports__avx512__pf_html_gae3bf2afc9dd574fa58ce5ffad209a72f"><div class="ttname"><a href="group__spy__supports__avx512__pf.html#gae3bf2afc9dd574fa58ce5ffad209a72f">spy::supports::avx512::pf_</a></div><div class="ttdeci">constexpr bool pf_</div><div class="ttdef"><b>Definition</b> x86.hpp:466</div></div>
-<div class="ttc" id="agroup__spy__supports__avx512__popcntdq_html_ga2711360fdeec2d6a0e3055596333053d"><div class="ttname"><a href="group__spy__supports__avx512__popcntdq.html#ga2711360fdeec2d6a0e3055596333053d">spy::supports::avx512::popcntdq_</a></div><div class="ttdeci">constexpr bool popcntdq_</div><div class="ttdef"><b>Definition</b> x86.hpp:509</div></div>
-<div class="ttc" id="agroup__spy__supports__avx512__vbmi2_html_ga16c633b77a552a2f7a8b34fa43a204fa"><div class="ttname"><a href="group__spy__supports__avx512__vbmi2.html#ga16c633b77a552a2f7a8b34fa43a204fa">spy::supports::avx512::vbmi2_</a></div><div class="ttdeci">constexpr bool vbmi2_</div><div class="ttdef"><b>Definition</b> x86.hpp:637</div></div>
-<div class="ttc" id="agroup__spy__supports__avx512__vbmi_html_gaac2ded2d1baadb3952fdcef4a22a4c59"><div class="ttname"><a href="group__spy__supports__avx512__vbmi.html#gaac2ded2d1baadb3952fdcef4a22a4c59">spy::supports::avx512::vbmi_</a></div><div class="ttdeci">constexpr bool vbmi_</div><div class="ttdef"><b>Definition</b> x86.hpp:573</div></div>
-<div class="ttc" id="agroup__spy__supports__avx512__vl_html_ga8ef38479e925ae87773717fdefbdf27c"><div class="ttname"><a href="#ga8ef38479e925ae87773717fdefbdf27c">spy::supports::avx512::vl_</a></div><div class="ttdeci">constexpr bool vl_</div><div class="ttdef"><b>Definition</b> x86.hpp:487</div></div>
-<div class="ttc" id="agroup__spy__supports__avx512__vnni_html_ga2cfbfe03b917cfa2a8121bc3e72ac32b"><div class="ttname"><a href="group__spy__supports__avx512__vnni.html#ga2cfbfe03b917cfa2a8121bc3e72ac32b">spy::supports::avx512::vnni_</a></div><div class="ttdeci">constexpr bool vnni_</div><div class="ttdef"><b>Definition</b> x86.hpp:659</div></div>
-<div class="ttc" id="agroup__spy__supports__avx512__vnniw_html_ga762cc8d0ac7ad267e3c2b02ed7326b3c"><div class="ttname"><a href="group__spy__supports__avx512__vnniw.html#ga762cc8d0ac7ad267e3c2b02ed7326b3c">spy::supports::avx512::vnniw_</a></div><div class="ttdeci">constexpr bool vnniw_</div><div class="ttdef"><b>Definition</b> x86.hpp:551</div></div>
-<div class="ttc" id="agroup__spy__supports__avx512__vp2intersect_html_ga0a88f489fab5a96c28fea4030645c6e2"><div class="ttname"><a href="group__spy__supports__avx512__vp2intersect.html#ga0a88f489fab5a96c28fea4030645c6e2">spy::supports::avx512::vp2intersect_</a></div><div class="ttdeci">constexpr bool vp2intersect_</div><div class="ttdef"><b>Definition</b> x86.hpp:681</div></div>
-<div class="ttc" id="agroup__spy__supports__avxvnni_html_gaa4cf0032d0c06c90194ee998e6fb5b47"><div class="ttname"><a href="group__spy__supports__avxvnni.html#gaa4cf0032d0c06c90194ee998e6fb5b47">spy::supports::avxvnni_</a></div><div class="ttdeci">constexpr bool avxvnni_</div><div class="ttdef"><b>Definition</b> x86.hpp:271</div></div>
-<div class="ttc" id="agroup__spy__supports__f16c_html_ga41d35d12c0c667cd4bff56e34f63db0e"><div class="ttname"><a href="group__spy__supports__f16c.html#ga41d35d12c0c667cd4bff56e34f63db0e">spy::supports::f16c_</a></div><div class="ttdeci">constexpr bool f16c_</div><div class="ttdef"><b>Definition</b> x86.hpp:247</div></div>
-<div class="ttc" id="agroup__spy__supports__fma4_html_gab9f3868171c0d7fb154d4b1977a74291"><div class="ttname"><a href="group__spy__supports__fma4.html#gab9f3868171c0d7fb154d4b1977a74291">spy::supports::fma4_</a></div><div class="ttdeci">constexpr bool fma4_</div><div class="ttdef"><b>Definition</b> x86.hpp:204</div></div>
-<div class="ttc" id="agroup__spy__supports__fma_html_ga0200f9494553c13698aeb5afbaa62c22"><div class="ttname"><a href="group__spy__supports__fma.html#ga0200f9494553c13698aeb5afbaa62c22">spy::supports::fma_</a></div><div class="ttdeci">constexpr bool fma_</div><div class="ttdef"><b>Definition</b> x86.hpp:182</div></div>
-<div class="ttc" id="agroup__spy__supports__gfni_html_ga3e8ac9c365ece2034afd59d143bcee7d"><div class="ttname"><a href="group__spy__supports__gfni.html#ga3e8ac9c365ece2034afd59d143bcee7d">spy::supports::gfni_</a></div><div class="ttdeci">constexpr bool gfni_</div><div class="ttdef"><b>Definition</b> x86.hpp:292</div></div>
-<div class="ttc" id="agroup__spy__supports__vaes_html_ga76c9970c9928050f1eea989862c0a1e8"><div class="ttname"><a href="group__spy__supports__vaes.html#ga76c9970c9928050f1eea989862c0a1e8">spy::supports::vaes_</a></div><div class="ttdeci">constexpr bool vaes_</div><div class="ttdef"><b>Definition</b> x86.hpp:313</div></div>
-<div class="ttc" id="agroup__spy__supports__vpclmulqdq_html_ga9b313ea080c0e76b9d872b71040ff091"><div class="ttname"><a href="group__spy__supports__vpclmulqdq.html#ga9b313ea080c0e76b9d872b71040ff091">spy::supports::vpclmulqdq_</a></div><div class="ttdeci">constexpr bool vpclmulqdq_</div><div class="ttdef"><b>Definition</b> x86.hpp:335</div></div>
-<div class="ttc" id="agroup__spy__supports__xop_html_gab4eea9623f65aa8bdf398321323a6256"><div class="ttname"><a href="group__spy__supports__xop.html#gab4eea9623f65aa8bdf398321323a6256">spy::supports::xop_</a></div><div class="ttdeci">constexpr bool xop_</div><div class="ttdef"><b>Definition</b> x86.hpp:225</div></div>
 </div><!-- fragment --> 
-</div>
-</div>
-<a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
-<a id="ga49589da887029d3eeba906dae661ef95" name="ga49589da887029d3eeba906dae661ef95"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga49589da887029d3eeba906dae661ef95">&#9670;&#160;</a></span>SPY_SIMD_IS_X86_AVX512_VL</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define SPY_SIMD_IS_X86_AVX512_VL</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<p>Defined when <span class="tt"><a class="el" href="#ga8ef38479e925ae87773717fdefbdf27c">spy::supports::avx512::vl_</a></span> is <span class="tt">true</span>. </p>
-
 </div>
 </div>
 </div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <!-- HTML footer for doxygen 1.8.20-->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->

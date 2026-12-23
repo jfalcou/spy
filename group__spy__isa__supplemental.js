@@ -1,0 +1,28 @@
+var group__spy__isa__supplemental =
+[
+    [ "spy::supports::arm::bf16_", "group__spy__supports__arm__bf16.html", "group__spy__supports__arm__bf16" ],
+    [ "spy::supports::fma_", "group__spy__supports__fma.html", "group__spy__supports__fma" ],
+    [ "spy::supports::fma4_", "group__spy__supports__fma4.html", "group__spy__supports__fma4" ],
+    [ "spy::supports::xop_", "group__spy__supports__xop.html", "group__spy__supports__xop" ],
+    [ "spy::supports::f16c_", "group__spy__supports__f16c.html", "group__spy__supports__f16c" ],
+    [ "spy::supports::avxvnni_", "group__spy__supports__avxvnni.html", "group__spy__supports__avxvnni" ],
+    [ "spy::supports::gfni_", "group__spy__supports__gfni.html", "group__spy__supports__gfni" ],
+    [ "spy::supports::vaes_", "group__spy__supports__vaes.html", "group__spy__supports__vaes" ],
+    [ "spy::supports::vpclmulqdq_", "group__spy__supports__vpclmulqdq.html", "group__spy__supports__vpclmulqdq" ],
+    [ "spy::supports::avx512::bw_", "group__spy__supports__avx512__bw.html", "group__spy__supports__avx512__bw" ],
+    [ "spy::supports::avx512::cd_", "group__spy__supports__avx512__cd.html", "group__spy__supports__avx512__cd" ],
+    [ "spy::supports::avx512::dq_", "group__spy__supports__avx512__dq.html", "group__spy__supports__avx512__dq" ],
+    [ "spy::supports::avx512::er_", "group__spy__supports__avx512__er.html", "group__spy__supports__avx512__er" ],
+    [ "spy::supports::avx512::ifma_", "group__spy__supports__avx512__ifma.html", "group__spy__supports__avx512__ifma" ],
+    [ "spy::supports::avx512::pf_", "group__spy__supports__avx512__pf.html", "group__spy__supports__avx512__pf" ],
+    [ "spy::supports::avx512::vl_", "group__spy__supports__avx512__vl.html", "group__spy__supports__avx512__vl" ],
+    [ "spy::supports::avx512::popcntdq_", "group__spy__supports__avx512__popcntdq.html", "group__spy__supports__avx512__popcntdq" ],
+    [ "spy::supports::avx512::_4fmaps_", "group__spy__supports__avx512__4fmaps.html", "group__spy__supports__avx512__4fmaps" ],
+    [ "spy::supports::avx512::vnniw_", "group__spy__supports__avx512__vnniw.html", "group__spy__supports__avx512__vnniw" ],
+    [ "spy::supports::avx512::vbmi_", "group__spy__supports__avx512__vbmi.html", "group__spy__supports__avx512__vbmi" ],
+    [ "spy::supports::avx512::bf16_", "group__spy__supports__avx512__bf16.html", "group__spy__supports__avx512__bf16" ],
+    [ "spy::supports::avx512::bitalg_", "group__spy__supports__avx512__bitalg.html", "group__spy__supports__avx512__bitalg" ],
+    [ "spy::supports::avx512::vbmi2_", "group__spy__supports__avx512__vbmi2.html", "group__spy__supports__avx512__vbmi2" ],
+    [ "spy::supports::avx512::vnni_", "group__spy__supports__avx512__vnni.html", "group__spy__supports__avx512__vnni" ],
+    [ "spy::supports::avx512::vp2intersect_", "group__spy__supports__avx512__vp2intersect.html", "group__spy__supports__avx512__vp2intersect" ]
+];

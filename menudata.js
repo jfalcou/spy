@@ -24,16 +24,14 @@
 */
 var menudata={children:[
 {text:"Main Page",url:"index.html"},
-{text:"Main API",url:"group__api.html",children:[
-{text:"Target Platforms",url:"group__spy__platform.html"},
-{text:"Compilers",url:"group__spy__compilers.html"},
-{text:"Language Standards",url:"group__spy__standards.html"},
-{text:"Instruction Sets",url:"group__spy__isa.html",children:[
-{text:"Supplemental Instruction Sets",url:"group__spy__isa__supplemental.html"}]},
-{text:"Accelerators",url:"group__spy__accelerators.html"},
-{text:"Sanitizers",url:"group__spy__sanitizers.html"}]},
-{text:"About The Library",url:"setup.html",children:[
-{text:"Setup",url:"setup.html"},
-{text:"Usage",url:"spy_usage.html"},
+{text:"Getting Started",url:"setup.html",children:[
+{text:"Installation",url:"setup.html"},
+{text:"Tutorial",url:"tutorial.html"}]},
+{text:"Reference API",url:"group__spy__platform.html",children:[
+{text:"User Documentation",url:"topics.html"}]},
+{text:"Developer Documentation",url:"testing.html",children:[
+{text:"Testing SPY",url:"testing.html"},
+{text:"Contributing",url:"contributing.html"}]},
+{text:"Informations",url:"changelog.html",children:[
 {text:"Changelog",url:"changelog.html"},
-{text:"License",url:"licence.html"}]}]}
+{text:"License",url:"license.html"}]}]}

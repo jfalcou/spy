@@ -1,0 +1,357 @@
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
+<!-- HTML header for doxygen 1.16.1-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<!--
+  SPDX-FileCopyrightText: SPY Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
+<meta name="description" content="Compile-time detection of compiler, OS, architecture and SIMD extensions for C++20" />
+<link rel="canonical" href="https://jfalcou.github.io/spy/" />
+<meta property="og:title" content="SPY - C++ Information Broker" />
+<meta property="og:description" content="SPY gathers compiler, operating system, architecture and SIMD information behind a constexpr interface, replacing preprocessor conditionals with plain control flow." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://jfalcou.github.io/spy/" />
+<meta property="og:image" content="https://jfalcou.github.io/spy/card.png" />
+<meta property="og:site_name" content="SPY Documentation" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="SPY - C++ Information Broker" />
+<meta name="twitter:description" content="SPY gathers compiler, operating system, architecture and SIMD information behind a constexpr interface, replacing preprocessor conditionals with plain control flow." />
+<meta name="twitter:image" content="https://jfalcou.github.io/spy/card.png" />
+<title>spy: User Documentation</title>
+<link rel="icon" href="logo.svg" type="image/x-icon" />
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="godbolt-config.js"></script>
+<script type="text/javascript" src="godbolt.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript" src="doxygen-awesome-tabs.js"></script>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="highlight.min.js"></script>
+<script type="text/javascript" src="cmake.min.js"></script>
+<script type="text/javascript" src="copacabana.js"></script>
+<script type="text/javascript">
+  DoxygenAwesomeParagraphLink.init()
+  DoxygenAwesomeTabs.init()
+  DoxygenAwesomeDarkModeToggle.init()
+  DoxygenAwesomeFragmentCopyButton.init()
+  SendToGodbolt.init(GODBOLT_LIBRARIES, GODBOLT_COMPILER, GODBOLT_OPTIONS)
+  Copacabana.hideImplementationDefined()
+  Copacabana.highlight()
+</script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  }
+};
+</script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+<link href="custom.css" rel="stylesheet" type="text/css"/>
+<link href="color.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
+<a href="https://github.com/jfalcou/spy" class="github-corner" title="View source on GitHub" target="_blank">
+    <svg viewBox="0 0 250 250" width="40" height="40" style="position: absolute; top: 0; border: 0; right: 0; z-index: 99;" aria-hidden="true">
+    <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></a>
+<style>.github-corner:hover .octo-arm{animation:octocat-wave 560ms ease-in-out}@keyframes octocat-wave{0%,100%{transform:rotate(0)}20%,60%{transform:rotate(-25deg)}40%,80%{transform:rotate(10deg)}}@media (max-width:500px){.github-corner:hover .octo-arm{animation:none}.github-corner .octo-arm{animation:octocat-wave 560ms ease-in-out}}</style>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><a href="index.html"><img alt="Logo" src="logo.svg"/></a></td>
+  <td id="projectalign">
+   <div id="projectname">spy<span id="projectnumber">&#160;v4.0.0</span>
+   </div>
+   <div id="projectbrief">Cecily Lefort</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Search',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('topics.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">User Documentation</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock">Here is a list of all topics with brief descriptions:</div><div class="directory">
+<div class="levels">[detail level <span onclick="javascript:dynsection.toggleLevel(1);">1</span><span onclick="javascript:dynsection.toggleLevel(2);">2</span><span onclick="javascript:dynsection.toggleLevel(3);">3</span><span onclick="javascript:dynsection.toggleLevel(4);">4</span>]</div><table class="directory">
+<tr id="row_0_" class="even"><td class="entry"><span style="width:0px;display:inline-block;">&#160;</span><span id="arr_0_" class="arrow" onclick="dynsection.toggleFolder('0_')"><span class="arrowhead opened"></span></span><a class="el" href="group__spy__platform.html" target="_self">Target Platforms</a></td><td class="desc">Operating system, architecture, and data model of the target </td></tr>
+<tr id="row_0_0_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__spy__architecture.html" target="_self">spy::architecture</a></td><td class="desc">Detected processor architecture </td></tr>
+<tr id="row_0_1_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><span id="arr_0_1_" class="arrow" onclick="dynsection.toggleFolder('0_1_')"><span class="arrowhead closed"></span></span><a class="el" href="group__spy__architecture__values.html" target="_self">Architecture Values</a></td><td class="desc">Named values of <span class="tt"><a class="el" href="group__spy__architecture.html#gafb860af84ae9d3da9effdbfb5e708066">spy::architecture</a></span> and their macros </td></tr>
+<tr id="row_0_1_0_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__amd64.html" target="_self">spy::amd64_</a></td><td class="desc">64-bit x86 architecture </td></tr>
+<tr id="row_0_1_1_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__arm.html" target="_self">spy::arm_</a></td><td class="desc">ARM architectures </td></tr>
+<tr id="row_0_1_2_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__ppc.html" target="_self">spy::ppc_</a></td><td class="desc">PowerPC architectures </td></tr>
+<tr id="row_0_1_3_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__riscv.html" target="_self">spy::riscv_</a></td><td class="desc">RISC-V architectures </td></tr>
+<tr id="row_0_1_4_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__wasm.html" target="_self">spy::wasm_</a></td><td class="desc">WebAssembly architecture </td></tr>
+<tr id="row_0_1_5_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__x86.html" target="_self">spy::x86_</a></td><td class="desc">32-bit x86 architecture </td></tr>
+<tr id="row_0_1_6_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__arch__is__unknown.html" target="_self">SPY_ARCH_IS_UNKNOWN</a></td><td class="desc">Macro defined for an unknown processor architecture </td></tr>
+<tr id="row_0_2_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__spy__data__model.html" target="_self">spy::data_model</a></td><td class="desc">Detected data model </td></tr>
+<tr id="row_0_3_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><span id="arr_0_3_" class="arrow" onclick="dynsection.toggleFolder('0_3_')"><span class="arrowhead closed"></span></span><a class="el" href="group__spy__data__model__values.html" target="_self">Data Model Values</a></td><td class="desc">Named values of <span class="tt"><a class="el" href="group__spy__data__model.html#gab8291a89173fccdae8940c82adefa821">spy::data_model</a></span> </td></tr>
+<tr id="row_0_3_0_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__ilp32.html" target="_self">spy::ilp32_</a></td><td class="desc">ILP32 data model </td></tr>
+<tr id="row_0_3_1_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__lp32.html" target="_self">spy::lp32_</a></td><td class="desc">LP32 data model </td></tr>
+<tr id="row_0_3_2_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__silp64.html" target="_self">spy::silp64_</a></td><td class="desc">SILP64 data model </td></tr>
+<tr id="row_0_3_3_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__ilp64.html" target="_self">spy::ilp64_</a></td><td class="desc">ILP64 data model </td></tr>
+<tr id="row_0_3_4_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__llp64.html" target="_self">spy::llp64_</a></td><td class="desc">LLP64 data model </td></tr>
+<tr id="row_0_3_5_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__lp64.html" target="_self">spy::lp64_</a></td><td class="desc">LP64 data model </td></tr>
+<tr id="row_0_4_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__spy__operating__system.html" target="_self">spy::operating_system</a></td><td class="desc">Detected operating system </td></tr>
+<tr id="row_0_5_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><span id="arr_0_5_" class="arrow" onclick="dynsection.toggleFolder('0_5_')"><span class="arrowhead closed"></span></span><a class="el" href="group__spy__operating__system__values.html" target="_self">Operating System Values</a></td><td class="desc">Named values of <span class="tt"><a class="el" href="group__spy__operating__system.html#gab453524c6a01fc08c138ea0fd184723e">spy::operating_system</a></span> and their macros </td></tr>
+<tr id="row_0_5_0_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__android.html" target="_self">spy::android_</a></td><td class="desc">Android operating system </td></tr>
+<tr id="row_0_5_1_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__bsd.html" target="_self">spy::bsd_</a></td><td class="desc">BSD operating systems </td></tr>
+<tr id="row_0_5_2_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__cygwin.html" target="_self">spy::cygwin_</a></td><td class="desc">Cygwin environment </td></tr>
+<tr id="row_0_5_3_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__ios.html" target="_self">spy::ios_</a></td><td class="desc">IOS operating system </td></tr>
+<tr id="row_0_5_4_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__linux.html" target="_self">spy::linux_</a></td><td class="desc">Linux operating system </td></tr>
+<tr id="row_0_5_5_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__macos.html" target="_self">spy::macos_</a></td><td class="desc">MacOS operating system </td></tr>
+<tr id="row_0_5_6_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__unix.html" target="_self">spy::unix_</a></td><td class="desc">Other UNIX operating systems </td></tr>
+<tr id="row_0_5_7_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__windows.html" target="_self">spy::windows_</a></td><td class="desc">Windows operating system </td></tr>
+<tr id="row_0_5_8_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__os__is__unknown.html" target="_self">SPY_OS_IS_UNKNOWN</a></td><td class="desc">Macro defined for an unknown operating system </td></tr>
+<tr id="row_0_6_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__spy__supports__posix.html" target="_self">spy::supports::posix_</a></td><td class="desc">POSIX indicator </td></tr>
+<tr id="row_1_" class="even"><td class="entry"><span style="width:0px;display:inline-block;">&#160;</span><span id="arr_1_" class="arrow" onclick="dynsection.toggleFolder('1_')"><span class="arrowhead opened"></span></span><a class="el" href="group__spy__compilers.html" target="_self">Compilers</a></td><td class="desc">Compiler of the current translation unit, and literals for compiler versions </td></tr>
+<tr id="row_1_0_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__spy__compiler.html" target="_self">spy::compiler</a></td><td class="desc">Detected compiler </td></tr>
+<tr id="row_1_1_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><span id="arr_1_1_" class="arrow" onclick="dynsection.toggleFolder('1_1_')"><span class="arrowhead closed"></span></span><a class="el" href="group__spy__compiler__values.html" target="_self">Compiler Values</a></td><td class="desc">Named values of <span class="tt"><a class="el" href="group__spy__compiler.html#gae2974825aa93b99be8e453c5a65a3244">spy::compiler</a></span> and their macros </td></tr>
+<tr id="row_1_1_0_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__clang.html" target="_self">spy::clang_</a></td><td class="desc">Clang compiler </td></tr>
+<tr id="row_1_1_1_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__clangcl.html" target="_self">spy::clangcl_</a></td><td class="desc">Clang-CL compiler </td></tr>
+<tr id="row_1_1_2_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__dpcpp.html" target="_self">spy::dpcpp_</a></td><td class="desc">Intel DPC++/ICPX compiler </td></tr>
+<tr id="row_1_1_3_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__emscripten.html" target="_self">spy::emscripten_</a></td><td class="desc">Emscripten compiler </td></tr>
+<tr id="row_1_1_4_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__gcc.html" target="_self">spy::gcc_</a></td><td class="desc">G++ compiler </td></tr>
+<tr id="row_1_1_5_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__intel.html" target="_self">spy::intel_</a></td><td class="desc">Intel ICC compiler </td></tr>
+<tr id="row_1_1_6_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__mingw32.html" target="_self">spy::mingw32_</a></td><td class="desc">MinGW compiler for 32-bit targets </td></tr>
+<tr id="row_1_1_7_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__mingw64.html" target="_self">spy::mingw64_</a></td><td class="desc">MinGW compiler for 64-bit targets </td></tr>
+<tr id="row_1_1_8_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__msvc.html" target="_self">spy::msvc_</a></td><td class="desc">MSVC compiler </td></tr>
+<tr id="row_1_1_9_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__nvcc.html" target="_self">spy::nvcc_</a></td><td class="desc">NVCC compiler </td></tr>
+<tr id="row_1_1_10_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__nvhpc.html" target="_self">spy::nvhpc_</a></td><td class="desc">Nvc++ compiler of the NVIDIA HPC SDK </td></tr>
+<tr id="row_1_1_11_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__compiler__is__unknown.html" target="_self">SPY_COMPILER_IS_UNKNOWN</a></td><td class="desc">Macro defined for an unknown compiler </td></tr>
+<tr id="row_1_2_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__spy__literal__nvcc.html" target="_self">spy::literal::_nvcc</a></td><td class="desc">User-defined literal for NVCC versions </td></tr>
+<tr id="row_1_3_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__spy__literal__nvhpc.html" target="_self">spy::literal::_nvhpc</a></td><td class="desc">User-defined literal for NVIDIA HPC SDK versions </td></tr>
+<tr id="row_1_4_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__spy__literal__msvc.html" target="_self">spy::literal::_msvc</a></td><td class="desc">User-defined literal for MSVC versions </td></tr>
+<tr id="row_1_5_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__spy__literal__mingw32.html" target="_self">spy::literal::_mingw32</a></td><td class="desc">User-defined literal for MINGW32 versions </td></tr>
+<tr id="row_1_6_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__spy__literal__mingw64.html" target="_self">spy::literal::_mingw64</a></td><td class="desc">User-defined literal for MINGW64 versions </td></tr>
+<tr id="row_1_7_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__spy__literal__intel.html" target="_self">spy::literal::_intel</a></td><td class="desc">User-defined literal for Intel ICC versions </td></tr>
+<tr id="row_1_8_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__spy__literal__dpcpp.html" target="_self">spy::literal::_dpcpp</a></td><td class="desc">User-defined literal for Intel DPC++/ICPX versions </td></tr>
+<tr id="row_1_9_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__spy__literal__clang.html" target="_self">spy::literal::_clang</a></td><td class="desc">User-defined literal for clang versions </td></tr>
+<tr id="row_1_10_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__spy__literal__gcc.html" target="_self">spy::literal::_gcc</a></td><td class="desc">User-defined literal for g++ versions </td></tr>
+<tr id="row_1_11_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__spy__literal__em.html" target="_self">spy::literal::_em</a></td><td class="desc">User-defined literal for Emscripten versions </td></tr>
+<tr id="row_1_12_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__spy__literal__clangcl.html" target="_self">spy::literal::_clangcl</a></td><td class="desc">User-defined literal for Clang-CL versions </td></tr>
+<tr id="row_2_" class="even"><td class="entry"><span style="width:0px;display:inline-block;">&#160;</span><span id="arr_2_" class="arrow" onclick="dynsection.toggleFolder('2_')"><span class="arrowhead opened"></span></span><a class="el" href="group__spy__standards.html" target="_self">Language Standards</a></td><td class="desc">C++ standard of the build, and its C and C++ standard libraries </td></tr>
+<tr id="row_2_0_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__spy__libc.html" target="_self">spy::libc</a></td><td class="desc">Detected C standard library </td></tr>
+<tr id="row_2_1_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><span id="arr_2_1_" class="arrow" onclick="dynsection.toggleFolder('2_1_')"><span class="arrowhead closed"></span></span><a class="el" href="group__spy__libc__values.html" target="_self">C Standard Library Values</a></td><td class="desc">Named values of <span class="tt"><a class="el" href="group__spy__libc.html#gaae2d5915b85427c474fa5c6dcf810e21">spy::libc</a></span> and their macros </td></tr>
+<tr id="row_2_1_0_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__cloudabi.html" target="_self">spy::cloudabi_</a></td><td class="desc">CloudABI C library </td></tr>
+<tr id="row_2_1_1_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__uc.html" target="_self">spy::uc_</a></td><td class="desc">UClibc C library </td></tr>
+<tr id="row_2_1_2_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__vms.html" target="_self">spy::vms_</a></td><td class="desc">VMS C library </td></tr>
+<tr id="row_2_1_3_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__zos.html" target="_self">spy::zos_</a></td><td class="desc">Z/OS C library </td></tr>
+<tr id="row_2_1_4_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__gnu.html" target="_self">spy::gnu_</a></td><td class="desc">GNU C library </td></tr>
+<tr id="row_2_1_5_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__libc__is__unknown.html" target="_self">SPY_LIBC_IS_UNKNOWN</a></td><td class="desc">Macro defined for an unknown C standard library </td></tr>
+<tr id="row_2_2_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__spy__literal__cloud.html" target="_self">spy::literal::_cloud</a></td><td class="desc">User-defined literal for CloudABI libc versions </td></tr>
+<tr id="row_2_3_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__spy__literal__uc.html" target="_self">spy::literal::_uc</a></td><td class="desc">User-defined literal for uClibc versions </td></tr>
+<tr id="row_2_4_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__spy__literal__vms.html" target="_self">spy::literal::_vms</a></td><td class="desc">User-defined literal for VMS libc versions </td></tr>
+<tr id="row_2_5_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__spy__literal__zos.html" target="_self">spy::literal::_zos</a></td><td class="desc">User-defined literal for z/OS libc versions </td></tr>
+<tr id="row_2_6_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__spy__literal__gnu.html" target="_self">spy::literal::_gnu</a></td><td class="desc">User-defined literal for GNU libc versions </td></tr>
+<tr id="row_2_7_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__spy__cpp__standard.html" target="_self">spy::cpp_standard</a></td><td class="desc">Detected C++ standard </td></tr>
+<tr id="row_2_8_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__spy__literal__cpp.html" target="_self">spy::literal::_cpp</a></td><td class="desc">User-defined literal for C++ standards </td></tr>
+<tr id="row_2_9_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__spy__stdlib.html" target="_self">spy::stdlib</a></td><td class="desc">Detected C++ standard library </td></tr>
+<tr id="row_2_10_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><span id="arr_2_10_" class="arrow" onclick="dynsection.toggleFolder('2_10_')"><span class="arrowhead closed"></span></span><a class="el" href="group__spy__stdlib__values.html" target="_self">C++ Standard Library Values</a></td><td class="desc">Named values of <span class="tt"><a class="el" href="group__spy__stdlib.html#gaafb35ab8d2bc39727e1ce6b18827d0af">spy::stdlib</a></span> and their macros </td></tr>
+<tr id="row_2_10_0_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__libcpp.html" target="_self">spy::libcpp_</a></td><td class="desc">LLVM libc++ library </td></tr>
+<tr id="row_2_10_1_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__gnucpp.html" target="_self">spy::gnucpp_</a></td><td class="desc">GNU libstdc++ library </td></tr>
+<tr id="row_2_10_2_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__stdlib__is__unknown.html" target="_self">SPY_STDLIB_IS_UNKNOWN</a></td><td class="desc">Macro defined for an unknown C++ standard library </td></tr>
+<tr id="row_2_11_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__spy__literal__libcpp.html" target="_self">spy::literal::_libcpp</a></td><td class="desc">User-defined literal for libc++ versions </td></tr>
+<tr id="row_2_12_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__spy__literal__gnucpp.html" target="_self">spy::literal::_gnucpp</a></td><td class="desc">User-defined literal for libstdc++ versions </td></tr>
+<tr id="row_3_" class="even"><td class="entry"><span style="width:0px;display:inline-block;">&#160;</span><span id="arr_3_" class="arrow" onclick="dynsection.toggleFolder('3_')"><span class="arrowhead opened"></span></span><a class="el" href="group__spy__isa.html" target="_self">Instruction Sets</a></td><td class="desc">SIMD instruction set and half-precision support enabled by the compiler flags </td></tr>
+<tr id="row_3_0_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__spy__simd__instruction__set.html" target="_self">spy::simd_instruction_set</a></td><td class="desc">Detected SIMD instruction set </td></tr>
+<tr id="row_3_1_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><span id="arr_3_1_" class="arrow" onclick="dynsection.toggleFolder('3_1_')"><span class="arrowhead closed"></span></span><a class="el" href="group__spy__simd__values.html" target="_self">SIMD Instruction Set Values</a></td><td class="desc">Named values of <span class="tt"><a class="el" href="group__spy__simd__instruction__set.html#ga1d8ab34ca6b05da8deea3f309cb0b2bd">spy::simd_instruction_set</a></span> and their macros </td></tr>
+<tr id="row_3_1_0_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__undefined__simd.html" target="_self">spy::undefined_simd_</a></td><td class="desc">No SIMD instruction set </td></tr>
+<tr id="row_3_1_1_" class="odd" style="display:none;"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><span id="arr_3_1_1_" class="arrow" onclick="dynsection.toggleFolder('3_1_1_')"><span class="arrowhead closed"></span></span><a class="el" href="group__spy__simd__wasm.html" target="_self">WebAssembly Sets</a></td><td class="desc">WebAssembly values of <span class="tt"><a class="el" href="group__spy__simd__instruction__set.html#ga1d8ab34ca6b05da8deea3f309cb0b2bd">spy::simd_instruction_set</a></span> </td></tr>
+<tr id="row_3_1_1_0_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="group__spy__wasm__simd.html" target="_self">spy::wasm_simd_</a></td><td class="desc">Family of the WebAssembly SIMD instruction sets </td></tr>
+<tr id="row_3_1_1_1_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="group__spy__simd128.html" target="_self">spy::simd128_</a></td><td class="desc">SIMD128 instruction set </td></tr>
+<tr id="row_3_1_2_" class="odd" style="display:none;"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><span id="arr_3_1_2_" class="arrow" onclick="dynsection.toggleFolder('3_1_2_')"><span class="arrowhead closed"></span></span><a class="el" href="group__spy__simd__x86.html" target="_self">x86 Sets</a></td><td class="desc">X86 values of <span class="tt"><a class="el" href="group__spy__simd__instruction__set.html#ga1d8ab34ca6b05da8deea3f309cb0b2bd">spy::simd_instruction_set</a></span> </td></tr>
+<tr id="row_3_1_2_0_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="group__spy__x86__simd.html" target="_self">spy::x86_simd_</a></td><td class="desc">Family of the x86 SIMD instruction sets </td></tr>
+<tr id="row_3_1_2_1_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="group__spy__sse1.html" target="_self">spy::sse1_</a></td><td class="desc">SSE instruction set </td></tr>
+<tr id="row_3_1_2_2_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="group__spy__sse2.html" target="_self">spy::sse2_</a></td><td class="desc">SSE2 instruction set </td></tr>
+<tr id="row_3_1_2_3_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="group__spy__sse3.html" target="_self">spy::sse3_</a></td><td class="desc">SSE3 instruction set </td></tr>
+<tr id="row_3_1_2_4_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="group__spy__ssse3.html" target="_self">spy::ssse3_</a></td><td class="desc">SSSE3 instruction set </td></tr>
+<tr id="row_3_1_2_5_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="group__spy__sse41.html" target="_self">spy::sse41_</a></td><td class="desc">SSE4.1 instruction set </td></tr>
+<tr id="row_3_1_2_6_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="group__spy__sse42.html" target="_self">spy::sse42_</a></td><td class="desc">SSE4.2 instruction set </td></tr>
+<tr id="row_3_1_2_7_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="group__spy__avx.html" target="_self">spy::avx_</a></td><td class="desc">AVX instruction set </td></tr>
+<tr id="row_3_1_2_8_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="group__spy__avx2.html" target="_self">spy::avx2_</a></td><td class="desc">AVX2 instruction set </td></tr>
+<tr id="row_3_1_2_9_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="group__spy__avx512.html" target="_self">spy::avx512_</a></td><td class="desc">AVX-512F instruction set </td></tr>
+<tr id="row_3_1_3_" class="odd" style="display:none;"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><span id="arr_3_1_3_" class="arrow" onclick="dynsection.toggleFolder('3_1_3_')"><span class="arrowhead closed"></span></span><a class="el" href="group__spy__simd__ppc.html" target="_self">PowerPC Sets</a></td><td class="desc">PowerPC values of <span class="tt"><a class="el" href="group__spy__simd__instruction__set.html#ga1d8ab34ca6b05da8deea3f309cb0b2bd">spy::simd_instruction_set</a></span> </td></tr>
+<tr id="row_3_1_3_0_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="group__spy__ppc__simd.html" target="_self">spy::ppc_simd_</a></td><td class="desc">Family of the PowerPC SIMD instruction sets </td></tr>
+<tr id="row_3_1_3_1_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="group__spy__vmx.html" target="_self">spy::vmx_</a></td><td class="desc">VMX instruction set below Power ISA 2.03 </td></tr>
+<tr id="row_3_1_3_2_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="group__spy__vmx__2__03.html" target="_self">spy::vmx_2_03_</a></td><td class="desc">VMX instruction set of Power ISA 2.03 </td></tr>
+<tr id="row_3_1_3_3_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="group__spy__vmx__2__05.html" target="_self">spy::vmx_2_05_</a></td><td class="desc">VMX instruction set of Power ISA 2.05 </td></tr>
+<tr id="row_3_1_3_4_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="group__spy__vmx__2__06.html" target="_self">spy::vmx_2_06_</a></td><td class="desc">VMX instruction set of Power ISA 2.06 </td></tr>
+<tr id="row_3_1_3_5_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="group__spy__vmx__2__07.html" target="_self">spy::vmx_2_07_</a></td><td class="desc">VMX instruction set of Power ISA 2.07 </td></tr>
+<tr id="row_3_1_3_6_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="group__spy__vmx__3__00.html" target="_self">spy::vmx_3_00_</a></td><td class="desc">VMX instruction set of Power ISA 3.0 </td></tr>
+<tr id="row_3_1_3_7_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="group__spy__vmx__3__01.html" target="_self">spy::vmx_3_01_</a></td><td class="desc">VMX instruction set of Power ISA 3.1 </td></tr>
+<tr id="row_3_1_3_8_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="group__spy__vsx.html" target="_self">spy::vsx_</a></td><td class="desc">VSX instruction set </td></tr>
+<tr id="row_3_1_3_9_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="group__spy__vsx__2__06.html" target="_self">spy::vsx_2_06_</a></td><td class="desc">VSX instruction set of Power ISA 2.06 </td></tr>
+<tr id="row_3_1_3_10_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="group__spy__vsx__2__07.html" target="_self">spy::vsx_2_07_</a></td><td class="desc">VSX instruction set of Power ISA 2.07 </td></tr>
+<tr id="row_3_1_3_11_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="group__spy__vsx__3__00.html" target="_self">spy::vsx_3_00_</a></td><td class="desc">VSX instruction set of Power ISA 3.0 </td></tr>
+<tr id="row_3_1_3_12_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="group__spy__vsx__3__01.html" target="_self">spy::vsx_3_01_</a></td><td class="desc">VSX instruction set of Power ISA 3.1 </td></tr>
+<tr id="row_3_1_4_" class="odd" style="display:none;"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><span id="arr_3_1_4_" class="arrow" onclick="dynsection.toggleFolder('3_1_4_')"><span class="arrowhead closed"></span></span><a class="el" href="group__spy__simd__arm.html" target="_self">ARM Sets</a></td><td class="desc">ARM values of <span class="tt"><a class="el" href="group__spy__simd__instruction__set.html#ga1d8ab34ca6b05da8deea3f309cb0b2bd">spy::simd_instruction_set</a></span> </td></tr>
+<tr id="row_3_1_4_0_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="group__spy__arm__simd.html" target="_self">spy::arm_simd_</a></td><td class="desc">Family of the NEON and ASIMD instruction sets </td></tr>
+<tr id="row_3_1_4_1_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="group__spy__neon.html" target="_self">spy::neon_</a></td><td class="desc">NEON instruction set of 32-bit ARM </td></tr>
+<tr id="row_3_1_4_2_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="group__spy__asimd.html" target="_self">spy::asimd_</a></td><td class="desc">ASIMD instruction set of AArch64, also named NEON </td></tr>
+<tr id="row_3_1_4_3_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="group__spy__sve__simd.html" target="_self">spy::sve_simd_</a></td><td class="desc">Family of the SVE and SVE2 instruction sets </td></tr>
+<tr id="row_3_1_4_4_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="group__spy__sve.html" target="_self">spy::sve_</a></td><td class="desc">SVE instruction set without a fixed vector length </td></tr>
+<tr id="row_3_1_4_5_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="group__spy__fixed__sve.html" target="_self">spy::fixed_sve_</a></td><td class="desc">SVE instruction set with a fixed vector length </td></tr>
+<tr id="row_3_1_4_6_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="group__spy__sve2.html" target="_self">spy::sve2_</a></td><td class="desc">SVE2 instruction set without a fixed vector length </td></tr>
+<tr id="row_3_1_4_7_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="group__spy__fixed__sve2.html" target="_self">spy::fixed_sve2_</a></td><td class="desc">SVE2 instruction set with a fixed vector length </td></tr>
+<tr id="row_3_1_5_" class="odd" style="display:none;"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><span id="arr_3_1_5_" class="arrow" onclick="dynsection.toggleFolder('3_1_5_')"><span class="arrowhead closed"></span></span><a class="el" href="group__spy__simd__riscv.html" target="_self">RISC-V Sets</a></td><td class="desc">RISC-V values of <span class="tt"><a class="el" href="group__spy__simd__instruction__set.html#ga1d8ab34ca6b05da8deea3f309cb0b2bd">spy::simd_instruction_set</a></span> </td></tr>
+<tr id="row_3_1_5_0_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="group__spy__riscv__simd.html" target="_self">spy::riscv_simd_</a></td><td class="desc">Family of the RISC-V SIMD instruction sets </td></tr>
+<tr id="row_3_1_5_1_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="group__spy__rvv.html" target="_self">spy::rvv_</a></td><td class="desc">RVV instruction set without a fixed vector length </td></tr>
+<tr id="row_3_1_5_2_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="group__spy__fixed__rvv.html" target="_self">spy::fixed_rvv_</a></td><td class="desc">RVV instruction set with a fixed vector length </td></tr>
+<tr id="row_3_2_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__spy__supports__fp16__type.html" target="_self">spy::supports::fp16::type</a></td><td class="desc">Half-precision type indicator </td></tr>
+<tr id="row_3_3_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__spy__supports__fp16__scalar__ops.html" target="_self">spy::supports::fp16::scalar_ops</a></td><td class="desc">Half-precision scalar arithmetic indicator </td></tr>
+<tr id="row_3_4_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__spy__supports__fp16__vector__conversion.html" target="_self">spy::supports::fp16::vector_conversion</a></td><td class="desc">Half-precision packed conversion indicator </td></tr>
+<tr id="row_3_5_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__spy__supports__fp16__vector__ops.html" target="_self">spy::supports::fp16::vector_ops</a></td><td class="desc">Half-precision vector arithmetic indicator </td></tr>
+<tr id="row_3_6_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><span id="arr_3_6_" class="arrow" onclick="dynsection.toggleFolder('3_6_')"><span class="arrowhead closed"></span></span><a class="el" href="group__spy__isa__supplemental.html" target="_self">Supplemental Instruction Sets</a></td><td class="desc">Indicators of the instructions that extend a SIMD instruction set </td></tr>
+<tr id="row_3_6_0_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__supports__arm__bf16.html" target="_self">spy::supports::arm::bf16_</a></td><td class="desc">ARM bfloat16 indicator </td></tr>
+<tr id="row_3_6_1_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__supports__fma.html" target="_self">spy::supports::fma_</a></td><td class="desc">FMA3 indicator </td></tr>
+<tr id="row_3_6_2_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__supports__fma4.html" target="_self">spy::supports::fma4_</a></td><td class="desc">FMA4 indicator </td></tr>
+<tr id="row_3_6_3_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__supports__xop.html" target="_self">spy::supports::xop_</a></td><td class="desc">XOP indicator </td></tr>
+<tr id="row_3_6_4_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__supports__f16c.html" target="_self">spy::supports::f16c_</a></td><td class="desc">F16C indicator </td></tr>
+<tr id="row_3_6_5_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__supports__avxvnni.html" target="_self">spy::supports::avxvnni_</a></td><td class="desc">AVX-VNNI indicator </td></tr>
+<tr id="row_3_6_6_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__supports__gfni.html" target="_self">spy::supports::gfni_</a></td><td class="desc">GFNI indicator </td></tr>
+<tr id="row_3_6_7_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__supports__vaes.html" target="_self">spy::supports::vaes_</a></td><td class="desc">VAES indicator </td></tr>
+<tr id="row_3_6_8_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__supports__vpclmulqdq.html" target="_self">spy::supports::vpclmulqdq_</a></td><td class="desc">VPCLMULQDQ indicator </td></tr>
+<tr id="row_3_6_9_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__supports__avx512__bw.html" target="_self">spy::supports::avx512::bw_</a></td><td class="desc">AVX-512 Byte and Word indicator </td></tr>
+<tr id="row_3_6_10_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__supports__avx512__cd.html" target="_self">spy::supports::avx512::cd_</a></td><td class="desc">AVX-512 Conflict Detection indicator </td></tr>
+<tr id="row_3_6_11_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__supports__avx512__dq.html" target="_self">spy::supports::avx512::dq_</a></td><td class="desc">AVX-512 Doubleword and Quadword indicator </td></tr>
+<tr id="row_3_6_12_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__supports__avx512__er.html" target="_self">spy::supports::avx512::er_</a></td><td class="desc">AVX-512 Exponential and Reciprocal indicator </td></tr>
+<tr id="row_3_6_13_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__supports__avx512__ifma.html" target="_self">spy::supports::avx512::ifma_</a></td><td class="desc">AVX-512 Integer Fused Multiply-Add indicator </td></tr>
+<tr id="row_3_6_14_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__supports__avx512__pf.html" target="_self">spy::supports::avx512::pf_</a></td><td class="desc">AVX-512 Prefetch indicator </td></tr>
+<tr id="row_3_6_15_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__supports__avx512__vl.html" target="_self">spy::supports::avx512::vl_</a></td><td class="desc">AVX-512 Vector Length indicator </td></tr>
+<tr id="row_3_6_16_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__supports__avx512__popcntdq.html" target="_self">spy::supports::avx512::popcntdq_</a></td><td class="desc">AVX-512 population count indicator </td></tr>
+<tr id="row_3_6_17_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__supports__avx512__4fmaps.html" target="_self">spy::supports::avx512::_4fmaps_</a></td><td class="desc">AVX-512 4FMAPS indicator </td></tr>
+<tr id="row_3_6_18_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__supports__avx512__vnniw.html" target="_self">spy::supports::avx512::vnniw_</a></td><td class="desc">AVX-512 4VNNIW indicator </td></tr>
+<tr id="row_3_6_19_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__supports__avx512__vbmi.html" target="_self">spy::supports::avx512::vbmi_</a></td><td class="desc">AVX-512 Vector Byte Manipulation indicator </td></tr>
+<tr id="row_3_6_20_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__supports__avx512__bf16.html" target="_self">spy::supports::avx512::bf16_</a></td><td class="desc">AVX-512 bfloat16 indicator </td></tr>
+<tr id="row_3_6_21_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__supports__avx512__bitalg.html" target="_self">spy::supports::avx512::bitalg_</a></td><td class="desc">AVX-512 Bit Algorithms indicator </td></tr>
+<tr id="row_3_6_22_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__supports__avx512__vbmi2.html" target="_self">spy::supports::avx512::vbmi2_</a></td><td class="desc">AVX-512 Vector Byte Manipulation 2 indicator </td></tr>
+<tr id="row_3_6_23_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__supports__avx512__vnni.html" target="_self">spy::supports::avx512::vnni_</a></td><td class="desc">AVX-512 Vector Neural Network indicator </td></tr>
+<tr id="row_3_6_24_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__supports__avx512__vp2intersect.html" target="_self">spy::supports::avx512::vp2intersect_</a></td><td class="desc">AVX-512 vector pair intersection indicator </td></tr>
+<tr id="row_4_" class="even"><td class="entry"><span style="width:0px;display:inline-block;">&#160;</span><span id="arr_4_" class="arrow" onclick="dynsection.toggleFolder('4_')"><span class="arrowhead opened"></span></span><a class="el" href="group__spy__accelerators.html" target="_self">Accelerators</a></td><td class="desc">Accelerator programming model of the current translation unit </td></tr>
+<tr id="row_4_0_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__spy__supports__sycl.html" target="_self">spy::supports::sycl</a></td><td class="desc">SYCL indicator </td></tr>
+<tr id="row_4_1_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__spy__supports__cuda.html" target="_self">spy::supports::cuda</a></td><td class="desc">CUDA indicator </td></tr>
+<tr id="row_4_2_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__spy__supports__hip.html" target="_self">spy::supports::hip</a></td><td class="desc">HIP indicator </td></tr>
+<tr id="row_4_3_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__spy__accelerator.html" target="_self">spy::accelerator</a></td><td class="desc">Detected accelerator programming model </td></tr>
+<tr id="row_4_4_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><span id="arr_4_4_" class="arrow" onclick="dynsection.toggleFolder('4_4_')"><span class="arrowhead closed"></span></span><a class="el" href="group__spy__accelerator__values.html" target="_self">Accelerator Values</a></td><td class="desc">Named values of <span class="tt"><a class="el" href="group__spy__accelerator.html#ga4ca223daad0d66d149e1e981e12c5fe3">spy::accelerator</a></span> and their macros </td></tr>
+<tr id="row_4_4_0_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__cuda.html" target="_self">spy::cuda_</a></td><td class="desc">CUDA programming model </td></tr>
+<tr id="row_4_4_1_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__hip.html" target="_self">spy::hip_</a></td><td class="desc">HIP programming model </td></tr>
+<tr id="row_4_4_2_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__spy__sycl.html" target="_self">spy::sycl_</a></td><td class="desc">SYCL programming model </td></tr>
+<tr id="row_4_5_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__spy__accelerator__device__pass.html" target="_self">SPY_ACCELERATOR_DEVICE_PASS</a></td><td class="desc">Defined during each <a href="https://docs.nvidia.com/cuda/cuda-compiler-driver-nvcc/index.html#the-cuda-compilation-trajectory">device pass</a> of a CUDA or HIP compilation </td></tr>
+<tr id="row_4_6_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__spy__literal__cuda.html" target="_self">spy::literal::_cuda</a></td><td class="desc">User-defined literal for CUDA versions </td></tr>
+<tr id="row_4_7_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__spy__literal__hip.html" target="_self">spy::literal::_hip</a></td><td class="desc">User-defined literal for HIP versions </td></tr>
+<tr id="row_4_8_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__spy__literal__sycl.html" target="_self">spy::literal::_sycl</a></td><td class="desc">User-defined literal for SYCL versions </td></tr>
+<tr id="row_5_" class="even"><td class="entry"><span style="width:0px;display:inline-block;">&#160;</span><span id="arr_5_" class="arrow" onclick="dynsection.toggleFolder('5_')"><span class="arrowhead opened"></span></span><a class="el" href="group__spy__sanitizers.html" target="_self">Sanitizers</a></td><td class="desc">Indicators and function attributes for the address and thread sanitizers </td></tr>
+<tr id="row_5_0_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__spy__supports__address__sanitizers__status.html" target="_self">spy::supports::address_sanitizers_status</a></td><td class="desc">Address sanitizer indicator </td></tr>
+<tr id="row_5_1_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__spy__supports__thread__sanitizers__status.html" target="_self">spy::supports::thread_sanitizers_status</a></td><td class="desc">Thread sanitizer indicator </td></tr>
+<tr id="row_5_2_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__spy__supports__sanitizers__status.html" target="_self">spy::supports::sanitizers_status</a></td><td class="desc">Sanitizer indicator </td></tr>
+<tr id="row_5_3_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__spy__disable__address__sanitizers.html" target="_self">SPY_DISABLE_ADDRESS_SANITIZERS</a></td><td class="desc">Excludes the function that follows from the instrumentation of the address sanitizer </td></tr>
+<tr id="row_5_4_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__spy__disable__thread__sanitizers.html" target="_self">SPY_DISABLE_THREAD_SANITIZERS</a></td><td class="desc">Excludes the function that follows from the instrumentation of the thread sanitizer </td></tr>
+<tr id="row_5_5_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__spy__disable__sanitizers.html" target="_self">SPY_DISABLE_SANITIZERS</a></td><td class="desc">Excludes the function that follows from the instrumentation of the address and thread sanitizers </td></tr>
+<tr id="row_6_" class="odd"><td class="entry"><span style="width:0px;display:inline-block;">&#160;</span><span id="arr_6_" class="arrow" onclick="dynsection.toggleFolder('6_')"><span class="arrowhead opened"></span></span><a class="el" href="group__spy__configuration.html" target="_self">Configuration</a></td><td class="desc">Values that describe the library build </td></tr>
+<tr id="row_6_0_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__spy__version.html" target="_self">version</a></td><td class="desc">The library's major and minor version numbers </td></tr>
+<tr id="row_6_1_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__spy__codename.html" target="_self">codename</a></td><td class="desc">The library release name </td></tr>
+</table>
+</div><!-- directory -->
+</div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
+<!-- HTML footer for doxygen 1.8.20-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+  </ul>
+</div>
+</div> <!-- DOXYSTRAP RELATED -->
+</div> <!-- DOXYSTRAP RELATED -->
+</div> <!-- DOXYSTRAP RELATED -->
+</div> <!-- DOXYSTRAP RELATED -->
+</div> <!-- DOXYSTRAP RELATED -->
+</body>
+</html>

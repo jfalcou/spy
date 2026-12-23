@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['hall_0',['Version 0.0.3 - Virginia Hall',['../changelog.html#autotoc_md19',1,'']]],
-  ['header_1',['Standalone header',['../setup.html#setup-standalone',1,'']]]
+  ['generative_20ai_0',['Generative AI',['../contributing.html#autotoc_md26',1,'']]],
+  ['git_20clone_1',['Git clone',['../setup.html#setup-git-clone',1,'']]]
 ];

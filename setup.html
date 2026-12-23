@@ -1,3 +1,7 @@
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <!-- HTML header for doxygen 1.16.1-->
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
@@ -6,9 +10,12 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.16.1"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
+<!--
+  SPDX-FileCopyrightText: SPY Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <meta name="description" content="Compile-time detection of compiler, OS, architecture and SIMD extensions for C++20" />
 <link rel="canonical" href="https://jfalcou.github.io/spy/" />
-<link rel="icon" type="image/svg+xml" href="/logo.svg" />
 <meta property="og:title" content="SPY - C++ Information Broker" />
 <meta property="og:description" content="SPY gathers compiler, operating system, architecture and SIMD information behind a constexpr interface, replacing preprocessor conditionals with plain control flow." />
 <meta property="og:type" content="website" />
@@ -20,7 +27,8 @@
 <meta name="twitter:title" content="SPY - C++ Information Broker" />
 <meta name="twitter:description" content="SPY gathers compiler, operating system, architecture and SIMD information behind a constexpr interface, replacing preprocessor conditionals with plain control flow." />
 <meta name="twitter:image" content="https://jfalcou.github.io/spy/card.png" />
-<title>spy: Setup</title>
+<title>spy: Installation</title>
+<link rel="icon" href="logo.svg" type="image/x-icon" />
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -29,12 +37,14 @@
 <script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
 <script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
 <script type="text/javascript" src="doxygen-awesome-tabs.js"></script>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
 <script type="text/javascript" src="highlight.min.js"></script>
 <script type="text/javascript" src="cmake.min.js"></script>
 <script type="text/javascript" src="copacabana.js"></script>
 <script type="text/javascript">
   DoxygenAwesomeParagraphLink.init()
   DoxygenAwesomeTabs.init()
+  DoxygenAwesomeDarkModeToggle.init()
   DoxygenAwesomeFragmentCopyButton.init()
   SendToGodbolt.init(GODBOLT_LIBRARIES, GODBOLT_COMPILER, GODBOLT_OPTIONS)
   Copacabana.hideImplementationDefined()
@@ -47,13 +57,15 @@
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
-<script type="text/x-mathjax-config">
-MathJax.Hub.Config({
-  extensions: ["tex2jax.js"],
-  jax: ["input/TeX","output/HTML-CSS"],
-});
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  }
+};
 </script>
-<script type="text/javascript" async="async" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js"></script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
@@ -61,6 +73,10 @@ MathJax.Hub.Config({
 <link href="color.css" rel="stylesheet" type="text/css"/>
 </head>
 <body>
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <a href="https://github.com/jfalcou/spy" class="github-corner" title="View source on GitHub" target="_blank">
     <svg viewBox="0 0 250 250" width="40" height="40" style="position: absolute; top: 0; border: 0; right: 0; z-index: 99;" aria-hidden="true">
     <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></a>
@@ -135,99 +151,92 @@ $(function(){initNavTree('setup.html','',''); });
 </div>
 
 <div><div class="header">
-  <div class="headertitle"><div class="title">Setup </div></div>
+  <div class="headertitle"><div class="title">Installation </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="toc"><h3>Table of Contents</h3>
+<div class="textblock"><p><a class="anchor" id="md__2____w_2spy_2spy_2doc_2setup"></a></p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md38"></a>
+Prerequisites</h1>
 <ul>
-  <li class="level1">
-    <a href="#setup-standalone">Standalone header </a>
-  </li>
-  <li class="level1">
-    <a href="#setup-fetchcontent">CMake FetchContent </a>
-  </li>
-  <li class="level1">
-    <a href="#setup-cpm">CPM </a>
-  </li>
-  <li class="level1">
-    <a href="#setup-vcpkg">vcpkg </a>
-  </li>
-  <li class="level1">
-    <a href="#setup-source">Installation from source </a>
-  </li>
+<li>C++ standard: C++20.</li>
+<li>Compilers, in these versions or later:<ul>
+<li>GCC 11</li>
+<li>Clang 13</li>
+<li>Apple Clang, on macOS 15</li>
+<li>MSVC 19.29, with Visual Studio 2019 16.11</li>
+<li>clang-cl, with Visual Studio 2022</li>
+<li>Intel ICPX 2021.4</li>
 </ul>
-</div>
-<div class="textblock"><p><b>SPY</b> is a header-only library for C++20 and later. The standalone header only requires a compiler, while the other installation methods also require CMake 3.22 or later.</p>
-<p>All of them provide the library as the header <span class="tt">&lt;spy/spy.hpp&gt;</span>.</p>
-<p>The CMake target of the library is <span class="tt">spy::spy</span>. It enables C++20 in the targets linked to it.</p>
-<h1 class="doxsection"><a class="anchor" id="setup-standalone"></a>
-Standalone header</h1>
-<p>The <span class="tt">standalone</span> branch of the repository contains the whole library as a single header. Download it into <span class="tt">include/spy</span>, where <span class="tt">include</span> is in the include path of the project:</p>
-<div data-language="sh"></div><div class="fragment"><div class="line">wget -P include/spy https://raw.githubusercontent.com/jfalcou/spy/refs/heads/standalone/spy.hpp</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="setup-fetchcontent"></a>
-CMake FetchContent</h1>
-<p><span class="tt">FetchContent_MakeAvailable</span> fetches the library at the tag of <span class="tt">FetchContent_Declare</span>:</p>
-<div data-language="cmake"></div><div class="fragment"><div class="line">cmake_minimum_required(VERSION 3.22)</div>
-<div class="line">project(spy-fetch LANGUAGES CXX)</div>
-<div class="line"> </div>
-<div class="line">include(FetchContent)</div>
-<div class="line">FetchContent_Declare(</div>
-<div class="line">  spy</div>
-<div class="line">  GIT_REPOSITORY https://github.com/jfalcou/spy.git</div>
-<div class="line">  GIT_TAG v4.0.0)</div>
+</li>
+<li>CMake 3.24 or later, except for the single header, which needs only a compiler.</li>
+<li>Ninja, which <span class="tt">-G Ninja</span> selects as the CMake generator.</li>
+</ul>
+<p>When it is configured, the <b>SPY</b> CMake project fetches the <a href="https://github.com/jfalcou/copacabana"><b>COPACABANA</b></a> CMake functions it is built with, whether a project gets it through CPM, FetchContent, or a clone. When <a class="el" href="testing.html#testing-options" title="CMake options"><span class="tt">SPY_EXTERNAL_DEPENDENCIES</span></a> is on, the configure step takes them from <span class="tt">COPACABANA_SOURCE_DIR</span> instead.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md39"></a>
+Installation</h1>
+<p>Each method provides the library as the header <span class="tt">&lt;spy/spy.hpp&gt;</span>. The CMake target to link is <span class="tt">spy::spy</span>, which sets the include path and enables C++20 in the targets linked to it.</p>
+<h2 class="doxsection"><a class="anchor" id="setup-cpm"></a>
+CPM</h2>
+<p>With <a href="https://github.com/cpm-cmake/CPM.cmake">CPM.cmake</a> included in the project:</p>
+<div data-language="cmake"></div><div class="fragment"><div class="line">CPMAddPackage(NAME spy GITHUB_REPOSITORY jfalcou/spy GIT_TAG v4.0.0)</div>
+<div class="line">add_executable(my_app main.cpp)</div>
+<div class="line">target_link_libraries(my_app PRIVATE spy::spy)</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="setup-fetchcontent"></a>
+FetchContent</h2>
+<p>FetchContent declares the library at a tag and makes its target available:</p>
+<div data-language="cmake"></div><div class="fragment"><div class="line">include(FetchContent)</div>
+<div class="line">FetchContent_Declare(spy GIT_REPOSITORY https://github.com/jfalcou/spy.git GIT_TAG v4.0.0)</div>
 <div class="line">FetchContent_MakeAvailable(spy)</div>
-<div class="line"> </div>
-<div class="line">add_executable(test_spy main.cpp)</div>
-<div class="line">target_link_libraries(test_spy PRIVATE spy::spy)</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="setup-cpm"></a>
-CPM</h1>
-<p>With <a href="https://github.com/cpm-cmake/CPM.cmake#adding-cpm">CPM</a>, <span class="tt">CPMAddPackage</span> adds the library:</p>
-<div data-language="cmake"></div><div class="fragment"><div class="line">cmake_minimum_required(VERSION 3.22)</div>
-<div class="line">project(spy-cpm LANGUAGES CXX)</div>
-<div class="line"> </div>
-<div class="line">include(cpm.cmake)</div>
-<div class="line">CPMAddPackage(</div>
-<div class="line">  NAME spy</div>
-<div class="line">  GITHUB_REPOSITORY jfalcou/spy</div>
-<div class="line">  GIT_TAG v4.0.0)</div>
-<div class="line"> </div>
-<div class="line">add_executable(test_spy main.cpp)</div>
-<div class="line">target_link_libraries(test_spy PRIVATE spy::spy)</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="setup-vcpkg"></a>
-vcpkg</h1>
-<p>The <a href="https://learn.microsoft.com/vcpkg/">vcpkg</a> port of the library is <span class="tt">jfalcou-spy</span>. A project lists it in its <span class="tt">vcpkg.json</span> manifest:</p>
+<div class="line">add_executable(my_app main.cpp)</div>
+<div class="line">target_link_libraries(my_app PRIVATE spy::spy)</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="setup-vcpkg"></a>
+vcpkg</h2>
+<p>The library's <a href="https://learn.microsoft.com/vcpkg/">vcpkg</a> port is <span class="tt">jfalcou-spy</span>. A project lists it in its <span class="tt">vcpkg.json</span> manifest:</p>
 <div data-language="json"></div><div class="fragment"><div class="line">{</div>
 <div class="line">  &quot;dependencies&quot;: [ &quot;jfalcou-spy&quot; ]</div>
 <div class="line">}</div>
 </div><!-- fragment --><p><span class="tt">find_package</span> finds the library that vcpkg installs:</p>
-<div data-language="cmake"></div><div class="fragment"><div class="line">cmake_minimum_required(VERSION 3.22)</div>
-<div class="line">project(spy-vcpkg LANGUAGES CXX)</div>
-<div class="line"> </div>
-<div class="line">find_package(spy CONFIG REQUIRED)</div>
-<div class="line"> </div>
-<div class="line">add_executable(test_spy main.cpp)</div>
-<div class="line">target_link_libraries(test_spy PRIVATE spy::spy)</div>
-</div><!-- fragment --><p>The toolchain file of vcpkg installs the port when CMake generates the build tree:</p>
-<div data-language="sh"></div><div class="fragment"><div class="line">cmake -S . -B build -DCMAKE_TOOLCHAIN_FILE=$VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="setup-source"></a>
-Installation from source</h1>
-<p>Clone the repository, then generate a build tree with CMake. Any generator can replace Ninja:</p>
-<div data-language="sh"></div><div class="fragment"><div class="line">git clone https://github.com/jfalcou/spy.git</div>
-<div class="line">cd spy</div>
-<div class="line">cmake -S . -B build -G Ninja</div>
-</div><!-- fragment --><p>Build the <span class="tt">install</span> target. The headers are installed in <span class="tt">/usr/local</span> by default, which requires root privileges:</p>
-<div data-language="sh"></div><div class="fragment"><div class="line">sudo cmake --build build --target install</div>
-</div><!-- fragment --><p>To install in another directory, set <span class="tt">CMAKE_INSTALL_PREFIX</span> when generating the build tree:</p>
-<div data-language="sh"></div><div class="fragment"><div class="line">cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=path/to/install</div>
-<div class="line">cmake --build build --target install</div>
-</div><!-- fragment --><p><span class="tt">find_package</span> finds an installed <b>SPY</b>. If the installation directory is not a default one, add it to <span class="tt">CMAKE_PREFIX_PATH</span>:</p>
 <div data-language="cmake"></div><div class="fragment"><div class="line">find_package(spy CONFIG REQUIRED)</div>
-<div class="line">target_link_libraries(test_spy PRIVATE spy::spy)</div>
-</div><!-- fragment --><p>Without CMake, add the <span class="tt">include</span> subdirectory of the installation to the include path of the compiler. </p>
-</div></div><!-- contents -->
+<div class="line">add_executable(my_app main.cpp)</div>
+<div class="line">target_link_libraries(my_app PRIVATE spy::spy)</div>
+</div><!-- fragment --><p>The vcpkg toolchain file installs the port when CMake generates the build tree:</p>
+<div data-language="bash"></div><div class="fragment"><div class="line">cmake -S . -B build -DCMAKE_TOOLCHAIN_FILE=$VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="setup-git-clone"></a>
+Git clone</h2>
+<p>The library is header-only, so it installs without a build step. <span class="tt">cmake --install</span> copies the headers under the install prefix. The default prefix is <span class="tt">/usr/local</span>, where writing requires root privileges:</p>
+<div data-language="bash"></div><div class="fragment"><div class="line">git clone https://github.com/jfalcou/spy.git</div>
+<div class="line">cmake -S spy -B spy/build -G Ninja -DSPY_BUILD_TEST=OFF</div>
+<div class="line">sudo cmake --install spy/build</div>
+</div><!-- fragment --><p><span class="tt">--prefix &lt;prefix&gt;</span> installs under a directory of the user's choice:</p>
+<div data-language="bash"></div><div class="fragment"><div class="line">cmake --install spy/build --prefix &lt;prefix&gt;</div>
+</div><!-- fragment --><p>A project configured with <span class="tt">-DCMAKE_PREFIX_PATH=&lt;prefix&gt;</span> finds the library with:</p>
+<div data-language="cmake"></div><div class="fragment"><div class="line">find_package(spy CONFIG REQUIRED)</div>
+<div class="line">add_executable(my_app main.cpp)</div>
+<div class="line">target_link_libraries(my_app PRIVATE spy::spy)</div>
+</div><!-- fragment --><p>Without CMake, the prefix's <span class="tt">include</span> subdirectory goes on the compiler's include path.</p>
+<h2 class="doxsection"><a class="anchor" id="setup-standalone"></a>
+Single header</h2>
+<p>The repository's <span class="tt">standalone</span> branch contains the whole library as one header. The command downloads it into <span class="tt">include/spy</span>, where <span class="tt">include</span> is on the project's include path:</p>
+<div data-language="bash"></div><div class="fragment"><div class="line">wget -P include/spy https://raw.githubusercontent.com/jfalcou/spy/refs/heads/standalone/spy.hpp</div>
+</div><!-- fragment --><p>The target <span class="tt">spy-standalone</span> writes the same header in the build directory:</p>
+<div data-language="bash"></div><div class="fragment"><div class="line">cmake -S . -B build -G Ninja</div>
+<div class="line">cmake --build build --target spy-standalone</div>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="setup-first"></a>
+First program</h1>
+<p>The program prints the library version:</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;spy/spy.hpp&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main() { std::cout &lt;&lt; <span class="stringliteral">&quot;spy &quot;</span> &lt;&lt; <a class="code hl_variable" href="group__spy__version.html#ga388fa63f6639fe9a92973535f548a719">spy::version</a>.major &lt;&lt; <span class="charliteral">&#39;.&#39;</span> &lt;&lt; <a class="code hl_variable" href="group__spy__version.html#ga388fa63f6639fe9a92973535f548a719">spy::version</a>.minor &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>; }</div>
+</div><!-- fragment --> </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
 </div><!-- container -->
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <!-- HTML footer for doxygen 1.8.20-->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->

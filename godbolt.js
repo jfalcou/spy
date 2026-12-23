@@ -1,8 +1,7 @@
-//==================================================================================================
-//  Copacabana - Common CMake Package Tools
-//  Copyright : Copacabana Project Contributors
+//======================================================================================================================
+//  SPDX-FileCopyrightText: Copacabana Project Contributors
 //  SPDX-License-Identifier: BSL-1.0
-//==================================================================================================
+//======================================================================================================================
 const godboltTabFix = document.createElement("style");
 godboltTabFix.innerHTML = `
   .tabbed,

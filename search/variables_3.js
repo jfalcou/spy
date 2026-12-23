@@ -1,12 +1,13 @@
 var searchData=
 [
-  ['cd_5f_0',['cd_',['../group__spy__supports__avx512__cd.html#gabf31c12f588b3734de504c27ddbc9d93',1,'spy::supports::avx512']]],
-  ['clang_5f_1',['clang_',['../group__spy__clang.html#ga44e11301c6d2cc631d09a9226f92eb9c',1,'spy']]],
-  ['clangcl_5f_2',['clangcl_',['../group__spy__clangcl.html#ga71495056838ffd3261d8c29a62c0061b',1,'spy']]],
-  ['cloudabi_5f_3',['cloudabi_',['../group__spy__cloudabi.html#ga65c35e1adc514a3a62d68044126ea70c',1,'spy']]],
-  ['compiler_4',['compiler',['../group__spy__compiler.html#ga2d96c18fea5b9a06ac37487ab570599d',1,'spy']]],
-  ['cpp_5fstandard_5',['cpp_standard',['../group__spy__cpp__standard.html#ga2c2e1cf01b09e160c5aff3a529f47c15',1,'spy']]],
-  ['cuda_6',['cuda',['../group__spy__supports__cuda.html#gaad706954aedb6aaf6ff1a9858a971e00',1,'spy::supports']]],
-  ['cuda_5f_7',['cuda_',['../group__spy__cuda.html#ga673db495f484673dc89d57f883d887cb',1,'spy']]],
-  ['cygwin_5f_8',['cygwin_',['../group__spy__cygwin.html#ga9fbcfd16ad6c54246cc5fd5946f0b455',1,'spy']]]
+  ['cd_5f_0',['cd_',['../group__spy__supports__avx512__cd.html#ga1b716b741f0563fcc7c3705be3a0fc61',1,'spy::supports::avx512']]],
+  ['clang_5f_1',['clang_',['../group__spy__clang.html#ga4112da855bc1c38cee4eec8a5ac97ea8',1,'spy']]],
+  ['clangcl_5f_2',['clangcl_',['../group__spy__clangcl.html#ga79c41f07656fcaa2c79f5f2fd841a016',1,'spy']]],
+  ['cloudabi_5f_3',['cloudabi_',['../group__spy__cloudabi.html#ga86ab77cd2775ab0cee8d0b18e197457b',1,'spy']]],
+  ['codename_4',['codename',['../group__spy__codename.html#gaa289ee8afda44499a68bcedc1310cf48',1,'spy']]],
+  ['compiler_5',['compiler',['../group__spy__compiler.html#gae2974825aa93b99be8e453c5a65a3244',1,'spy']]],
+  ['cpp_5fstandard_6',['cpp_standard',['../group__spy__cpp__standard.html#gae6af3e76fe1a4e436bca9b6b68a6ece5',1,'spy']]],
+  ['cuda_7',['cuda',['../group__spy__supports__cuda.html#ga0e257fb7099093bb06d27fa4bf1b89d6',1,'spy::supports']]],
+  ['cuda_5f_8',['cuda_',['../group__spy__cuda.html#ga5bc63967b5a24b3208db967e038b8499',1,'spy']]],
+  ['cygwin_5f_9',['cygwin_',['../group__spy__cygwin.html#gac95bec5c134060649bfb2fc1b4f45e6d',1,'spy']]]
 ];

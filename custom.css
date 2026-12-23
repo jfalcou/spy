@@ -1,3 +1,7 @@
+/*
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+*/
 .github-corner svg {
     fill: var(--primary-light-color);
     color: var(--page-background-color);
@@ -165,3 +169,79 @@ dl.section.attention {
 }
 
 dl.section.attention dt { color: var(--bug-color-dark); }
+
+.contents table:not(.memberdecls):not(.mlabels):not(.fieldtable):not(.memname) tbody {
+    overflow-y: hidden;
+}
+
+html {
+    --ansi-green: #1a7f37;
+    --ansi-red: #cf222e;
+    --ansi-yellow: #9a6700;
+}
+
+@media (prefers-color-scheme: dark) {
+    html:not(.light-mode) {
+        --ansi-green: #3fb950;
+        --ansi-red: #f85149;
+        --ansi-yellow: #d29922;
+    }
+}
+
+html.dark-mode {
+    --ansi-green: #3fb950;
+    --ansi-red: #f85149;
+    --ansi-yellow: #d29922;
+}
+
+.ansi-bold   { font-weight: bold; }
+.ansi-green  { color: var(--ansi-green); }
+.ansi-red    { color: var(--ansi-red); }
+.ansi-yellow { color: var(--ansi-yellow); }
+
+doxygen-awesome-dark-mode-toggle {
+    position: relative;
+    width: 24px;
+    height: var(--searchbar-height);
+    margin: 0 0 0 var(--spacing-small);
+    color: var(--page-secondary-foreground-color);
+    cursor: pointer;
+}
+
+doxygen-awesome-dark-mode-toggle > svg {
+    display: none;
+}
+
+doxygen-awesome-dark-mode-toggle::before {
+    content: "";
+    position: absolute;
+    top: calc(50% - 8px);
+    left: 4px;
+    width: 16px;
+    height: 16px;
+    box-sizing: border-box;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+    background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+    transition: transform .4s ease;
+}
+
+doxygen-awesome-dark-mode-toggle:hover,
+html.dark-mode doxygen-awesome-dark-mode-toggle:hover {
+    background: none;
+    color: var(--primary-color);
+}
+
+html.dark-mode doxygen-awesome-dark-mode-toggle::before {
+    transform: rotate(180deg);
+}
+
+@media screen and (min-width: 768px) {
+    #MSearchBox {
+        width: calc(var(--side-nav-fixed-width) - 2 * var(--spacing-medium) - 24px - var(--spacing-small));
+    }
+
+    #MSearchField {
+        width: calc(var(--side-nav-fixed-width) - 2 * var(--spacing-medium) - 66px - 24px - var(--spacing-small));
+    }
+}

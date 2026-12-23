@@ -20,12 +20,12 @@
             "branch_percent": null,
             "branch_total": 0,
             "filename": "include/spy/arch.hpp",
-            "function_covered": 7,
+            "function_covered": 1,
             "function_percent": 100.0,
-            "function_total": 7,
-            "line_covered": 4,
+            "function_total": 1,
+            "line_covered": 2,
             "line_percent": 100.0,
-            "line_total": 4
+            "line_total": 2
         },
         {
             "branch_covered": 0,
@@ -44,12 +44,12 @@
             "branch_percent": null,
             "branch_total": 0,
             "filename": "include/spy/data_model.hpp",
-            "function_covered": 13,
+            "function_covered": 6,
             "function_percent": 100.0,
-            "function_total": 13,
-            "line_covered": 9,
+            "function_total": 6,
+            "line_covered": 7,
             "line_percent": 100.0,
-            "line_total": 9
+            "line_total": 7
         },
         {
             "branch_covered": 0,
@@ -92,12 +92,12 @@
             "branch_percent": null,
             "branch_total": 0,
             "filename": "include/spy/simd.hpp",
-            "function_covered": 64,
+            "function_covered": 30,
             "function_percent": 100.0,
-            "function_total": 64,
-            "line_covered": 35,
+            "function_total": 30,
+            "line_covered": 29,
             "line_percent": 100.0,
-            "line_total": 35
+            "line_total": 29
         },
         {
             "branch_covered": 0,
@@ -124,12 +124,12 @@
             "line_total": 2
         }
     ],
-    "function_covered": 100,
+    "function_covered": 53,
     "function_percent": 100.0,
-    "function_total": 100,
+    "function_total": 53,
     "gcovr/summary_format_version": "0.6",
-    "line_covered": 68,
+    "line_covered": 58,
     "line_percent": 100.0,
-    "line_total": 68,
+    "line_total": 58,
     "root": "../../.."
 }

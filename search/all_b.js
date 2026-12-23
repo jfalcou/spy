@@ -1,13 +1,14 @@
 var searchData=
 [
-  ['f16c_5f_0',['f16c_',['../group__spy__supports__f16c.html#ga41d35d12c0c667cd4bff56e34f63db0e',1,'spy::supports']]],
-  ['fetchcontent_1',['CMake FetchContent',['../setup.html#setup-fetchcontent',1,'']]],
-  ['first_20public_20release_2',['First public release.',['../changelog.html#autotoc_md26',1,'']]],
-  ['fixed_5frvv_5f_3',['fixed_rvv_',['../group__spy__fixed__rvv.html#gaf353ef5d215f0a854c3e045bf11824bc',1,'spy']]],
-  ['fixed_5fsve2_5f_4',['fixed_sve2_',['../group__spy__fixed__sve2.html#gab98ac6ada3e88d9258dc0f2839c8ae8d',1,'spy']]],
-  ['fixed_5fsve_5f_5',['fixed_sve_',['../group__spy__fixed__sve.html#ga87a622f8c67c73f4fe59f001b18f5fea',1,'spy']]],
-  ['fma4_5f_6',['fma4_',['../group__spy__supports__fma4.html#gab9f3868171c0d7fb154d4b1977a74291',1,'spy::supports']]],
-  ['fma_5f_7',['fma_',['../group__spy__supports__fma.html#ga0200f9494553c13698aeb5afbaa62c22',1,'spy::supports']]],
-  ['form_8',['Printed form',['../spy_usage.html#usage-printing',1,'']]],
-  ['from_20source_9',['Installation from source',['../setup.html#setup-source',1,'']]]
+  ['f16c_5f_0',['f16c_',['../group__spy__supports__f16c.html#ga7e6a2677135405f4f9e2d700532c1076',1,'spy::supports']]],
+  ['features_1',['Features',['../changelog.html#autotoc_md2',1,'Features'],['../index.html#autotoc_md30',1,'Features']]],
+  ['fetchcontent_2',['FetchContent',['../setup.html#setup-fetchcontent',1,'']]],
+  ['first_20program_3',['First program',['../setup.html#setup-first',1,'']]],
+  ['first_20public_20release_4',['First public release.',['../changelog.html#autotoc_md22',1,'']]],
+  ['fixed_5frvv_5f_5',['fixed_rvv_',['../group__spy__fixed__rvv.html#ga4f142ec4c98f2d8b3037ae8e2dce4ae6',1,'spy']]],
+  ['fixed_5fsve2_5f_6',['fixed_sve2_',['../group__spy__fixed__sve2.html#ga01032b79c2900558f82677670d59a3e0',1,'spy']]],
+  ['fixed_5fsve_5f_7',['fixed_sve_',['../group__spy__fixed__sve.html#gaf881bd431d0b3ff2f5970fab86695565',1,'spy']]],
+  ['fma4_5f_8',['fma4_',['../group__spy__supports__fma4.html#ga4f79bebdb064cc62ca5f38d566815d8e',1,'spy::supports']]],
+  ['fma_5f_9',['fma_',['../group__spy__supports__fma.html#ga09f55fcc6527f70f555716220c115872',1,'spy::supports']]],
+  ['form_10',['Printed form',['../tutorial.html#tutorial-printing',1,'']]]
 ];

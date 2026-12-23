@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['nearne_0',['Version 0.0.4 - Eileen Nearne',['../changelog.html#autotoc_md16',1,'']]],
-  ['new_20contributors_1',['New Contributors',['../changelog.html#autotoc_md11',1,'']]]
+  ['macros_0',['Macros',['../tutorial.html#tutorial-macros',1,'']]]
 ];

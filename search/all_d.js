@@ -1,7 +1,8 @@
 var searchData=
 [
-  ['hall_0',['Version 0.0.3 - Virginia Hall',['../changelog.html#autotoc_md19',1,'']]],
-  ['header_1',['Standalone header',['../setup.html#setup-standalone',1,'']]],
-  ['hip_2',['hip',['../group__spy__supports__hip.html#ga3c11ea2993e55a58c1bc465fafca358c',1,'spy::supports']]],
-  ['hip_5f_3',['hip_',['../group__spy__hip.html#ga12c75c88f3a60537cfd814a854555577',1,'spy']]]
+  ['hackathons_0',['Courses and hackathons',['../contributing.html#autotoc_md27',1,'']]],
+  ['hall_1',['Version 0.0.3 - Virginia Hall',['../changelog.html#autotoc_md17',1,'']]],
+  ['header_2',['Single header',['../setup.html#setup-standalone',1,'']]],
+  ['hip_3',['hip',['../group__spy__supports__hip.html#ga61e402ef5c7fa5a340bea3abb84af17c',1,'spy::supports']]],
+  ['hip_5f_4',['hip_',['../group__spy__hip.html#ga362718bef80009208b01f2a76c02c555',1,'spy']]]
 ];

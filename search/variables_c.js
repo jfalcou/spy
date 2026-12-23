@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['neon_5f_0',['neon_',['../group__spy__neon.html#ga14ce81ed109f75bfc485795e68da7ef7',1,'spy']]],
-  ['nvcc_5f_1',['nvcc_',['../group__spy__nvcc.html#gac02388a22f65a143de41e8cd2453d7a1',1,'spy']]],
-  ['nvhpc_5f_2',['nvhpc_',['../group__spy__nvhpc.html#ga19ca1b7d391627fb646604cf50863ce8',1,'spy']]]
+  ['neon_5f_0',['neon_',['../group__spy__neon.html#gaa14af56fc1f59fea2a79dc08cd856d2c',1,'spy']]],
+  ['nvcc_5f_1',['nvcc_',['../group__spy__nvcc.html#gaa9d114c75f49504a2e5d05b00f9e0ee1',1,'spy']]],
+  ['nvhpc_5f_2',['nvhpc_',['../group__spy__nvhpc.html#gaf4622208a39e5fe83cd341f0e1fb36e2',1,'spy']]]
 ];
