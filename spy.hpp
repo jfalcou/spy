@@ -1,7 +1,6 @@
 //======================================================================================================================
 /*
-  SPY - C++ Information Broker
-  Copyright : SPY Project Contributors
+  SPDX-FileCopyrightText: SPY Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -1767,5 +1766,17 @@ namespace spy::supports::fp16
 #else
   constexpr inline bool vector_ops = false;
 #endif
+}
+#include <compare>
+namespace spy
+{
+  struct version_type
+  {
+    int                   major;
+    int                   minor;
+    friend constexpr auto operator<=>(version_type, version_type) = default;
+  };
+  inline constexpr version_type version {4, 0};
+  inline constexpr char const*  codename = "Cecily Lefort";
 }
 #endif
