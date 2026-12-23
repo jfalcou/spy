@@ -1,6 +1,5 @@
 ##======================================================================================================================
-##  SPY - C++ Information Broker
-##  Copyright : SPY Project Contributors
+##  SPDX-FileCopyrightText: SPY Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
 ## Read by .github/scripts/godbolt.py: one file of test/godbolt per row, compiled by Compiler Explorer for a target or

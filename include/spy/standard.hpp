@@ -1,10 +1,9 @@
-//==================================================================================================
+//======================================================================================================================
 /*
-  SPY - C++ Information Broker
-  Copyright : SPY Project Contributors
+  SPDX-FileCopyrightText: SPY Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
-//==================================================================================================
+//======================================================================================================================
 #pragma once
 
 // Make sure the proper header is included to detect GNU libc
@@ -73,7 +72,7 @@ namespace spy
   //! or to a literal, such as `20_cpp`, with `==`, `!=`, `<`, `<=`, `>`, and `>=`.
   //!
   //! @groupheader{Example}
-  //! @godbolt{samples/standard.cpp}
+  //! @godbolt{doc/standard.cpp,snippet}
   //================================================================================================
   inline constexpr _::cpp_standard_t<SPY_CXX_VERSION> cpp_standard {};
 }

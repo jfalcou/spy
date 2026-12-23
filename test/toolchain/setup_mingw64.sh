@@ -1,6 +1,5 @@
 ##======================================================================================================================
-##  SPY - C++ Information Broker
-##  Copyright : SPY Project Contributors
+##  SPDX-FileCopyrightText: SPY Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
 ## Sourced by the matrix before configuring the mingw64 row. The Windows runner ships a MinGW-w64 g++ but leaves it

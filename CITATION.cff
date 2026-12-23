@@ -1,0 +1,15 @@
+##======================================================================================================================
+##  SPDX-FileCopyrightText: SPY Project Contributors
+##  SPDX-License-Identifier: BSL-1.0
+##======================================================================================================================
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "SPY"
+abstract: "C++ Information Broker"
+authors:
+  - name: "SPY Project Contributors"
+doi: "10.5281/zenodo.16492079"
+repository-code: "https://github.com/jfalcou/spy"
+url: "https://jfalcou.github.io/spy"
+license: BSL-1.0

@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 ##======================================================================================================================
-##  SPY - C++ Information Broker
-##  Copyright : SPY Project Contributors
+##  SPDX-FileCopyrightText: SPY Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
 ## Sourced before each command of the rows of arm.yml: the compilers images are amd64 only, and the runner has no

@@ -1,97 +1,82 @@
-//==================================================================================================
-/**
-  SPY - C++ Information Broker
-  Copyright : SPY Project Contributors
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: SPY Project Contributors
   SPDX-License-Identifier: BSL-1.0
-**/
-//==================================================================================================
-#include <iostream>
+*/
+//======================================================================================================================
+#define TTS_MAIN
 #include <spy/spy.hpp>
-#include <sstream>
+#include <tts/tts.hpp>
 
-#include "assert.hpp"
+#include "text.hpp"
 
-int main()
+TTS_CASE("spy::supports reports the accelerator of the build")
 {
-  std::cout << "== specified accelerator is supported\n";
-  {
 #if defined(SYCL_LANGUAGE_VERSION) && defined(__INTEL_LLVM_COMPILER)
-    SPY_ASSERT("sycl is reported", spy::supports::sycl);
-    std::cout << "Compiled with " << spy::supports::sycl << "\n";
+  TTS_CONSTEXPR_EXPECT(spy::supports::sycl);
 #else
-    SPY_ASSERT("sycl is not reported", !spy::supports::sycl);
+  TTS_CONSTEXPR_EXPECT_NOT(spy::supports::sycl);
 #endif
-  }
-  {
+
 #if defined(__CUDACC__)
-    SPY_ASSERT("cuda is reported", spy::supports::cuda);
-    std::cout << "Compiled with " << spy::supports::cuda << "\n";
+  TTS_CONSTEXPR_EXPECT(spy::supports::cuda);
 #else
-    SPY_ASSERT("cuda is not reported", !spy::supports::cuda);
+  TTS_CONSTEXPR_EXPECT_NOT(spy::supports::cuda);
 #endif
-  }
-  std::cout << "== the accelerator names the model in use\n";
-  {
+};
+
+TTS_CASE("spy::accelerator names the build's CUDA, HIP, or SYCL model")
+{
 #if defined(__CUDACC__)
-    SPY_ASSERT("the accelerator is cuda", spy::accelerator == spy::cuda_);
-    SPY_ASSERT("cuda_ converts to true", spy::cuda_);
-    SPY_ASSERT("the accelerator is the cuda indicator", spy::accelerator == spy::supports::cuda);
+  TTS_CONSTEXPR_EXPECT(spy::accelerator == spy::cuda_);
+  TTS_CONSTEXPR_EXPECT(spy::cuda_);
+  TTS_CONSTEXPR_EXPECT(spy::accelerator == spy::supports::cuda);
 #elif defined(__HIP__)
-    SPY_ASSERT("the accelerator is hip", spy::accelerator == spy::hip_);
-    SPY_ASSERT("hip_ converts to true", spy::hip_);
-    SPY_ASSERT("the accelerator is the hip indicator", spy::accelerator == spy::supports::hip);
+  TTS_CONSTEXPR_EXPECT(spy::accelerator == spy::hip_);
+  TTS_CONSTEXPR_EXPECT(spy::hip_);
+  TTS_CONSTEXPR_EXPECT(spy::accelerator == spy::supports::hip);
 #elif defined(SYCL_LANGUAGE_VERSION) && defined(__INTEL_LLVM_COMPILER)
-    SPY_ASSERT("the accelerator is sycl", spy::accelerator == spy::sycl_);
-    SPY_ASSERT("sycl_ converts to true", spy::sycl_);
-    SPY_ASSERT("the accelerator is the sycl indicator", spy::accelerator == spy::supports::sycl);
+  TTS_CONSTEXPR_EXPECT(spy::accelerator == spy::sycl_);
+  TTS_CONSTEXPR_EXPECT(spy::sycl_);
+  TTS_CONSTEXPR_EXPECT(spy::accelerator == spy::supports::sycl);
 #else
-    SPY_ASSERT("no accelerator converts to false", !spy::accelerator);
-    SPY_ASSERT("the accelerator is not cuda", !(spy::accelerator == spy::cuda_));
-    SPY_ASSERT("cuda_ converts to false", !spy::cuda_);
-    SPY_ASSERT("no accelerator is unordered", !(spy::accelerator <= spy::cuda_));
+  TTS_CONSTEXPR_EXPECT_NOT(spy::accelerator);
+  TTS_CONSTEXPR_EXPECT_NOT(spy::accelerator == spy::cuda_);
+  TTS_CONSTEXPR_EXPECT_NOT(spy::cuda_);
+  TTS_CONSTEXPR_EXPECT_NOT(spy::accelerator <= spy::cuda_);
 #endif
-    std::cout << "Accelerator: " << spy::accelerator << "\n";
-  }
-  {
-    using namespace spy::literal;
 
-    SPY_ASSERT("cuda_ == 12.4", spy::cuda_ == 12'4_cuda);
-    SPY_ASSERT("cuda_ <= 12.4", spy::cuda_ <= 12'4_cuda);
-    SPY_ASSERT("cuda_ >= 12.4", spy::cuda_ >= 12'4_cuda);
-    SPY_ASSERT("cuda_ is not hip_", !(spy::cuda_ == spy::hip_));
-    SPY_ASSERT("cuda_ and hip_ are unordered", !(spy::cuda_ <= spy::hip_));
-    SPY_ASSERT("no cuda is not cuda_", !(spy::supports::cuda_t<-1, -1, -1> {} == spy::cuda_));
-  }
-  {
-    using namespace spy::literal;
+  using namespace spy::literal;
 
-    SPY_ASSERT("cuda 12.4 >= 12.0", spy::supports::cuda_t<12, 4, 0> {} >= 12'0_cuda);
-    SPY_ASSERT("cuda 12.4 < 13.0", spy::supports::cuda_t<12, 4, 0> {} < 13'0_cuda);
-    SPY_ASSERT("cuda 12.4 == 12.4", spy::supports::cuda_t<12, 4, 0> {} == 12'4_cuda);
-    SPY_ASSERT("hip 6.2 >= 6.0", spy::supports::hip_t<6, 2, 0> {} >= 6'0_hip);
-    SPY_ASSERT("sycl 2020.12 >= 2020.1", spy::supports::sycl_t<2020, 12, 0> {} >= 2020'1_sycl);
-    SPY_ASSERT("no cuda is unordered", !(spy::supports::cuda_t<-1, -1, -1> {} < 12'0_cuda));
-    SPY_ASSERT("no cuda is unordered", !(spy::supports::cuda_t<-1, -1, -1> {} >= 12'0_cuda));
-    SPY_ASSERT("no hip is unordered", !(spy::supports::hip_t<-1, -1, -1> {} < 6'0_hip));
-    SPY_ASSERT("no sycl is unordered", !(spy::supports::sycl_t<-1, -1, -1> {} < 2020_sycl));
-  }
-  {
-    std::ostringstream os;
-    os << spy::supports::cuda_t<-1, -1, -1> {} << ", " << spy::supports::hip_t<-1, -1, -1> {}
-       << ", " << spy::supports::sycl_t<-1, -1, -1> {};
-    std::cout << "An accelerator that is off prints: " << os.str() << "\n";
-    if(os.str() != "Undefined CUDA version, Undefined HIP version, Undefined SYCL version")
-      std::abort();
-  }
-  {
+  TTS_CONSTEXPR_EXPECT(spy::cuda_ == 12'4_cuda);
+  TTS_CONSTEXPR_EXPECT(spy::cuda_ <= 12'4_cuda);
+  TTS_CONSTEXPR_EXPECT(spy::cuda_ >= 12'4_cuda);
+  TTS_CONSTEXPR_EXPECT_NOT(spy::cuda_ == spy::hip_);
+  TTS_CONSTEXPR_EXPECT_NOT(spy::cuda_ <= spy::hip_);
+  TTS_CONSTEXPR_EXPECT_NOT((spy::supports::cuda_t<-1, -1, -1> {} == spy::cuda_));
+
+  using namespace spy::literal;
+
+  TTS_CONSTEXPR_EXPECT((spy::supports::cuda_t<12, 4, 0> {} >= 12'0_cuda));
+  TTS_CONSTEXPR_EXPECT((spy::supports::cuda_t<12, 4, 0> {} < 13'0_cuda));
+  TTS_CONSTEXPR_EXPECT((spy::supports::cuda_t<12, 4, 0> {} == 12'4_cuda));
+  TTS_CONSTEXPR_EXPECT((spy::supports::hip_t<6, 2, 0> {} >= 6'0_hip));
+  TTS_CONSTEXPR_EXPECT((spy::supports::sycl_t<2020, 12, 0> {} >= 2020'1_sycl));
+  TTS_CONSTEXPR_EXPECT_NOT((spy::supports::cuda_t<-1, -1, -1> {} < 12'0_cuda));
+  TTS_CONSTEXPR_EXPECT_NOT((spy::supports::cuda_t<-1, -1, -1> {} >= 12'0_cuda));
+  TTS_CONSTEXPR_EXPECT_NOT((spy::supports::hip_t<-1, -1, -1> {} < 6'0_hip));
+  TTS_CONSTEXPR_EXPECT_NOT((spy::supports::sycl_t<-1, -1, -1> {} < 2020_sycl));
+
+  TTS_EQUAL(spy_test::text(spy::supports::cuda_t<-1, -1, -1> {}), "Undefined CUDA version");
+  TTS_EQUAL(spy_test::text(spy::supports::hip_t<-1, -1, -1> {}), "Undefined HIP version");
+  TTS_EQUAL(spy_test::text(spy::supports::sycl_t<-1, -1, -1> {}), "Undefined SYCL version");
+
 #if defined(__HIP__)
-    SPY_ASSERT("hip is reported", spy::supports::hip);
-    std::cout << "Compiled with " << spy::supports::hip << "\n";
+  TTS_CONSTEXPR_EXPECT(spy::supports::hip);
 #else
-    SPY_ASSERT("hip is not reported", !spy::supports::hip);
+  TTS_CONSTEXPR_EXPECT_NOT(spy::supports::hip);
 #endif
-  }
-}
+};
 
 #if ((defined(__CUDACC__) && defined(__CUDA_ARCH__)) || defined(__HIP_DEVICE_COMPILE__)) !=        \
     defined(SPY_ACCELERATOR_DEVICE_PASS)

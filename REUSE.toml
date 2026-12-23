@@ -1,0 +1,12 @@
+version = 1
+
+[[annotations]]
+path = "**"
+SPDX-FileCopyrightText = "SPY Project Contributors"
+SPDX-License-Identifier = "BSL-1.0"
+
+[[annotations]]
+path = "cmake/CPM.cmake"
+precedence = "override"
+SPDX-FileCopyrightText = "Lars Melchior and contributors"
+SPDX-License-Identifier = "MIT"

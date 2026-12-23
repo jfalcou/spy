@@ -1,16 +1,13 @@
 ##======================================================================================================================
-##  SPY - C++ Information Broker
-##  Copyright : SPY Project Contributors
+##  SPDX-FileCopyrightText: SPY Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
-cmake_minimum_required(VERSION 3.22)
+cmake_minimum_required(VERSION 3.24)
 project(spy LANGUAGES CXX)
 
 if(DEFINED CMAKE_CUDA_COMPILER)
   enable_language(CUDA)
 endif()
-
-##======================================================================================================================
 
 ##======================================================================================================================
 include(${PROJECT_SOURCE_DIR}/cmake/dependencies.cmake)
@@ -20,7 +17,15 @@ include(${PROJECT_SOURCE_DIR}/cmake/dependencies.cmake)
 ##======================================================================================================================
 set(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} ${PROJECT_SOURCE_DIR}/cmake ${COPACABANA_SOURCE_DIR}/copacabana/cmake)
 include(${COPACABANA_SOURCE_DIR}/copacabana/cmake/copacabana.cmake)
+copa_project_version(
+  MAJOR 4
+  MINOR 0
+  PATCH 0
+  REPOSITORY https://github.com/jfalcou/spy)
 
+##======================================================================================================================
+## Options, each recorded for the summary below
+##======================================================================================================================
 copa_add_option(SPY_BUILD_TEST "Build tests for SPY" ${PROJECT_IS_TOP_LEVEL} LABEL "Unit tests")
 copa_add_option(SPY_BUILD_DOCUMENTATION "Build Doxygen for SPY" OFF LABEL "Doxygen")
 copa_add_option(SPY_ENABLE_SANITIZERS "Build tests with AddressSanitizer + UndefinedBehaviorSanitizer" OFF
@@ -31,17 +36,10 @@ copa_add_option(SPY_EXTERNAL_DEPENDENCIES "Take dependencies from the environmen
                 LABEL "External dependencies")
 
 if(SPY_BUILD_TEST)
+  spy_get_package(TTS)
   include(${PROJECT_SOURCE_DIR}/cmake/compiler.cmake)
 endif()
-copa_project_version(
-  MAJOR 4
-  MINOR 0
-  PATCH 0
-  REPOSITORY https://github.com/jfalcou/spy)
 
-##======================================================================================================================
-## Summary Display
-##======================================================================================================================
 copa_show_options()
 
 if(NOT SPY_QUIET)
@@ -73,8 +71,6 @@ if(SPY_BUILD_DOCUMENTATION)
     TARGET spy-doxygen
     DESTINATION "${PROJECT_BINARY_DIR}/doc"
     GODBOLT_LIBRARIES spy
-    GODBOLT_COMPILER clang1600
-    GODBOLT_OPTIONS "-O3 -std=c++20 -DNDEBUG"
     COLOR_HUE 165
     COLOR_SATURATION 95
     COLOR_LIGHTNESS 30)
@@ -99,16 +95,14 @@ if(SPY_BUILD_TEST)
     copa_setup_sanitizers(spy_tests ENABLE_ASAN ENABLE_UBSAN)
   endif()
 
+  include(CTest)
   enable_testing()
-  add_custom_target(spy-unit COMMENT "[spy] - Building the unit tests")
   add_subdirectory(test)
 
-  # After the test targets exist, so the coverage targets can depend on them
   if(SPY_ENABLE_COVERAGE)
     copa_setup_coverage(spy_tests)
   endif()
 
-  # clang only: -fproc-stat-report is its flag. After the test targets, as the measurement rebuilds them.
   if(SPY_COMPILE_COST)
     copa_setup_compile_cost(spy_tests)
   endif()

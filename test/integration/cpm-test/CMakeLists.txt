@@ -1,6 +1,5 @@
 ##======================================================================================================================
-##  SPY - C++ Information Broker
-##  Copyright : SPY Project Contributors
+##  SPDX-FileCopyrightText: SPY Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
 cmake_minimum_required(VERSION 3.18)
@@ -10,7 +9,7 @@ enable_testing()
 message(STATUS "Testing CPM for branch ${GIT_BRANCH}")
 
 # Setup CPM
-include(cpm.cmake)
+include(${CMAKE_CURRENT_LIST_DIR}/../../../cmake/CPM.cmake)
 
 # Add dependencies
 CPMAddPackage(

@@ -1,10 +1,9 @@
-//==================================================================================================
+//======================================================================================================================
 /*
-  SPY - C++ Information Broker
-  Copyright : SPY Project Contributors
+  SPDX-FileCopyrightText: SPY Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
-//==================================================================================================
+//======================================================================================================================
 #pragma once
 #if !defined(SPY_SIMD_DETECTED) && defined(__AVX512F__)
 #define SPY_SIMD_IS_X86_AVX512
@@ -177,7 +176,7 @@ namespace spy::supports
   //! Evaluates to `true` when the FMA3 fused multiply-add instructions are enabled (`__FMA__`).
   //!
   //! @groupheader{Example}
-  //! @godbolt{samples/simd-additional.cpp}
+  //! @godbolt{doc/simd-additional.cpp,snippet}
   //================================================================================================
   constexpr inline bool fma_ = _::implementation_defined {};
 #else
@@ -199,7 +198,7 @@ namespace spy::supports
   //! (`__FMA4__`).
   //!
   //! @groupheader{Example}
-  //! @godbolt{samples/simd-additional.cpp}
+  //! @godbolt{doc/simd-additional.cpp,snippet}
   //================================================================================================
   constexpr inline bool fma4_ = _::implementation_defined {};
 #else
@@ -220,7 +219,7 @@ namespace spy::supports
   //! Evaluates to `true` when the XOP instructions of AMD are enabled (`__XOP__`).
   //!
   //! @groupheader{Example}
-  //! @godbolt{samples/simd-additional.cpp}
+  //! @godbolt{doc/simd-additional.cpp,snippet}
   //================================================================================================
   constexpr inline bool xop_ = _::implementation_defined {};
 #else
@@ -242,7 +241,7 @@ namespace spy::supports
   //! are enabled (`__F16C__`).
   //!
   //! @groupheader{Example}
-  //! @godbolt{samples/simd-additional.cpp}
+  //! @godbolt{doc/simd-additional.cpp,snippet}
   //================================================================================================
   constexpr inline bool f16c_ = _::implementation_defined {};
 #else
@@ -266,7 +265,7 @@ namespace spy::supports
   //! `spy::supports::avx512::vnni_`.
   //!
   //! @groupheader{Example}
-  //! @godbolt{samples/simd-additional.cpp}
+  //! @godbolt{doc/simd-additional.cpp,snippet}
   //================================================================================================
   constexpr inline bool avxvnni_ = _::implementation_defined {};
 #else
@@ -287,7 +286,7 @@ namespace spy::supports
   //! Evaluates to `true` when the Galois Field New Instructions (GFNI) are enabled (`__GFNI__`).
   //!
   //! @groupheader{Example}
-  //! @godbolt{samples/simd-additional.cpp}
+  //! @godbolt{doc/simd-additional.cpp,snippet}
   //================================================================================================
   constexpr inline bool gfni_ = _::implementation_defined {};
 #else
@@ -308,7 +307,7 @@ namespace spy::supports
   //! Evaluates to `true` when the vector AES instructions (VAES) are enabled (`__VAES__`).
   //!
   //! @groupheader{Example}
-  //! @godbolt{samples/simd-additional.cpp}
+  //! @godbolt{doc/simd-additional.cpp,snippet}
   //================================================================================================
   constexpr inline bool vaes_ = _::implementation_defined {};
 #else
@@ -330,7 +329,7 @@ namespace spy::supports
   //! enabled (`__VPCLMULQDQ__`).
   //!
   //! @groupheader{Example}
-  //! @godbolt{samples/simd-additional.cpp}
+  //! @godbolt{doc/simd-additional.cpp,snippet}
   //================================================================================================
   constexpr inline bool vpclmulqdq_ = _::implementation_defined {};
 #else
@@ -353,7 +352,7 @@ namespace spy::supports
     //! Evaluates to `true` when the AVX-512 Byte and Word subset is enabled (`__AVX512BW__`).
     //!
     //! @groupheader{Example}
-    //! @godbolt{samples/simd-additional.cpp}
+    //! @godbolt{doc/simd-additional.cpp,snippet}
     //==============================================================================================
     constexpr inline bool bw_ = _::implementation_defined {};
 #else
@@ -374,7 +373,7 @@ namespace spy::supports
     //! Evaluates to `true` when the AVX-512 Conflict Detection subset is enabled (`__AVX512CD__`).
     //!
     //! @groupheader{Example}
-    //! @godbolt{samples/simd-additional.cpp}
+    //! @godbolt{doc/simd-additional.cpp,snippet}
     //==============================================================================================
     constexpr inline bool cd_ = _::implementation_defined {};
 #else
@@ -396,7 +395,7 @@ namespace spy::supports
     //! (`__AVX512DQ__`).
     //!
     //! @groupheader{Example}
-    //! @godbolt{samples/simd-additional.cpp}
+    //! @godbolt{doc/simd-additional.cpp,snippet}
     //==============================================================================================
     constexpr inline bool dq_ = _::implementation_defined {};
 #else
@@ -418,7 +417,7 @@ namespace spy::supports
     //! (`__AVX512ER__`).
     //!
     //! @groupheader{Example}
-    //! @godbolt{samples/simd-additional.cpp}
+    //! @godbolt{doc/simd-additional.cpp,snippet}
     //==============================================================================================
     constexpr inline bool er_ = _::implementation_defined {};
 #else
@@ -440,7 +439,7 @@ namespace spy::supports
     //! (`__AVX512IFMA__`).
     //!
     //! @groupheader{Example}
-    //! @godbolt{samples/simd-additional.cpp}
+    //! @godbolt{doc/simd-additional.cpp,snippet}
     //==============================================================================================
     constexpr inline bool ifma_ = _::implementation_defined {};
 #else
@@ -461,7 +460,7 @@ namespace spy::supports
     //! Evaluates to `true` when the AVX-512 Prefetch subset is enabled (`__AVX512PF__`).
     //!
     //! @groupheader{Example}
-    //! @godbolt{samples/simd-additional.cpp}
+    //! @godbolt{doc/simd-additional.cpp,snippet}
     //==============================================================================================
     constexpr inline bool pf_ = _::implementation_defined {};
 #else
@@ -482,7 +481,7 @@ namespace spy::supports
     //! Evaluates to `true` when the AVX-512 Vector Length subset is enabled (`__AVX512VL__`).
     //!
     //! @groupheader{Example}
-    //! @godbolt{samples/simd-additional.cpp}
+    //! @godbolt{doc/simd-additional.cpp,snippet}
     //==============================================================================================
     constexpr inline bool vl_ = _::implementation_defined {};
 #else
@@ -504,7 +503,7 @@ namespace spy::supports
     //! elements is enabled (`__AVX512VPOPCNTDQ__`).
     //!
     //! @groupheader{Example}
-    //! @godbolt{samples/simd-additional.cpp}
+    //! @godbolt{doc/simd-additional.cpp,snippet}
     //==============================================================================================
     constexpr inline bool popcntdq_ = _::implementation_defined {};
 #else
@@ -525,7 +524,7 @@ namespace spy::supports
     //! Evaluates to `true` when the AVX-512 4FMAPS subset is enabled (`__AVX5124FMAPS__`).
     //!
     //! @groupheader{Example}
-    //! @godbolt{samples/simd-additional.cpp}
+    //! @godbolt{doc/simd-additional.cpp,snippet}
     //==============================================================================================
     constexpr inline bool _4fmaps_ = _::implementation_defined {};
 #else
@@ -546,7 +545,7 @@ namespace spy::supports
     //! Evaluates to `true` when the AVX-512 4VNNIW subset is enabled (`__AVX5124VNNIW__`).
     //!
     //! @groupheader{Example}
-    //! @godbolt{samples/simd-additional.cpp}
+    //! @godbolt{doc/simd-additional.cpp,snippet}
     //==============================================================================================
     constexpr inline bool vnniw_ = _::implementation_defined {};
 #else
@@ -568,7 +567,7 @@ namespace spy::supports
     //! (`__AVX512VBMI__`).
     //!
     //! @groupheader{Example}
-    //! @godbolt{samples/simd-additional.cpp}
+    //! @godbolt{doc/simd-additional.cpp,snippet}
     //==============================================================================================
     constexpr inline bool vbmi_ = _::implementation_defined {};
 #else
@@ -589,7 +588,7 @@ namespace spy::supports
     //! Evaluates to `true` when the AVX-512 bfloat16 subset is enabled (`__AVX512BF16__`).
     //!
     //! @groupheader{Example}
-    //! @godbolt{samples/simd-additional.cpp}
+    //! @godbolt{doc/simd-additional.cpp,snippet}
     //==============================================================================================
     constexpr inline bool bf16_ = _::implementation_defined {};
 #else
@@ -610,7 +609,7 @@ namespace spy::supports
     //! Evaluates to `true` when the AVX-512 Bit Algorithms subset is enabled (`__AVX512BITALG__`).
     //!
     //! @groupheader{Example}
-    //! @godbolt{samples/simd-additional.cpp}
+    //! @godbolt{doc/simd-additional.cpp,snippet}
     //==============================================================================================
     constexpr inline bool bitalg_ = _::implementation_defined {};
 #else
@@ -632,7 +631,7 @@ namespace spy::supports
     //! (`__AVX512VBMI2__`).
     //!
     //! @groupheader{Example}
-    //! @godbolt{samples/simd-additional.cpp}
+    //! @godbolt{doc/simd-additional.cpp,snippet}
     //==============================================================================================
     constexpr inline bool vbmi2_ = _::implementation_defined {};
 #else
@@ -654,7 +653,7 @@ namespace spy::supports
     //! (`__AVX512VNNI__`).
     //!
     //! @groupheader{Example}
-    //! @godbolt{samples/simd-additional.cpp}
+    //! @godbolt{doc/simd-additional.cpp,snippet}
     //==============================================================================================
     constexpr inline bool vnni_ = _::implementation_defined {};
 #else
@@ -676,7 +675,7 @@ namespace spy::supports
     //! (`__AVX512VP2INTERSECT__`).
     //!
     //! @groupheader{Example}
-    //! @godbolt{samples/simd-additional.cpp}
+    //! @godbolt{doc/simd-additional.cpp,snippet}
     //==============================================================================================
     constexpr inline bool vp2intersect_ = _::implementation_defined {};
 #else

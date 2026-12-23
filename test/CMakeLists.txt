@@ -1,12 +1,11 @@
-##==================================================================================================
-##  SPY - C++ Information Broker
-##  Copyright : SPY Project Contributors
+##======================================================================================================================
+##  SPDX-FileCopyrightText: SPY Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
-##==================================================================================================
+##======================================================================================================================
 copa_setup_test_targets()
-set(TEST_ROOT "${CMAKE_SOURCE_DIR}/test")
+
 copa_glob_unit(QUIET PATTERN "unit/*.cpp" INTERFACE spy_tests)
-copa_glob_unit(QUIET PATTERN "samples/*.cpp" INTERFACE spy_tests)
+copa_glob_unit(QUIET PATTERN "doc/*.cpp" INTERFACE spy_tests)
 copa_glob_failure_unit(QUIET PATTERN "failure/*.cpp" INTERFACE spy_tests)
 
 ##======================================================================================================================
@@ -21,7 +20,7 @@ if(TARGET spy-standalone)
   copa_make_single_unit(
     INTERFACE spy_standalone_tests
     FILES integration/main.cpp
-    ROOT ${TEST_ROOT}
+    ROOT ${PROJECT_SOURCE_DIR}/test
     NAME unit.standalone.exe
     DEPENDENCIES spy-standalone)
 endif()
@@ -34,6 +33,6 @@ if(CMAKE_CUDA_COMPILER)
   copa_make_single_unit(
     INTERFACE spy_tests
     FILES unit/accelerator.cu
-    ROOT ${TEST_ROOT}
+    ROOT ${PROJECT_SOURCE_DIR}/test
     NAME unit.accelerator.device.cu)
 endif()

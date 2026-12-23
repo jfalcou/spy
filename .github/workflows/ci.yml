@@ -1,21 +1,15 @@
 ##======================================================================================================================
-##  SPY - C++ Information Broker
-##  Copyright : SPY Project Contributors
+##  SPDX-FileCopyrightText: SPY Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
 name: Unit Tests
 on:
-  ## Main gets the matrix once a night rather than on every merge: a run of its own queued behind each merge held
-  ## the pull requests back. 02:05 UTC, one rung of the fleet's 45 minute ladder, which starts at 00:35 and
-  ## never lands on the hour every other scheduled workflow on the platform asks for. kyosu opens it and polyfloat
-  ## sits in its middle, the two heaviest matrices taking the emptiest slots.
-  schedule:
-    - cron: '5 2 * * *'
-  ## Runs main on demand, since a re-run keeps the shared workflows its first attempt resolved.
-  workflow_dispatch:
   pull_request:
     branches:
       - main
+  schedule:
+    - cron: '5 2 * * *'
+  workflow_dispatch:
 
 concurrency:
   group: spy-unit-${{ github.ref }}
@@ -27,14 +21,14 @@ jobs:
   ##################################################################################################
   precommit:
     name: Meta Checks
-    uses: jfalcou/copacabana/.github/workflows/precommit.yml@b008ece7487f0fad697b08ed5d586df9cc22b587 # v10.1.0
+    uses: jfalcou/copacabana/.github/workflows/precommit.yml@a3fded3b1bc0e872b2878b675b4208232f278cb2
 
   ##################################################################################################
   ## Coverage report - informational
   ##################################################################################################
   coverage-report:
     name: Coverage
-    uses: jfalcou/copacabana/.github/workflows/coverage.yml@b008ece7487f0fad697b08ed5d586df9cc22b587 # v10.1.0
+    uses: jfalcou/copacabana/.github/workflows/coverage.yml@a3fded3b1bc0e872b2878b675b4208232f278cb2
     with:
       project: spy
       image: ghcr.io/jfalcou/compilers:doc-v1
@@ -47,7 +41,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: write
-    uses: jfalcou/copacabana/.github/workflows/architectures.yml@b008ece7487f0fad697b08ed5d586df9cc22b587 # v10.1.0
+    uses: jfalcou/copacabana/.github/workflows/architectures.yml@a3fded3b1bc0e872b2878b675b4208232f278cb2
     with:
       runs-on: avx512
       files: |
@@ -58,6 +52,6 @@ jobs:
 
   windows-tests:
     name: Windows
-    uses: jfalcou/copacabana/.github/workflows/matrix.yml@b008ece7487f0fad697b08ed5d586df9cc22b587 # v10.1.0
+    uses: jfalcou/copacabana/.github/workflows/matrix.yml@a3fded3b1bc0e872b2878b675b4208232f278cb2
     with:
       file: .github/matrices/windows.yml
