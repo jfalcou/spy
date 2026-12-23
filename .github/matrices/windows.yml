@@ -2,9 +2,6 @@
 ##  SPDX-FileCopyrightText: SPY Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
-## Read by copacabana's matrix.yml: one job per row and configuration. A row names its preset and, when it needs them,
-## an image tag, a script to source, a wrapper to run cmake through, args for the configure, and test: false when its
-## executables are built for another machine.
 runs-on: windows-2022
 rows:
   - { name: "msvc"    , preset: "msvc"    }

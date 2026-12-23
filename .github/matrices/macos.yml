@@ -2,7 +2,6 @@
 ##  SPDX-FileCopyrightText: SPY Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
-## Read by copacabana's architectures.yml: the macos rows, one job on one runner.
 runs-on: macos-15
 build-targets: spy-test
 rows:

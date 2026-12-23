@@ -2,9 +2,6 @@
 ##  SPDX-FileCopyrightText: SPY Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
-## Read by .github/scripts/godbolt.py: one file of test/godbolt per row, compiled by Compiler Explorer for a target or
-## a compiler that no runner has. The compiler is an id of https://godbolt.org/api/compilers/c++, and empty lists the
-## system headers missing from its installation, which are sent as empty files.
 rows:
   - { name: "g++ 11.1"        , compiler: "g111"                  , file: "oldest_compilers", options: "-std=c++20" }
   - { name: "clang 13.0"      , compiler: "clang1300"             , file: "oldest_compilers", options: "-std=c++20" }
