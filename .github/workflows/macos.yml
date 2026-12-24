@@ -1,0 +1,25 @@
+##======================================================================================================================
+##  SPDX-FileCopyrightText: SPY Project Contributors
+##  SPDX-License-Identifier: BSL-1.0
+##======================================================================================================================
+name: SPY macOS Tests
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: spy-macos-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  macos-tests:
+    name: MacOS
+    permissions:
+      contents: read
+      pull-requests: write
+    uses: jfalcou/copacabana/.github/workflows/architectures.yml@a3fded3b1bc0e872b2878b675b4208232f278cb2
+    with:
+      runs-on: avx512
+      files: .github/matrices/macos.yml
