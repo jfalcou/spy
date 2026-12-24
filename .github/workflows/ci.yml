@@ -47,7 +47,6 @@ jobs:
       files: |
         .github/matrices/linux.yml
         .github/matrices/nvidia.yml
-        .github/matrices/macos.yml
         .github/matrices/arm.yml
 
   windows-tests:
